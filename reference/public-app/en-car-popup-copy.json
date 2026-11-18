@@ -1,0 +1,22 @@
+{
+  "sourceUrl": "https://qic.online/en/car-insurance",
+  "observedAt": "2026-11-18T20:42:12Z",
+  "method": "Read only the listed public i18n translation keys; no fields, storage, session values or forms were accessed.",
+  "text": {
+    "landing.car.popup.title": "Choose your plan",
+    "landing.car.popup.subtitle": "You can change it later",
+    "landing.car.popup.common_button": "Choose",
+    "landing.car.popup.button": "Enter car details first",
+    "landing.car.popup.comprehensive.label": "Full insurance",
+    "landing.car.popup.comprehensive.subtitle": "Covers damage to your car and other cars.\nValid for Istimara",
+    "landing.car.popup.comprehensive.option1": "Trusted workshops",
+    "landing.car.popup.comprehensive.option2": "Original spare parts",
+    "landing.car.popup.comprehensive.option3": "Repairs handled by us",
+    "landing.car.popup.tpl.label": "Mandatory minimum",
+    "landing.car.popup.tpl.title": "Third party liability (TPL)",
+    "landing.car.popup.tpl.subtitle": "Covers damage to other cars only.\nValid for Istimara",
+    "qic.common.comprehensive_plan.title": "Comprehensive",
+    "common.or.word": "or",
+    "qic.close.button": "Close"
+  }
+}

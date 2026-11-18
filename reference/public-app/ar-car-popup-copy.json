@@ -1,0 +1,22 @@
+{
+  "sourceUrl": "https://qic.online/ar/car-insurance",
+  "observedAt": "2026-11-18T20:48:46Z",
+  "method": "Read only the listed public i18n translation keys; no fields, storage, session values or forms were accessed.",
+  "text": {
+    "landing.car.popup.title": "اختر خطة تأمينك",
+    "landing.car.popup.subtitle": "يمكنك تغييرها لاحقاً",
+    "landing.car.popup.common_button": "اختر",
+    "landing.car.popup.button": "أدخل معلومات السيارة أولاً",
+    "landing.car.popup.comprehensive.label": "تأمين كامل",
+    "landing.car.popup.comprehensive.subtitle": "يغطي الأضرار التي تلحق بسيارتك والسيارات الأخرى.صالح لتسجيل استمارة",
+    "landing.car.popup.comprehensive.option1": "ورشات إصلاح موثوقة",
+    "landing.car.popup.comprehensive.option2": "قطع غيار أصلية",
+    "landing.car.popup.comprehensive.option3": "نحن نتولى الإصلاحات",
+    "landing.car.popup.tpl.label": "الحد الأدنى الإلزامي",
+    "landing.car.popup.tpl.title": "التأمين ضد الغير",
+    "landing.car.popup.tpl.subtitle": "يغطي الأضرار التي تلحق بالسيارات الأخرى فقط. صالح لتسجيل استمارة",
+    "qic.common.comprehensive_plan.title": "التأمين الشامل",
+    "common.or.word": "أو",
+    "qic.close.button": "إغلاق"
+  }
+}
