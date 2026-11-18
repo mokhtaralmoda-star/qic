@@ -1,0 +1,32 @@
+{
+  "id": "qic-golf-public-flow-corrections-2026-11-18",
+  "product": "golf",
+  "status": "partial-fixed-module-ready",
+  "module_path": "/home/ubuntu/qichome/client/src/lib/product-controls/golf.ts",
+  "export_name": "installGolfControls",
+  "changed_files": [
+    "/home/ubuntu/qichome/client/src/lib/product-controls/golf.ts",
+    "/home/ubuntu/qichome/client/src/lib/product-controls/golf.test.ts",
+    "/home/ubuntu/qichome/reference/product-corrections/golf.json",
+    "/home/ubuntu/qichome/reference/product-corrections/golf.md"
+  ],
+  "fixed": [
+    "Added a scoped local adapter for the observed prof-country shell: Qatar 001, United Arab Emirates 002, Kuwait 005, and Oman 006; both desktop/mobile source dropdowns receive the source name, remain local-only, synchronize their visible Bootstrap menu state, and clean up on unmount.",
+    "Restored source participant bindings totalAdult and totalChild with the literal 0–30 option ranges, synchronized native selects with the existing Bootstrap-select skeleton, preserved the observed adult=1/child=0 branch when no query is present, and added local menu filtering/keyboard-safe selection without a quote calculation.",
+    "Restored the observed mobileNo binding without changing the shared phone handler, reasserted email/promo/CAPTCHA and header upgrade/identity controls as inert, and made the protected Get Your Quote action produce a local no-send notice instead of navigation/submission. Only prof-country, totalAdult, and totalChild can cross same-page selection, language, and back navigation; private contact values are never included or stored."
+  ],
+  "unresolved": [
+    "The parent must import and mount installGolfControls from OriginalFlowPage; this task intentionally did not edit the parent-owned page or registries.",
+    "The public evidence exposes maxlength/class signals for GolfInsurance_mobileNo but no exact valid/invalid digit rule, country-code transformation, or validation message; the existing source-phone-rules boundary remains in force and no stricter rule was invented.",
+    "No public downstream quote amount, plan, discount, policy identifier, payment, booking, OTP/authentication, CAPTCHA acceptance, customer record, or success screen was observed or implemented. The protected POST to CreateGolfQuote.do remains inert.",
+    "The full project check remains blocked by two pre-existing TypeScript errors in client/src/lib/product-controls/education.ts at lines 363 and 384; no unrelated file was changed."
+  ],
+  "evidence": [
+    "/home/ubuntu/qichome/reference/source-flows/golf/implementation.json: phone boundary, prof-country values, participant fields/options, protected POST, and no observed pricing/downstream result.",
+    "/home/ubuntu/qichome/reference/flow-captures/golf/golf/manifest.json: states 2–5 record the participant branch, same-form selection, Arabic RTL rendering, and protected submission boundary.",
+    "/home/ubuntu/qichome/reference/flow-captures/golf/golf/quote_form_snapshot.html: country shell near lines 31–45; GolfInsurance fields near lines 148–279; source option ranges and exact field IDs/names.",
+    "/home/ubuntu/qichome/client/src/lib/original-flows/golf/ar-form.html and en-form.html: current sanitized local skeleton, disabled protected fields, visible Bootstrap-select markup, and local quote gate.",
+    "/home/ubuntu/qichome/client/src/lib/source-phone-rules.ts: existing golf phone formatting boundary and deliberately non-stricter validation behavior."
+  ],
+  "verification": "Focused golf test passed after the final edit: pnpm exec vitest run client/src/lib/product-controls/golf.test.ts (1 file, 6 tests). Isolated strict golf TypeScript check passed after the final edit: pnpm exec tsc --noEmit --target ES2022 --module ESNext --moduleResolution bundler --lib esnext,dom,dom.iterable --strict --skipLibCheck client/src/lib/product-controls/golf.ts. pnpm check was run and failed only on the pre-existing education.ts errors described above."
+}

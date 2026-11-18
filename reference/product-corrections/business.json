@@ -1,0 +1,37 @@
+{
+  "id": "business",
+  "status": "partial-local-fix",
+  "source": {
+    "implementation": "/home/ubuntu/qichome/reference/source-flows/business/implementation.json",
+    "observation": "/home/ubuntu/qichome/reference/flow-captures/observations.json",
+    "templates": [
+      "/home/ubuntu/qichome/reference/source-flows/business/templates/callback-landing-ar.html",
+      "/home/ubuntu/qichome/reference/source-flows/business/templates/callback-landing-en.html"
+    ],
+    "compiled_route": "/home/ubuntu/qichome/reference/source-flows/business/assets/eWqm0cO1.js"
+  },
+  "changed_files": [
+    "client/src/lib/product-controls/business.ts",
+    "client/src/lib/product-controls/business.test.ts",
+    "client/src/lib/products/business/ar.html",
+    "client/src/lib/products/business/en.html",
+    "reference/product-corrections/business.json",
+    "reference/product-corrections/business.md"
+  ],
+  "fixed": [
+    "Added source-backed local preview/no-network and stable data-local-field markers to both landing locales, with scoped local ordinary-field enablement, QA phone formatting without persistence/network, and the published address trim/120-character cap.",
+    "Added a source-shaped DS Select/Dropdown option list in the exact nine-option order for Arabic and English, with keyboard selection, locked same-page behavior, and idempotent cleanup.",
+    "Added exact observed empty callback errors in both locales; a valid local preview ends only with the required no-request notice and never navigates or submits."
+  ],
+  "unresolved": [
+    "The protected callback/quote continuation remains intentionally unavailable; no real company/phone data, login, OTP, SMS, API request, quote, record, payment, or document flow was attempted.",
+    "The route's exact phoneValidator digit/pattern rule and emailValidator regex are not published in the saved source chunk; only the shared source-aware completed-QA-number rule is used locally.",
+    "No successful callback confirmation, quote amount, policy ID, plan-choice stage, later route, or protected result was publicly observed, so none is fabricated.",
+    "The existing source-product-dialogs module remains the owner of all nine native coverage modals; this change does not duplicate or replace it."
+  ],
+  "verification": {
+    "focused_test": "pnpm exec vitest run client/src/lib/product-controls/business.test.ts",
+    "typecheck": "pnpm check",
+    "artifact_audit": "passed"
+  }
+}

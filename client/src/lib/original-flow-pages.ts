@@ -59,6 +59,15 @@ export function previousCapturedPath(
   productRoute: string
 ): string {
   if (
+    capture.productId === "car" &&
+    capture.route === "car-insurance/flow/more-details"
+  ) {
+    const previous = `/${capture.locale}/car-insurance/flow/chassis-number`;
+    return captureForPath(previous)
+      ? previous
+      : `/${capture.locale}/${productRoute}`;
+  }
+  if (
     capture.productId === "school" &&
     capture.route === "school-fees/personal-details"
   )

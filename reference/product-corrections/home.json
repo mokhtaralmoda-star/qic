@@ -1,0 +1,35 @@
+{
+  "id": "home",
+  "status": "partial-local-fixes",
+  "module_path": "/home/ubuntu/qichome/client/src/lib/product-controls/home.ts",
+  "export_name": "installHomeControls",
+  "changed_files": [
+    "/home/ubuntu/qichome/client/src/lib/product-controls/home.ts",
+    "/home/ubuntu/qichome/client/src/lib/product-controls/home.test.ts",
+    "/home/ubuntu/qichome/reference/product-corrections/home.json",
+    "/home/ubuntu/qichome/reference/product-corrections/home.md"
+  ],
+  "fixed": [
+    "Restores the observed home Qatar phone skeleton locally: text input, numeric inputmode, +974 0000 0000 placeholder, maxLength 14, locked country control, and no persistence or network.",
+    "Intercepts blank home CTA clicks before generic handlers and renders the captured DS error state with ds-base-phone-input--error, ds-base-input__wrapper--error, country-selector error class, ds-errors-list/ErrorsListItem, and exact Arabic/English copy.",
+    "Owns the Tenant/Owner coverage tab switch in the source landing-includes DOM, preserving source panel ids, hidden state, active classes, ARIA state, and cleanup without query or customer-data state."
+  ],
+  "unresolved": [
+    "The public reference identifies /{locale}/home-insurance/about-property after a valid phone, but the downstream component and fields were not safely observed; this module does not fabricate that step or send phone/OTP/SMS.",
+    "Only the blank-phone error copy is evidenced. Exact non-empty short-number and invalid-prefix copy remains unknown and is left to the existing source-aware boundary handler.",
+    "No live prices, quote result, policy issuance, payment, login, documents, or protected identity/passport/OTP fields are implemented. Privacy remains source link text, not a fabricated checkbox.",
+    "Parent integration of installHomeControls into the existing Home mount is still required; Home.tsx was intentionally not edited in this item."
+  ],
+  "evidence": [
+    "reference/source-flows/home/implementation.json: phone rule, exact mask/placeholder, blank validation copy, coverage options, and protected downstream blocker.",
+    "reference/flow-captures/home/home/ar_cta_empty_validation.html and en_cta_empty_validation.html: rendered error classes, ds-errors-list structure, and exact blank-phone messages.",
+    "reference/flow-captures/home/home/ar_owner_tab.html and ar_tenant_tab.html: in-place owner/tenant tab switching and source card branches.",
+    "reference/source-flows/home/templates/home-entry-validation-ar.html and home-entry-validation-en.html: source phone and tab selectors/data bindings.",
+    "client/src/lib/products/home/ar.html and en.html: local source classes, data-local-panel ids, and public tenant/owner content."
+  ],
+  "verification": {
+    "affected_tests": "PASS: pnpm exec vitest run client/src/lib/product-controls/home.test.ts (4 tests)",
+    "module_transpile": "PASS: pnpm exec esbuild client/src/lib/product-controls/home.ts --bundle --platform=browser --format=esm",
+    "project_check": "BLOCKED by pre-existing unrelated errors in client/src/lib/product-controls/golf.ts at lines 379, 570, and 749; no home.ts error was reported."
+  }
+}

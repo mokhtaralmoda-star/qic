@@ -1,0 +1,59 @@
+{
+  "id": "qic-gadget-public-flow-correction-2026-11-18",
+  "product": "gadget",
+  "module": "client/src/lib/product-controls/gadget.ts",
+  "export": "installGadgetControls",
+  "status": "partial-public-boundary",
+  "fixed": [
+    {
+      "id": "qa-phone-source-shape",
+      "description": "Gadget phone controls are normalized locally to the saved QA source shape: text input, numeric inputmode, no maxLength attribute, +974 0000 0000 placeholder, LTR direction, and local +974 #### #### formatting.",
+      "evidence": [
+        "reference/source-flows/gadget/implementation.json:9-33",
+        "reference/source-flows/gadget/assets/js/DY60Qcem.js (QA mask and phone rules)",
+        "client/src/pages/Home.tsx:224-265 (generic pass previously forced tel/tel/maxLength 20)"
+      ]
+    },
+    {
+      "id": "callback-action-compatibility",
+      "description": "The gadget-only installer accepts the captured callback-preview marker and maps it to the existing local source-callback-preview adapter marker; it does not add a new request, checkout, or result flow.",
+      "evidence": [
+        "reference/source-flows/gadget/implementation.json:113-116",
+        "reference/source-flows/gadget/templates/callback-form-ar.html",
+        "reference/source-flows/gadget/templates/callback-form-en.html",
+        "client/src/lib/source-product-dialogs.ts:109-169"
+      ]
+    },
+    {
+      "id": "exact-subscriber-length",
+      "description": "The gadget helper rejects overlong raw subscriber input before the shared local digit helper can truncate it; the visible input is still locally formatted to the published mask.",
+      "evidence": [
+        "reference/source-flows/gadget/implementation.json:13-27",
+        "reference/source-flows/gadget/assets/js/DY60Qcem.js (phoneMinLengthRebranding and QA phone rules)",
+        "client/src/lib/product-controls/gadget.test.ts"
+      ]
+    }
+  ],
+  "unresolved": [
+    "The valid Qatar phone remains the protected gate; no phone was submitted and no request, SMS/OTP, customer record, login, payment, or document flow was enabled.",
+    "Runtime callback success/failure was not observed in the public source; the existing local callback preview remains explicitly marked no request sent.",
+    "No public gadget plan selection, quotation amount, pricing calculator, serial/device details, policy ID, checkout, or final issuance stage was observed before or beyond the phone gate.",
+    "Source evidence does not support claiming completion of all hidden or service-backed gadget tabs, fields, offers, or later branches."
+  ],
+  "source_boundary": {
+    "source_url_ar": "https://qic.online/ar/product/gadget-insurance",
+    "source_url_en": "https://qic.online/en/product/gadget-insurance",
+    "observed_transitions": [
+      "landing_form -> inline_validation on empty/incomplete phone",
+      "valid phone -> callback result only in static component evidence"
+    ],
+    "observed_public_copy": {
+      "ar_error": "يجب أن يتكون من 11 رقم",
+      "en_error": "It has to consist of 11 digits"
+    }
+  },
+  "verification": {
+    "focused_tests": "passed: 8 tests in gadget.test.ts and source-phone-rules.test.ts",
+    "typecheck": "blocked by unrelated pre-existing errors in client/src/lib/product-controls/golf.ts at lines 379, 570, and 749"
+  }
+}

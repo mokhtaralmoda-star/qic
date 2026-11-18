@@ -1,0 +1,29 @@
+{
+  "id": "retirement",
+  "status": "partial-fixed",
+  "module": {
+    "path": "client/src/lib/product-controls/retirement.ts",
+    "export": "installRetirementControls"
+  },
+  "fixed": [
+    "Added a scoped capture-phase controller for the single inline retirement offer form; it enables only the observed ordinary name, Qatar phone, optional email, and privacy checkbox controls locally, with no storage, network, navigation, or quote submission.",
+    "Reproduced the observed Arabic empty primary/secondary CTA validation using the source DS classes and exact messages: املأ الحقل, أدخل رقم جوالك, and يرجى الموافقة على الشروط للمتابعة. The optional email receives no invented error, and the unexposed English error wording remains absent.",
+    "Preserved the source phone display contract (+974, numeric inputmode, visible 0000 0000 shape) without adding an unobserved regex or maxLength; added the published privacyPolicyAgreed field name and explicit local no-submit markers to both owned landing templates."
+  ],
+  "evidence": [
+    "reference/source-flows/retirement/implementation.json: single-stage inline personalized-offer form; phone pattern/minLength/maxLength unknown; no downstream route or success copy observed.",
+    "reference/flow-captures/retirement/retirement/manifest.json: ar_empty_cta_validation records the three exact Arabic errors and same-URL/no-modal transition.",
+    "reference/flow-captures/retirement/retirement/ar-cta-validation.html: source ds-base-input__wrapper--error, ds-errors-list, ds-base-input__label--error, ds-base-phone-input--error, and form-wrapper__buttons-text-error classes.",
+    "reference/source-flows/retirement/templates/retirement-offer-ar.html and retirement-offer-en.html: source field bindings, QLM consent copy, Qatar numeric phone skeleton, and no-submit local template markers."
+  ],
+  "unresolved": [
+    "No public retirement plan selector, calculator, quotation result, success/thank-you route, OTP, payment, document, or downstream flow was evidenced; none is fabricated.",
+    "English empty-state validation wording was not observed, so the controller marks invalid fields without invented English error copy.",
+    "The footer callback label has no observed callback modal/schema/success state and remains outside this executable adapter.",
+    "Parent integration of installRetirementControls into the Home mount is still required; this subtask did not edit Home or registries."
+  ],
+  "verification": {
+    "focused_tests": "PASS — pnpm exec vitest run client/src/lib/product-controls/retirement.test.ts (5 tests).",
+    "typecheck": "BLOCKED by pre-existing unrelated errors in client/src/lib/product-controls/golf.ts at lines 379, 570, and 749; no retirement.ts error was reported."
+  }
+}

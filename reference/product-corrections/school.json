@@ -1,0 +1,31 @@
+{
+  "id": "qic-school-fees-public-flow-2026-11-18-corrections",
+  "status": "partial-fix",
+  "changed_files": [
+    "/home/ubuntu/qichome/client/src/lib/product-controls/school.ts",
+    "/home/ubuntu/qichome/client/src/lib/product-controls/school.test.ts",
+    "/home/ubuntu/qichome/reference/product-corrections/school.json",
+    "/home/ubuntu/qichome/reference/product-corrections/school.md"
+  ],
+  "module_path": "/home/ubuntu/qichome/client/src/lib/product-controls/school.ts",
+  "export_name": "installSchoolControls",
+  "fixed": [
+    "Added local interaction for the captured sf-calendar skeleton: DD/MM/YYYY parsing, day selection, month/year picker, previous/next navigation, current-day action, source today-to-2030 bounds, and cleanup without network or persistence.",
+    "Kept every personal-details input inert, including the fixed +974 phone and marketing checkbox, and added the captured empty-state errors: Fill in the field for eight required fields and Invalid format for phone.",
+    "Added the source coverage accordion interaction and query-preserving school back navigation; only typeOfSchooling, instituteName, sumInsured, and policyFromDate are carried and private contact/identity keys are filtered out."
+  ],
+  "unresolved": [
+    "The final Quote stage remains blocked behind real parent/child identity, QID, school, phone, and email data; no quote, policy, OTP, payment, document, or customer request is simulated.",
+    "No official Arabic-rendered school flow was observed; the Arabic boundary remains the documented English fallback rather than invented Arabic source copy.",
+    "Published calculator rates and existing school quote handlers were intentionally not overwritten; live availability, live pricing, and insurance submission remain outside this local preview.",
+    "This task did not edit OriginalFlowPage; the parent agent must integrate installSchoolControls at the school-flow mounting boundary, before generic capture handlers when gate interception is required."
+  ],
+  "evidence": [
+    "/home/ubuntu/qichome/reference/source-flows/school/implementation.json:95-108 (public date control shape and max), 219-288 (quote, rate modal, validation, accordion, and blocked final stage), 386-457 (personal-details fields and exact errors).",
+    "/home/ubuntu/qichome/client/src/lib/original-flows/school/en-about.html (data-sf-role calendar skeleton, source classes, and public quote controls).",
+    "/home/ubuntu/qichome/client/src/lib/original-flows/school/en-personal-details.html (disabled sensitive fields, fixed +974 visual phone, gate, and coverage accordion).",
+    "/home/ubuntu/qichome/reference/source-flows/school/templates/school-personal-details-validation-en.html (exact source error-list structure and messages).",
+    "/home/ubuntu/qichome/client/src/lib/school-quote-controls.test.ts (existing 12 source-backed calculator cases retained and passing)."
+  ],
+  "verification": "pnpm check passed; pnpm exec vitest run client/src/lib/product-controls/school.test.ts client/src/lib/school-quote-controls.test.ts passed 36/36 tests."
+}

@@ -1,3 +1,4 @@
+import documentMap from "./qic-document-map.json";
 import { describe, expect, it, vi } from "vitest";
 import {
   captureForPath,
@@ -18,9 +19,47 @@ vi.stubGlobal("window", {
 });
 
 describe("local product routing", () => {
-  it("declares all fifteen circled product destinations", () => {
-    expect(localProducts).toHaveLength(15);
-    expect(new Set(localProducts.map(product => product.route)).size).toBe(15);
+  it("preserves all circled destinations and the four observed life-health subpages", () => {
+    const original = [
+      "car",
+      "visitors",
+      "travel",
+      "hotels",
+      "life-health",
+      "home",
+      "accidents",
+      "boat",
+      "golf",
+      "business",
+      "school",
+      "retirement",
+      "education",
+      "bills",
+      "gadget",
+    ];
+    expect(localProducts.map(p => p.id)).toEqual(
+      expect.arrayContaining(original)
+    );
+    for (const id of ["medical", "critical-illness", "income", "woman"])
+      expect(localProducts.some(p => p.id === id)).toBe(true);
+    expect(new Set(localProducts.map(product => product.route)).size).toBe(
+      localProducts.length
+    );
+  });
+  it("keeps mapped public PDFs local without accepting unknown document URLs", () => {
+    const known = Object.keys(documentMap)[0];
+    expect(localHref(known, "ar")).toBe(
+      documentMap[known as keyof typeof documentMap]
+    );
+    expect(localHref(known + "#page=2", "en")).toBe(
+      documentMap[known as keyof typeof documentMap] + "#page=2"
+    );
+    expect(localHref(new URL(known).pathname, "en")).toBe(
+      documentMap[known as keyof typeof documentMap]
+    );
+    expect(
+      localHref("https://qic.online/pdf/not-a-cached-document.pdf", "en")
+    ).toBeNull();
   });
   it("keeps product and compatibility URLs local in both languages", () => {
     for (const locale of ["ar", "en"] as const) {
@@ -130,5 +169,11 @@ describe("local product routing", () => {
         "car-insurance"
       )
     ).toBe("/ar/car-insurance");
+    expect(
+      previousCapturedPath(
+        captureForPath("/ar/car-insurance/flow/more-details")!,
+        "car-insurance"
+      )
+    ).toBe("/ar/car-insurance/flow/chassis-number");
   });
 });

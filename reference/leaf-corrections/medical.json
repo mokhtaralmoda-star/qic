@@ -1,0 +1,33 @@
+{
+  "id": "qic-medical-public-landing-capture-2026-11-18",
+  "status": "complete-public-landing-bounded-source-capture",
+  "route": "medical-insurance",
+  "source_urls": {
+    "en": "https://qic.online/en/medical-insurance",
+    "ar": "https://qic.online/ar/medical-insurance"
+  },
+  "fixed": [
+    "Captured the populated public SSR medical landing in Arabic and English with the original localized main markup, headings, six visible Family/أسرة coverage cards, FAQ copy, controls, classes, and source-resolved assets.",
+    "Used the existing collector and annotation helper: source scripts, styles, iframes, forms, comments, event attributes, and personal-data controls were removed or kept inert; 11 FAQ panels per locale are locally annotated as closed accordions.",
+    "Scoped only medical-en.css and medical-ar.css under main[data-product-id=medical] and retained content-hashed local public assets.",
+    "Preserved the original Family/Individual and أسرة/فرد tab buttons without fabricating an Individual/فرد panel that was not present in the captured SSR."
+  ],
+  "unresolved": [
+    "The captured SSR contains only the active Family/أسرة coverage wrapper; the Individual/فرد panel content and its exact source transition were not exposed without running source application JavaScript.",
+    "Quote, QLM, app, and other source buttons do not expose a public SSR destination; no quote, login, health/QID/passport, upload, payment, submission, OTP, customer-record, or service/API behavior was recreated.",
+    "Source-visible tabs, detail buttons, and other non-FAQ controls remain presentation-preserved and inert until a parent-owned local adapter safely handles them."
+  ],
+  "evidence": [
+    "reference/products/medical/en-source.html and ar-source.html: exact public SSR captures.",
+    "reference/products/medical/en-metadata.json and ar-metadata.json: populated main headings, 20 asset mappings, and zero collector failures per locale.",
+    "client/src/lib/products/medical/en.html and ar.html: localized H1s, original coverage/FAQ markup, data-product-id=medical, and inert sanitized presentation.",
+    "client/public/qic-pages/medical-en.css and medical-ar.css: collector CSS with qic-product-styles-scoped marker and medical root scope."
+  ],
+  "verification": {
+    "h1": "PASS: English H1 is Medical coverage for you and your family; Arabic H1 is تأمين صحي لك ولعائلتك.",
+    "local_asset_audit": "PASS: referenced local HTML assets exist; collector failures are empty for both locales.",
+    "safety_audit": "PASS: no script/style/iframe/object/embed/form/input/textarea/select remains in either materialized main.",
+    "faq_annotation": "PASS: 11 accordion triggers and 11 hidden answer panels per locale.",
+    "css_scope": "PASS: both medical stylesheets have the v1 scope marker and medical root selector."
+  }
+}

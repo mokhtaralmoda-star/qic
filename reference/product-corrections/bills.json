@@ -1,0 +1,33 @@
+{
+  "id": "bills",
+  "status": "partial-source-correction",
+  "changed_files": [
+    "client/src/lib/product-controls/bills.ts",
+    "client/src/lib/product-controls/bills.test.ts",
+    "client/src/lib/products/bills/ar.html",
+    "client/src/lib/products/bills/en.html",
+    "reference/product-corrections/bills.json",
+    "reference/product-corrections/bills.md"
+  ],
+  "module": {
+    "path": "client/src/lib/product-controls/bills.ts",
+    "export": "installBillsControls"
+  },
+  "fixed": [
+    "Restored the exact captured Arabic form-car__privacy copy and public privacy-policy href.",
+    "Restored the exact captured English form-car__privacy copy, href, rel, target, and non-breaking trailing space.",
+    "Added an idempotent, route-scoped installer that repairs only a missing privacy block and cleans up only its own insertion; existing callback validation and local no-send notices remain owned by source-product-dialogs."
+  ],
+  "evidence": [
+    "reference/flow-captures/bills/ar-landing.html: captured Arabic form-car__privacy fragment.",
+    "reference/flow-captures/bills/en-landing.html: captured English form-car__privacy fragment.",
+    "reference/source-flows/bills/implementation.json: single callback gate, fixed +974 source field, Arabic empty validation, and no observed post-valid-phone state.",
+    "client/public/qic-pages/bills-ar.css and bills-en.css: existing source privacy styles."
+  ],
+  "unresolved": [
+    "The public valid-phone callback-processing state, confirmation, and any later route remain unobserved behind the phone gate.",
+    "No plans, quotation, checkout, payment, OTP, login, document upload, claim submission, or customer-record flow is implemented or claimed.",
+    "The module is intentionally not integrated into Home here; the parent agent owns integration while preserving source-product-dialogs."
+  ],
+  "verification": "pnpm exec vitest run client/src/lib/product-controls/bills.test.ts passed 9/9; isolated strict TypeScript compile of bills.ts passed. pnpm check was run but remains blocked by three pre-existing errors in client/src/lib/product-controls/golf.ts (lines 378, 569, 748)."
+}

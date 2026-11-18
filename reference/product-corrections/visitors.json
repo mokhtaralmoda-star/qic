@@ -1,0 +1,27 @@
+{
+  "id": "visitors",
+  "status": "partial-local-corrections",
+  "changed_files": [
+    "client/src/lib/product-controls/visitors.ts",
+    "client/src/lib/product-controls/visitors.test.ts"
+  ],
+  "fixed": [
+    "Added a scoped capture-phase handler for the existing preview-only visitor CTA.",
+    "Enabled only the ordinary visitor phone input locally, with in-memory formatting and published Qatar validation; no storage or network.",
+    "Reproduced the captured Arabic empty-phone state using offer-visitors-prefill__field--error and offer-visitors-prefill__error classes.",
+    "Added whitelist-only carry for source-observed non-private visitDate, entryValue, and nationality query keys."
+  ],
+  "evidence": [
+    "reference/source-flows/visitors/implementation.json:12-36, 38-112, 130-176, 297-309",
+    "reference/source-flows/visitors/templates/visitors-prefill-validation-ar.html:2",
+    "reference/source-flows/visitors/assets/C--RRUjO.js:1",
+    "reference/source-flows/visitors/assets/CZJPxXLD.js:1"
+  ],
+  "unresolved": [
+    "The protected phone gate was not submitted; OTP, policy lookup, passport/contact, payment, and success states remain inert and unimplemented.",
+    "The normal travel-date branch's runtime duration labels/options and nationality dataset were not statically published, so no invented calendar/dropdown was added.",
+    "English empty/incomplete inline error copy and English coverage-modal source captures remain unknown.",
+    "No live quote, booking, policy, SMS, authentication, or document flow is claimed."
+  ],
+  "verification": "Run pnpm check and pnpm exec vitest run client/src/lib/product-controls/visitors.test.ts."
+}

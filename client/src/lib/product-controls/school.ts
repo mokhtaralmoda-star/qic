@@ -1,0 +1,833 @@
+import { classifyLocalFormControl } from "../local-form-controls";
+import {
+  SCHOOL_LEVELS,
+  type SchoolLevel,
+} from "../school-quote-controls";
+
+export type SchoolLocale = "ar" | "en";
+
+export interface SchoolControlContext {
+  locale: SchoolLocale;
+  route: string;
+  navigate: (path: string) => void;
+  onNotice: (text: string) => void;
+}
+
+export const SCHOOL_SOURCE_QUERY_KEYS = [
+  "typeOfSchooling",
+  "instituteName",
+  "sumInsured",
+  "policyFromDate",
+] as const;
+
+export const SCHOOL_REQUIRED_VALIDATION_MESSAGES = [
+  "Fill in the field",
+  "Fill in the field",
+  "Fill in the field",
+  "Fill in the field",
+  "Fill in the field",
+  "Fill in the field",
+  "Fill in the field",
+  "Invalid format",
+  "Fill in the field",
+] as const;
+
+const MONTHS = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+] as const;
+
+const WEEKDAYS = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+] as const;
+
+const installedRoots = new WeakMap<HTMLElement, () => void>();
+
+type CalendarDay = {
+  iso: string;
+  day: number;
+  selectable: boolean;
+  today: boolean;
+};
+
+type ElementSnapshot = {
+  className: string;
+  style: string;
+  attributes: Map<string, string | null>;
+};
+
+function pad(value: number): string {
+  return String(value).padStart(2, "0");
+}
+
+function isoDate(year: number, month: number, day: number): string {
+  return `${year}-${pad(month + 1)}-${pad(day)}`;
+}
+
+export function schoolTodayIso(date = new Date()): string {
+  return isoDate(date.getFullYear(), date.getMonth(), date.getDate());
+}
+
+export function schoolDisplayDateToIso(value: string): string | null {
+  const match = value.trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (!match) return null;
+  const [, day, month, year] = match;
+  const candidate = `${year}-${month}-${day}`;
+  const parsed = new Date(`${candidate}T00:00:00Z`);
+  if (
+    parsed.getUTCFullYear() !== Number(year) ||
+    parsed.getUTCMonth() + 1 !== Number(month) ||
+    parsed.getUTCDate() !== Number(day)
+  )
+    return null;
+  return candidate;
+}
+
+export function schoolIsoToDisplayDate(iso: string): string | null {
+  const match = iso.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!match) return null;
+  const [, year, month, day] = match;
+  return `${day}/${month}/${year}`;
+}
+
+export function schoolCalendarDays(
+  year: number,
+  month: number,
+  today = schoolTodayIso(),
+  max = "2030-12-31"
+): readonly CalendarDay[] {
+  const firstWeekday = new Date(Date.UTC(year, month, 1)).getUTCDay();
+  const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+  const result: CalendarDay[] = [];
+  for (let slot = 0; slot < 42; slot += 1) {
+    const day = slot - firstWeekday + 1;
+    if (day < 1 || day > daysInMonth) continue;
+    const date = isoDate(year, month, day);
+    result.push({
+      iso: date,
+      day,
+      selectable: date >= today && date <= max,
+      today: date === today,
+    });
+  }
+  return result;
+}
+
+export function schoolQuerySuffix(search: string): string {
+  const raw = search.startsWith("?") ? search.slice(1) : search;
+  const source = new URLSearchParams(raw);
+  const filtered = new URLSearchParams();
+  for (const key of SCHOOL_SOURCE_QUERY_KEYS) {
+    const value = source.get(key);
+    if (value !== null) filtered.set(key, value);
+  }
+  const query = filtered.toString();
+  return query ? `?${query}` : "";
+}
+
+export function schoolBackPath(locale: SchoolLocale, search: string): string {
+  return `/${locale}/school-fees/about${schoolQuerySuffix(search)}`;
+}
+
+function flowScope(root: HTMLElement): HTMLElement {
+  return (
+    root.querySelector<HTMLElement>(
+      'main[data-original-flow-product="school"], main[data-product-id^="school-flow"]'
+    ) ?? root
+  );
+}
+
+function isAboutFlow(scope: HTMLElement, route: string): boolean {
+  return (
+    route.split("?")[0].endsWith("school-fees/about") ||
+    scope.matches('[data-product-id="school-flow-about"]') ||
+    Boolean(scope.querySelector('[data-sf-role="calendar"]'))
+  );
+}
+
+function isPersonalDetailsFlow(scope: HTMLElement, route: string): boolean {
+  return (
+    route.split("?")[0].endsWith("school-fees/personal-details") ||
+    scope.matches('[data-product-id="school-flow-personal-details"]') ||
+    Boolean(scope.querySelector('[data-test="personal-details"]'))
+  );
+}
+
+function addListener(
+  target: EventTarget,
+  type: string,
+  handler: EventListener,
+  options: AddEventListenerOptions | boolean,
+  cleanups: Array<() => void>
+): void {
+  target.addEventListener(type, handler, options);
+  cleanups.push(() => target.removeEventListener(type, handler, options));
+}
+
+function snapshotElement(
+  element: Element,
+  snapshots: Map<Element, ElementSnapshot>,
+  attributes: readonly string[] = []
+): void {
+  if (snapshots.has(element)) return;
+  snapshots.set(element, {
+    className: element instanceof HTMLElement ? element.className : "",
+    style: element instanceof HTMLElement ? element.getAttribute("style") ?? "" : "",
+    attributes: new Map(attributes.map(name => [name, element.getAttribute(name)])),
+  });
+}
+
+function restoreSnapshots(snapshots: Map<Element, ElementSnapshot>): void {
+  for (const [element, snapshot] of snapshots) {
+    if (element instanceof HTMLElement) {
+      element.className = snapshot.className;
+      if (snapshot.style) element.setAttribute("style", snapshot.style);
+      else element.removeAttribute("style");
+    }
+    for (const [name, value] of snapshot.attributes) {
+      if (value === null) element.removeAttribute(name);
+      else element.setAttribute(name, value);
+    }
+  }
+}
+
+function sourceSearchForRoute(context: SchoolControlContext, scope: HTMLElement): string {
+  const routeQuery = context.route.indexOf("?");
+  if (routeQuery >= 0) return context.route.slice(routeQuery);
+  return scope.ownerDocument.defaultView?.location.search ?? "";
+}
+
+function installSchoolCalendar(
+  scope: HTMLElement,
+  cleanups: Array<() => void>
+): () => void {
+  const input = scope.querySelector<HTMLInputElement>('input[data-sf-role="start-date"]');
+  const calendar = scope.querySelector<HTMLElement>('[data-sf-role="calendar"]');
+  const days = calendar?.querySelector<HTMLElement>('[data-sf-role="calendar-days"]');
+  if (!input || !calendar || !days) return () => {};
+
+  const snapshots = new Map<Element, ElementSnapshot>();
+  const originalDays = days.innerHTML;
+  const monthButton = calendar.querySelector<HTMLButtonElement>(
+    '[data-sf-role="calendar-month-btn"]'
+  );
+  const yearButton = calendar.querySelector<HTMLButtonElement>(
+    '[data-sf-role="calendar-year-btn"]'
+  );
+  const monthPicker = calendar.querySelector<HTMLElement>(
+    '[data-sf-role="calendar-month-picker"]'
+  );
+  const calendarGrid = calendar.querySelector<HTMLElement>('[data-sf-role="calendar-grid"]');
+  const pickerTitle = calendar.querySelector<HTMLElement>(
+    '[data-sf-role="calendar-picker-title"]'
+  );
+  const previousButton = calendar.querySelector<HTMLButtonElement>(
+    '[data-sf-role="calendar-nav-prev"]'
+  );
+  const nextButton = calendar.querySelector<HTMLButtonElement>(
+    '[data-sf-role="calendar-nav-next"]'
+  );
+  const backButton = calendar.querySelector<HTMLButtonElement>(
+    '[data-sf-role="calendar-back"]'
+  );
+  const todayButton = calendar.querySelector<HTMLButtonElement>(
+    '[data-sf-role="calendar-today"]'
+  );
+
+  snapshotElement(input, snapshots, ["disabled", "readonly", "aria-disabled"]);
+  input.disabled = false;
+  input.readOnly = false;
+  input.removeAttribute("aria-disabled");
+
+  snapshotElement(calendar, snapshots, ["aria-hidden"]);
+  calendar.setAttribute("aria-hidden", "true");
+  snapshotElement(days, snapshots);
+  for (const element of [
+    monthButton,
+    yearButton,
+    monthPicker,
+    calendarGrid,
+    pickerTitle,
+    previousButton,
+    nextButton,
+    backButton,
+    todayButton,
+  ]) {
+    if (element) snapshotElement(element, snapshots, ["hidden", "disabled", "aria-hidden"]);
+  }
+
+  const minDate = schoolTodayIso();
+  const maxDate = input.max || "2030-12-31";
+  const fromInput = schoolDisplayDateToIso(input.value);
+  const initial = fromInput ? new Date(`${fromInput}T00:00:00Z`) : new Date();
+  let viewYear = initial.getUTCFullYear();
+  let viewMonth = initial.getUTCMonth();
+  let pickerOpen = false;
+  let opened = false;
+
+  const setLabel = (button: HTMLButtonElement | null, value: string) => {
+    button?.querySelector<HTMLElement>(".sf-date-button-label")?.replaceChildren(
+      button.ownerDocument.createTextNode(value)
+    );
+  };
+
+  const setPickerMode = (open: boolean) => {
+    pickerOpen = open;
+    if (monthPicker) {
+      monthPicker.hidden = open ? false : true;
+      monthPicker.style.display = open ? "block" : "none";
+    }
+    if (calendarGrid) calendarGrid.style.display = open ? "none" : "";
+    if (pickerTitle) pickerTitle.style.display = open ? "block" : "none";
+    if (backButton) {
+      backButton.hidden = !open;
+      backButton.style.display = open ? "block" : "none";
+    }
+  };
+
+  const render = () => {
+    setLabel(monthButton, MONTHS[viewMonth]);
+    setLabel(yearButton, String(viewYear));
+    const dayItems = schoolCalendarDays(viewYear, viewMonth, minDate, maxDate);
+    const firstWeekday = new Date(Date.UTC(viewYear, viewMonth, 1)).getUTCDay();
+    const dayBySlot = new Map<number, CalendarDay>();
+    dayItems.forEach((day, index) => dayBySlot.set(index + firstWeekday, day));
+
+    days.replaceChildren();
+    const rowClass =
+      days.querySelector<HTMLElement>(".sf-calendar-week")?.className ??
+      "sf-calendar-week";
+    const dayClass =
+      days.querySelector<HTMLElement>(".sf-calendar-day-item")?.className ??
+      "sf-calendar-day-item";
+    for (let slot = 0; slot < 42; slot += 1) {
+      if (slot % 7 === 0) {
+        const row = scope.ownerDocument.createElement("div");
+        row.className = rowClass;
+        row.setAttribute("role", "row");
+        days.append(row);
+      }
+      const row = days.lastElementChild as HTMLElement;
+      const day = dayBySlot.get(slot);
+      if (!day) {
+        const empty = scope.ownerDocument.createElement("div");
+        empty.className = `${dayClass} is-empty`;
+        empty.setAttribute("aria-hidden", "true");
+        row.append(empty);
+        continue;
+      }
+      const button = scope.ownerDocument.createElement("button");
+      button.className = dayClass
+        .split(/\s+/)
+        .filter(token => token && token !== "is-disabled" && token !== "is-today" && token !== "is-selected")
+        .join(" ");
+      if (!day.selectable) button.classList.add("is-disabled");
+      if (day.today) button.classList.add("is-today");
+      if (input.value === schoolIsoToDisplayDate(day.iso)) button.classList.add("is-selected");
+      button.type = "button";
+      button.role = "gridcell";
+      button.tabIndex = day.selectable ? 0 : -1;
+      button.disabled = !day.selectable;
+      button.dataset.sfValue = day.iso;
+      button.setAttribute(
+        "aria-label",
+        `${WEEKDAYS[new Date(`${day.iso}T00:00:00Z`).getUTCDay()]}, ${MONTHS[viewMonth]} ${day.day}, ${viewYear}`
+      );
+      const label = scope.ownerDocument.createElement("div");
+      label.textContent = String(day.day);
+      button.append(label);
+      row.append(button);
+    }
+
+    if (previousButton) {
+      const atMinimum = viewYear === Number(minDate.slice(0, 4)) && viewMonth === Number(minDate.slice(5, 7)) - 1;
+      previousButton.disabled = atMinimum;
+      previousButton.classList.toggle("is-disabled", atMinimum);
+    }
+    if (nextButton) {
+      const maxYear = Number(maxDate.slice(0, 4));
+      const maxMonth = Number(maxDate.slice(5, 7)) - 1;
+      const atMaximum = viewYear === maxYear && viewMonth === maxMonth;
+      nextButton.disabled = atMaximum;
+      nextButton.classList.toggle("is-disabled", atMaximum);
+    }
+  };
+
+  const open = () => {
+    const selected = schoolDisplayDateToIso(input.value);
+    const date = selected ? new Date(`${selected}T00:00:00Z`) : new Date();
+    viewYear = date.getUTCFullYear();
+    viewMonth = date.getUTCMonth();
+    opened = true;
+    calendar.style.display = "block";
+    calendar.setAttribute("aria-hidden", "false");
+    setPickerMode(false);
+    render();
+  };
+
+  const close = () => {
+    opened = false;
+    calendar.style.display = "none";
+    calendar.setAttribute("aria-hidden", "true");
+    setPickerMode(false);
+  };
+
+  const dateInputClick = (event: Event) => {
+    event.stopPropagation();
+    open();
+  };
+  addListener(input, "focus", dateInputClick, true, cleanups);
+  addListener(input, "click", dateInputClick, true, cleanups);
+
+  const calendarClick = (event: Event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const day = target.closest<HTMLButtonElement>("button[data-sf-value]");
+    if (day && day.closest('[data-sf-role="calendar-days"]')) {
+      event.preventDefault();
+      event.stopPropagation();
+      if (day.disabled) return;
+      const next = schoolIsoToDisplayDate(day.dataset.sfValue ?? "");
+      if (!next) return;
+      input.value = next;
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      close();
+      return;
+    }
+    const monthOption = target.closest<HTMLButtonElement>(
+      '[data-sf-role="calendar-month-option"]'
+    );
+    if (monthOption) {
+      event.preventDefault();
+      event.stopPropagation();
+      const month = Number(monthOption.dataset.sfValue);
+      if (Number.isInteger(month) && month >= 0 && month <= 11) viewMonth = month;
+      setPickerMode(false);
+      render();
+      return;
+    }
+    const yearOption = target.closest<HTMLButtonElement>(
+      '[data-sf-role="calendar-year-option"]'
+    );
+    if (yearOption) {
+      event.preventDefault();
+      event.stopPropagation();
+      const year = Number(yearOption.dataset.sfValue);
+      if (Number.isInteger(year) && year >= 2026 && year <= 2037) viewYear = year;
+      setPickerMode(false);
+      render();
+      return;
+    }
+    if (target.closest('[data-sf-role="calendar-nav-prev"]')) {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!previousButton?.disabled) {
+        viewMonth -= 1;
+        if (viewMonth < 0) {
+          viewMonth = 11;
+          viewYear -= 1;
+        }
+        render();
+      }
+      return;
+    }
+    if (target.closest('[data-sf-role="calendar-nav-next"]')) {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!nextButton?.disabled) {
+        viewMonth += 1;
+        if (viewMonth > 11) {
+          viewMonth = 0;
+          viewYear += 1;
+        }
+        render();
+      }
+      return;
+    }
+    if (target.closest('[data-sf-role="calendar-month-btn"]')) {
+      event.preventDefault();
+      event.stopPropagation();
+      setPickerMode(true);
+      return;
+    }
+    if (target.closest('[data-sf-role="calendar-year-btn"]')) {
+      event.preventDefault();
+      event.stopPropagation();
+      setPickerMode(true);
+      return;
+    }
+    if (target.closest('[data-sf-role="calendar-back"]')) {
+      event.preventDefault();
+      event.stopPropagation();
+      setPickerMode(false);
+      render();
+      return;
+    }
+    if (target.closest('[data-sf-role="calendar-today"]')) {
+      event.preventDefault();
+      event.stopPropagation();
+      input.value = schoolIsoToDisplayDate(minDate) ?? input.value;
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      close();
+    }
+  };
+  addListener(calendar, "click", calendarClick, true, cleanups);
+
+  const documentClick = (event: Event) => {
+    if (!opened) return;
+    const target = event.target;
+    if (target instanceof Node && !calendar.contains(target) && target !== input) close();
+  };
+  addListener(scope.ownerDocument, "click", documentClick, true, cleanups);
+
+  const escape = (event: Event) => {
+    if (opened && event instanceof KeyboardEvent && event.key === "Escape") close();
+  };
+  addListener(scope.ownerDocument, "keydown", escape, true, cleanups);
+
+  render();
+  close();
+
+  return () => {
+    days.innerHTML = originalDays;
+    restoreSnapshots(snapshots);
+  };
+}
+
+const schoolSensitiveSelectors = [
+  '[data-test="personal-details-parent-date-of-birth-input"] input',
+  'input[data-test="personal-details-qatar-id-input"]',
+  '[data-test="personal-details-qatar-id-expiry-date-input"] input',
+  '[data-test="personal-details-child-date-of-birth-input"] input',
+  'input[type="password"]',
+  'input[type="file"]',
+].join(",");
+
+function isSchoolSensitiveControl(control: Element): boolean {
+  if (control.matches(schoolSensitiveSelectors) || control.closest(schoolSensitiveSelectors))
+    return true;
+  return classifyLocalFormControl(control) === "sensitive";
+}
+
+function controlValue(control: Element | null): string {
+  if (
+    control instanceof HTMLInputElement ||
+    control instanceof HTMLTextAreaElement ||
+    control instanceof HTMLSelectElement
+  )
+    return control.value;
+  return "";
+}
+
+function controlInside(field: Element): Element {
+  return field.matches("input, textarea, select")
+    ? field
+    : field.querySelector("input, textarea, select") ?? field;
+}
+
+function setLocalSchoolControl(control: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement): void {
+  const sensitive = isSchoolSensitiveControl(control);
+  control.setAttribute("autocomplete", "off");
+  control.setAttribute("data-private", "true");
+  control.setAttribute("data-hj-suppress", "");
+  if (sensitive) {
+    control.disabled = true;
+    control.setAttribute("aria-disabled", "true");
+    return;
+  }
+  control.disabled = false;
+  control.removeAttribute("aria-disabled");
+  if (control instanceof HTMLInputElement || control instanceof HTMLTextAreaElement)
+    control.readOnly = false;
+  if (
+    control instanceof HTMLInputElement &&
+    (control.dataset.localField === "phone" ||
+      control.dataset.test?.toLocaleLowerCase().includes("phone"))
+  )
+    // OriginalFlow's generic phone pass runs after this adapter.
+    control.setAttribute("data-local-phone", "true");
+}
+
+function clearSchoolFieldError(
+  field: Element,
+  snapshots: Map<Element, ElementSnapshot>
+): void {
+  const base = field.matches(".ds-base-input")
+    ? field
+    : field.querySelector<HTMLElement>(".ds-base-input") ??
+      field.closest<HTMLElement>(".ds-base-input") ??
+      field;
+  const inputWrapper = base.querySelector<HTMLElement>(".ds-base-input__wrapper");
+  const label = base.querySelector<HTMLElement>(".ds-base-input__label");
+  for (const element of [base, inputWrapper, label]) {
+    if (element) snapshotElement(element, snapshots);
+  }
+  controlInside(field).removeAttribute("aria-invalid");
+  inputWrapper?.classList.remove("ds-base-input__wrapper--error");
+  label?.classList.remove("ds-base-input__label--error");
+  base.querySelector("ul.ds-errors-list")?.remove();
+  field.classList.remove("ds-base-phone-input--error");
+}
+
+function markSchoolFieldError(
+  field: Element,
+  message: string,
+  createdErrors: HTMLElement[],
+  snapshots: Map<Element, ElementSnapshot>
+): void {
+  const base = field.matches(".ds-base-input")
+    ? field
+    : field.querySelector<HTMLElement>(".ds-base-input") ??
+      field.closest<HTMLElement>(".ds-base-input")
+      ?? field;
+  const inputWrapper = base.querySelector<HTMLElement>(".ds-base-input__wrapper");
+  const label = base.querySelector<HTMLElement>(".ds-base-input__label");
+  for (const element of [base, inputWrapper, label]) {
+    if (!element) continue;
+    snapshotElement(element, snapshots);
+  }
+  inputWrapper?.classList.add("ds-base-input__wrapper--error");
+  label?.classList.add("ds-base-input__label--error");
+  if (base.querySelector("ul.ds-errors-list")) return;
+  const list = base.ownerDocument.createElement("ul");
+  list.className = "ds-errors-list text-small-regular";
+  list.dataset.schoolLocalError = "true";
+  const item = base.ownerDocument.createElement("li");
+  item.className = "ds-errors-list__item";
+  item.dataset.schoolLocalError = "true";
+  item.textContent = message;
+  list.append(item);
+  base.append(list);
+  createdErrors.push(list);
+}
+
+function validateSchoolPersonalDetails(
+  scope: HTMLElement,
+  snapshots: Map<Element, ElementSnapshot>,
+  createdErrors: HTMLElement[]
+): void {
+  const requiredFields: Array<[string, string]> = [
+    ["personal-details-parent-full-name-input", "Fill in the field"],
+    ["personal-details-parent-date-of-birth-input", "Fill in the field"],
+    ["personal-details-qatar-id-input", "Fill in the field"],
+    ["personal-details-qatar-id-expiry-date-input", "Fill in the field"],
+    ["personal-details-child-full-name-input", "Fill in the field"],
+    ["personal-details-child-date-of-birth-input", "Fill in the field"],
+    ["personal-details-institute-name-input", "Fill in the field"],
+    ["personal-details-email-input-input", "Fill in the field"],
+  ];
+  for (const [testId, message] of requiredFields) {
+    const field = scope.querySelector<HTMLElement>(`[data-test="${testId}"]`);
+    if (!field) continue;
+    const control = controlInside(field);
+    if (controlValue(control).trim()) {
+      clearSchoolFieldError(field, snapshots);
+      continue;
+    }
+    markSchoolFieldError(field, message, createdErrors, snapshots);
+  }
+
+  const phone = scope.querySelector<HTMLElement>('[data-test="personal-details-phone-input"]');
+  if (!phone) return;
+  const phoneInput = phone.querySelector<HTMLInputElement>(
+    '[data-test="personal-details-phone-input-input"]'
+  );
+  snapshotElement(phone, snapshots);
+  const phoneBase = phone.querySelector<HTMLElement>(".ds-base-input");
+  const phoneInputWrapper = phone.querySelector<HTMLElement>(".ds-base-input__wrapper");
+  for (const element of [phoneBase, phoneInputWrapper]) {
+    if (element) snapshotElement(element, snapshots);
+  }
+  if (phoneInput?.value.trim()) {
+    clearSchoolFieldError(phone, snapshots);
+    return;
+  }
+  phone.classList.add("ds-base-phone-input--error");
+  phoneInputWrapper?.classList.add("ds-base-input__wrapper--error");
+  if (phoneInput && !phone.querySelector("ul.ds-errors-list")) {
+    const list = phone.ownerDocument.createElement("ul");
+    list.className = "ds-errors-list text-small-regular";
+    list.dataset.schoolLocalError = "true";
+    const item = phone.ownerDocument.createElement("li");
+    item.className = "ds-errors-list__item";
+    item.dataset.schoolLocalError = "true";
+    item.textContent = "Invalid format";
+    list.append(item);
+    phoneBase?.append(list);
+    createdErrors.push(list);
+  }
+}
+
+function installSchoolPersonalDetails(
+  scope: HTMLElement,
+  context: SchoolControlContext,
+  cleanups: Array<() => void>
+): () => void {
+  const snapshots = new Map<Element, ElementSnapshot>();
+  const createdErrors: HTMLElement[] = [];
+  const controls = Array.from(
+    scope.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(
+      'input, textarea, select'
+    )
+  );
+  const ordinaryTextStates = controls.flatMap(control => {
+    if (
+      isSchoolSensitiveControl(control) ||
+      !(control instanceof HTMLInputElement || control instanceof HTMLTextAreaElement)
+    )
+      return [];
+    return [
+      {
+        field: control,
+        initialValue: control.value,
+        initiallyReadOnly: control.readOnly,
+      },
+    ];
+  });
+  controls.forEach(control => {
+    snapshotElement(control, snapshots, [
+      "disabled",
+      "readonly",
+      "aria-disabled",
+      "autocomplete",
+      "data-private",
+      "data-hj-suppress",
+      "data-local-phone",
+    ]);
+    setLocalSchoolControl(control);
+  });
+
+  const gate = scope.querySelector<HTMLButtonElement>(
+    'button[data-original-flow-gate], button[data-local-action="preview-only"]'
+  );
+  const gateDisabled = gate?.disabled ?? false;
+  const gateAriaDisabled = gate?.getAttribute("aria-disabled") ?? null;
+  if (gate) {
+    gate.disabled = false;
+    gate.setAttribute("aria-disabled", "true");
+  }
+
+  const query = sourceSearchForRoute(context, scope);
+  const click = (event: Event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+
+    const back = target.closest<HTMLElement>('[data-test="personal-details-back"]');
+    if (back && scope.contains(back)) {
+      event.preventDefault();
+      event.stopPropagation();
+      context.navigate(schoolBackPath(context.locale, query));
+      return;
+    }
+
+    const accordionButton = target.closest<HTMLButtonElement>(
+      "button.what-covered-accordion__button"
+    );
+    if (accordionButton && scope.contains(accordionButton)) {
+      event.preventDefault();
+      event.stopPropagation();
+      const item = accordionButton.closest<HTMLElement>(
+        ".what-covered-accordion__item"
+      );
+      const content = item?.querySelector<HTMLElement>(
+        ".what-covered-accordion__content"
+      );
+      const icon = accordionButton.querySelector<HTMLElement>(
+        ".what-covered-accordion__icon"
+      );
+      if (!item || !content) return;
+      snapshotElement(item, snapshots);
+      snapshotElement(content, snapshots, ["aria-hidden"]);
+      if (icon) snapshotElement(icon, snapshots);
+      const isOpen = item.classList.toggle("what-covered-accordion__item--open");
+      content.style.display = isOpen ? "" : "none";
+      content.setAttribute("aria-hidden", String(!isOpen));
+      icon?.classList.toggle("what-covered-accordion__icon--rotated", isOpen);
+      return;
+    }
+
+    const gateTarget = target.closest<HTMLElement>(
+      '[data-original-flow-gate], button[data-local-action="preview-only"]'
+    );
+    if (gateTarget && scope.contains(gateTarget)) {
+      event.preventDefault();
+      event.stopPropagation();
+      validateSchoolPersonalDetails(scope, snapshots, createdErrors);
+    }
+  };
+  addListener(scope, "click", click, true, cleanups);
+
+  return () => {
+    createdErrors.forEach(error => error.remove());
+    for (const state of ordinaryTextStates) {
+      if (!state.initiallyReadOnly && state.field.value !== state.initialValue)
+        state.field.value = "";
+    }
+    if (gate) {
+      gate.disabled = gateDisabled;
+      if (gateAriaDisabled === null) gate.removeAttribute("aria-disabled");
+      else gate.setAttribute("aria-disabled", gateAriaDisabled);
+    }
+    restoreSnapshots(snapshots);
+  };
+}
+
+/**
+ * Install only school-specific, local DOM behavior on an already-rendered source
+ * fragment. This adapter never sends, stores, or reads customer data and never
+ * enables sensitive identity, document, authentication, payment, or upload fields.
+ *
+ * Public quote inputs/calendar remain ordinary local controls; the personal-data
+ * gate intentionally stays inert and reproduces only the captured empty errors.
+ */
+export function installSchoolControls(
+  root: HTMLElement,
+  context: SchoolControlContext
+): () => void {
+  const previous = installedRoots.get(root);
+  if (previous) previous();
+
+  const scope = flowScope(root);
+  const cleanups: Array<() => void> = [];
+  const childCleanups: Array<() => void> = [];
+  let restoreCalendar = () => {};
+  let restorePersonal = () => {};
+
+  if (isAboutFlow(scope, context.route)) {
+    restoreCalendar = installSchoolCalendar(scope, childCleanups);
+  }
+  if (isPersonalDetailsFlow(scope, context.route)) {
+    restorePersonal = installSchoolPersonalDetails(scope, context, childCleanups);
+  }
+
+  let cleaned = false;
+  const cleanup = () => {
+    if (cleaned) return;
+    cleaned = true;
+    childCleanups.forEach(remove => remove());
+    restorePersonal();
+    restoreCalendar();
+    cleanups.forEach(remove => remove());
+    installedRoots.delete(root);
+  };
+  installedRoots.set(root, cleanup);
+  return cleanup;
+}
+
+export { SCHOOL_LEVELS, type SchoolLevel };

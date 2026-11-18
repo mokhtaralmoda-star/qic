@@ -1,0 +1,427 @@
+{
+  "scope": {
+    "analysis": "Read-only static analysis of already-downloaded JavaScript only.",
+    "source_roots": [
+      "/home/ubuntu/qichome/reference/motor-public/assets",
+      "/home/ubuntu/qichome/reference/source-flows/car/assets"
+    ],
+    "implementation_json": {
+      "status": "not found under /home/ubuntu/qichome",
+      "effect": "No implementation metadata was used; endpoint findings below come from the downloaded bundles."
+    }
+  },
+  "transport": {
+    "base_url": "/api/v3",
+    "base_url_kind": "same-origin relative path",
+    "absolute_api_origin": "unknown; no absolute API origin is hard-coded in the inspected source",
+    "credentials": "The v3 Axios setup has withCredentials:true; this source does not establish whether a catalog endpoint requires authentication.",
+    "locale_header": "The v3 Axios setup adds a Language header from the current locale.",
+    "service_response_unwrap": "BaseService request() returns the Axios response data value directly; no v3 success-envelope shape is added by this client."
+  },
+  "option_shape": {
+    "minimum_consumed_shape": {
+      "id": "scalar; exact primitive type is not declared in the source",
+      "name": "string-like display value"
+    },
+    "optional_fields_consumed_for_makes_and_models": {
+      "popular": "boolean-like flag used by UI grouping",
+      "group": "string-like grouping label"
+    },
+    "note": "The endpoint result is consumed as a flat array of options. CarDetailsForm groups/filter-wraps the array locally; that UI wrapper is not an endpoint response shape."
+  },
+  "catalog_contracts": [
+    {
+      "logical_call": "getMakes",
+      "service": "CarService",
+      "http_method": "GET",
+      "base_url": "/api/v3",
+      "path": "/makes",
+      "request": {
+        "query": {},
+        "body": null
+      },
+      "response_shape_supported_by_source": "Option[]; the consumer filters the array and finds entries by id, then reads name, and may read popular/group.",
+      "source_citations": [
+        {
+          "file": "reference/motor-public/assets/index-X2LgJmRT.js",
+          "line": 1,
+          "byte_offset": 1438446,
+          "evidence": "CarService.getMakes() calls this.get(\"/makes\")."
+        },
+        {
+          "file": "reference/motor-public/assets/CarDetailsForm-fPF8sU_s.js",
+          "line": 1,
+          "byte_offset": 2071,
+          "evidence": "Sa() queryFn calls l.getMakes(); makes are consumed as an array of options."
+        }
+      ]
+    },
+    {
+      "logical_call": "getModels",
+      "service": "CarService",
+      "http_method": "GET",
+      "base_url": "/api/v3",
+      "path": "/models",
+      "request": {
+        "query": {
+          "makeId": "selected make id"
+        },
+        "body": null
+      },
+      "response_shape_supported_by_source": "Option[]; the consumer filters the array and finds entries by id, then reads name, and may read popular/group.",
+      "source_citations": [
+        {
+          "file": "reference/motor-public/assets/index-X2LgJmRT.js",
+          "line": 1,
+          "byte_offset": 1438446,
+          "evidence": "CarService.getModels(_e) calls this.get(\"/models\", {params:{makeId:_e}})."
+        },
+        {
+          "file": "reference/motor-public/assets/CarDetailsForm-fPF8sU_s.js",
+          "line": 1,
+          "byte_offset": 2071,
+          "evidence": "Sa() queryFn calls l.getModels(i.value); the selected model is resolved from the returned array by id."
+        }
+      ]
+    },
+    {
+      "logical_call": "getModelProps",
+      "service": "CarService",
+      "classification": "supporting catalog read used for model prefill; not a separate field control in the exposed composable",
+      "http_method": "GET",
+      "base_url": "/api/v3",
+      "path": "/model-props",
+      "request": {
+        "query": {
+          "modelId": "selected model id"
+        },
+        "body": null
+      },
+      "response_shape_supported_by_source": "Object with the keys modelYears, seats, and cylinders; each key is consumed as an Option[] (the VinPage uses empty-array fallbacks for seats/cylinders).",
+      "source_citations": [
+        {
+          "file": "reference/motor-public/assets/index-X2LgJmRT.js",
+          "line": 1,
+          "byte_offset": 1438446,
+          "evidence": "CarService.getModelProps(_e) calls this.get(\"/model-props\", {params:{modelId:_e}})."
+        },
+        {
+          "file": "reference/motor-public/assets/CarDetailsForm-fPF8sU_s.js",
+          "line": 1,
+          "byte_offset": 2071,
+          "evidence": "The model-props query assigns response.modelYears, response.seats, and response.cylinders to the local option arrays."
+        }
+      ]
+    },
+    {
+      "logical_call": "getModelYears",
+      "service": "CarService",
+      "http_method": "GET",
+      "base_url": "/api/v3",
+      "path": "/model-years",
+      "request": {
+        "query": {
+          "modelId": "selected model id"
+        },
+        "body": null
+      },
+      "response_shape_supported_by_source": "Option[] with id/name consumed as model-year choices. At submit, the selected modelYear value is passed through Number(...), so the consumer expects it to be numeric-coercible; the source does not declare the endpoint primitive type.",
+      "source_citations": [
+        {
+          "file": "reference/motor-public/assets/index-X2LgJmRT.js",
+          "line": 1,
+          "byte_offset": 1439390,
+          "evidence": "CarService.getModelYears({modelId:_e}) calls this.get(\"/model-years\", {params:{modelId:_e}})."
+        },
+        {
+          "file": "reference/motor-public/assets/CarDetailsForm-fPF8sU_s.js",
+          "line": 1,
+          "byte_offset": 2071,
+          "evidence": "getModelYears({modelId:p.value}) stores the returned array as modelYears and the selected value is converted with Number at submit."
+        }
+      ]
+    },
+    {
+      "logical_call": "getSeats",
+      "service_method": "CarService.getModelSeats",
+      "http_method": "GET",
+      "base_url": "/api/v3",
+      "path": "/model-seats",
+      "request": {
+        "query": {
+          "modelId": "selected model id",
+          "modelYear": "selected model year"
+        },
+        "body": null
+      },
+      "response_shape_supported_by_source": "Option[] with id/name consumed as seats choices.",
+      "source_citations": [
+        {
+          "file": "reference/motor-public/assets/index-X2LgJmRT.js",
+          "line": 1,
+          "byte_offset": 1439390,
+          "evidence": "CarService.getModelSeats({modelId:_e,modelYear:Se}) calls this.get(\"/model-seats\", {params:{modelId:_e,modelYear:Se}})."
+        },
+        {
+          "file": "reference/motor-public/assets/CarDetailsForm-fPF8sU_s.js",
+          "line": 1,
+          "byte_offset": 2071,
+          "evidence": "The exposed getSeats({modelId,modelYear}) wrapper calls getModelSeats and stores the returned array as seats."
+        }
+      ]
+    },
+    {
+      "logical_call": "getCylinders",
+      "service_method": "CarService.getModelCylinders",
+      "http_method": "GET",
+      "base_url": "/api/v3",
+      "path": "/model-cylinders",
+      "request": {
+        "query": {
+          "modelId": "selected model id",
+          "modelYear": "selected model year",
+          "seatsId": "selected seats id"
+        },
+        "body": null
+      },
+      "response_shape_supported_by_source": "Option[] with id/name consumed as cylinder choices.",
+      "source_citations": [
+        {
+          "file": "reference/motor-public/assets/index-X2LgJmRT.js",
+          "line": 1,
+          "byte_offset": 1439390,
+          "evidence": "CarService.getModelCylinders({modelId:_e,modelYear:Se,seatsId:Ce}) calls this.get(\"/model-cylinders\", {params:{modelId:_e,modelYear:Se,seatsId:Ce}})."
+        },
+        {
+          "file": "reference/motor-public/assets/CarDetailsForm-fPF8sU_s.js",
+          "line": 1,
+          "byte_offset": 2071,
+          "evidence": "The exposed getCylinders({modelId,modelYear,seatsId}) wrapper calls getModelCylinders and stores the returned array as cylinders."
+        }
+      ]
+    }
+  ],
+  "non_catalog_lookups_and_form_calls": [
+    {
+      "logical_call": "getVehicleProps",
+      "classification": "VIN/vehicle lookup and vehicle-value lookup; not a pure catalog read",
+      "http_method": "POST",
+      "base_url": "/api/v3",
+      "path": "/vehicle-props",
+      "request_supported_by_source": "VinPage sends {vin}; OCR may add registrationYear, modelYear, makeId, modelId, and vehicleTypeId.",
+      "response_shape_supported_by_source": "When truthy, callers read vehicleProps.makeId, makeName, modelId, modelName, modelYear, cylindersId, seatsId, vehicleTypeId; VinPage also reads vehicleValues.min, max, medium, source, and currencyCode.",
+      "source_citations": [
+        {
+          "file": "reference/motor-public/assets/index-X2LgJmRT.js",
+          "line": 1,
+          "byte_offset": 1438446,
+          "evidence": "CarService.getVehicleProps(_e) calls this.post(\"/vehicle-props\",_e)."
+        },
+        {
+          "file": "reference/motor-public/assets/VinPage-CejOeLfA.js",
+          "line": 1,
+          "byte_offset": 27339,
+          "evidence": "VinForm submits getVehicleProps({vin:q}) and consumes vehicleProps plus vehicleValues."
+        }
+      ]
+    },
+    {
+      "logical_call": "getVin",
+      "classification": "plate plus user/QID/company-id lookup; not a catalog read",
+      "http_method": "POST",
+      "base_url": "/api/v3",
+      "path": "/get-vin",
+      "request": {
+        "body": {
+          "plateNumber": "plate number",
+          "userId": "user/QID/company-id field"
+        }
+      },
+      "response_shape_supported_by_source": "Object with a vin field; the service returns response.vin when non-null, otherwise null.",
+      "source_citations": [
+        {
+          "file": "reference/motor-public/assets/index-X2LgJmRT.js",
+          "line": 1,
+          "byte_offset": 1438446,
+          "evidence": "CarService.getVin({plateNumber:_e,userId:Se}) posts {plateNumber:_e,userId:Se}, destructures vin, and returns it or null."
+        },
+        {
+          "file": "reference/motor-public/assets/PlateQidPage-TY6Q3doD.js",
+          "line": 1,
+          "byte_offset": 4378,
+          "evidence": "The plate/QID flow calls getVin with the entered plate number and user-id field."
+        }
+      ]
+    },
+    {
+      "logical_call": "getCivilIdExpiryDate",
+      "classification": "customer/QID-related lookup; not a catalog read",
+      "http_method": "GET",
+      "base_url": "/api/v3",
+      "path": "/get-civil-id-expiry-date",
+      "request": {
+        "query": "the object passed by MoreDetailsPage.fetchCivilidExpiryDate; source call supplies userId and dateOfBirth"
+      },
+      "response_shape_supported_by_source": "Not inspected by the calling page; exact success shape remains unknown.",
+      "source_citations": [
+        {
+          "file": "reference/motor-public/assets/index-X2LgJmRT.js",
+          "line": 1,
+          "byte_offset": 1177150,
+          "evidence": "CommonService.fetchCivilidExpiryDate(_e) calls this.get(\"/get-civil-id-expiry-date\", {params:_e})."
+        },
+        {
+          "file": "reference/motor-public/assets/MoreDetailsPage-xQhV-N1c.js",
+          "line": 1,
+          "byte_offset": 15779,
+          "evidence": "MoreDetailsPage conditionally calls fetchCivilidExpiryDate({userId,dateOfBirth}) after its form submission."
+        }
+      ]
+    },
+    {
+      "logical_call": "getVehicleTypes / getVehicleTypePropsByVehicleType",
+      "classification": "later vehicle metadata reads for MoreDetailsPage; not make/model/year/seats/cylinders catalog reads",
+      "http_methods": "GET",
+      "base_url": "/api/v3",
+      "paths_and_parameters": [
+        {
+          "path": "/vehicle-types",
+          "query": {"modelId": "selected model id"},
+          "response_consumed_as": "array of objects with id, name, isOnline"
+        },
+        {
+          "path": "/vehicle-type-props",
+          "query": {"vehicleType": "selected vehicle type id"},
+          "response_consumed_as": "object with vehicleUsages and vehicleShapes arrays"
+        }
+      ],
+      "source_citations": [
+        {
+          "file": "reference/motor-public/assets/index-X2LgJmRT.js",
+          "line": 1,
+          "byte_offset": 1438446,
+          "evidence": "CarService defines both GET methods and their query parameter names."
+        },
+        {
+          "file": "reference/motor-public/assets/MoreDetailsPage-xQhV-N1c.js",
+          "line": 1,
+          "byte_offset": 7520,
+          "evidence": "MoreDetailsPage consumes vehicle types and vehicle-type props."
+        }
+      ]
+    }
+  ],
+  "manual_vin_page_submit": {
+    "conclusion": "Not frontend/router-only. Manual CarDetailsForm submission sends a server request before VinPage advances the flow.",
+    "server_request": {
+      "http_method": "POST",
+      "base_url": "/api/v3",
+      "path": "/form/car-details",
+      "body_shape_supported_by_source": {
+        "required_or_always_present_in_constructed_object": [
+          "makeId",
+          "modelId",
+          "modelYear",
+          "cylindersId",
+          "seatsId"
+        ],
+        "conditionally_added": [
+          "vin when the current VIN is truthy",
+          "makeName when the current make name is truthy",
+          "modelName when the current model name is truthy"
+        ]
+      },
+      "response_shape": "Not consumed by CarDetailsForm; BaseService returns the response data directly, but the success body is not established here."
+    },
+    "frontend_after_request": [
+      "CarDetailsForm updates the car store, marks the VIN as skipped and car details as fulfilled, emits analytics, then emits its submit event.",
+      "VinPage receives that event, calls U(\"manual\", true), clears the VIN because the entry type is not \"vin\", and advances with the flow machine via next({isCarDetailsFulfilled:true})."
+    ],
+    "quote_boundary": "The inspected manual path does not call QuoteService. No quote-create/update endpoint is invoked by CarDetailsForm or the VinPage manual submit handler. The source proves a /form/car-details form-state request, not a quote record write; backend persistence semantics beyond that endpoint name are unknown.",
+    "source_citations": [
+      {
+        "file": "reference/motor-public/assets/CarDetailsForm-fPF8sU_s.js",
+        "line": 1,
+        "byte_offset": 9360,
+        "evidence": "The submit handler constructs b with makeId/modelId/modelYear/cylindersId/seatsId, conditionally adds vin/makeName/modelName, awaits $e.carDetails(b), then emits submit."
+      },
+      {
+        "file": "reference/motor-public/assets/index-X2LgJmRT.js",
+        "line": 1,
+        "byte_offset": 1177150,
+        "evidence": "FormHandlerService.carDetails(_e) posts to /form/car-details."
+      },
+      {
+        "file": "reference/motor-public/assets/VinPage-CejOeLfA.js",
+        "line": 1,
+        "byte_offset": 27339,
+        "evidence": "VinPage renders CarDetailsForm for the manual tab and its submit handler calls U(\"manual\",true); U advances the flow."
+      }
+    ]
+  },
+  "subsequent_more_details_write": {
+    "classification": "separate later form write, not part of the CarDetailsForm catalog read or its immediate submit",
+    "http_method": "POST",
+    "base_url": "/api/v3",
+    "path": "/form/more-details",
+    "body_shape_supported_by_source": [
+      "userId",
+      "registrationYear",
+      "vehicleTypeId",
+      "vehicleShapeId",
+      "vehicleUsageId",
+      "promoCode",
+      "customerType",
+      "dateOfBirth when present"
+    ],
+    "source_citations": [
+      {
+        "file": "reference/motor-public/assets/MoreDetailsPage-xQhV-N1c.js",
+        "line": 1,
+        "byte_offset": 15779,
+        "evidence": "MoreDetailsForm constructs the listed body and awaits moreDetails(a)."
+      },
+      {
+        "file": "reference/motor-public/assets/index-X2LgJmRT.js",
+        "line": 1,
+        "byte_offset": 1177150,
+        "evidence": "FormHandlerService.moreDetails(_e) posts to /form/more-details."
+      }
+    ]
+  },
+  "quote_service_routes_seen_but_not_called_by_manual_submit": [
+    {
+      "logical_calls": "QuoteService.saveQuotes / disableRetrieveSms",
+      "http_method": "POST",
+      "path": "/save-quotes",
+      "parameters_or_body": "saveQuotes receives its caller object; disableRetrieveSms sends null and a disable-sms-session header.",
+      "note": "Service definition exists elsewhere in the shared bundle; no call from CarDetailsForm or the VinPage manual submit handler."
+    },
+    {
+      "logical_calls": "QuoteService.getQuotes / postQuotes",
+      "http_method": "POST",
+      "path": "/quotes",
+      "parameters_or_body": "caller-supplied object; exact quote-stage body is outside this catalog contract.",
+      "note": "No call from CarDetailsForm or the VinPage manual submit handler."
+    },
+    {
+      "logical_call": "QuoteService.getSavedQuotes",
+      "http_method": "GET",
+      "path": "/saved-quotes",
+      "parameters_or_body": "caller-supplied query object",
+      "note": "No call from CarDetailsForm or the VinPage manual submit handler."
+    },
+    {
+      "logical_call": "QuoteService.getClientCheck",
+      "http_method": "GET",
+      "path": "/client-check",
+      "parameters_or_body": "query parameter civilId",
+      "note": "Customer/quote-stage check, not a vehicle catalog read; no call from the manual CarDetailsForm submit."
+    }
+  ],
+  "static_source_provenance": {
+    "shared_bundle_local_file": "reference/motor-public/assets/index-X2LgJmRT.js",
+    "public_static_url_if_parent_needs_to_retrieve_that_bundle": "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-X2LgJmRT.js",
+    "note": "The shared bundle needed to recover the service definitions is already present locally; no API was called and no additional file was fetched."
+  }
+}

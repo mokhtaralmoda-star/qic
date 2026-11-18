@@ -1,0 +1,43 @@
+{
+  "id": "qic-personal-accidents-public-flow-capture",
+  "status": "partial-source-backed-correction",
+  "module_path": "client/src/lib/product-controls/accidents.ts",
+  "export_name": "installAccidentsControls",
+  "changed_files": [
+    "client/src/lib/product-controls/accidents.ts",
+    "client/src/lib/product-controls/accidents.test.ts",
+    "client/src/lib/product-controls/accidents/landing-ar.html",
+    "client/src/lib/product-controls/accidents/landing-en.html",
+    "reference/product-corrections/accidents.json",
+    "reference/product-corrections/accidents.md"
+  ],
+  "fixed": [
+    "Materialized the saved public .offer-pab__form skeleton verbatim for Arabic and English, preserving the four original input[name=pab-form] values and order.",
+    "Implemented the observed landing transitions locally: individual and family reach the localized /personal-accident-insurance/user-name boundary; worker and family-worker stop with an explicit unobserved-branch notice; no quote endpoint is called.",
+    "Implemented the exact Arabic empty-choice inline warning in the source ds-alert/form-pab__alert classes and kept the unknown English validation copy explicitly unknown.",
+    "Kept observed full-name gate fields inert and private: disabled, cleared, marked data-private/data-hj-suppress, and protected the gate click/submit from generic navigation; no name, phone, OTP, identity, payment, upload, or success stage is fabricated."
+  ],
+  "unresolved": [
+    "The English empty-selection validation wording was not captured.",
+    "The next public route for domestic staff and domestic staff plus family was not observed.",
+    "The protected name gate's empty-name validation, pattern, maxlength enforcement, and next route remain unknown.",
+    "No phone field or phone rule was observed at the accidents boundary; downstream phone/OTP, quote amounts, covers, documents, payment, issuance, and success are intentionally not implemented.",
+    "The module must be mounted by the parent after generic control enabling and before generic flow click/submit listeners; parent-owned Home/OriginalFlowPage files were not edited here."
+  ],
+  "evidence": [
+    "reference/source-flows/accidents/implementation.json",
+    "reference/source-flows/accidents/templates/landing-ar.html",
+    "reference/source-flows/accidents/templates/landing-en.html",
+    "reference/source-flows/accidents/templates/landing-validation-ar.html",
+    "reference/source-flows/accidents/templates/name-gate-ar.html",
+    "reference/source-flows/accidents/templates/name-gate-en.html",
+    "reference/flow-captures/accidents/accidents/manifest.json",
+    "reference/flow-captures/observations.json"
+  ],
+  "verification": {
+    "pnpm_check": "passed",
+    "affected_tests": "pnpm exec vitest run client/src/lib/product-controls/accidents.test.ts — 3 passed",
+    "template_fidelity": "SHA-256 of both owned landing templates matches the corresponding saved source template",
+    "network_storage_auth": "none added"
+  }
+}

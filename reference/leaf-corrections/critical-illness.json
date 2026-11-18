@@ -1,0 +1,38 @@
+{
+  "id": "critical-illness",
+  "route": "critical-illness-insurance",
+  "title_en": "Your health comes first",
+  "title_ar": "صحتك هي أولويتنا",
+  "image": "/qic-product-assets/5201c77ae9e30446779c.webp",
+  "source_urls": {
+    "en": "https://qic.online/en/critical-illness-insurance",
+    "ar": "https://qic.online/ar/critical-illness-insurance"
+  },
+  "status": "complete_public_landing",
+  "evidence": {
+    "en": {
+      "main": "rendered product-specific main",
+      "h1": "Your health\ncomes first",
+      "faq_count": 6,
+      "text_length": 3127,
+      "asset_failures": 0
+    },
+    "ar": {
+      "main": "rendered product-specific main",
+      "h1": "صحتك هي أولويتنا",
+      "faq_count": 6,
+      "text_length": 2894,
+      "asset_failures": 0
+    }
+  },
+  "interactions": {
+    "faq": "Six source FAQ pairs per locale are annotated as local accordions; all answer panels start hidden.",
+    "tabs": "No source tabs were observed.",
+    "fields": "No source form, input, textarea, or select was present in either landing main.",
+    "native": "Coverage wording PDF, public app/about links, WhatsApp, and tel hotline anchors are preserved; no quote, login, payment, API, or customer-record flow was inspected."
+  },
+  "unresolved": [
+    "No downstream purchase or quote stages were exposed by the public landing SSR, so none are claimed or recreated.",
+    "The CSS snapshots are collector output and intentionally await the parent\u2019s single shared style-scoping pass."
+  ]
+}

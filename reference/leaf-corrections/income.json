@@ -1,0 +1,28 @@
+{
+  "id": "income-public-landing-2026-11-18",
+  "status": "complete-source-backed-public-landing",
+  "route": "income-protection-insurance",
+  "source_urls": [
+    "https://qic.online/ar/income-protection-insurance",
+    "https://qic.online/en/income-protection-insurance"
+  ],
+  "h1": {
+    "ar": "تأمين الدخل",
+    "en": "Income insurance"
+  },
+  "observed": [
+    "Both locales contain the rendered public main, hero image, coverage/how-it-works sections, causes, app promotion, benefits, five FAQs, and customer-care content.",
+    "FAQ triggers are locally annotated as inert accordions; no tabs or source form fields were present.",
+    "Source scripts, iframes, forms, and active personal-data controls were not materialized."
+  ],
+  "unresolved": [
+    "Purchase, quote, login, OTP, payment, policy issuance, and other service-backed states were not observed or enabled.",
+    "App and external customer-care links remain non-submitting outbound previews."
+  ],
+  "evidence": [
+    "/home/ubuntu/qichome/reference/products/income/ar-metadata.json",
+    "/home/ubuntu/qichome/reference/products/income/en-metadata.json",
+    "/home/ubuntu/qichome/client/src/lib/products/income/ar.html",
+    "/home/ubuntu/qichome/client/src/lib/products/income/en.html"
+  ]
+}

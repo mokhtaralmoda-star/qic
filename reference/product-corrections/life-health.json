@@ -1,0 +1,34 @@
+{
+  "id": "qic-life-health-public-observation-2026-11-18",
+  "status": "partial-scoped-fix",
+  "changed_files": [
+    "/home/ubuntu/qichome/client/src/lib/product-controls/life-health.ts",
+    "/home/ubuntu/qichome/client/src/lib/product-controls/life-health.test.ts",
+    "/home/ubuntu/qichome/reference/product-corrections/life-health.json",
+    "/home/ubuntu/qichome/reference/product-corrections/life-health.md"
+  ],
+  "module_path": "/home/ubuntu/qichome/client/src/lib/product-controls/life-health.ts",
+  "export_name": "installLifeHealthControls",
+  "fixed": [
+    "Added a scoped capture-phase Classic gate adapter that must be mounted before OriginalFlowPage's generic click/phone handlers.",
+    "Kept the source DOB and Qatar phone controls disabled and removed only the phone data-local-phone marker before the generic phone pass, preventing protected-field enablement; cleanup restores the DOM attributes and properties.",
+    "Intercepted the local Classic gate without navigation, network, storage, lead-save, OTP, quote, or payment behavior and rendered the observed empty-submit validation copy in Arabic and English.",
+    "Added pure tests/helpers for the published 974[3567] phone semantics, dd/MM/yyyy parsing, and the code-backed age-64 plans/plus edge without claiming that either downstream route was reached."
+  ],
+  "unresolved": [
+    "The parent must mount installLifeHealthControls before OriginalFlowPage's generic capture listeners; OriginalFlowPage and registries were intentionally not edited.",
+    "Plans/plus, health questionnaire, quote response, lead-save result, OTP, login, payment, policy documents, and success states were not observed and remain unimplemented.",
+    "The effective Classic maximum age is unresolved: the public Classic card showed 18-65 while the LifeClassicForm default was 69; no upper-bound rule was invented.",
+    "No live prices, discounts, add-ons, customer data, or booking/insurance outcomes are provided.",
+    "The source date/calendar and phone remain protected disabled previews, so no local user can enter identity or phone data through this adapter."
+  ],
+  "evidence": [
+    "/home/ubuntu/qichome/reference/source-flows/life-health/implementation.json:13-34 documents QA +974 validation, local minimum eight digits, and no published max length.",
+    "/home/ubuntu/qichome/reference/source-flows/life-health/implementation.json:36-80 documents the protected DOB, phone, and Privacy Notice controls.",
+    "/home/ubuntu/qichome/reference/source-flows/life-health/implementation.json:82-117 documents the code-backed age-64 /plans and /plus edges and observed empty validation boundary.",
+    "/home/ubuntu/qichome/reference/source-flows/life-health/templates/life-classic-quote-gate-ar.html and life-classic-quote-gate-en.html provide the source DOM classes, disabled fields, exact copy, and non-submitting preview marker.",
+    "/home/ubuntu/qichome/client/src/lib/original-flows/life-health/ar-classic.html and en-classic.html are the existing sanitized Classic screens.",
+    "/home/ubuntu/qichome/client/src/pages/OriginalFlowPage.tsx:287-305 generically re-enables input[data-local-phone], while :445-452 generically handles data-original-flow-gate; this adapter is scoped to prevent that life-health collision."
+  ],
+  "verification": "pnpm check passed; pnpm exec vitest run client/src/lib/product-controls/life-health.test.ts passed (14 tests). No full build, browser run, source API call, authentication, SMS/OTP, quote, or payment action was performed."
+}

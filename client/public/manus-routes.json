@@ -45,6 +45,22 @@
       "title": "التأمين على الحياة والصحة — الشاشة المرصودة"
     },
     {
+      "path": "/ar/medical-insurance",
+      "title": "تأمين صحي لك ولعائلتك"
+    },
+    {
+      "path": "/ar/critical-illness-insurance",
+      "title": "صحتك هي أولويتنا"
+    },
+    {
+      "path": "/ar/income-protection-insurance",
+      "title": "تأمين الدخل"
+    },
+    {
+      "path": "/ar/woman-insurance",
+      "title": "التأمين الصحي للمرأة"
+    },
+    {
       "path": "/ar/home-insurance",
       "title": "تأمين محتويات المنزل"
     },
@@ -99,6 +115,14 @@
     {
       "path": "/ar/personal-accident-insurance/user-name",
       "title": "⛑️ اشترِ تأمين الحوادث الشخصية في دقيقتين | احصل على عرض سعر من QIC"
+    },
+    {
+      "path": "/ar/car-insurance/flow/chassis-number",
+      "title": "بيانات سيارتك"
+    },
+    {
+      "path": "/ar/car-insurance/flow/more-details",
+      "title": "معلومات إضافية"
     },
     {
       "path": "/ar/car-insurance/flow/phone",
@@ -197,6 +221,22 @@
       "title": "Life & health insurance — Observed screen"
     },
     {
+      "path": "/en/medical-insurance",
+      "title": "Medical coverage for you and your family"
+    },
+    {
+      "path": "/en/critical-illness-insurance",
+      "title": "Your health comes first"
+    },
+    {
+      "path": "/en/income-protection-insurance",
+      "title": "Income insurance"
+    },
+    {
+      "path": "/en/woman-insurance",
+      "title": "Women’s health insurance"
+    },
+    {
       "path": "/en/home-insurance",
       "title": "Home contents insurance"
     },
@@ -251,6 +291,14 @@
     {
       "path": "/en/personal-accident-insurance/user-name",
       "title": "⛑️ Buy Personal Accident Benefit Insurance in 2 Mins | QIC"
+    },
+    {
+      "path": "/en/car-insurance/flow/chassis-number",
+      "title": "Your car details"
+    },
+    {
+      "path": "/en/car-insurance/flow/more-details",
+      "title": "More details"
     },
     {
       "path": "/en/car-insurance/flow/phone",

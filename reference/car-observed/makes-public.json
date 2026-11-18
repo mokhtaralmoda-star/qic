@@ -1,0 +1,446 @@
+[
+  {
+    "id": "0775",
+    "name": "Toyota",
+    "popular": true
+  },
+  {
+    "id": "0528",
+    "name": "Nissan",
+    "popular": true
+  },
+  {
+    "id": "0506",
+    "name": "Mitsubishi",
+    "popular": true
+  },
+  {
+    "id": "0342",
+    "name": "Honda",
+    "popular": true
+  },
+  {
+    "id": "0411",
+    "name": "Kia",
+    "popular": true
+  },
+  {
+    "id": "0443",
+    "name": "Lexus",
+    "popular": true
+  },
+  {
+    "id": "0161",
+    "name": "Chevrolet",
+    "popular": true
+  },
+  {
+    "id": "0354",
+    "name": "Hyundai",
+    "popular": true
+  },
+  {
+    "id": "91118155",
+    "name": "212"
+  },
+  {
+    "id": "10035",
+    "name": "Abarth"
+  },
+  {
+    "id": "91118116",
+    "name": "Aito"
+  },
+  {
+    "id": "0016",
+    "name": "Alfa Romeo"
+  },
+  {
+    "id": "10011",
+    "name": "Aston Martin"
+  },
+  {
+    "id": "0044",
+    "name": "Audi"
+  },
+  {
+    "id": "109800",
+    "name": "Avatr"
+  },
+  {
+    "id": "9962",
+    "name": "BAIC"
+  },
+  {
+    "id": "10101",
+    "name": "Baw"
+  },
+  {
+    "id": "0087",
+    "name": "Bentley"
+  },
+  {
+    "id": "0964",
+    "name": "Bestune"
+  },
+  {
+    "id": "0104",
+    "name": "BMW"
+  },
+  {
+    "id": "10040",
+    "name": "Borgward"
+  },
+  {
+    "id": "0128",
+    "name": "Bugatti"
+  },
+  {
+    "id": "0130",
+    "name": "Buick"
+  },
+  {
+    "id": "10100",
+    "name": "BYD"
+  },
+  {
+    "id": "0138",
+    "name": "Cadillac"
+  },
+  {
+    "id": "10047",
+    "name": "Changan"
+  },
+  {
+    "id": "0158",
+    "name": "Chery"
+  },
+  {
+    "id": "0164",
+    "name": "Chrysler"
+  },
+  {
+    "id": "0167",
+    "name": "Citroen"
+  },
+  {
+    "id": "0188",
+    "name": "Daewoo"
+  },
+  {
+    "id": "0190",
+    "name": "Daihatsu"
+  },
+  {
+    "id": "91118151",
+    "name": "Deepal"
+  },
+  {
+    "id": "91118134",
+    "name": "DFSK"
+  },
+  {
+    "id": "0212",
+    "name": "Dodge"
+  },
+  {
+    "id": "0214",
+    "name": "Dongfeng"
+  },
+  {
+    "id": "10700",
+    "name": "EXEED"
+  },
+  {
+    "id": "0257",
+    "name": "Ferrari"
+  },
+  {
+    "id": "0259",
+    "name": "Fiat"
+  },
+  {
+    "id": "9944",
+    "name": "Fisker"
+  },
+  {
+    "id": "0268",
+    "name": "Ford"
+  },
+  {
+    "id": "91118150",
+    "name": "Forthing"
+  },
+  {
+    "id": "0271",
+    "name": "Foton"
+  },
+  {
+    "id": "9930",
+    "name": "GAC"
+  },
+  {
+    "id": "0287",
+    "name": "Geely"
+  },
+  {
+    "id": "9959",
+    "name": "Genesis"
+  },
+  {
+    "id": "0298",
+    "name": "GMC"
+  },
+  {
+    "id": "0310",
+    "name": "Great Wall"
+  },
+  {
+    "id": "10094",
+    "name": "Haval"
+  },
+  {
+    "id": "10079",
+    "name": "Hongqi"
+  },
+  {
+    "id": "91118146",
+    "name": "Hozon Auto"
+  },
+  {
+    "id": "0347",
+    "name": "Hummer"
+  },
+  {
+    "id": "91118142",
+    "name": "iCAUR"
+  },
+  {
+    "id": "0359",
+    "name": "Infiniti"
+  },
+  {
+    "id": "0370",
+    "name": "Isuzu"
+  },
+  {
+    "id": "0374",
+    "name": "JAC"
+  },
+  {
+    "id": "91118128",
+    "name": "Jaecoo"
+  },
+  {
+    "id": "0376",
+    "name": "Jaguar"
+  },
+  {
+    "id": "0380",
+    "name": "Jeep"
+  },
+  {
+    "id": "10085",
+    "name": "Jetour"
+  },
+  {
+    "id": "110000",
+    "name": "Kaiyi"
+  },
+  {
+    "id": "91118112",
+    "name": "KG Mobility"
+  },
+  {
+    "id": "0424",
+    "name": "Lada"
+  },
+  {
+    "id": "0429",
+    "name": "Lamborghini"
+  },
+  {
+    "id": "0434",
+    "name": "Land Rover"
+  },
+  {
+    "id": "20001",
+    "name": "Leapmotor"
+  },
+  {
+    "id": "91118148",
+    "name": "Li Auto"
+  },
+  {
+    "id": "0450",
+    "name": "Lincoln"
+  },
+  {
+    "id": "0459",
+    "name": "Lotus"
+  },
+  {
+    "id": "1009700",
+    "name": "Lynk & Co"
+  },
+  {
+    "id": "0477",
+    "name": "Mahindra"
+  },
+  {
+    "id": "0487",
+    "name": "Maserati"
+  },
+  {
+    "id": "9936",
+    "name": "Maxus"
+  },
+  {
+    "id": "0493",
+    "name": "Maybach"
+  },
+  {
+    "id": "0495",
+    "name": "Mazda"
+  },
+  {
+    "id": "0847",
+    "name": "McLaren"
+  },
+  {
+    "id": "0498",
+    "name": "Mercedes-Benz"
+  },
+  {
+    "id": "0499",
+    "name": "Mercury"
+  },
+  {
+    "id": "0924",
+    "name": "MG"
+  },
+  {
+    "id": "0504",
+    "name": "Mini"
+  },
+  {
+    "id": "10054",
+    "name": "Morgan"
+  },
+  {
+    "id": "91118129",
+    "name": "Omoda"
+  },
+  {
+    "id": "0538",
+    "name": "Opel"
+  },
+  {
+    "id": "0582",
+    "name": "Peugeot"
+  },
+  {
+    "id": "0601",
+    "name": "Porsche"
+  },
+  {
+    "id": "0609",
+    "name": "Proton"
+  },
+  {
+    "id": "91118145",
+    "name": "Radar"
+  },
+  {
+    "id": "0630",
+    "name": "Renault"
+  },
+  {
+    "id": "91118111",
+    "name": "Rivian"
+  },
+  {
+    "id": "0644",
+    "name": "Rolls-Royce"
+  },
+  {
+    "id": "900800",
+    "name": "ROX"
+  },
+  {
+    "id": "0654",
+    "name": "Saab"
+  },
+  {
+    "id": "0678",
+    "name": "Seat"
+  },
+  {
+    "id": "0702",
+    "name": "Skoda"
+  },
+  {
+    "id": "9100900",
+    "name": "Soueast"
+  },
+  {
+    "id": "91118132",
+    "name": "SRM"
+  },
+  {
+    "id": "0663",
+    "name": "SsangYong"
+  },
+  {
+    "id": "91118153",
+    "name": "Stelato"
+  },
+  {
+    "id": "0721",
+    "name": "Subaru"
+  },
+  {
+    "id": "0728",
+    "name": "Suzuki"
+  },
+  {
+    "id": "1009801",
+    "name": "SWM"
+  },
+  {
+    "id": "9970",
+    "name": "Tesla"
+  },
+  {
+    "id": "0812",
+    "name": "Volkswagen"
+  },
+  {
+    "id": "0814",
+    "name": "Volvo"
+  },
+  {
+    "id": "0967",
+    "name": "Voyah"
+  },
+  {
+    "id": "91118139",
+    "name": "Wuling"
+  },
+  {
+    "id": "13333",
+    "name": "Xiaomi"
+  },
+  {
+    "id": "91118115",
+    "name": "XPeng"
+  },
+  {
+    "id": "111100",
+    "name": "Zeekr"
+  },
+  {
+    "id": "9991",
+    "name": "ZXAuto"
+  }
+]

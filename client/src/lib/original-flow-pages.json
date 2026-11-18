@@ -29,6 +29,30 @@
     {
       "productId": "car",
       "locale": "ar",
+      "route": "car-insurance/flow/chassis-number",
+      "entryRoute": "car-insurance/flow",
+      "title": "بيانات سيارتك",
+      "htmlKey": "car/ar-chassis-number.html",
+      "styleHref": "/qic-pages/car-flow-chassis-number-ar.css",
+      "sourceUrl": "https://qic.online/ar/car-insurance/flow/chassis-number",
+      "blocker": "واجهة محلية بلا إرسال بيانات أو استعلام عميل.",
+      "entry": false
+    },
+    {
+      "productId": "car",
+      "locale": "ar",
+      "route": "car-insurance/flow/more-details",
+      "entryRoute": "car-insurance/flow",
+      "title": "معلومات إضافية",
+      "htmlKey": "car/ar-more-details.html",
+      "styleHref": "/qic-pages/car-flow-more-details-ar.css",
+      "sourceUrl": "https://qic.online/ar/car-insurance/flow/more-details",
+      "blocker": "واجهة محلية بلا إرسال بيانات أو استعلام عميل.",
+      "entry": false
+    },
+    {
+      "productId": "car",
+      "locale": "ar",
       "route": "car-insurance/flow/phone",
       "entryRoute": "car-insurance/flow",
       "title": "🚗 Car Insurance in 2 Mins / Get a QIC Quote",
@@ -38,6 +62,30 @@
       "blocker": "الشاشات التالية غير مكتملة دون مرجع إضافي؛ لا إرسال بيانات.",
       "entry": true,
       "sourceFailures": []
+    },
+    {
+      "productId": "car",
+      "locale": "en",
+      "route": "car-insurance/flow/chassis-number",
+      "entryRoute": "car-insurance/flow",
+      "title": "Your car details",
+      "htmlKey": "car/en-chassis-number.html",
+      "styleHref": "/qic-pages/car-flow-chassis-number-en.css",
+      "sourceUrl": "https://qic.online/en/car-insurance/flow/chassis-number",
+      "blocker": "Local UI only; no form submission or customer lookup.",
+      "entry": false
+    },
+    {
+      "productId": "car",
+      "locale": "en",
+      "route": "car-insurance/flow/more-details",
+      "entryRoute": "car-insurance/flow",
+      "title": "More details",
+      "htmlKey": "car/en-more-details.html",
+      "styleHref": "/qic-pages/car-flow-more-details-en.css",
+      "sourceUrl": "https://qic.online/en/car-insurance/flow/more-details",
+      "blocker": "Local UI only; no form submission or customer lookup.",
+      "entry": false
     },
     {
       "productId": "car",

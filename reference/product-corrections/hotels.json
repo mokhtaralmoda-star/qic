@@ -1,0 +1,34 @@
+{
+  "id": "hotels-public-flow-corrections-2026-11-18",
+  "status": "partial-source-backed-fixes",
+  "module_path": "/home/ubuntu/qichome/client/src/lib/product-controls/hotels.ts",
+  "export_name": "installHotelsControls",
+  "changed_files": [
+    "/home/ubuntu/qichome/client/src/lib/product-controls/hotels.ts",
+    "/home/ubuntu/qichome/client/src/lib/product-controls/hotels.test.ts",
+    "/home/ubuntu/qichome/reference/product-corrections/hotels.json",
+    "/home/ubuntu/qichome/reference/product-corrections/hotels.md"
+  ],
+  "fixed": [
+    "Availability CTA: scoped capture handling now owns the observed hotel-details-header__select and hotel-stay-form__button actions, reveals/focuses the existing captured #hotel-rooms section on the same details route, and prevents the generic gate from replacing this public step with a dated-capture notice.",
+    "Protected room boundary: captured room-card اختر/Select/Choose actions are stopped before any route transition and show a locale-aware local notice that no data, booking, or payment was sent or performed.",
+    "Date/guest query and navigation carry: local hotel anchors plus language/back navigation preserve only the observed checkin_date, checkout_date, qty_adults, and qty_children keys; target card values win, and private identity/contact keys are never carried or persisted."
+  ],
+  "unresolved": [
+    "Landing destination selection, source date-picker/calendar, guest widget, and empty-destination validation remain inert/disabled; the saved runtime toast has no stable SSR selector and no invented replacement was added.",
+    "Results filters, sort, hotel chain dropdown, and captured gallery/tabs remain preview-only; no unobserved options or live inventory behavior was created.",
+    "Room selection intentionally stops before protected checkout. Guest title/name/email/phone validation, authentication, OTP, identity, quote/reservation, payment, booking-status success, and callbacks remain disabled; no tokens, customer values, current prices, or booking IDs are fabricated.",
+    "Prices and availability remain the dated public capture only (20–22 November 2026 or the captured card's own observed query); no live/current-rate calculation is claimed."
+  ],
+  "evidence": [
+    "/home/ubuntu/qichome/reference/source-flows/hotels/implementation.json:97-145 (source-confirmed landing -> results -> details -> availability -> protected checkout transitions and query keys)",
+    "/home/ubuntu/qichome/reference/source-flows/hotels/implementation.json:260-355 (captured inert bindings, exact room boundary, and local safety constraints)",
+    "/home/ubuntu/qichome/reference/flow-captures/hotels/hotels/manifest.json:21-80 (landing fields, empty validation, public November 2026 date selection, and observed query)",
+    "/home/ubuntu/qichome/reference/flow-captures/hotels/hotels/manifest.json:83-157 (same-query hotel-card navigation, details availability expansion, room labels/prices, and stop before اختر)",
+    "/home/ubuntu/qichome/reference/flow-captures/hotels/hotels/README.md:3-7 (sanitized public capture and protected stopping boundary)",
+    "/home/ubuntu/qichome/client/src/lib/original-flows/hotels/ar-hotel-details.html (hotel-details-header__select, #hotel-rooms, hotel-stay-form__button, and room-card controls)",
+    "/home/ubuntu/qichome/client/src/lib/original-flows/hotels/en-hotel-details.html (English details selector and language parity hooks)",
+    "/home/ubuntu/qichome/client/src/lib/original-flows/hotels/ar-results.html (hotel-card hrefs with captured date/guest query parameters)"
+  ],
+  "verification": "pnpm check passed; pnpm vitest run client/src/lib/product-controls/hotels.test.ts passed (1 file, 3 tests). No full build or browser run was performed."
+}

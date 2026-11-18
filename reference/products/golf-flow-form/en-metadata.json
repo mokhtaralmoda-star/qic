@@ -1,0 +1,185 @@
+{
+  "id": "golf-flow-form",
+  "route": "golf-insurance/flow",
+  "locale": "en",
+  "source_url": "https://www.qic-insured.com/Online/GolfInsurance.do",
+  "title": "QIC Insured | Golf Insurance",
+  "headings": [
+    "Golf Insurance",
+    "News & Events",
+    "Main Links",
+    "Insurance",
+    "Support",
+    "Go Mobile",
+    "Follow us on",
+    "CERTIFICATION"
+  ],
+  "text_length": 2908,
+  "html_path": "/home/ubuntu/qichome/client/src/lib/products/golf-flow-form/en.html",
+  "css_path": "/home/ubuntu/qichome/client/public/qic-pages/golf-flow-form-en.css",
+  "assets": {
+    "https://www.qic-insured.com/Online/assets/fonts/fontawesome-webfont.eot?v=4.7.0": "/qic-product-assets/64ce8621691d4f332740.eot",
+    "https://www.qic-insured.com/Online/assets/fonts/fontawesome-webfont.eot#iefix&v=4.7.0": "/qic-product-assets/15e72197f880fbd5989e.eot",
+    "https://www.qic-insured.com/Online/assets/fonts/fontawesome-webfont.woff2?v=4.7.0": "/qic-product-assets/f348f1bdecc688a3c338.woff2",
+    "https://www.qic-insured.com/Online/assets/fonts/fontawesome-webfont.woff?v=4.7.0": "/qic-product-assets/87d0d366193d6c4e88d9.woff",
+    "https://www.qic-insured.com/Online/assets/fonts/fontawesome-webfont.ttf?v=4.7.0": "/qic-product-assets/12c938db339ecc86eb9e.ttf",
+    "https://www.qic-insured.com/Online/assets/fonts/fontawesome-webfont.svg?v=4.7.0#fontawesomeregular": "/qic-product-assets/a5607823430e72d06696.svg",
+    "https://www.qic-insured.com/Online/assets/fonts/glyphicons-halflings-regular.eot": "/qic-product-assets/b2f6bb6034e42d28c2a1.eot",
+    "https://www.qic-insured.com/Online/assets/fonts/glyphicons-halflings-regular.eot#iefix": "/qic-product-assets/75aa72d8280a3f3dc451.eot",
+    "https://www.qic-insured.com/Online/assets/fonts/glyphicons-halflings-regular.woff2": "/qic-product-assets/3bf96324e9774df96e59.woff2",
+    "https://www.qic-insured.com/Online/assets/fonts/glyphicons-halflings-regular.woff": "/qic-product-assets/6b54e9be5d173c689975.woff",
+    "https://www.qic-insured.com/Online/assets/fonts/glyphicons-halflings-regular.ttf": "/qic-product-assets/2bc6433c8b6ddf051987.ttf",
+    "https://www.qic-insured.com/Online/assets/fonts/glyphicons-halflings-regular.svg#glyphicons_halflingsregular": "/qic-product-assets/74c396df72c87748dd75.svg",
+    "https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap": "/qic-product-assets/38547fa88f8c96e5d163.asset",
+    "https://www.qic-insured.com/Online/assets/css/font-faces.css": "/qic-product-assets/6bac5eab877e4be086d5.css",
+    "https://www.qic-insured.com/Online/assets/images/car_b.png": "/qic-product-assets/3bdd39bbf47ae53cc1f0.png",
+    "https://www.qic-insured.com/Online/assets/images/car_w.png": "/qic-product-assets/b49c1243cc4dbc74f49e.png",
+    "https://www.qic-insured.com/Online/assets/images/Motorcycle_b.png": "/qic-product-assets/f80b4e8167205fc3cff5.png",
+    "https://www.qic-insured.com/Online/assets/images/Motorcycle_w.png": "/qic-product-assets/c16545c34f848683e524.png",
+    "https://www.qic-insured.com/Online/assets/images/flight_b.png": "/qic-product-assets/0e1215bdb316f09b732e.png",
+    "https://www.qic-insured.com/Online/assets/images/flight_w.png": "/qic-product-assets/dbfca1ee9ea2440a912c.png",
+    "https://www.qic-insured.com/Online/assets/images/Home_b.png": "/qic-product-assets/f9e099e0c5e39573fe66.png",
+    "https://www.qic-insured.com/Online/assets/images/Home_w.png": "/qic-product-assets/1a79e856733951065404.png",
+    "https://www.qic-insured.com/Online/assets/images/products/bg.jpg": "/qic-product-assets/1b38ecf707babe966c66.jpg",
+    "https://www.qic-insured.com/Online/assets/images/products/car_icon_1.png": "/qic-product-assets/243effbbd615918c2e59.png",
+    "https://www.qic-insured.com/Online/assets/images/products/car_icon_2.png": "/qic-product-assets/f15747d7ba34c8139ef1.png",
+    "https://www.qic-insured.com/Online/assets/images/Motorcycle_01.png": "/qic-product-assets/2174c1a83cf66f03f747.png",
+    "https://www.qic-insured.com/Online/assets/images/Motorcycle_02.png": "/qic-product-assets/cd37d294b3d9c52d6aa2.png",
+    "https://www.qic-insured.com/Online/assets/images/Pdf.png": "/qic-product-assets/e71849a8609a6e8c6848.png",
+    "https://www.qic-insured.com/Online/assets/images/products/Travel_Covers_rightobrdr.png": "/qic-product-assets/897db59d60cb2686d679.png",
+    "https://www.qic-insured.com/Online/assets/images/why_qic_banner.jpg": "/qic-product-assets/6443d07bd630b98da7c7.jpg",
+    "https://www.qic-insured.com/Online/assets/images/products/arrow.png": "/qic-product-assets/e9b57976b014c27288bb.png",
+    "https://www.qic-insured.com/Online/assets/images/QIC_ThankYou_bg.jpg": "/qic-product-assets/bb9a692920d8b4579eac.jpg",
+    "https://www.qic-insured.com/Online/assets/images/QIC_Travel_bg.png": "/qic-product-assets/07e8e53b1325b3e273a7.png",
+    "https://www.qic-insured.com/Online/assets/images/Car_bg.jpg": "/qic-product-assets/c06d873fc23bccd69c2f.jpg",
+    "https://www.qic-insured.com/Online/assets/images/Uae_Home_Insurance_banner.jpg": "/qic-product-assets/3fba8ec68e1df2ca00ad.jpg",
+    "https://www.qic-insured.com/Online/assets/images/minus.png": "/qic-product-assets/5412c3e04e8d197ddc7a.png",
+    "https://www.qic-insured.com/Online/assets/images/or.png": "/qic-product-assets/e385e501712e0e481dcc.png",
+    "https://www.qic-insured.com/Online/assets/images/track-arrow-1a.png": "/qic-product-assets/64238500e3959b8c49c5.png",
+    "https://www.qic-insured.com/Online/assets/images/track-arrow-1b.png": "/qic-product-assets/29f7b9d780f3f249218d.png",
+    "https://www.qic-insured.com/Online/assets/images/track-arrow-2a.png": "/qic-product-assets/613af4b349cbc6963dff.png",
+    "https://www.qic-insured.com/Online/assets/images/track-arrow-2b.png": "/qic-product-assets/6b6d848cd46e6509118b.png",
+    "https://www.qic-insured.com/Online/assets/images/track-blur.png": "/qic-product-assets/85e0c893f02df8335233.png",
+    "https://www.qic-insured.com/Online/assets/images/track-blur-diamond.png": "/qic-product-assets/9c85dafe29e874630c4a.png",
+    "https://www.qic-insured.com/Online/assets/images/track-arrow-3b.png": "/qic-product-assets/bf973002f2119d64b660.png",
+    "https://www.qic-insured.com/Online/assets/images/b1.jpg": "/qic-product-assets/b7bb052108ddfaff126e.jpg",
+    "https://www.qic-insured.com/Online/assets/images/qic-images/Banner_car_comp.png": "/qic-product-assets/c1505736c48bc6b8903c.png",
+    "https://www.qic-insured.com/Online/assets/images/qic-images/Banner_Car_TPL.png": "/qic-product-assets/675dfb8092bd5ffc663b.png",
+    "https://www.qic-insured.com/Online/assets/images/qic-images/Home_Insurance_QIC.jpg": "/qic-product-assets/ce64caff60ebdcf4d01b.jpg",
+    "https://www.qic-insured.com/Online/assets/images/qic-images/Banner_Travel-oman.png": "/qic-product-assets/b7787317e16fcce94757.png",
+    "https://www.qic-insured.com/Online/assets/images/qic-images/Banner_Travel-qatar.png": "/qic-product-assets/63a78dec89388ad8c541.png",
+    "https://www.qic-insured.com/Online/assets/images/qic-images/Banner_Travel-uae.png": "/qic-product-assets/2499f6763941968aac12.png",
+    "https://www.qic-insured.com/Online/assets/images/qic-images/Travel-insurance-new.jpg": "/qic-product-assets/5f49f77f414e7f5310d5.jpg",
+    "https://www.qic-insured.com/Online/assets/images/qic-images/Banner_car_Thirdparty.png": "/qic-product-assets/a436bb749514e4efa4c1.png",
+    "https://www.qic-insured.com/Online/assets/images/qic-images/Boat-banner.jpg": "/qic-product-assets/17709e8dcc176ff45137.jpg",
+    "https://www.qic-insured.com/Online/assets/images/qic-images/Banner_PAB.png": "/qic-product-assets/bdb6494e77536155e8e7.png",
+    "https://www.qic-insured.com/Online/assets/images/qic-images/b1.png": "/qic-product-assets/341a26409d6552628a62.png",
+    "https://www.qic-insured.com/Online/assets/images/bg_shadow.png": "/qic-product-assets/70f0dffc979f0ba0016d.png",
+    "https://www.qic-insured.com/Online/assets/images/popup-icons/car-comprehensive.png": "/qic-product-assets/764fb9e35cda37028d2d.png",
+    "https://www.qic-insured.com/Online/assets/images/popup-icons/pab.png": "/qic-product-assets/0624592a1788f9fcdcb4.png",
+    "https://www.qic-insured.com/Online/assets/images/popup-icons/travel.png": "/qic-product-assets/22cb6515a42d67e3dce8.png",
+    "https://www.qic-insured.com/Online/assets/images/popup-icons/car-tpl.png": "/qic-product-assets/2e3c6da4a02473c61d21.png",
+    "https://www.qic-insured.com/Online/assets/images/popup-icons/home-p.png": "/qic-product-assets/78822ba70514d852a4cc.png",
+    "https://www.qic-insured.com/Online/assets/images/popup-icons/motor.png": "/qic-product-assets/c5ec479a7b291082291f.png",
+    "https://www.qic-insured.com/Online/assets/images/popup-icons/boat.png": "/qic-product-assets/b89d17f56b9557726c5f.png",
+    "https://www.qic-insured.com/Online/assets/images/popup-icons/card.png": "/qic-product-assets/60ed0f741475a566e7ba.png",
+    "https://www.qic-insured.com/Online/assets/images/car_banner_image.jpg": "/qic-product-assets/d305af16d7340c4736ba.jpg",
+    "https://www.qic-insured.com/Online/assets/images/Travel_banner_image.jpg": "/qic-product-assets/639e5e789738256c1f9e.jpg",
+    "https://www.qic-insured.com/Online/assets/images/home_banner_image.jpg": "/qic-product-assets/de9352bdbf15a3f0978c.jpg",
+    "https://www.qic-insured.com/Online/assets/images/Kuwait-Home_Insurance_banner.jpg": "/qic-product-assets/aa11c313234ea3076320.jpg",
+    "https://www.qic-insured.com/Online/assets/images/boat_banner_image.jpg": "/qic-product-assets/f267171a55b2104467d0.jpg",
+    "https://www.qic-insured.com/Online/assets/images/Contact_banner.jpg": "/qic-product-assets/952851b55d632070e6e6.jpg",
+    "https://www.qic-insured.com/Online/assets/images/size-matter/option2image.png": "/qic-product-assets/8ef81797e8745f8f9e53.png",
+    "https://www.qic-insured.com/Online/assets/images/stars_yellow.png": "/qic-product-assets/19f397d7752c64e82fa6.png",
+    "https://www.qic-insured.com/Online/assets/images/qic-images/Banner_car_TPL_plus.png": "/qic-product-assets/0d22e4c4a3a10a4761cc.png",
+    "https://www.qic-insured.com/Online/assets/images/qic-images/Banner_Home.png": "/qic-product-assets/62d8b4f97fdf4d0d8014.png",
+    "https://www.qic-insured.com/Online/assets/images/bg03.jpg": "/qic-product-assets/3a103febcf7314903d96.jpg",
+    "https://www.qic-insured.com/Online/assets/images/Logo.png": "/qic-product-assets/3bc8dd73008088309619.png",
+    "https://www.qic-insured.com/Online/assets/images/QIC.jpg": "/qic-product-assets/9ffc5b510f49ccee46bc.jpg",
+    "https://www.qic-insured.com/Online/assets/images/UAE.jpg": "/qic-product-assets/8fdb646c6d838cc45e5a.jpg",
+    "https://www.qic-insured.com/Online/assets/images/Kuwait.jpg": "/qic-product-assets/f30c5e42c51a1bd93fd5.jpg",
+    "https://www.qic-insured.com/Online/assets/images/Oman.jpg": "/qic-product-assets/8d50e06a033b2cdc0ffd.jpg",
+    "https://s3-qicgroup.s3.ap-southeast-1.amazonaws.com/PR+QIC+GROUP/2026/press+release/11Nov2026/Insurer-of-the-year.jpg": "/qic-product-assets/f2fb37f51d24bdb4e131.jpg",
+    "https://s3-qicgroup.s3.ap-southeast-1.amazonaws.com/PR+QIC+GROUP/2026/press+release/28Oct2026/Q3-QIC-Results.jpg": "/qic-product-assets/9325ace9f9051908eda7.jpg",
+    "https://www.qic-insured.com/Online/assets/images/aps-googl.png": "/qic-product-assets/86413222ace079fd0152.png",
+    "https://www.qic-insured.com/Online/assets/images/aps-app.png": "/qic-product-assets/36664fbe99d2063bd92e.png",
+    "https://www.qic-insured.com/Online/assets/images/certificate1.png": "/qic-product-assets/5f48ef21e3d027b6b264.png",
+    "https://www.qic-insured.com/Online/assets/images/certificate2.png": "/qic-product-assets/79157c3aa964ca51922e.png",
+    "https://www.qic-insured.com/Online/assets/images/certificate3.png": "/qic-product-assets/68b9d52996aeb84282aa.png",
+    "https://www.qic-insured.com/Online/assets/images/loading_image.gif": "/qic-product-assets/8502f9a19960f32baee2.gif"
+  },
+  "failures": [
+    {
+      "url": "https://www.qic-insured.com/Online/assets/images/l_boat_b.png",
+      "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_boat_b.png"
+    },
+    {
+      "url": "https://www.qic-insured.com/Online/assets/images/l_boat_w.png",
+      "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_boat_w.png"
+    },
+    {
+      "url": "https://www.qic-insured.com/Online/assets/images/l_car_b.png",
+      "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_car_b.png"
+    },
+    {
+      "url": "https://www.qic-insured.com/Online/assets/images/l_car_w.png",
+      "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_car_w.png"
+    },
+    {
+      "url": "https://www.qic-insured.com/Online/assets/images/l_Motorcycle_b.png",
+      "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_Motorcycle_b.png"
+    },
+    {
+      "url": "https://www.qic-insured.com/Online/assets/images/l_Motorcycle_w.png",
+      "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_Motorcycle_w.png"
+    },
+    {
+      "url": "https://www.qic-insured.com/Online/assets/images/l_flight_b.png",
+      "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_flight_b.png"
+    },
+    {
+      "url": "https://www.qic-insured.com/Online/assets/images/l_flight_w.png",
+      "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_flight_w.png"
+    },
+    {
+      "url": "https://www.qic-insured.com/Online/assets/images/l_Home_b.png",
+      "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_Home_b.png"
+    },
+    {
+      "url": "https://www.qic-insured.com/Online/assets/images/l_Home_w.png",
+      "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_Home_w.png"
+    },
+    {
+      "url": "https://www.qic-insured.com/Online/assets/images/l_boat_b.png",
+      "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_boat_b.png"
+    },
+    {
+      "url": "https://www.qic-insured.com/Online/assets/images/l_boat_w.png",
+      "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_boat_w.png"
+    },
+    {
+      "url": "https://www.qic-insured.com/Online/assets/images/products/boat_icon_thumb.png",
+      "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/products/boat_icon_thumb.png"
+    },
+    {
+      "url": "https://www.qic-insured.com/Online/assets/images/products/yatch_icon_thumb.png",
+      "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/products/yatch_icon_thumb.png"
+    },
+    {
+      "url": "https://www.qic-insured.com/Online/assets/images/plus.png",
+      "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/plus.png"
+    },
+    {
+      "url": "https://www.qic-insured.com/Online/assets/images/oman_Home_Insurance_banner.jpg",
+      "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/oman_Home_Insurance_banner.jpg"
+    },
+    {
+      "url": "https://www.qic-insured.com/Online/assets/images/oman_Home_Insurance_banner.jpg",
+      "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/oman_Home_Insurance_banner.jpg"
+    },
+    {
+      "url": "https://www.qic-insured.com/Online/assets/images/motor_banner_image.jpg",
+      "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/motor_banner_image.jpg"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import { captureForPath, captures, flowEntryPath } from "./original-flow-pages";
+import documentMap from "./qic-document-map.json";
 
 export type Locale = "ar" | "en";
 export type LocalProduct = {
@@ -38,6 +39,33 @@ export const localProducts: LocalProduct[] = [
     route: "life-health-protection",
     title: { ar: "التأمين على الحياة والصحة", en: "Life & health insurance" },
     image: "/qic-assets/life-health-lite.png",
+  },
+  {
+    id: "medical",
+    route: "medical-insurance",
+    title: {
+      ar: "تأمين صحي لك ولعائلتك",
+      en: "Medical coverage for you and your family",
+    },
+    image: "/qic-product-assets/e6056e8518a1e12bd4e2.webp",
+  },
+  {
+    id: "critical-illness",
+    route: "critical-illness-insurance",
+    title: { ar: "صحتك هي أولويتنا", en: "Your health comes first" },
+    image: "/qic-product-assets/5201c77ae9e30446779c.webp",
+  },
+  {
+    id: "income",
+    route: "income-protection-insurance",
+    title: { ar: "تأمين الدخل", en: "Income insurance" },
+    image: "/qic-product-assets/dbd69ef4c6d90cc0e518.webp",
+  },
+  {
+    id: "woman",
+    route: "woman-insurance",
+    title: { ar: "التأمين الصحي للمرأة", en: "Women’s health insurance" },
+    image: "/qic-product-assets/c4955780ac5953af33ee.webp",
   },
   {
     id: "home",
@@ -146,6 +174,14 @@ export function localHref(href: string, currentLocale: Locale): string | null {
     return null;
   }
   if (!["http:", "https:"].includes(url.protocol)) return null;
+  const documentOrigin =
+    url.origin === window.location.origin && url.pathname.startsWith("/pdf/")
+      ? "https://qic.online"
+      : url.origin;
+  const localDocument = (documentMap as Record<string, string>)[
+    documentOrigin + url.pathname
+  ];
+  if (localDocument && !url.search) return localDocument + url.hash;
   if (
     url.hostname === "school.qic.online" &&
     /^\/(?:ar|en)?\/?$/.test(url.pathname)

@@ -1,0 +1,41 @@
+{
+  "id": "qic-education-insurance-public-flow",
+  "status": "partial-local-preview",
+  "changed_files": [
+    "client/src/lib/product-controls/education.ts",
+    "client/src/lib/product-controls/education.test.ts",
+    "client/src/lib/product-controls/education.css",
+    "client/src/lib/products/education/callback-success-ar.html",
+    "client/src/lib/products/education/callback-success-en.html"
+  ],
+  "export_name": "installEducationControls",
+  "fixed": [
+    "Intercepted education quote and key-benefits actions in capture phase so Home's generic handler cannot navigate to an unobserved quote route; invalid values remain inline and valid-looking values stop at an explicit no-request local notice.",
+    "Enabled only ordinary local preview fields (full name, Qatar phone, optional email, and native consent checkbox), kept QA/+974 country presentation locked, applied the source full-name, optional-email, and Qatar mobile rules, and restored all field state on cleanup.",
+    "Added the evidenced CustomerCare callback trigger as a separate local popup variant that clones the source EducationForm shape, omits email, preserves native checkbox/label behavior, uses the source success skeleton/i18n keys, and visibly states that no callback was sent."
+  ],
+  "unresolved": [
+    "The public flow did not expose the localized values for callback_sent_popup.heading, callback_sent_popup.subheading, or qic.close.button; the checked-in success templates intentionally retain data-copy-key attributes without fabricated translations.",
+    "No real lead/callback response was observed, so duplicate-lead, server-error, retry, rate-limit /error-429, and actual success service states are not implemented or claimed.",
+    "The public education product exposes no observed plan selector, price calculator, policy quote, checkout, payment, OTP, identity, document, or booking stage; none was invented.",
+    "Parent integration is still required to mount installEducationControls; this task did not edit Home, OriginalFlowPage, registries, shared controls, or server files.",
+    "This remains a bounded local preview and does not establish 100% completion of protected or unseen source flow."
+  ],
+  "evidence": [
+    "reference/source-flows/education/implementation.json",
+    "reference/flow-captures/education/education/manifest.json",
+    "reference/source-flows/education/assets/DXaeqCc2.js",
+    "reference/source-flows/education/assets/C--RRUjO.js",
+    "reference/source-flows/education/templates/quote-form-ar.html",
+    "reference/source-flows/education/templates/quote-form-en.html",
+    "reference/source-flows/education/templates/callback-success-ar.html",
+    "reference/source-flows/education/templates/callback-success-en.html"
+  ],
+  "verification": {
+    "typecheck": "pnpm check",
+    "affected_tests": "pnpm exec vitest run client/src/lib/product-controls/education.test.ts",
+    "affected_test_result": "5 passed",
+    "format": "prettier --check on all changed education files",
+    "diff_check": "git diff --check on all changed education files"
+  }
+}

@@ -24,6 +24,7 @@ import {
 import { enableLocalPreviewControls } from "@/lib/local-form-controls";
 import { installVisitorCoverageControls } from "@/lib/visitor-coverage-controls";
 import { installSourceProductDialogs } from "@/lib/source-product-dialogs";
+import { installRegisteredProductControls } from "@/lib/product-controls";
 import {
   changeLocalePath,
   homepageShell,
@@ -117,6 +118,7 @@ export default function Home({
   const actions = (actionData as Record<Locale, Actions>)[locale];
   const [panel, setPanel] = useState<Panel>(null);
   const [carPlanOpen, setCarPlanOpen] = useState(false);
+  const [productNotice, setProductNotice] = useState<string | null>(null);
   const [anchorRect, setAnchorRect] = useState<DOMRect | null>(null);
   const root = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -157,6 +159,7 @@ export default function Home({
     window.scrollTo({ top: 0, behavior: "instant" });
     setPanel(null);
     setCarPlanOpen(false);
+    setProductNotice(null);
   }, [locale, viewKey, title]);
 
   useLayoutEffect(() => {
@@ -267,6 +270,18 @@ export default function Home({
             phone.removeEventListener("blur", blur);
           });
         });
+      cleanups.push(
+        installRegisteredProductControls(element, {
+          productId: product.id,
+          locale,
+          route: product.route + window.location.search,
+          navigate,
+          onNotice: message => {
+            setProductNotice(message);
+            setPanel("uncaptured");
+          },
+        })
+      );
     }
 
     element
@@ -581,8 +596,15 @@ export default function Home({
       }
       const anchor = target.closest<HTMLAnchorElement>("a[href]");
       if (anchor && element.contains(anchor)) {
+        if (anchor.target === "_blank" || anchor.hasAttribute("download"))
+          return;
         const local = localHref(anchor.getAttribute("href") ?? "", locale);
         if (local) {
+          if (/\.pdf(?:[?#]|$)/i.test(local)) {
+            anchor.href = local;
+            anchor.removeAttribute("data-local-link");
+            return;
+          }
           if (
             event.ctrlKey ||
             event.metaKey ||
@@ -860,12 +882,16 @@ export default function Home({
               {panel === "wordings"
                 ? text.wordings
                 : panel === "uncaptured"
-                  ? text.uncaptured
+                  ? productNotice
+                    ? locale === "ar"
+                      ? "معاينة محلية"
+                      : "Local preview"
+                    : text.uncaptured
                   : text.callback}
             </h2>
             <p>
               {panel === "uncaptured"
-                ? text.uncapturedNote
+                ? (productNotice ?? text.uncapturedNote)
                 : panel === "wordings"
                   ? locale === "ar"
                     ? "هذا عرض تجريبي للواجهة. لم يُرفق ملف نص الوثيقة لهذا المنتج في المحتوى العام الذي نُقل، ولا تصدر هذه النسخة أي وثيقة تأمين. يمكنك متابعة خطوات العرض محلياً دون بيانات شخصية."

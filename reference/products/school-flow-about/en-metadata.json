@@ -1,0 +1,25 @@
+{
+  "id": "school-flow-about",
+  "route": "school-fees/about",
+  "locale": "en",
+  "source_url": "https://school.qic.online/en/about",
+  "title": "Calculate Your School Fees Insurance Quote | QIC",
+  "headings": [
+    "About School"
+  ],
+  "text_length": 977,
+  "html_path": "/home/ubuntu/qichome/client/src/lib/products/school-flow-about/en.html",
+  "css_path": "/home/ubuntu/qichome/client/public/qic-pages/school-flow-about-en.css",
+  "assets": {
+    "https://cdn.prod.website-files.com/6a744ac75c4bb10ec0ce66a8/6a744ac75c4bb10ec0ce66a3_PPNeueMontreal-Regular.woff2": "/qic-product-assets/3a73beeddbd549afb862.woff2",
+    "https://cdn.prod.website-files.com/6a744ac75c4bb10ec0ce66a8/6a744ac75c4bb10ec0ce66a4_PPNeueMontrealArabic-SemiBold.woff2": "/qic-product-assets/b00dce8172af93e23a1f.woff2",
+    "https://cdn.prod.website-files.com/6a744ac75c4bb10ec0ce66a8/6a744ac75c4bb10ec0ce66a1_PPNeueMontreal-SemiBold.woff2": "/qic-product-assets/64209534fa0362d5496c.woff2",
+    "https://cdn.prod.website-files.com/6a744ac75c4bb10ec0ce66a8/6a744ac75c4bb10ec0ce66a0_PPNeueMontreal-Medium.woff2": "/qic-product-assets/58e0b9ecbef8a8b194f2.woff2",
+    "https://cdn.prod.website-files.com/6a744ac75c4bb10ec0ce66a8/6a744ac75c4bb10ec0ce66a2_PPNeueMontrealArabic-Regular.woff2": "/qic-product-assets/0c2bbf94546e71b9b758.woff2",
+    "https://cdn.prod.website-files.com/6a744ac75c4bb10ec0ce66a8/6a744ac75c4bb10ec0ce66a5_PPNeueMontrealArabic-Medium.woff2": "/qic-product-assets/a88fdfb2b2653b3b903d.woff2",
+    "https://cdn.prod.website-files.com/6a744ac75c4bb10ec0ce66a8/6a7c5404ad27302cd812f013_qic-logo-black.svg": "/qic-product-assets/87f4d3274555ff0975e1.svg",
+    "https://cdn.prod.website-files.com/6a744ac75c4bb10ec0ce66a8/6a799912fd1bac06adc2a9eb_QICApp_3D_images_v11_QIC_healthDoc_2025-10-13_19.48.12%205.avif": "/qic-product-assets/c2328a1e6a254d100981.avif",
+    "https://cdn.prod.website-files.com/6a744ac75c4bb10ec0ce66a8/6a799912fd1bac06adc2a9eb_QICApp_3D_images_v11_QIC_healthDoc_2025-10-13_19.48.12%205-p-500.avif": "/qic-product-assets/f3f48d42991516e6caa5.avif"
+  },
+  "failures": []
+}

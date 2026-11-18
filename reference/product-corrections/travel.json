@@ -1,0 +1,36 @@
+{
+  "id": "travel",
+  "status": "source-backed-public-boundary",
+  "module_path": "client/src/lib/product-controls/travel.ts",
+  "export_name": "installTravelControls",
+  "changed_files": [
+    "client/src/lib/product-controls/travel.ts",
+    "client/src/lib/product-controls/travel.test.ts",
+    "reference/product-corrections/travel.json",
+    "reference/product-corrections/travel.md"
+  ],
+  "fixed": [
+    "Added scoped Arabic/English landing handling for the three observed tabs: single trip, multi-trip, and visiting Qatar.",
+    "Enabled the captured public destination, two-field date, and one-traveler widgets using the source travel-form and date-picker class skeletons; destination choices include all eight observed labels.",
+    "Added source-backed empty landing validation and carries only tripType, destination, departure, return, and travelers to the observed contacts route; email, phone, name, and identity values are never placed in the URL or storage.",
+    "Preserved the observed duration distinction: cached initial branch uses 90 days, while the observed Worldwide branch uses 60 days.",
+    "Kept the contacts email, Qatar phone, marketing checkbox, and Continue controls at the protected boundary; Continue is preview-only and emits a local no-send notice, while back navigation preserves public query state."
+  ],
+  "evidence": [
+    "reference/source-flows/travel/implementation.json: native_fields, transitions, templates, source_backed_local_improvements, and blockers.",
+    "reference/source-flows/travel/templates/travel-landing-ar.html and travel-landing-en.html: .offer-travel/.travel-form tabs, destination list, InputDateQC range, travellers widget, and CTA bindings.",
+    "reference/flow-captures/travel/travel/manifest.json: eight observed destination labels, November/December date-picker state, 20 November 2026 and 1 December 2026 selections, and contacts-gate boundary.",
+    "reference/source-flows/travel/templates/travel-contacts-ar.html and travel-contacts-validation-ar.html: protected contacts markup, exact Arabic errors, +974 preview, and Continue/privacy structure."
+  ],
+  "unresolved": [
+    "The original runtime destination-dependent date rules beyond the observed 90-day initial and 60-day Worldwide states are not publicly published; no live quote calculation was added.",
+    "The original contacts validation regex and any downstream coverage, personal-details, quote, OTP/SMS, identity, payment, booking, or success state remain protected and inert.",
+    "The original promo-code body and the next valid-Continue screen were not safely observable; no fabricated promo validation or downstream flow was added.",
+    "Parent integration must mount this module before any generic protected-phone adapter if the existing OriginalFlowPage phone adapter is active."
+  ],
+  "verification": {
+    "check": "pnpm check",
+    "focused_tests": "pnpm vitest run client/src/lib/product-controls/travel.test.ts",
+    "result": "passed"
+  }
+}

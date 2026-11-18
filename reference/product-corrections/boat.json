@@ -1,0 +1,25 @@
+{
+  "id": "boat",
+  "status": "scoped-module-ready",
+  "module_path": "client/src/lib/product-controls/boat.ts",
+  "export_name": "installBoatProductControls",
+  "fixed": [
+    "Keeps the observed boat landing phone presentation QA-locked and local-only: disabled/read-only text field, numeric input mode, source 11-character ceiling, no URL or storage persistence.",
+    "Intercepts the boat quote CTA before generic navigation, preserves the observed localized empty-phone errors, validates only the confirmed Qatar 3/5/6/7 subscriber prefixes, and stops valid continuation at a local no-send notice.",
+    "Synchronizes the source Comprehensive and Third party liability tabs with their exact published wording PDFs, including cleanup restoration."
+  ],
+  "evidence": [
+    "reference/source-flows/boat/implementation.json and its saved boat templates show two TabQC branches, the disabled +974 phone skeleton, and no local quote result.",
+    "client/src/lib/products/boat/ar.html and en.html preserve the source classes, tab ids, data-local-tab-panel group, and PleasureOwn_Wordings.pdf link.",
+    "client/src/lib/source-phone-rules.ts confirms boat uses the published 3/5/6/7 Qatar mobile prefix rule."
+  ],
+  "unresolved": [
+    "The module is intentionally not mounted here; the parent must integrate it in the existing Home product effect without editing shared handlers.",
+    "The protected original boat continuation after phone verification, identity/passport fields, OTP/auth, quote calculation, documents, payment, and purchase remain inert and are not claimed complete.",
+    "The existing full pnpm check is blocked by unrelated pre-existing errors in client/src/lib/product-controls/golf.ts (three diagnostics); no golf file was edited."
+  ],
+  "verification": {
+    "focused_test": "pnpm exec vitest run client/src/lib/product-controls/boat.test.ts (4 passed)",
+    "pnpm_check": "blocked by unrelated golf.ts diagnostics; no boat diagnostics reported"
+  }
+}

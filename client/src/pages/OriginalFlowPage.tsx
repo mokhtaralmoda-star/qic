@@ -8,6 +8,10 @@ import {
   sourcePhoneError,
 } from "@/lib/source-phone-rules";
 import { enableLocalPreviewControls } from "@/lib/local-form-controls";
+import { installCarVehicleControls } from "@/lib/car-vehicle-controls";
+import { installCarMoreDetailsControls } from "@/lib/car-more-details-controls";
+import { clearCarPublicVehicleSelection } from "@/lib/car-vehicle-state";
+import { installRegisteredProductControls } from "@/lib/product-controls";
 import {
   installSchoolQuoteControls,
   installSchoolSummaryContext,
@@ -176,6 +180,13 @@ export default function OriginalFlowPage({
   useLayoutEffect(() => {
     if (!capture) return;
 
+    if (
+      capture.productId === "car" &&
+      capture.route === "car-insurance/flow/phone"
+    ) {
+      clearCarPublicVehicleSelection();
+    }
+
     const previous = {
       htmlLang: document.documentElement.getAttribute("lang"),
       htmlDir: document.documentElement.getAttribute("dir"),
@@ -224,6 +235,18 @@ export default function OriginalFlowPage({
       .querySelectorAll<HTMLTextAreaElement>("textarea")
       .forEach(textarea => (textarea.disabled = true));
     const cleanupControls = enableLocalPreviewControls(main);
+    const cleanupCar = installCarVehicleControls(main, {
+      locale,
+      route: capture.route,
+      navigate,
+      onNotice: setStatusNote,
+    });
+    const cleanupCarDetails = installCarMoreDetailsControls(main, {
+      locale,
+      route: capture.route,
+      navigate,
+      onNotice: setStatusNote,
+    });
     const cleanupSchool =
       product.id === "school" && capture.route === "school-fees/about"
         ? installSchoolQuoteControls(main, search)
@@ -233,6 +256,13 @@ export default function OriginalFlowPage({
       capture.route === "school-fees/personal-details"
         ? installSchoolSummaryContext(main, search)
         : () => {};
+    const cleanupProduct = installRegisteredProductControls(main, {
+      productId: product.id,
+      locale,
+      route: capture.route + searchSuffix,
+      navigate,
+      onNotice: setStatusNote,
+    });
 
     main.querySelectorAll<HTMLAnchorElement>("a[href]").forEach(anchor => {
       const local = localHref(anchor.getAttribute("href") ?? "", locale);
@@ -322,11 +352,16 @@ export default function OriginalFlowPage({
     };
 
     const goToNext = (trigger: Element) => {
+      const carNext = `/${locale}/car-insurance/flow/chassis-number`;
       const next =
         trigger.getAttribute("data-original-flow-next") ||
         (capture.productId === "school" && capture.route === "school-fees/about"
           ? `/${locale}/school-fees/personal-details`
-          : null);
+          : capture.productId === "car" &&
+              capture.route === "car-insurance/flow/phone" &&
+              captureForPath(carNext)
+            ? carNext
+            : null);
       if (next) navigate(next);
       else
         setStatusNote(
@@ -341,6 +376,19 @@ export default function OriginalFlowPage({
     const handleClick = (event: MouseEvent) => {
       const target = event.target;
       if (!(target instanceof Element) || !root.contains(target)) return;
+      // The native vehicle adapter owns its form before the generic flow gate.
+      if (
+        product.id === "car" &&
+        [
+          "car-insurance/flow/chassis-number",
+          "car-insurance/flow/more-details",
+        ].includes(capture.route) &&
+        main.contains(target) &&
+        !target.closest(
+          ".flow-widget__header-return, [data-original-flow-language], a[data-local-link]"
+        )
+      )
+        return;
       const back = target.closest(
         ".return_rr, .flow-widget__header-return, .back-button-qc, .flow-section__button-back, .breadcrumb-nav__back-button"
       );
@@ -422,6 +470,11 @@ export default function OriginalFlowPage({
       ) {
         const next = localHref(link.getAttribute("href") ?? "", locale);
         if (next) {
+          if (/\.pdf(?:[?#]|$)/i.test(next)) {
+            link.href = next;
+            link.removeAttribute("data-local-link");
+            return;
+          }
           event.preventDefault();
           event.stopPropagation();
           navigate(next);
@@ -432,6 +485,14 @@ export default function OriginalFlowPage({
     const handleSubmit = (event: SubmitEvent) => {
       const form = event.target;
       if (!(form instanceof HTMLFormElement) || !main.contains(form)) return;
+      if (
+        product.id === "car" &&
+        [
+          "car-insurance/flow/chassis-number",
+          "car-insurance/flow/more-details",
+        ].includes(capture.route)
+      )
+        return;
       event.preventDefault();
       event.stopPropagation();
       const submitter = event.submitter;
@@ -442,20 +503,23 @@ export default function OriginalFlowPage({
       if (validatePhone(trigger)) goToNext(trigger);
     };
 
-    root.addEventListener("click", handleClick, true);
-    root.addEventListener("submit", handleSubmit, true);
+    root.addEventListener("click", handleClick);
+    root.addEventListener("submit", handleSubmit);
 
     return () => {
+      cleanupCar();
+      cleanupCarDetails();
       cleanupSchool();
       cleanupSummary();
+      cleanupProduct();
       cleanupControls();
       phoneListeners.forEach(({ handleBlur, handleInput, key, phone }) => {
         phone.removeEventListener("input", handleInput);
         phone.removeEventListener("blur", handleBlur);
         localPhones.current.set(key, qatarPhoneDigits(phone.value));
       });
-      root.removeEventListener("click", handleClick, true);
-      root.removeEventListener("submit", handleSubmit, true);
+      root.removeEventListener("click", handleClick);
+      root.removeEventListener("submit", handleSubmit);
     };
   }, [
     capture,
