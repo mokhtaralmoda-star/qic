@@ -85,7 +85,7 @@ const COPY = {
     continue: "متابعة",
   },
   en: {
-    destinationRequired: "Choose a country",
+    destinationRequired: "Select a country",
     dateRequired: "Fill in the field",
     boundary:
       "The local version stops at the contacts gate. No data or messages were sent, and no quote or original continuation was requested.",
@@ -748,19 +748,25 @@ function setInputValueWithoutSnapshot(
   else input.removeAttribute("data-local-travel-iso");
 }
 
-function maximumTravelDays(
-  locale: TravelLocale,
+export function maximumTravelDays(
   destination: TravelDestination | null
 ): number {
-  // The cached Arabic landing starts at 90 days; the observed Worldwide branch
-  // and the saved English landing use 60 days. No unobserved live rule is added.
-  return locale === "ar" && destination !== "worldwide" ? 90 : 60;
+  // The public hero source uses a 60-day branch for Worldwide and US/Canada
+  // destinations; the rule is destination-based, not locale-based. The
+  // captured all-world option is kept in the same branch as Worldwide.
+  return destination === "worldwide" ||
+    destination === "worldwide-all" ||
+    destination === "usa"
+    ? 60
+    : 90;
 }
 
 function updateTabClasses(
   scope: HTMLElement,
   selected: TravelTripType,
-  actions: Cleanup[]
+  actions: Cleanup[],
+  locale: TravelLocale,
+  destination: TravelDestination | null
 ): void {
   const byType: Record<TravelTripType, string> = {
     single: ".offer-travel__tab--single",
@@ -775,6 +781,41 @@ function updateTabClasses(
     tab.classList.toggle("offer-travel__tab--active", type === selected);
     tab.setAttribute("aria-selected", type === selected ? "true" : "false");
   });
+
+  const singleDescription = scope.querySelector<HTMLElement>(
+    ".offer-travel__tab--single .offer-travel__tab-desc"
+  );
+  if (singleDescription) {
+    rememberProperty(
+      () => singleDescription.textContent,
+      value => {
+        singleDescription.textContent = value;
+      },
+      actions
+    );
+    const maximumDays = maximumTravelDays(destination);
+    singleDescription.textContent =
+      locale === "ar"
+        ? maximumDays === 60
+          ? "تصل إلى 60 يوم"
+          : "تصل إلى 90 يوما"
+        : `Up to ${maximumDays} days`;
+  }
+
+  const multiDescription = scope.querySelector<HTMLElement>(
+    ".offer-travel__tab--multi .offer-travel__tab-desc"
+  );
+  if (multiDescription) {
+    rememberProperty(
+      () => multiDescription.textContent,
+      value => {
+        multiDescription.textContent = value;
+      },
+      actions
+    );
+    multiDescription.textContent =
+      locale === "ar" ? "خلال السنة" : "Within a year";
+  }
 }
 
 /** Install only the public travel landing controls and the observed contacts boundary. */
@@ -884,7 +925,13 @@ export function installTravelControls(
       ["multi", ".offer-travel__tab--multi"],
       ["visit", ".offer-travel__tab--last"],
     ];
-    updateTabClasses(scope, state.tripType, actions);
+    updateTabClasses(
+      scope,
+      state.tripType,
+      actions,
+      context.locale,
+      state.destination
+    );
     if (destinationList) {
       prepareDestinationList(destinationList, context.locale, actions);
     }
@@ -894,7 +941,13 @@ export function installTravelControls(
       const onTabKey = (event: Event) => {
         event.preventDefault();
         state = { ...state, tripType: type };
-        updateTabClasses(scope, type, actions);
+        updateTabClasses(
+          scope,
+          type,
+          actions,
+          context.locale,
+          state.destination
+        );
       };
       tab.addEventListener("click", onTabKey);
       listeners.push(() => tab.removeEventListener("click", onTabKey));
@@ -922,6 +975,13 @@ export function installTravelControls(
     state = { ...state, destination: key };
     destinationInput.value =
       DESTINATIONS.find(item => item.key === key)?.[context.locale] ?? "";
+    updateTabClasses(
+      scope,
+      state.tripType,
+      actions,
+      context.locale,
+      state.destination
+    );
     clearError(destinationInput);
     hideDestination();
   };
@@ -935,7 +995,7 @@ export function installTravelControls(
       context.locale,
       state.departure,
       field,
-      maximumTravelDays(context.locale, state.destination)
+      maximumTravelDays(state.destination)
     );
     const host =
       input.closest<HTMLElement>(".travel-form__dates-wrapper") ?? scope;
@@ -949,7 +1009,7 @@ export function installTravelControls(
     if (field === "return" && state.departure) {
       const start = Date.parse(`${state.departure}T00:00:00Z`);
       const end = Date.parse(`${iso}T00:00:00Z`);
-      const maximumDays = maximumTravelDays(context.locale, state.destination);
+      const maximumDays = maximumTravelDays(state.destination);
       if (end - start > maximumDays * 24 * 60 * 60 * 1000) return;
     }
     state =
@@ -967,7 +1027,7 @@ export function installTravelControls(
           context.locale,
           iso,
           "return",
-          maximumTravelDays(context.locale, state.destination)
+          maximumTravelDays(state.destination)
         );
         calendar.replaceWith(replacement);
         calendar = replacement;
@@ -1073,7 +1133,7 @@ export function installTravelControls(
           ? "visit"
           : "single";
       state = { ...state, tripType: type };
-      updateTabClasses(scope, type, actions);
+      updateTabClasses(scope, type, actions, context.locale, state.destination);
       return;
     }
     const destinationTarget = target.closest<HTMLElement>(

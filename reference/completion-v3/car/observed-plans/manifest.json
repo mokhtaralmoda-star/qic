@@ -1,0 +1,128 @@
+{
+  "generatedBy": "reference/completion-v3/car/observed-plans/import_observed_plans.py",
+  "sourceCaptureRoot": "reference/car-observed",
+  "sourceUrls": {
+    "ar": "https://qic.online/ar/car-insurance/flow/plans",
+    "en": "https://qic.online/en/car-insurance/flow/plans"
+  },
+  "templates": {
+    "ar": {
+      "htmlKey": "car/observed-ar-plans.html",
+      "path": "client/src/lib/original-flows/car/observed-ar-plans.html",
+      "styleHref": "/qic-pages/car-observed-plans-ar.css",
+      "sourceCssFiles": [
+        "index-CZMg_Ye4.css",
+        "QuestionButton-0Oy6GGeD.css",
+        "BaseAlert-BJnyBLuT.css",
+        "CarIcon-CgSpAF1n.css",
+        "CarInfoTile-CYIExH0E.css",
+        "MoreDetailsPage-DHI3RO2w.css",
+        "PlateNumberInput-2axXN7u_.css",
+        "CarDetailsForm-DoTxXydH.css",
+        "VinPage-BPdhiPFs.css",
+        "CarLoader-CVmN8WGu.css",
+        "TariffsPage-CCGHo4Jg.css"
+      ],
+      "main": {
+        "product": "car",
+        "productId": "car-flow-plans",
+        "provenance": "observed",
+        "lang": "ar",
+        "dir": "rtl"
+      },
+      "modalMapping": {
+        "plans-tpl-not-covered": "tpl-not-covered",
+        "plans-installments-details": "installments",
+        "plans-car-value": "car-value"
+      }
+    },
+    "en": {
+      "htmlKey": "car/observed-en-plans.html",
+      "path": "client/src/lib/original-flows/car/observed-en-plans.html",
+      "styleHref": "/qic-pages/car-observed-plans-en.css",
+      "sourceCssFiles": [
+        "index-CZMg_Ye4.css",
+        "CarLoader-CVmN8WGu.css",
+        "CarIcon-CgSpAF1n.css",
+        "CarInfoTile-CYIExH0E.css",
+        "TariffsPage-CCGHo4Jg.css"
+      ],
+      "main": {
+        "product": "car",
+        "productId": "car-flow-plans",
+        "provenance": "observed",
+        "lang": "en",
+        "dir": "ltr"
+      },
+      "modalMapping": {
+        "plans-tpl-not-covered": "tpl-not-covered",
+        "plans-installments-details": "installments",
+        "plans-car-value": "car-value"
+      }
+    }
+  },
+  "nativeModals": [
+    {
+      "localName": "tpl-not-covered",
+      "sourceTest": "tpl-not-covered-popup",
+      "captureFiles": [
+        "reference/car-observed/ar-tpl-not-covered.html",
+        "reference/car-observed/en-tpl-not-covered.html"
+      ]
+    },
+    {
+      "localName": "installments",
+      "sourceTest": "installment-details-popup",
+      "captureFiles": [
+        "reference/car-observed/ar-installments.html",
+        "reference/car-observed/en-installments.html"
+      ]
+    },
+    {
+      "localName": "car-value",
+      "sourceTest": "car-value-popup",
+      "captureFiles": [
+        "reference/car-observed/ar-car-value.html",
+        "reference/car-observed/en-car-value.html"
+      ]
+    }
+  ],
+  "assetsCopied": [
+    "/qic-product-assets/0bc9c9e9b8b712dfb94a.ttf",
+    "/qic-product-assets/13d9b62b7b39b91c75a1.woff2",
+    "/qic-product-assets/13e0cd22a143cf611685.woff",
+    "/qic-product-assets/22dac52d66a0ff8d1621.woff2",
+    "/qic-product-assets/2ef31e953b242a6cb1a3.woff2",
+    "/qic-product-assets/5a0cbfb40204d2ad0cb4.woff",
+    "/qic-product-assets/660b5482daad80df30bc.woff2",
+    "/qic-product-assets/67f16629d1e674ba3939.png",
+    "/qic-product-assets/69117d213e2246454225.woff",
+    "/qic-product-assets/6f0c32d54a5936b9f987.woff",
+    "/qic-product-assets/7353371dcdf45c034bdb.woff",
+    "/qic-product-assets/80edc9801b6742c591ef.png",
+    "/qic-product-assets/a3b59ef44100597983c1.woff2",
+    "/qic-product-assets/a9b2aabcfdfca3a0c62a.woff2",
+    "/qic-product-assets/b4d1dcf469bc49feee04.ttf",
+    "/qic-product-assets/bb0045acd4d74aeb24e0.png",
+    "/qic-product-assets/d08f1ef97f9b0d9b025b.png",
+    "/qic-product-assets/d4fd3d07069ac4691927.ttf",
+    "/qic-product-assets/d7eb628585fe1bc790b1.woff",
+    "/qic-product-assets/ddfa0ee4c8b3f0e6c535.webp",
+    "/qic-product-assets/e4585c7cfd4ccbfd590c.woff2",
+    "/qic-product-assets/f66f77e896b481a96eb9.woff2"
+  ],
+  "collectorFailures": {},
+  "sanitizedConstraints": {
+    "noBrowserStateRead": true,
+    "quoteAmountsRemoved": true,
+    "personalValuesRemoved": true,
+    "runtimeValuesRemainEmDash": true,
+    "sourceJavaScriptLoaded": false,
+    "formsSubmit": false
+  },
+  "runtimeDependencies": {
+    "pricing": "parent-owned on-demand source QuoteService POST /quotes + v3 transport and vehicle-dependent tariff model",
+    "vehicleAttributes": "verified source runtime vehicle attribute/catalog state for make, model, year, and related inputs",
+    "status": "not implemented here; no source quote/API request, session reuse, or finite-sample tariff inference"
+  }
+}

@@ -103,8 +103,8 @@
       "route": "car-insurance/flow/plans",
       "entryRoute": "car-insurance/flow",
       "title": "إختر نوع التأمين",
-      "htmlKey": "car/recovered-ar-plans.html",
-      "styleHref": "/qic-pages/recovered-car-ar-plans.css",
+      "htmlKey": "car/observed-ar-plans.html",
+      "styleHref": "/qic-pages/car-observed-plans-ar.css",
       "sourceUrl": "https://qic.online/ar/car-insurance/flow/plans",
       "sourceUrls": [
         "https://qic.online/ar/car-insurance/flow/plans",
@@ -119,14 +119,13 @@
         "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/CarLoader-CGab9czl.js",
         "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PhoneInput.vue_vue_type_script_setup_true_lang-BCaE1WBx.js"
       ],
-      "blocker": "قالب واجهة عام مستعاد؛ لا خدمة تأمين أو تسعير أو إرسال بيانات.",
+      "blocker": "خطط مرصودة مع حذف القيم الخاصة؛ لا تسعير حي أو إرسال بيانات.",
       "entry": false,
-      "provenance": "public-template",
+      "provenance": "observed",
       "missingRuntime": [
-        "Quote/offer retrieval is runtime-only; offers, annual/monthly prices, product bonuses, vehicle value, included covers, add-ons, quote number, and tariff-selection service state are absent.",
-        "The visible core-plan and comparison structures preserve source classes but omit all runtime price rows and cover marks.",
-        "Contact callback, checkout, payment, customer, policy, auth, and network actions are disabled.",
-        "The exact source flow progress/skip state is runtime-dependent; the copied shell progress is hidden rather than showing an incorrect percentage."
+        "Observed offer structure is one source case, not a complete all-vehicle tariff model.",
+        "Premiums, installments amounts, rewards and vehicle value are intentionally omitted; on-demand provider pricing is not connected.",
+        "Selecting or recalculating a quote and continuing purchase are not performed by the local UI."
       ],
       "previousRoute": "car-insurance/flow/more-details",
       "nextRoute": "car-insurance/flow/select-insurance-plan"
@@ -264,8 +263,8 @@
       "route": "car-insurance/flow/plans",
       "entryRoute": "car-insurance/flow",
       "title": "Select plan",
-      "htmlKey": "car/recovered-en-plans.html",
-      "styleHref": "/qic-pages/recovered-car-en-plans.css",
+      "htmlKey": "car/observed-en-plans.html",
+      "styleHref": "/qic-pages/car-observed-plans-en.css",
       "sourceUrl": "https://qic.online/en/car-insurance/flow/plans",
       "sourceUrls": [
         "https://qic.online/en/car-insurance/flow/plans",
@@ -280,14 +279,13 @@
         "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/CarLoader-CGab9czl.js",
         "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PhoneInput.vue_vue_type_script_setup_true_lang-BCaE1WBx.js"
       ],
-      "blocker": "Recovered public UI template; no insurance, pricing or data submission service.",
+      "blocker": "Observed plans with private values removed; no live pricing or data submission.",
       "entry": false,
-      "provenance": "public-template",
+      "provenance": "observed",
       "missingRuntime": [
-        "Quote/offer retrieval is runtime-only; offers, annual/monthly prices, product bonuses, vehicle value, included covers, add-ons, quote number, and tariff-selection service state are absent.",
-        "The visible core-plan and comparison structures preserve source classes but omit all runtime price rows and cover marks.",
-        "Contact callback, checkout, payment, customer, policy, auth, and network actions are disabled.",
-        "The exact source flow progress/skip state is runtime-dependent; the copied shell progress is hidden rather than showing an incorrect percentage."
+        "Observed offer structure is one source case, not a complete all-vehicle tariff model.",
+        "Premiums, installments amounts, rewards and vehicle value are intentionally omitted; on-demand provider pricing is not connected.",
+        "Selecting or recalculating a quote and continuing purchase are not performed by the local UI."
       ],
       "previousRoute": "car-insurance/flow/more-details",
       "nextRoute": "car-insurance/flow/select-insurance-plan"

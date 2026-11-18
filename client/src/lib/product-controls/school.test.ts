@@ -1,11 +1,14 @@
 import { describe, expect, it } from "vitest";
 import {
+  SCHOOL_PORTAL_MESSAGES,
   SCHOOL_REQUIRED_VALIDATION_MESSAGES,
+  SCHOOL_REQUIRED_VALIDATION_MESSAGES_AR,
   schoolBackPath,
   schoolCalendarDays,
   schoolDisplayDateToIso,
   schoolIsoToDisplayDate,
   schoolQuerySuffix,
+  schoolValidationMessages,
 } from "./school";
 
 describe("school source-local adapter helpers", () => {
@@ -38,7 +41,9 @@ describe("school source-local adapter helpers", () => {
     expect(first?.selectable).toBe(false);
     expect(current).toMatchObject({ selectable: true, today: true, day: 18 });
     expect(last?.selectable).toBe(true);
-    expect(schoolCalendarDays(2031, 0, "2026-11-18", "2030-12-31")[0]?.selectable).toBe(false);
+    expect(
+      schoolCalendarDays(2031, 0, "2026-11-18", "2030-12-31")[0]?.selectable
+    ).toBe(false);
   });
 
   it("keeps the exact captured empty personal-details messages", () => {
@@ -53,5 +58,25 @@ describe("school source-local adapter helpers", () => {
       "Invalid format",
       "Fill in the field",
     ]);
+  });
+
+  it("uses only published portal Arabic values for the generic school controls", () => {
+    expect(SCHOOL_PORTAL_MESSAGES.ar).toMatchObject({
+      back: "عودة",
+      personalDetails: "المعلومات الشخصية",
+      contactDetails: "بيانات التواصل",
+      dateOfBirth: "تاريخ الميلاد",
+      qid: "رقم البطاقة القطرية",
+      email: "البريد الإلكتروني",
+      continue: "متابعة",
+      fillField: "املأ الحقل",
+    });
+    expect(SCHOOL_PORTAL_MESSAGES.ar.invalidPhone).toBe("Invalid format");
+    expect(schoolValidationMessages("ar")).toBe(
+      SCHOOL_REQUIRED_VALIDATION_MESSAGES_AR
+    );
+    expect(schoolValidationMessages("en")).toBe(
+      SCHOOL_REQUIRED_VALIDATION_MESSAGES
+    );
   });
 });

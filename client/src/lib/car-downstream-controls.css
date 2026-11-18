@@ -1,15 +1,17 @@
+main[data-source-provenance="observed"] [hidden],
 main[data-source-template-recovered="true"] [hidden] {
   display: none !important;
 }
 
+main[data-source-provenance="observed"] .recovered-car-language,
 main[data-source-template-recovered="true"] .recovered-car-language {
   display: flex;
   align-items: center;
   margin-inline-start: auto;
 }
 
-main[data-source-template-recovered="true"]
-  .recovered-local-modal:not([hidden]) {
+main[data-source-provenance="observed"] [data-local-modal]:not([hidden]),
+main[data-source-template-recovered="true"] [data-local-modal]:not([hidden]) {
   position: fixed;
   inset: 0;
   z-index: 1000;
@@ -18,9 +20,10 @@ main[data-source-template-recovered="true"]
   justify-content: center;
 }
 
+main[data-source-provenance="observed"] [data-local-modal] > .ds-modal__inner,
 main[data-source-template-recovered="true"]
-  .recovered-local-modal
-  > .ds-modal__root {
+  [data-local-modal]
+  > .ds-modal__inner {
   position: relative;
   z-index: 1;
   max-height: calc(100dvh - var(--spacing-8, 32px));
@@ -28,8 +31,15 @@ main[data-source-template-recovered="true"]
 }
 
 body:has(
-  main[data-source-template-recovered="true"]
-    .recovered-local-modal:not([hidden])
+  main[data-source-provenance="observed"] [data-local-modal]:not([hidden])
+),
+body:has(
+  main[data-source-template-recovered="true"] [data-local-modal]:not([hidden])
 ) {
   overflow: hidden;
+}
+
+main[data-source-provenance="observed"]
+  [data-local-toggle="installments"][data-local-toggle-state="checked"] {
+  --local-installments-selected: 1;
 }

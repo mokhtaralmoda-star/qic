@@ -1,0 +1,12 @@
+{
+  "inputValuesRemoved": true,
+  "noBrowserStateRead": true,
+  "numericValuesRemoved": false,
+  "quoteAmountsRemoved": true,
+  "sanitized": true,
+  "sourceUrl": "https://qic.online/en/car-insurance/flow/plans",
+  "state": "tpl-not-covered",
+  "locale": "en",
+  "capturedAt": "2026-11-18T23:26:16.608125+00:00",
+  "personalValuesRemoved": true
+}

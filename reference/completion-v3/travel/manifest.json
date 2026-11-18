@@ -1,0 +1,36 @@
+{
+  "productId": "travel",
+  "controls": "client/src/lib/product-controls/travel.ts",
+  "tests": "client/src/lib/product-controls/travel.test.ts",
+  "provenance": "public-static-source-correction",
+  "screens": [],
+  "sourceUrls": [
+    "https://qic.online/ar/travel-insurance",
+    "https://qic.online/en/travel-insurance",
+    "https://qic.online/ar/travel-insurance/outbound/contacts",
+    "https://qic.online/en/travel-insurance/outbound/contacts",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DucEvNVR.js",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CxBAtfcT.js",
+    "https://portal.static.qic.online/13eb2dba/_i18n/e9e5d774/ar/messages.json",
+    "https://portal.static.qic.online/13eb2dba/_i18n/e9e5d774/en/messages.json"
+  ],
+  "previousRoute": "/travel-insurance/outbound/contacts",
+  "nextRoute": null,
+  "correction": {
+    "englishDestinationError": "Select a country",
+    "singleTripDayCap": {
+      "sixtyDayDestinations": ["worldwide", "worldwide-all", "usa"],
+      "defaultDays": 90,
+      "basis": "The source hero component derives the short branch from Worldwide/US-or-Canada destination IDs, not from locale."
+    },
+    "tabCaptions": "Single-trip 60/90-day and multi-trip captions now update from the selected destination and public Arabic/English locale copy."
+  },
+  "runtimeIntegration": "The correction is in the already-owned installTravelControls adapter; no new parent mount is needed beyond the existing travel adapter mount.",
+  "screensNotAdded": "No completion HTML/CSS was added because the public source loads country options through findCountries and the outbound contacts Continue transition remains protected; coverage, travelers detail, personal details, quote, payment, and success are not statically recoverable without unsafe runtime state.",
+  "executionPolicy": {
+    "network": false,
+    "storage": false,
+    "authenticatedState": false,
+    "serviceCalls": false
+  }
+}

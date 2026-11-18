@@ -86,7 +86,8 @@ export function recoveredCarPlansPath(locale: CarLocale): string | null {
   const path = `/${locale}/car-insurance/flow/plans`;
   const capture = captureForPath(path);
   return capture?.productId === "car" &&
-    capture.provenance === "public-template"
+    (capture.provenance === "public-template" ||
+      capture.provenance === "observed")
     ? path
     : null;
 }

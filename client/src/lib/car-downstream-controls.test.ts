@@ -17,14 +17,30 @@ const load = (locale: "ar" | "en", stage: (typeof stages)[number]) =>
     ),
     "utf8"
   );
+const loadObservedPlans = (locale: "ar" | "en") =>
+  readFileSync(
+    new URL(
+      `./original-flows/car/observed-${locale}-plans.html`,
+      import.meta.url
+    ),
+    "utf8"
+  );
 
 describe("source-backed car downstream templates", () => {
   for (const locale of ["ar", "en"] as const) {
-    it(`registers four distinct ${locale} source templates without replacing an observed screen`, () => {
+    it(`registers ${locale} source stages and prefers the now-observed plans screen`, () => {
       for (const stage of stages) {
         const capture = captureForPath(
           `/${locale}/car-insurance/flow/${stage}`
         );
+        if (stage === "plans") {
+          expect(capture?.provenance).toBe("observed");
+          expect(capture?.htmlKey).toBe(`car/observed-${locale}-plans.html`);
+          expect(capture?.styleHref).toBe(
+            `/qic-pages/car-observed-plans-${locale}.css`
+          );
+          continue;
+        }
         expect(capture?.provenance).toBe("public-template");
         expect(capture?.htmlKey).toBe(`car/recovered-${locale}-${stage}.html`);
         expect(
@@ -85,6 +101,64 @@ describe("source-backed car downstream templates", () => {
       expect(insured?.nextRoute).toBe("car-insurance/flow/policy-date");
       expect(date?.previousRoute).toBe("car-insurance/flow/insured-info");
       expect(date?.nextRoute).toBe("car-insurance/flow/quote");
+    });
+  }
+});
+
+describe("observed car plans templates", () => {
+  for (const locale of ["ar", "en"] as const) {
+    it(`keeps the observed ${locale} shell, source order, progress, and local modal boundaries`, () => {
+      const html = loadObservedPlans(locale);
+      expect(html.match(/<main\b/g) ?? []).toHaveLength(1);
+      expect(html).not.toMatch(/<body\b|<head\b|<script\b|<form\b|<iframe\b/i);
+      expect(html).toContain('data-source-provenance="observed"');
+      expect(html).toContain('data-original-flow-step="plans"');
+      expect(html).not.toContain('data-source-template-recovered="true"');
+      expect(html).toContain(`lang="${locale}"`);
+      expect(html).toContain(`dir="${locale === "ar" ? "rtl" : "ltr"}"`);
+      expect(html).toContain(
+        'class="light" data-v-ad2c23af="" style="width: 54%;"'
+      );
+      expect(html).toContain(
+        'class="green" data-v-ad2c23af="" style="width: 45%;"'
+      );
+
+      const basic = html.indexOf("plan-card--basic");
+      const floating = html.indexOf("plan-card--floating");
+      const featured = html.indexOf("plan-card--featured");
+      expect(basic).toBeGreaterThan(-1);
+      expect(basic).toBeLessThan(floating);
+      expect(floating).toBeLessThan(featured);
+      expect(html).toContain('class="core-plans__cards core-plans__cards--3"');
+      expect(html).toContain('style="--plans-count: 3;"');
+
+      for (const modal of ["tpl-not-covered", "installments", "car-value"]) {
+        expect(html).toContain(`data-local-modal="${modal}"`);
+        expect(html).toContain(`data-local-modal-close="${modal}"`);
+      }
+      expect(html).toMatch(
+        /<button\b(?=[^>]*data-test="plans-tpl-not-covered")(?=[^>]*data-local-modal-open="tpl-not-covered")[^>]*>/
+      );
+      expect(html).toMatch(
+        /<button\b(?=[^>]*data-test="plans-installments-details")(?=[^>]*data-local-modal-open="installments")[^>]*>/
+      );
+      expect(html).toMatch(
+        /<button\b(?=[^>]*data-test="plans-car-value")(?=[^>]*data-local-modal-open="car-value")[^>]*>/
+      );
+      expect(html).toContain('data-test="plans-installments-toggle-input"');
+      expect(html).toContain('data-local-toggle-input="installments"');
+      expect(html).toContain('data-local-runtime-value="omitted"');
+      expect(html).toMatch(
+        /<button\b(?=[^>]*data-test="car-value-save")(?=[^>]*data-local-action="runtime-car-value-save")[^>]*>/
+      );
+      expect(html).toMatch(
+        /<button\b(?=[^>]*data-test="tpl-not-covered-select-od")(?=[^>]*data-local-action="runtime-plan-selection")[^>]*>/
+      );
+      expect(html).toMatch(
+        /<span\b(?=[^>]*data-test="installment-details-(?:today|monthly|total)")(?=[^>]*data-local-runtime-value="omitted")[^>]*>/
+      );
+      expect(html).toContain(locale === "ar" ? "11 دفعة" : "11 payments");
+      expect(html).not.toContain(locale === "ar" ? "— دفعة" : "— payments");
     });
   }
 });

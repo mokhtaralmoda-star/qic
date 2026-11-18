@@ -3,6 +3,58 @@ import { SCHOOL_LEVELS, type SchoolLevel } from "../school-quote-controls";
 
 export type SchoolLocale = "ar" | "en";
 
+export interface SchoolPortalMessages {
+  back: string;
+  personalDetails: string;
+  contactDetails: string;
+  dateOfBirth: string;
+  qid: string;
+  email: string;
+  continue: string;
+  fillField: string;
+  invalidPhone: string;
+}
+
+/**
+ * Values copied from the checked-in public portal message resources. The
+ * school flow has no Arabic-specific component keys in its public source
+ * bundle, so school-only labels/options remain source English rather than
+ * being guessed here. `invalidPhone` intentionally stays the captured source
+ * error because portal-messages-ar has no exact "Invalid format" entry.
+ */
+export const SCHOOL_PORTAL_MESSAGES: Readonly<
+  Record<SchoolLocale, Readonly<SchoolPortalMessages>>
+> = Object.freeze({
+  en: Object.freeze({
+    back: "Go back", // text.qic.go_back.button
+    personalDetails: "Personal details", // text.life.confirm_and_pay.personal_details.title
+    contactDetails: "Contact details", // text.life.confirm_and_pay.contact_details.title
+    dateOfBirth: "Date of birth", // text.landing.life.sequre_classic.phone_form.date_of_birth_text
+    qid: "QID number", // text.confirm_policy.qid.placeholder
+    email: "Email", // text.qic.common.email.placeholder
+    continue: "Continue", // text.qic.continue.button
+    fillField: "Fill in the field", // text.qic.error.fill_field
+    invalidPhone: "Invalid format", // captured school validation copy
+  }),
+  ar: Object.freeze({
+    back: "عودة", // text.qic.go_back.button
+    personalDetails: "المعلومات الشخصية", // text.life.confirm_and_pay.personal_details.title
+    contactDetails: "بيانات التواصل", // text.life.confirm_and_pay.contact_details.title
+    dateOfBirth: "تاريخ الميلاد", // text.landing.life.sequre_classic.phone_form.date_of_birth_text
+    qid: "رقم البطاقة القطرية", // text.confirm_policy.qid.placeholder
+    email: "البريد الإلكتروني", // text.qic.common.email.placeholder
+    continue: "متابعة", // text.qic.continue.button
+    fillField: "املأ الحقل", // text.qic.error.fill_field
+    invalidPhone: "Invalid format", // no exact Arabic portal key; source capture retained
+  }),
+});
+
+export function schoolPortalMessages(
+  locale: SchoolLocale
+): Readonly<SchoolPortalMessages> {
+  return SCHOOL_PORTAL_MESSAGES[locale];
+}
+
 export interface SchoolControlContext {
   locale: SchoolLocale;
   route: string;
@@ -28,6 +80,26 @@ export const SCHOOL_REQUIRED_VALIDATION_MESSAGES = [
   "Invalid format",
   "Fill in the field",
 ] as const;
+
+export const SCHOOL_REQUIRED_VALIDATION_MESSAGES_AR = [
+  "املأ الحقل",
+  "املأ الحقل",
+  "املأ الحقل",
+  "املأ الحقل",
+  "املأ الحقل",
+  "املأ الحقل",
+  "املأ الحقل",
+  "Invalid format",
+  "املأ الحقل",
+] as const;
+
+export function schoolValidationMessages(
+  locale: SchoolLocale
+): readonly string[] {
+  return locale === "ar"
+    ? SCHOOL_REQUIRED_VALIDATION_MESSAGES_AR
+    : SCHOOL_REQUIRED_VALIDATION_MESSAGES;
+}
 
 const MONTHS = [
   "January",
@@ -590,6 +662,108 @@ function controlInside(field: Element): Element {
     : (field.querySelector("input, textarea, select") ?? field);
 }
 
+function setSchoolText(
+  element: Element | null,
+  value: string,
+  snapshots: Map<Element, ElementSnapshot>,
+  preserveLeadingArrow = false
+): void {
+  if (!element) return;
+  snapshotElement(element, snapshots);
+  if (!preserveLeadingArrow || element.childNodes.length === 1) {
+    element.textContent = value;
+    return;
+  }
+  const textNode = Array.from(element.childNodes)
+    .reverse()
+    .find((node): node is Text => node.nodeType === Node.TEXT_NODE);
+  if (!textNode) {
+    element.append(element.ownerDocument.createTextNode(value));
+    return;
+  }
+  const prefix = textNode.nodeValue?.match(/^\s*(?:←|→)?\s*/)?.[0] ?? "";
+  textNode.nodeValue = `${prefix}${value}`;
+}
+
+function schoolFieldLabel(
+  scope: HTMLElement,
+  testId: string
+): HTMLElement | null {
+  const control = scope.querySelector(`[data-test="${testId}"]`);
+  return (
+    control
+      ?.closest<HTMLElement>(".personal-details__field")
+      ?.querySelector<HTMLElement>("label") ?? null
+  );
+}
+
+function localizeSchoolPersonalDetails(
+  scope: HTMLElement,
+  locale: SchoolLocale,
+  snapshots: Map<Element, ElementSnapshot>
+): void {
+  const messages = schoolPortalMessages(locale);
+  snapshotElement(scope, snapshots, ["lang", "dir"]);
+  scope.setAttribute("lang", locale);
+  scope.setAttribute("dir", locale === "ar" ? "rtl" : "ltr");
+
+  setSchoolText(
+    scope.querySelector<HTMLElement>("[data-test=personal-details-back]"),
+    messages.back,
+    snapshots,
+    true
+  );
+  setSchoolText(
+    scope.querySelector<HTMLElement>(".flow-section__heading"),
+    messages.personalDetails,
+    snapshots
+  );
+  const progressTitles = Array.from(
+    scope.querySelectorAll<HTMLElement>(".ds-progress-bar-named__title")
+  );
+  setSchoolText(progressTitles[1] ?? null, messages.personalDetails, snapshots);
+  setSchoolText(
+    scope.querySelector<HTMLElement>(".personal-details__annotation span"),
+    messages.contactDetails,
+    snapshots
+  );
+  setSchoolText(
+    schoolFieldLabel(scope, "personal-details-parent-date-of-birth-input"),
+    messages.dateOfBirth,
+    snapshots
+  );
+  setSchoolText(
+    schoolFieldLabel(scope, "personal-details-child-date-of-birth-input"),
+    messages.dateOfBirth,
+    snapshots
+  );
+  setSchoolText(
+    schoolFieldLabel(scope, "personal-details-qatar-id-input"),
+    messages.qid,
+    snapshots
+  );
+  setSchoolText(
+    schoolFieldLabel(scope, "personal-details-email-input-input"),
+    messages.email,
+    snapshots
+  );
+  setSchoolText(
+    scope.querySelector<HTMLElement>(
+      'button[data-original-flow-gate] span, button[data-local-action="preview-only"] span'
+    ),
+    messages.continue,
+    snapshots
+  );
+
+  scope.querySelectorAll<HTMLElement>(".ds-errors-list__item").forEach(item => {
+    const text = item.textContent?.trim();
+    if (text === "Fill in the field")
+      setSchoolText(item, messages.fillField, snapshots);
+    else if (text === "Invalid format")
+      setSchoolText(item, messages.invalidPhone, snapshots);
+  });
+}
+
 function setLocalSchoolControl(
   control: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
 ): void {
@@ -677,18 +851,20 @@ function markSchoolFieldError(
 
 function validateSchoolPersonalDetails(
   scope: HTMLElement,
+  locale: SchoolLocale,
   snapshots: Map<Element, ElementSnapshot>,
   createdErrors: HTMLElement[]
 ): void {
+  const messages = schoolPortalMessages(locale);
   const requiredFields: Array<[string, string]> = [
-    ["personal-details-parent-full-name-input", "Fill in the field"],
-    ["personal-details-parent-date-of-birth-input", "Fill in the field"],
-    ["personal-details-qatar-id-input", "Fill in the field"],
-    ["personal-details-qatar-id-expiry-date-input", "Fill in the field"],
-    ["personal-details-child-full-name-input", "Fill in the field"],
-    ["personal-details-child-date-of-birth-input", "Fill in the field"],
-    ["personal-details-institute-name-input", "Fill in the field"],
-    ["personal-details-email-input-input", "Fill in the field"],
+    ["personal-details-parent-full-name-input", messages.fillField],
+    ["personal-details-parent-date-of-birth-input", messages.fillField],
+    ["personal-details-qatar-id-input", messages.fillField],
+    ["personal-details-qatar-id-expiry-date-input", messages.fillField],
+    ["personal-details-child-full-name-input", messages.fillField],
+    ["personal-details-child-date-of-birth-input", messages.fillField],
+    ["personal-details-institute-name-input", messages.fillField],
+    ["personal-details-email-input-input", messages.fillField],
   ];
   for (const [testId, message] of requiredFields) {
     const field = scope.querySelector<HTMLElement>(`[data-test="${testId}"]`);
@@ -729,7 +905,7 @@ function validateSchoolPersonalDetails(
     const item = phone.ownerDocument.createElement("li");
     item.className = "ds-errors-list__item";
     item.dataset.schoolLocalError = "true";
-    item.textContent = "Invalid format";
+    item.textContent = messages.invalidPhone;
     list.append(item);
     phoneBase?.append(list);
     createdErrors.push(list);
@@ -743,6 +919,7 @@ function installSchoolPersonalDetails(
 ): () => void {
   const snapshots = new Map<Element, ElementSnapshot>();
   const createdErrors: HTMLElement[] = [];
+  localizeSchoolPersonalDetails(scope, context.locale, snapshots);
   const controls = Array.from(
     scope.querySelectorAll<
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
@@ -837,7 +1014,12 @@ function installSchoolPersonalDetails(
     if (gateTarget && scope.contains(gateTarget)) {
       event.preventDefault();
       event.stopPropagation();
-      validateSchoolPersonalDetails(scope, snapshots, createdErrors);
+      validateSchoolPersonalDetails(
+        scope,
+        context.locale,
+        snapshots,
+        createdErrors
+      );
     }
   };
   addListener(scope, "click", click, true, cleanups);
@@ -971,6 +1153,10 @@ export function installSchoolControls(
   const scope = flowScope(root);
   const cleanups: Array<() => void> = [];
   const childCleanups: Array<() => void> = [];
+  const localeSnapshots = new Map<Element, ElementSnapshot>();
+  snapshotElement(scope, localeSnapshots, ["lang", "dir"]);
+  scope.setAttribute("lang", context.locale);
+  scope.setAttribute("dir", context.locale === "ar" ? "rtl" : "ltr");
   let restoreCalendar = () => {};
   let restorePersonal = () => {};
   let restoreRecoveredNavigation = () => {};
@@ -1010,6 +1196,7 @@ export function installSchoolControls(
     restoreRecoveredNavigation();
     restoreRecoveredRateTable();
     cleanups.forEach(remove => remove());
+    restoreSnapshots(localeSnapshots);
     installedRoots.delete(root);
   };
   installedRoots.set(root, cleanup);

@@ -51,13 +51,11 @@ function stepFor(route: string): Step {
   return null;
 }
 function mainFor(root: HTMLElement): HTMLElement | null {
-  return root.matches(
-    'main[data-original-flow-product="car"][data-source-template-recovered="true"]'
-  )
-    ? root
-    : root.querySelector(
-        'main[data-original-flow-product="car"][data-source-template-recovered="true"]'
-      );
+  const selector = [
+    'main[data-original-flow-product="car"][data-source-provenance="observed"]',
+    'main[data-original-flow-product="car"][data-source-template-recovered="true"]',
+  ].join(",");
+  return root.matches(selector) ? root : root.querySelector(selector);
 }
 function notice(
   context: CarDownstreamControlsContext,
@@ -98,6 +96,17 @@ export function installCarDownstreamControls(
       modal.classList.toggle("ds-modal--mobile", mobile.matches);
     });
   };
+  const updateInstallmentToggle = (input: HTMLInputElement) => {
+    const toggle = input.closest<HTMLElement>("[data-local-toggle]");
+    if (!toggle) return;
+    toggle.dataset.localToggleState = input.checked ? "checked" : "unchecked";
+    input.setAttribute("aria-checked", String(input.checked));
+  };
+  main
+    .querySelectorAll<HTMLInputElement>(
+      '[data-local-toggle-input="installments"]'
+    )
+    .forEach(updateInstallmentToggle);
   updateMobile();
   mobile.addEventListener("change", updateMobile);
   listeners.push(() => mobile.removeEventListener("change", updateMobile));
@@ -152,15 +161,25 @@ export function installCarDownstreamControls(
         return;
       event.preventDefault();
       event.stopImmediatePropagation();
+      const action = runtimeAction.dataset.localAction;
       notice(
         context,
-        runtimeAction.dataset.localAction === "runtime-plan-selection"
+        action === "runtime-plan-selection" ||
+          action === "runtime-car-value-save" ||
+          action === "runtime-car-value-contact"
           ? "runtime"
           : "blocked"
       );
     }
   };
+  const onChange = (event: Event) => {
+    const target = event.target;
+    if (!(target instanceof HTMLInputElement) || !main.contains(target)) return;
+    if (target.dataset.localToggleInput === "installments")
+      updateInstallmentToggle(target);
+  };
   add("click", onClick as EventListener);
+  add("change", onChange);
   const onSubmit = (event: SubmitEvent) => {
     const form = event.target;
     if (!(form instanceof HTMLFormElement) || !main.contains(form)) return;

@@ -3,6 +3,7 @@ import {
   formatTravelDate,
   isTravelContactsRoute,
   isTravelLandingRoute,
+  maximumTravelDays,
   travelQueryFromState,
   travelStateFromQuery,
   TRAVEL_PUBLIC_QUERY_KEYS,
@@ -11,10 +12,18 @@ import {
 describe("travel public controls", () => {
   it("guards only the captured landing and contacts routes", () => {
     expect(isTravelLandingRoute("/ar/travel-insurance")).toBe(true);
-    expect(isTravelLandingRoute("/en/travel-insurance?destination=worldwide")).toBe(true);
-    expect(isTravelContactsRoute("/ar/travel-insurance/outbound/contacts")).toBe(true);
-    expect(isTravelLandingRoute("/ar/travel-insurance/outbound/contacts")).toBe(false);
-    expect(isTravelContactsRoute("/ar/travel-insurance/outbound/contacts/next")).toBe(false);
+    expect(
+      isTravelLandingRoute("/en/travel-insurance?destination=worldwide")
+    ).toBe(true);
+    expect(
+      isTravelContactsRoute("/ar/travel-insurance/outbound/contacts")
+    ).toBe(true);
+    expect(isTravelLandingRoute("/ar/travel-insurance/outbound/contacts")).toBe(
+      false
+    );
+    expect(
+      isTravelContactsRoute("/ar/travel-insurance/outbound/contacts/next")
+    ).toBe(false);
   });
 
   it("carries only public source-form values and never contact data", () => {
@@ -47,7 +56,9 @@ describe("travel public controls", () => {
       returnDate: "2026-12-01",
       travelers: 1,
     });
-    expect(travelStateFromQuery("destination=not-observed&departure=2025-01-01")).toEqual({
+    expect(
+      travelStateFromQuery("destination=not-observed&departure=2025-01-01")
+    ).toEqual({
       tripType: "single",
       destination: null,
       departure: null,
@@ -62,5 +73,15 @@ describe("travel public controls", () => {
     expect(formatTravelDate("en", "2026-11-20")).toBe("20 November 2026");
     expect(formatTravelDate("en", "2026-12-01")).toBe("1 December 2026");
     expect(formatTravelDate("en", null)).toBe("");
+  });
+
+  it("uses the public destination rule for the single-trip day cap", () => {
+    expect(maximumTravelDays("worldwide")).toBe(60);
+    expect(maximumTravelDays("worldwide-all")).toBe(60);
+    expect(maximumTravelDays("usa")).toBe(60);
+    expect(maximumTravelDays("gcc")).toBe(90);
+    expect(maximumTravelDays("schengen")).toBe(90);
+    expect(maximumTravelDays("uk")).toBe(90);
+    expect(maximumTravelDays(null)).toBe(90);
   });
 });

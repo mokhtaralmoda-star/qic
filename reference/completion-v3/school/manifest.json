@@ -1,0 +1,66 @@
+{
+  "productId": "school",
+  "controls": "client/src/lib/product-controls/school.ts",
+  "translationKeys": "reference/recovery-v2/common/portal-messages-{ar,en}.json",
+  "shellProvenance": "existing-registered-school-about-personal-details-templates",
+  "screens": [
+    {
+      "locale": "ar",
+      "route": "school-fees/about",
+      "title": "School (source English; Arabic RTL shell)",
+      "htmlPath": "client/src/lib/original-flows/school/ar-about.html",
+      "sourceUrls": [
+        "https://school.qic.online/en/about",
+        "https://qic.online/ar/product/school-fees"
+      ],
+      "provenance": "existing-registered-template-correction",
+      "previousRoute": "school-fees",
+      "nextRoute": "school-fees/personal-details",
+      "changes": [
+        "Corrected the registered Arabic template root to lang=ar and dir=rtl.",
+        "Applied only portal-backed Arabic generic copy; school-specific labels/options remain source English where label_ar is null."
+      ],
+      "missingRuntime": [
+        "The anonymous source resolves the requested Arabic product URL to the English school app; no rendered Arabic school about component or school-flow Arabic option keys were published.",
+        "The existing about adapter remains local-only for calendar, fee, rate-table, and allowlisted continuation query state."
+      ]
+    },
+    {
+      "locale": "ar",
+      "route": "school-fees/personal-details",
+      "title": "المعلومات الشخصية",
+      "htmlPath": "client/src/lib/original-flows/school/ar-personal-details.html",
+      "sourceUrls": [
+        "https://qic.online/en/school-fees/personal-details",
+        "https://qic.online/ar/product/school-fees"
+      ],
+      "provenance": "existing-registered-template-correction",
+      "previousRoute": "school-fees/about",
+      "nextRoute": null,
+      "changes": [
+        "Corrected the registered Arabic template root to lang=ar and dir=rtl.",
+        "Applied exact portal-backed Arabic values for back, personal details, contact details, QID, email, Continue, and empty-field validation.",
+        "Kept all parent/child names, dates, QID, expiry, school, phone, email, and consent controls empty and disabled; Continue only reproduces local captured validation and never advances."
+      ],
+      "missingRuntime": [
+        "School-only Arabic labels/options are not present in the published message resources or cached school component source.",
+        "No exact Arabic portal key for the captured school phone error Invalid format was found; the captured English error is retained rather than guessed.",
+        "The real quote, payment, OTP, policy, customer, and success stages are not observable without protected personal data and were not reconstructed."
+      ]
+    }
+  ],
+  "parentIntegration": {
+    "runtimeIntegrated": [
+      "The existing registered installSchoolControls mount automatically receives the locale-aware message map, corrected RTL metadata, locale-specific empty-field validation, and disabled personal-control safety behavior.",
+      "The existing school quote adapter remains responsible for the proven 12 rate cases, date bounds, source query allowlist, and local back behavior; school-quote-controls.ts and pricing data were not changed."
+    ],
+    "requiresParentMounting": [
+      "No new route or completion screen was added. The parent must continue selecting the existing ar-about.html and ar-personal-details.html registered templates for the Arabic about/personal routes; no registry or central page file was changed."
+    ]
+  },
+  "remaining": [
+    "No exact Arabic school-flow component keys, Arabic option labels, Arabic school-only field labels, or Arabic Invalid format value are available in the allowed public source; those strings remain source English where not portal-verifiable.",
+    "No publicly referenced school quote/payment JavaScript module was found in the cached public-app discovery/assets; no fabricated downstream screen was created.",
+    "No personal-data submission, storage, lookup, OTP/CAPTCHA, quote request, payment, policy issuance, or success state is implemented."
+  ]
+}
