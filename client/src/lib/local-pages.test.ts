@@ -1,5 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 import {
+  captureForPath,
+  captures,
+  flowEntryPath,
+  previousCapturedPath,
+} from "./original-flow-pages";
+import {
   changeLocalePath,
   localHref,
   localProducts,
@@ -16,7 +22,7 @@ describe("local product routing", () => {
     expect(localProducts).toHaveLength(15);
     expect(new Set(localProducts.map(product => product.route)).size).toBe(15);
   });
-  it("keeps every product and all demo steps local in both languages", () => {
+  it("keeps product and compatibility URLs local in both languages", () => {
     for (const locale of ["ar", "en"] as const) {
       for (const product of localProducts) {
         for (const suffix of [
@@ -34,6 +40,9 @@ describe("local product routing", () => {
     }
   });
   it("preserves the current nested page and step when switching language", () => {
+    expect(
+      changeLocalePath("/ar/travel-insurance/outbound/contacts", "en")
+    ).toBe("/en/travel-insurance/outbound/contacts");
     expect(changeLocalePath("/ar/product/school-fees/demo/3", "en")).toBe(
       "/en/product/school-fees/demo/3"
     );
@@ -44,6 +53,9 @@ describe("local product routing", () => {
     expect(routeWithoutLocale("/ar/car-insurance/")).toBe("car-insurance");
   });
   it("localizes renewal, claims, login explanation and contacts", () => {
+    expect(localHref("https://school.qic.online/en", "ar")).toBe(
+      "/ar/product/school-fees"
+    );
     for (const path of [
       "/ar/insurance-renewal",
       "/en/claims/motor",
@@ -73,6 +85,40 @@ describe("local product routing", () => {
     ).toBeNull();
     expect(localHref("mailto:info@qic.com.qa", "en")).toBeNull();
     expect(localHref("javascript:alert(1)", "en")).toBeNull();
+    expect(localHref("ftp://qic.online/en/car-insurance", "en")).toBeNull();
     expect(localHref("https://qic.online/en/blog", "en")).toBeNull();
+  });
+  it("recognizes only captured original flow routes and their real product", () => {
+    expect(captures.length).toBeGreaterThan(0);
+    for (const capture of captures) {
+      const path = `/${capture.locale}/${capture.route}`;
+      expect(captureForPath(path)?.htmlKey).toBe(capture.htmlKey);
+      expect(productForPath(path)?.id).toBe(capture.productId);
+      expect(localHref(`https://qic.online${path}`, capture.locale)).toBe(path);
+      expect(capture.sourceUrl).toMatch(/^https:\/\//);
+    }
+    expect(captureForPath("/ar/car-insurance/flow/quote")).toBeNull();
+    expect(productForPath("/ar/car-insurance/flow/quote")).toBeUndefined();
+    expect(flowEntryPath("retirement", "ar")).toBeNull();
+  });
+  it("backs out to an existing captured step or the local product, not an unobserved route", () => {
+    expect(
+      previousCapturedPath(
+        captureForPath("/en/school-fees/personal-details")!,
+        "product/school-fees"
+      )
+    ).toBe("/en/school-fees/about");
+    const hotel = captures.find(
+      c => c.productId === "hotels" && c.route.endsWith("XN7C5ZuzpO0l")
+    )!;
+    expect(previousCapturedPath(hotel, "travel/hotels")).toBe(
+      `/${hotel.locale}/travel/hotels/qatar/doha`
+    );
+    expect(
+      previousCapturedPath(
+        captureForPath("/ar/car-insurance/flow/phone")!,
+        "car-insurance"
+      )
+    ).toBe("/ar/car-insurance");
   });
 });

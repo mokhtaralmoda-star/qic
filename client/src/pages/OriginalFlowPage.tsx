@@ -1,0 +1,482 @@
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useLocation } from "wouter";
+import Home from "./Home";
+import {
+  formatQatarPhone,
+  isCompleteQatarPhone,
+  qatarPhoneDigits,
+} from "@/lib/local-phone";
+import {
+  captureForPath,
+  previousCapturedPath,
+  type OriginalFlowCapture,
+} from "@/lib/original-flow-pages";
+import { localHref, type LocalProduct, type Locale } from "@/lib/local-pages";
+import "./original-flow-page.css";
+
+const originalFlowHtml = import.meta.glob<string>(
+  "../lib/original-flows/*/*.html",
+  {
+    query: "?raw",
+    import: "default",
+  }
+);
+
+type OriginalFlowPageProps = {
+  product: LocalProduct;
+  locale: Locale;
+  path: string;
+};
+
+type LoadedFlow = {
+  key: string;
+  html: string;
+  error: boolean;
+};
+
+const statusCopy = {
+  ar: "هذه المرحلة تتطلب تحقق خدمة التأمين الأصلية. النسخة المحلية لا ترسل رسائل أو بيانات؛ يلزم مرجع مرئي للخطوات التالية.",
+  en: "This stage requires verification by the original insurance service. This local version sends no messages or data; a visible reference is required for the next steps.",
+};
+
+const invalidPhoneCopy = {
+  ar: "يرجى إدخال رقم هاتف قطري من 8 أرقام.",
+  en: "Please enter a complete 8-digit Qatar phone number.",
+};
+
+const uncapturedCopy = {
+  ar: "لم يُنقل التسلسل الأصلي بعد. لا نعرض هنا خطوات بديلة على أنها مطابقة؛ يلزم مرجع الشاشات التالية.",
+  en: "The original sequence has not been transferred yet. We do not present alternative steps here as a match; a reference for the following screens is required.",
+};
+
+const loadErrorCopy = {
+  ar: "تعذّر تحميل الشاشة المنقولة. لا نعرض هنا خطوات بديلة على أنها مطابقة؛ يلزم مرجع الشاشة الأصلية.",
+  en: "The transferred screen could not be loaded. We do not present alternative steps here as a match; a reference for the original screen is required.",
+};
+
+const unofficialCopy = {
+  ar: "نسخة غير رسمية",
+  en: "Unofficial local capture",
+};
+
+const blockerLabel = {
+  ar: "حد الوصول:",
+  en: "Blocker:",
+};
+
+function escapeHtml(value: string) {
+  return value.replace(
+    /[&<>"']/g,
+    character =>
+      ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      })[character] ?? character
+  );
+}
+
+function htmlKeyForCapture(capture: OriginalFlowCapture) {
+  return `../lib/original-flows/${capture.htmlKey.replace(/^\/+/, "")}`;
+}
+
+function findFlowMain(root: HTMLElement, productId: string) {
+  return (
+    Array.from(
+      root.querySelectorAll<HTMLElement>("main[data-original-flow-product]")
+    ).find(main => main.dataset.originalFlowProduct === productId) ?? null
+  );
+}
+
+function routeWithoutLocale(path: string) {
+  const cleanPath = path.split(/[?#]/, 1)[0] ?? "";
+  return cleanPath
+    .replace(/^\/+|\/+$/g, "")
+    .replace(/^(?:ar|en)(?:\/|$)/, "")
+    .replace(/^\/+|\/+$/g, "");
+}
+
+function otherLocale(locale: Locale): Locale {
+  return locale === "ar" ? "en" : "ar";
+}
+
+export default function OriginalFlowPage({
+  product,
+  locale,
+  path,
+}: OriginalFlowPageProps) {
+  const [location, navigate] = useLocation();
+  const pathCapture = captureForPath(path);
+  const capture =
+    pathCapture &&
+    pathCapture.productId === product.id &&
+    pathCapture.locale === locale
+      ? pathCapture
+      : null;
+  const captureKey = capture
+    ? `${capture.productId}:${capture.locale}:${capture.route}:${capture.htmlKey}`
+    : `uncaptured:${product.id}:${locale}:${path}`;
+  const [loadedFlow, setLoadedFlow] = useState<LoadedFlow | null>(null);
+  const [statusNote, setStatusNote] = useState<string | null>(null);
+  const localPhones = useRef(new Map<string, string>());
+  const captureRoot = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let canceled = false;
+    let stylesheet: HTMLLinkElement | null = null;
+
+    if (!capture) {
+      setLoadedFlow(null);
+      return () => {
+        canceled = true;
+      };
+    }
+
+    if (capture.styleHref) {
+      stylesheet = document.createElement("link");
+      stylesheet.rel = "stylesheet";
+      stylesheet.href = capture.styleHref;
+      stylesheet.dataset.originalFlowStyle = product.id;
+      document.head.appendChild(stylesheet);
+    }
+
+    const load = originalFlowHtml[htmlKeyForCapture(capture)];
+    if (!load) {
+      setLoadedFlow({ key: captureKey, html: "", error: true });
+    } else {
+      load()
+        .then(html => {
+          if (!canceled) setLoadedFlow({ key: captureKey, html, error: false });
+        })
+        .catch(() => {
+          if (!canceled)
+            setLoadedFlow({ key: captureKey, html: "", error: true });
+        });
+    }
+
+    return () => {
+      canceled = true;
+      stylesheet?.remove();
+    };
+  }, [capture, captureKey, product.id]);
+
+  useEffect(() => {
+    setStatusNote(null);
+  }, [captureKey, location]);
+
+  useLayoutEffect(() => {
+    if (!capture) return;
+
+    const previous = {
+      htmlLang: document.documentElement.getAttribute("lang"),
+      htmlDir: document.documentElement.getAttribute("dir"),
+      bodyDir: document.body.getAttribute("dir"),
+      bodyWasRtl: document.body.classList.contains("rtl"),
+      title: document.title,
+    };
+    document.documentElement.lang = locale;
+    document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
+    document.body.dir = locale === "ar" ? "rtl" : "ltr";
+    document.body.classList.toggle("rtl", locale === "ar");
+    document.title = capture.title || product.title[locale];
+
+    return () => {
+      if (previous.htmlLang === null)
+        document.documentElement.removeAttribute("lang");
+      else document.documentElement.lang = previous.htmlLang;
+      if (previous.htmlDir === null)
+        document.documentElement.removeAttribute("dir");
+      else document.documentElement.dir = previous.htmlDir;
+      if (previous.bodyDir === null) document.body.removeAttribute("dir");
+      else document.body.dir = previous.bodyDir;
+      document.body.classList.toggle("rtl", previous.bodyWasRtl);
+      document.title = previous.title;
+    };
+  }, [capture, locale, product.title]);
+
+  useEffect(() => {
+    const ready = loadedFlow?.key === captureKey;
+    if (!capture || !ready) return;
+
+    const root = captureRoot.current;
+    const main = root ? findFlowMain(root, product.id) : null;
+    if (!root || !main) return;
+
+    const unmarkedInputs = Array.from(
+      main.querySelectorAll<HTMLInputElement>("input:not([data-local-phone])")
+    );
+    unmarkedInputs.forEach(input => {
+      input.disabled = true;
+    });
+    main
+      .querySelectorAll<HTMLSelectElement>("select")
+      .forEach(select => (select.disabled = true));
+    main
+      .querySelectorAll<HTMLTextAreaElement>("textarea")
+      .forEach(textarea => (textarea.disabled = true));
+
+    main.querySelectorAll<HTMLAnchorElement>("a[href]").forEach(anchor => {
+      const local = localHref(anchor.getAttribute("href") ?? "", locale);
+      if (!local) return;
+      anchor.href = local;
+      anchor.removeAttribute("target");
+      anchor.removeAttribute("rel");
+      anchor.dataset.localLink = "";
+    });
+
+    main
+      .querySelectorAll<HTMLElement>("[data-original-flow-language]")
+      .forEach(control => {
+        const label = control.textContent?.trim();
+        if (label === "English" || label === "EN")
+          control.dataset.originalFlowLanguage = "en";
+        else if (label === "العربية" || label === "AR")
+          control.dataset.originalFlowLanguage = "ar";
+      });
+    main
+      .querySelectorAll<HTMLAnchorElement>("a.language-switch")
+      .forEach(control => {
+        const targetLocale = otherLocale(locale);
+        control.dataset.originalFlowLanguage = targetLocale;
+        control.href = `/${targetLocale}/${routeWithoutLocale(path)}`;
+        control.removeAttribute("target");
+        control.removeAttribute("rel");
+      });
+
+    const phones = Array.from(
+      main.querySelectorAll<HTMLInputElement>("input[data-local-phone]")
+    );
+    const phoneListeners = phones.map((phone, index) => {
+      const phoneIdentifier = phone.name || phone.id || String(index);
+      const key = `${captureKey}:${phoneIdentifier}`;
+      const digits = qatarPhoneDigits(
+        localPhones.current.get(key) ?? phone.value
+      );
+      localPhones.current.set(key, digits);
+      phone.disabled = false;
+      phone.readOnly = false;
+      phone.removeAttribute("aria-disabled");
+      phone.type = "tel";
+      phone.dir = "ltr";
+      phone.autocomplete = "off";
+      phone.inputMode = "tel";
+      phone.dataset.private = "true";
+      phone.dataset.mask = "qatar-phone";
+      phone.value = formatQatarPhone(digits);
+
+      const handleInput = () => {
+        const nextDigits = qatarPhoneDigits(phone.value);
+        localPhones.current.set(key, nextDigits);
+        phone.value = formatQatarPhone(nextDigits);
+        phone.setCustomValidity("");
+        phone.removeAttribute("aria-invalid");
+      };
+      const handleBlur = () => {
+        phone.value = formatQatarPhone(localPhones.current.get(key) ?? "");
+      };
+      phone.addEventListener("input", handleInput);
+      phone.addEventListener("blur", handleBlur);
+      return { handleBlur, handleInput, key, phone };
+    });
+
+    const phoneForTrigger = (trigger: Element) => {
+      const form = trigger.closest("form");
+      const scope = form && main.contains(form) ? form : main;
+      return scope.querySelector<HTMLInputElement>("input[data-local-phone]");
+    };
+
+    const validatePhone = (trigger: Element) => {
+      const phone = phoneForTrigger(trigger);
+      if (!phone) return true;
+      if (!isCompleteQatarPhone(phone.value)) {
+        phone.setCustomValidity(invalidPhoneCopy[locale]);
+        phone.reportValidity();
+        return false;
+      }
+      phone.setCustomValidity("");
+      return true;
+    };
+
+    const goToNext = (trigger: Element) => {
+      const next =
+        trigger.getAttribute("data-original-flow-next") ||
+        (capture.productId === "school" && capture.route === "school-fees/about"
+          ? `/${locale}/school-fees/personal-details`
+          : null);
+      if (next) navigate(next);
+      else
+        setStatusNote(
+          product.id === "hotels"
+            ? locale === "ar"
+              ? "هذه لقطة عامة مؤرخة وليست خدمة حجز. فحص التوفر والأسعار الحالية والحجز غير مربوط في هذه النسخة."
+              : "This is a dated public capture, not a booking service. Live availability, current prices and booking are not connected."
+            : statusCopy[locale]
+        );
+    };
+
+    const handleClick = (event: MouseEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element) || !root.contains(target)) return;
+      const back = target.closest(
+        ".return_rr, .flow-widget__header-return, .back-button-qc, .flow-section__button-back, .breadcrumb-nav__back-button"
+      );
+      if (back && main.contains(back)) {
+        event.preventDefault();
+        event.stopPropagation();
+        navigate(previousCapturedPath(capture, product.route));
+        return;
+      }
+      const languageButton = target.closest<HTMLElement>(
+        "[data-original-flow-language]"
+      );
+      if (languageButton && root.contains(languageButton)) {
+        event.preventDefault();
+        event.stopPropagation();
+        const requested = languageButton.dataset.originalFlowLanguage;
+        const targetLocale: Locale =
+          requested === "ar" || requested === "en"
+            ? requested
+            : otherLocale(locale);
+        const targetPath = `/${targetLocale}/${routeWithoutLocale(path)}`;
+        const equivalent = captureForPath(targetPath);
+        if (
+          equivalent?.productId === product.id &&
+          equivalent.locale === targetLocale
+        )
+          navigate(targetPath);
+        else setStatusNote(capture.blocker || statusCopy[locale]);
+        return;
+      }
+
+      const gate = target.closest<HTMLElement>(
+        "[data-original-flow-gate], .hotel-details-header__select"
+      );
+      if (gate && main.contains(gate)) {
+        event.preventDefault();
+        event.stopPropagation();
+        if (validatePhone(gate)) goToNext(gate);
+        return;
+      }
+      const link = target.closest<HTMLAnchorElement>("a[data-local-link]");
+      if (
+        link &&
+        main.contains(link) &&
+        !event.ctrlKey &&
+        !event.metaKey &&
+        !event.shiftKey &&
+        event.button === 0
+      ) {
+        const next = localHref(link.getAttribute("href") ?? "", locale);
+        if (next) {
+          event.preventDefault();
+          event.stopPropagation();
+          navigate(next);
+        }
+      }
+    };
+
+    const handleSubmit = (event: SubmitEvent) => {
+      const form = event.target;
+      if (!(form instanceof HTMLFormElement) || !main.contains(form)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const submitter = event.submitter;
+      const trigger =
+        submitter instanceof Element && main.contains(submitter)
+          ? submitter
+          : form;
+      if (validatePhone(trigger)) goToNext(trigger);
+    };
+
+    root.addEventListener("click", handleClick, true);
+    root.addEventListener("submit", handleSubmit, true);
+
+    return () => {
+      phoneListeners.forEach(({ handleBlur, handleInput, key, phone }) => {
+        phone.removeEventListener("input", handleInput);
+        phone.removeEventListener("blur", handleBlur);
+        localPhones.current.set(key, qatarPhoneDigits(phone.value));
+      });
+      root.removeEventListener("click", handleClick, true);
+      root.removeEventListener("submit", handleSubmit, true);
+    };
+  }, [
+    capture,
+    captureKey,
+    loadedFlow,
+    locale,
+    navigate,
+    path,
+    product.id,
+    product.route,
+  ]);
+
+  const title = capture?.title || product.title[locale];
+  const viewKey = `${path}:${captureKey}`;
+  const productHref = `/${locale}/${product.route}`;
+  const uncapturedMain = `<main class="qic-original-flow-empty"><h1>${escapeHtml(product.title[locale])}</h1><p>${uncapturedCopy[locale]}</p><a href="${productHref}">${locale === "ar" ? "العودة إلى صفحة المنتج" : "Back to the product page"}</a></main>`;
+  const loadingMain = `<main class="qic-original-flow-empty" aria-busy="true"><p>${locale === "ar" ? "تحميل الشاشة…" : "Loading screen…"}</p></main>`;
+  const errorMain = `<main class="qic-original-flow-empty"><h1>${escapeHtml(title)}</h1><p>${loadErrorCopy[locale]}</p><a href="${productHref}">${locale === "ar" ? "العودة إلى صفحة المنتج" : "Back to the product page"}</a></main>`;
+  const ready = loadedFlow?.key === captureKey;
+  const mainHtml = !capture
+    ? uncapturedMain
+    : !ready
+      ? loadingMain
+      : loadedFlow.error
+        ? errorMain
+        : loadedFlow.html;
+  const markupPayload = useMemo(() => ({ __html: mainHtml }), [mainHtml]);
+
+  if (!capture) {
+    return (
+      <Home
+        mainHtml={mainHtml}
+        product={product}
+        showDemoNotice
+        title={title}
+        viewKey={viewKey}
+      />
+    );
+  }
+
+  return (
+    <>
+      <div
+        ref={captureRoot}
+        className="qic-original-flow-capture-root"
+        dangerouslySetInnerHTML={markupPayload}
+      />
+      <aside className="qic-original-flow-badge" role="note">
+        <details>
+          <summary>
+            <strong>{unofficialCopy[locale]}</strong>
+          </summary>
+          {capture.blocker ? (
+            <span>
+              {blockerLabel[locale]} {capture.blocker}
+            </span>
+          ) : null}
+        </details>
+      </aside>
+      {statusNote ? (
+        <aside
+          className="qic-original-flow-status"
+          role="status"
+          aria-live="polite"
+        >
+          <button
+            className="qic-original-flow-status__close"
+            type="button"
+            aria-label={locale === "ar" ? "إغلاق" : "Close"}
+            onClick={() => setStatusNote(null)}
+          >
+            ×
+          </button>
+          <p>{statusNote}</p>
+        </aside>
+      ) : null}
+    </>
+  );
+}

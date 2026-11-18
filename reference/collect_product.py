@@ -71,8 +71,8 @@ def rewrite_css(text: str, base: str, mappings: dict, failures: list) -> str:
     return URL_RE.sub(lambda m: 'url("' + local_asset(m.group(2), base, mappings, failures) + '")', text)
 
 
-def collect(page_id: str, route: str, locale: str, main_selector: str = 'main', source_path: str | None = None) -> dict:
-    url = f'https://qic.online/{locale}/{route.lstrip("/")}'
+def collect(page_id: str, route: str, locale: str, main_selector: str = 'main', source_path: str | None = None, source_url: str | None = None) -> dict:
+    url = source_url or f'https://qic.online/{locale}/{route.lstrip("/")}'
     response = request(url) if source_path is None else SimpleNamespace(text=Path(source_path).read_text(), url=url)
     source = response.text
     work = SOURCE_ROOT / page_id

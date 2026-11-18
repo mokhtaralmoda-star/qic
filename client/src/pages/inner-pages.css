@@ -406,3 +406,19 @@
 .qic-reference-page [data-local-answer][hidden] {
   display: none !important;
 }
+
+[data-client-phone] .ds-base-input__input-placeholder {
+  display: none !important;
+}
+[data-client-phone] input {
+  pointer-events: auto !important;
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  opacity: 1 !important;
+  color: #1c1c1c !important;
+  caret-color: #6960f4;
+}
+[data-client-phone] input::placeholder {
+  color: #96949e;
+  opacity: 1;
+}

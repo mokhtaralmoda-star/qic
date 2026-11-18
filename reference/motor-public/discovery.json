@@ -1,0 +1,354 @@
+{
+  "artifact": "QIC motor-qatar-car public SPA static route/template discovery",
+  "generatedAt": "2026-11-18T14:20:00+03:00",
+  "scope": {
+    "application": "motor-qatar-car",
+    "buildId": "b8c06208",
+    "providedPublicPhoneUrl": "https://qic.online/ar/car-insurance/flow/phone",
+    "assetRootUrl": "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/",
+    "localRoot": "/home/ubuntu/qichome/reference/motor-public",
+    "method": "Anonymous HTTP GET only; public HTML and explicitly referenced static assets were fetched and inspected as text.",
+    "browserUsed": false,
+    "bundlesExecuted": false,
+    "apiOrBackendCalls": false,
+    "authCookiesOtpPersonalDataUsed": false,
+    "nuxtDiscoveryRepeated": false,
+    "jsTraversalLimit": 30,
+    "jsTraversalCount": 30,
+    "htmlExplicitPolyfill": "polyfills-H7Qe_MW3.js (cached because the live HTML explicitly links it; excluded from the 30-file route/dependency traversal count)",
+    "sourceMaps": "No sourceMappingURL marker was found in inspected motor JS/CSS; no unreferenced map was requested."
+  },
+  "sourceEvidence": {
+    "liveHtml": {
+      "url": "https://qic.online/ar/car-insurance/flow/phone",
+      "localPath": "reference/motor-public/phone-source.html",
+      "evidence": [
+        "Line 4 explicitly links https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/polyfills-H7Qe_MW3.js.",
+        "Line 14 has the public title Car Insurance in 2 Mins / Get a QIC Quote.",
+        "Lines 51-52 explicitly link index-X2LgJmRT.js and index-CZMg_Ye4.css under the motor build asset root.",
+        "Line 64 is an empty <div id=\"app\"></div>; later UI requires runtime JavaScript and was not executed."
+      ]
+    },
+    "sanitizedCaptures": [
+      {
+        "localPath": "reference/flow-captures/car/car/02-ar-phone-gate.html",
+        "role": "Existing captured Arabic phone gate; scripts removed.",
+        "observed": "PhonePage-CbQP5mpN.js, PhonePage-TKfC1KvK.css, base index-CZMg_Ye4.css, Arabic heading رقم الجوال, button متابعة, and protected-data reminder."
+      },
+      {
+        "localPath": "reference/flow-captures/car/car/04-en-phone-gate.html",
+        "role": "Existing captured English phone gate; scripts removed.",
+        "observed": "Same motor component/CSS asset names, English heading Mobile number, button Continue, and protected-data reminder."
+      }
+    ],
+    "entryBundle": {
+      "file": "index-X2LgJmRT.js",
+      "url": "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-X2LgJmRT.js",
+      "localPath": "reference/motor-public/assets/index-X2LgJmRT.js",
+      "evidence": [
+        "The __vite__mapDeps table starts at the beginning of the entry and explicitly names route/dependency JS and CSS assets.",
+        "NewInsuranceSteps and newInsuranceOrder occur at approximately byte 1100143.",
+        "The common motor router children occur at approximately byte 1755859."
+      ]
+    }
+  },
+  "commonMotorRouter": {
+    "basePathPattern": "https://qic.online/{locale}/car-insurance/flow/{step}",
+    "routerChildOrder": [
+      {
+        "order": 1,
+        "stepName": "phone",
+        "path": "phone",
+        "componentFile": "PhonePage-CbQP5mpN.js",
+        "componentUrl": "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PhonePage-CbQP5mpN.js",
+        "cssUrls": ["https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PhonePage-TKfC1KvK.css"],
+        "templateEvidence": ["car.phone.title", "qic.data-reminder"],
+        "knownFromCapture": ["Mobile number / رقم الجوال", "Continue / متابعة", "protected-data reminder"]
+      },
+      {
+        "order": 2,
+        "stepName": "plate-qid",
+        "path": "plate-qid",
+        "componentFile": "PlateQidPage-TY6Q3doD.js",
+        "componentUrl": "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PlateQidPage-TY6Q3doD.js",
+        "cssUrls": [
+          "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/CarLoader-CVmN8WGu.css",
+          "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PlateNumberInput-DYKgcNta.css",
+          "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PlateQidPage-CF1_KCfD.css"
+        ],
+        "templateEvidence": ["car.confirm_car_popup.header", "qic.no", "qic.yes", "plate-qid__subtitle"],
+        "runtimeCondition": "newInsuranceOrder marks this step skippable when isPrefillExperiment is false; the template is public, but actual branch selection is runtime state."
+      },
+      {
+        "order": 3,
+        "stepName": "chassis-number",
+        "path": "chassis-number",
+        "componentFile": "VinPage-CejOeLfA.js",
+        "componentUrl": "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/VinPage-CejOeLfA.js",
+        "cssUrls": [
+          "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/QuestionButton-0Oy6GGeD.css",
+          "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PlateNumberInput-2axXN7u_.css",
+          "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/VinPage-BPdhiPFs.css"
+        ],
+        "templateEvidence": [
+          "car.cardetails.title",
+          "car.chassis.placeholder_number",
+          "car.chassis.description.variant_a",
+          "car.chassis.upload.upload_istimara_block.button",
+          "car.chassis.upload.upload_istimara_block.label",
+          "car.istimara-popup.title",
+          "car.istimara-popup.subtitle",
+          "car.istimara-popup.fields.model-year",
+          "car.istimara-popup.fields.seats",
+          "car.istimara-popup.fields.cylinders",
+          "car.istimara-popup.fields.first-registration-year",
+          "car.istimara-popup.fields.qid",
+          "car.personal.companyid",
+          "qic.continue",
+          "qic.or"
+        ],
+        "knownStaticFieldConcepts": ["chassis/VIN", "Istimara upload or OCR guidance", "model year", "seats", "cylinders", "first registration year", "QID/company ID"]
+      },
+      {
+        "order": 4,
+        "stepName": "car-details",
+        "path": "car-details",
+        "componentFile": "CarDetailsPage-CYU9eYiF.js",
+        "componentUrl": "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/CarDetailsPage-CYU9eYiF.js",
+        "cssUrls": ["https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/CarDetailsPage-DdTm-NWu.css", "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/CarDetailsForm-DoTxXydH.css"],
+        "sharedComponentFiles": ["CarDetailsForm-fPF8sU_s.js"],
+        "sharedComponentUrls": ["https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/CarDetailsForm-fPF8sU_s.js"],
+        "templateEvidence": ["car.cardetails.title", "car.cardetails.description.term1", "car.cardetails.description.term2", "car.cardetails.make", "car.cardetails.selectmake", "car.cardetails.model", "car.cardetails.selectmodel", "car.cardetails.modelyear", "car.cardetails.seats", "car.cardetails.cylinders", "qic.search", "qic.continue"],
+        "knownStaticFieldConcepts": ["make", "model", "model year", "seats", "cylinders"],
+        "runtimeCondition": "newInsuranceOrder can forward-skip this page when isCarDetailsFulfilled is true; option lists are loaded at runtime."
+      },
+      {
+        "order": 5,
+        "stepName": "more-details",
+        "path": "more-details",
+        "componentFile": "MoreDetailsPage-xQhV-N1c.js",
+        "componentUrl": "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/MoreDetailsPage-xQhV-N1c.js",
+        "cssUrls": [
+          "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/BaseAlert-BJnyBLuT.css",
+          "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/CarIcon-CgSpAF1n.css",
+          "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/CarInfoTile-CYIExH0E.css",
+          "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/MoreDetailsPage-DHI3RO2w.css"
+        ],
+        "templateEvidence": ["car.car-add.title", "car.car-add.vehtype", "car.car-add.vehshape", "car.car-add.vehusage", "car.car-add.firstyear", "car.manual.owner.qid_company", "qic.dob", "qic.dob_QID_only", "qic.promocode.title", "qic.promocode.placeholder", "car.car-add.contactbranch.desc_part1", "car.car-add.contactbranch.desc_part2", "qic.continue", "qic.contactus"],
+        "knownStaticFieldConcepts": ["vehicle type", "vehicle shape", "vehicle usage", "first year/registration year", "owner QID or company", "date of birth", "promo code", "contact-branch fallback"],
+        "knownHardcodedCopy": ["Promo code applied", "تم تطبيق رمز العرض"]
+      },
+      {
+        "order": 6,
+        "stepName": "plans",
+        "path": "plans",
+        "componentFile": "TariffsPage-DYJzr5oW.js",
+        "componentUrl": "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/TariffsPage-DYJzr5oW.js",
+        "cssUrls": ["https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/TariffsPage-CCGHo4Jg.css"],
+        "templateEvidence": ["car.selectplan.title", "car.selectplan.compare_plans.header", "car.selectplan.compare_plans.subtitle", "car.selectplan.based_on_car_value", "car.selectplan.comprehensive.title", "car.selectplan.tpl.title", "car.selectplan.tpl_plus.title", "car.selectplan.addons.label.available", "car.selectplan.addons.link.more_addons", "car.selectplan.available_addons.header", "car.selectplan.installments.header", "car.selectplan.monthly_price", "car.selectplan.one-time_payment", "car.selectplan.contact_us_for_price", "car.selectplan.title-tpl", "qic.contactus", "qic.select", "qic.data-reminder"],
+        "knownStaticFieldConcepts": ["comprehensive / TPL / TPL+ plan cards", "car value", "available add-ons", "installment toggle/details", "compare plans", "contact us for price"],
+        "knownHardcodedCopy": ["Comprehensive lite", "Car value is required to get quotes", "No quotes found.", "Can't get plans for new car value", "New details and car value saved", "Switch to TPL + Own Damage"],
+        "runtimeOnly": ["plan prices", "offers/discounts", "add-on availability", "car-value result", "quote availability"]
+      },
+      {
+        "order": 7,
+        "stepName": "select-insurance-plan",
+        "path": "select-insurance-plan",
+        "componentFile": "SelectDeductiblePage-BadJT76G.js",
+        "componentUrl": "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/SelectDeductiblePage-BadJT76G.js",
+        "cssUrls": ["https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/SelectDeductiblePage-Cohfol00.css"],
+        "templateEvidence": ["car.selectscheme.title", "car.selectscheme.policyprice", "car.selectscheme.fixed", "car.selectscheme.deductible", "car.selectscheme.deductible-desc", "qic.qar"],
+        "knownStaticFieldConcepts": ["insurance-plan selection", "policy price", "fixed price", "deductible", "deductible explanation"],
+        "runtimeCondition": "newInsuranceOrder can skip this step when shouldSkipDeductible is true; deductible values are runtime data."
+      },
+      {
+        "order": 8,
+        "stepName": "plate-number",
+        "path": "plate-number",
+        "componentFile": "PlateNumberPage-DIGGcyvr.js",
+        "componentUrl": "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PlateNumberPage-DIGGcyvr.js",
+        "cssUrls": ["https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PlateNumberInput-2axXN7u_.css"],
+        "sharedComponentFiles": ["PlateNumberInput-Do_BXZgI.js"],
+        "sharedComponentUrls": ["https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PlateNumberInput-Do_BXZgI.js"],
+        "templateEvidence": ["car.plate.title", "car.plate.platetype", "qic.search", "qic.continue", "qic.or", "car.plate.donthave", "renew.common.car_info.plate_number"],
+        "knownStaticFieldConcepts": ["plate number", "plate type", "search/lookup", "do not have plate number branch"]
+      },
+      {
+        "order": 9,
+        "stepName": "insured-info",
+        "path": "insured-info",
+        "componentFile": "InsuredInfoPage-DWsxVlVn.js",
+        "componentUrl": "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/InsuredInfoPage-DWsxVlVn.js",
+        "cssUrls": ["https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/EmailInput-NvnZFBqy.css", "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/InsuredInfoPage-DfSGAOiO.css"],
+        "sharedComponentFiles": ["EmailInput.vue_vue_type_script_setup_true_lang-DYZ3K0Kb.js"],
+        "sharedComponentUrls": ["https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/EmailInput.vue_vue_type_script_setup_true_lang-DYZ3K0Kb.js"],
+        "templateEvidence": ["car.personal.title", "car.personal.header.text", "car.personal.company", "car.quote.ph.name", "car.chassis.placeholder_number", "car.personal.popup.qidexpdate", "qic.continue", "qic.data-reminder", "renew.common.personal_info.email"],
+        "knownStaticFieldConcepts": ["company name", "email", "phone", "full name", "user/QID identifier", "civil ID/VIN-related summary", "civil ID expiry date"],
+        "fieldBindingsObserved": ["companyName", "email", "phone", "fullName", "userId", "civilId", "civilIdExpiryDate", "vin"],
+        "runtimeOnly": ["prefilled personal values", "identifier lookup result", "validation state"]
+      },
+      {
+        "order": 10,
+        "stepName": "policy-date",
+        "path": "policy-date",
+        "componentFile": "PolicyDatePage-BTK5BgTr.js",
+        "componentUrl": "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PolicyDatePage-BTK5BgTr.js",
+        "cssUrls": ["https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PolicyDatePage-BtMaF2ic.css"],
+        "sharedComponentFiles": ["InputDateQC.vue_vue_type_style_index_0_lang-CUG0X1EM-OY4Zr9Aa.js", "CalendarQC-BaGBRAOx-Cb2bcZ0r.js"],
+        "sharedComponentUrls": ["https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/InputDateQC.vue_vue_type_style_index_0_lang-CUG0X1EM-OY4Zr9Aa.js", "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/CalendarQC-BaGBRAOx-Cb2bcZ0r.js"],
+        "templateEvidence": ["car.startdate.title", "qic.startdate.desc.old_policy_end_date", "qic.startdate.desc.new_policy_end_date", "calendar"],
+        "knownStaticFieldConcepts": ["policy start date", "calendar picker", "old/new policy date guidance"]
+      },
+      {
+        "order": 11,
+        "stepName": "quote",
+        "path": "quote",
+        "componentFile": "QuotePage-SUhVHAWe.js",
+        "componentUrl": "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/QuotePage-SUhVHAWe.js",
+        "cssUrls": ["https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/TplPlusUpsell-CMjNE90h.css", "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/QuotePage-DRMTX6FH.css"],
+        "templateEvidence": ["car.quote.title", "car.quote.subtitle", "car.quote.add_ons", "car.quote.addons-edit", "car.quote.car.title", "car.quote.checkout.title", "qic.checkout.methods", "qic.checkout.total", "qic.checkout.promo", "qic.checkout.addons", "car.quote.checkout.totalmonthly", "car.quote.checkout.monthlytext", "qic.checkout.terms-text", "qic.checkout.terms-link", "qic.ssl-reminder", "car.quote.inclusive", "car.quote.deductible", "car.quote.product.quote", "car.quote.product.period", "qic.checkout.buy", "cyber_security_addon.name", "cyber_security_addon.label", "cyber_security_addon.desc_1", "cyber_security_addon.desc_2", "cyber_security_addon.desc_3", "qic.checkout.accepted_pay_methods.popup.header", "Google Pay"],
+        "knownStaticFieldConcepts": ["quote summary", "add-ons", "cyber-security add-on", "payment methods", "promo code", "monthly/total price", "deductible", "terms and SSL reminders", "buy/pay CTA"],
+        "knownHardcodedCopy": ["Qatar Insurance Company", "Google Pay"],
+        "runtimeOnly": ["quote amount", "discounts", "payment method availability", "payment processing state", "policy creation result"]
+      },
+      {
+        "order": 12,
+        "stepName": "active-renewable-policy-found",
+        "path": "active-renewable-policy-found",
+        "componentFile": "ActiveRenewablePolicyFoundPage-BlqHkC0C.js",
+        "componentUrl": "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/ActiveRenewablePolicyFoundPage-BlqHkC0C.js",
+        "cssUrls": ["https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/ActiveRenewablePolicyFoundPage-CYeF7VaG.css"],
+        "templateEvidence": ["car.policy_exist.active_end_later.button.renew", "car.policy_exist.policy_number", "car.policy_exist.insurance_period"],
+        "knownStaticFieldConcepts": ["active policy notice", "policy number", "insurance period", "renew CTA"],
+        "runtimeOnly": ["actual policy number", "actual insurance period"]
+      },
+      {
+        "order": 13,
+        "stepName": "upcoming-policy-found",
+        "path": "upcoming-policy-found",
+        "componentFile": "UpcomingPolicyFoundPage-usBxomnM.js",
+        "componentUrl": "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/UpcomingPolicyFoundPage-usBxomnM.js",
+        "cssUrls": ["https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/UpcomingPolicyFoundPage-BUQJhLVn.css"],
+        "templateEvidence": ["car.policy_exist.upcoming.button.contact_us", "car.policy_exist.upcoming.button.landing", "car.policy_exist.policy_number", "car.policy_exist.insurance_period"],
+        "knownStaticFieldConcepts": ["upcoming policy notice", "policy number", "insurance period", "contact/landing CTAs"],
+        "runtimeOnly": ["actual policy number", "actual insurance period"]
+      },
+      {
+        "order": 14,
+        "stepName": "insurance-result",
+        "path": "insurance-result",
+        "componentFile": "InsuranceResultPage-DwpYXvdi.js",
+        "componentUrl": "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/InsuranceResultPage-DwpYXvdi.js",
+        "cssUrls": ["https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/InsuranceResultPage-BBAqgTOd.css"],
+        "templateEvidence": ["car.result.receipt", "car.qd.qr", "common.go_to_app.button", "success_page.bonuses.label.see_more", "cyber_security_addon.success_page.button", "app_banner.manage_policy.desktop.title", "app_banner.manage_policy.desktop.subtitle", "app_banner.manage_policy.mobile.title", "app_banner.manage_policy.mobile.subtitle"],
+        "knownStaticFieldConcepts": ["success/result layout", "receipt/download", "QR/app handoff", "bonus/coins section", "manage-policy app banner"],
+        "runtimeOnly": ["policy ID", "receipt URL/document", "QR payload", "bonuses earned", "final result content"]
+      }
+    ],
+    "flowOrderFromEntry": [
+      "phone",
+      "plate-qid",
+      "chassis-number",
+      "car-details",
+      "more-details",
+      "plans",
+      "select-insurance-plan",
+      "plate-number",
+      "insured-info",
+      "policy-date",
+      "quote",
+      "upcoming-policy-found",
+      "active-renewable-policy-found",
+      "insurance-result"
+    ],
+    "flowOrderNote": "The entry's newInsuranceOrder places upcoming-policy-found before active-renewable-policy-found, while the Vue router children list places active-renewable-policy-found before upcoming-policy-found. Both facts are preserved; branch selection is runtime."
+  },
+  "globalAssets": {
+    "entryJsUrl": "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-X2LgJmRT.js",
+    "baseCssUrl": "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-CZMg_Ye4.css",
+    "polyfillsUrl": "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/polyfills-H7Qe_MW3.js",
+    "faviconUrl": "https://static.qic.online/apps/motor-qatar-car/b8c06208/favicon.svg"
+  },
+  "staticTemplateKnown": {
+    "layout": ["Vue/Vite flow widget", "shared flow header/logo/back control", "progress bar", "flow-card content area", "footer help/contact affordance", "LTR and RTL variants evidenced by captures/CSS"],
+    "vehicleInformation": ["chassis/VIN entry or Istimara upload/OCR", "make", "model", "model year", "seats", "cylinders", "plate number", "plate type", "registration/first year", "vehicle type", "vehicle shape", "vehicle usage", "car value"],
+    "ownershipAndPersonal": ["owner QID/company", "date of birth", "company name", "email", "phone", "full name", "user/QID identifier", "civil ID expiry date"],
+    "plansAndQuote": ["comprehensive, TPL, TPL+ plan cards", "deductible", "available add-ons", "cyber-security add-on", "installments", "promo code", "quote summary", "payment methods", "terms/SSL", "buy/pay CTA"],
+    "resultAndExceptions": ["active/upcoming policy notices", "receipt and QR/app handoff", "bonus/coins display", "manage-policy banner"]
+  },
+  "runtimeOrApiOnlyUnavailable": [
+    "Current live GET returns an empty #app; screen HTML beyond the supplied captures is produced only after JavaScript execution.",
+    "The actual English/Arabic localization values for most translation keys are not embedded in the route chunks; only keys and a few hardcoded literals/capture copies are known.",
+    "Vehicle make/model/year/seats/cylinders option values, prefill state, validation outcomes, plan/add-on availability, car value, prices, quote totals, discounts, payment methods, policy identifiers, receipt/QR payloads, and final policy documents require runtime/API state.",
+    "OTP, reCAPTCHA, authenticated/personal-data transitions, payment, policy creation, and other service operations were not attempted."
+  ],
+  "followedAssets": {
+    "localAssetDirectory": "reference/motor-public/assets",
+    "nonPolyfillJsCount": 30,
+    "nonPolyfillJsFiles": [
+      "index-X2LgJmRT.js",
+      "PhonePage-CbQP5mpN.js",
+      "PlateQidPage-TY6Q3doD.js",
+      "VinPage-CejOeLfA.js",
+      "CarDetailsPage-CYU9eYiF.js",
+      "MoreDetailsPage-xQhV-N1c.js",
+      "TariffsPage-DYJzr5oW.js",
+      "SelectDeductiblePage-BadJT76G.js",
+      "PlateNumberPage-DIGGcyvr.js",
+      "InsuredInfoPage-DWsxVlVn.js",
+      "PolicyDatePage-BTK5BgTr.js",
+      "QuotePage-SUhVHAWe.js",
+      "InsuranceResultPage-DwpYXvdi.js",
+      "ActiveRenewablePolicyFoundPage-BlqHkC0C.js",
+      "UpcomingPolicyFoundPage-usBxomnM.js",
+      "InstallmentPage-ZZHmC1CJ.js",
+      "NoInstallmentFoundPage-CviWW--u.js",
+      "NoPolicyFoundPage-CVBYrhvT.js",
+      "PolicyWasDowngraded-CDaAirU9.js",
+      "InstallmentPaid-nMdaM-GF.js",
+      "PaymentResultPage-WxGkI4NZ.js",
+      "PolicyPaymentNotSupportedPage-CNCUVLIK.js",
+      "usePhoneValidation-DSsXAGr9.js",
+      "PlateNumberInput-Do_BXZgI.js",
+      "CarDetailsForm-fPF8sU_s.js",
+      "InputDateQC.vue_vue_type_style_index_0_lang-CUG0X1EM-OY4Zr9Aa.js",
+      "CalendarQC-BaGBRAOx-Cb2bcZ0r.js",
+      "EmailInput.vue_vue_type_script_setup_true_lang-DYZ3K0Kb.js",
+      "Policy.constants-COqAx_p5.js",
+      "Quote.utils-CBcMNpGF.js"
+    ],
+    "htmlExplicitPolyfillJs": "polyfills-H7Qe_MW3.js",
+    "cssCount": 28,
+    "cssFiles": [
+      "index-CZMg_Ye4.css",
+      "PhonePage-TKfC1KvK.css",
+      "CarLoader-CVmN8WGu.css",
+      "PlateNumberInput-DYKgcNta.css",
+      "PlateQidPage-CF1_KCfD.css",
+      "QuestionButton-0Oy6GGeD.css",
+      "PlateNumberInput-2axXN7u_.css",
+      "CarDetailsForm-DoTxXydH.css",
+      "VinPage-BPdhiPFs.css",
+      "CarDetailsPage-DdTm-NWu.css",
+      "BaseAlert-BJnyBLuT.css",
+      "CarIcon-CgSpAF1n.css",
+      "CarInfoTile-CYIExH0E.css",
+      "MoreDetailsPage-DHI3RO2w.css",
+      "TariffsPage-CCGHo4Jg.css",
+      "SelectDeductiblePage-Cohfol00.css",
+      "EmailInput-NvnZFBqy.css",
+      "InsuredInfoPage-DfSGAOiO.css",
+      "PolicyDatePage-BtMaF2ic.css",
+      "TplPlusUpsell-CMjNE90h.css",
+      "QuotePage-DRMTX6FH.css",
+      "ActiveRenewablePolicyFoundPage-CYeF7VaG.css",
+      "UpcomingPolicyFoundPage-BUQJhLVn.css",
+      "InsuranceResultPage-BBAqgTOd.css",
+      "InstallmentPage-D_G3Yi3T.css",
+      "ExceptionWidget-CX4Wp4Xk.css",
+      "QdDriveApp-CfcJHPAY.css",
+      "PolicyPaymentNotSupportedPage-CdONbRNb.css"
+    ]
+  },
+  "interpretation": "This is an unofficial static template map for rebuilding UI shells. It does not claim runtime quotes, authenticated flow completion, payment, policy issuance, or full service implementation."
+}

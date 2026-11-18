@@ -1,0 +1,2065 @@
+{
+  "artifact": "QIC Nuxt client router/component manifest and public static screen discovery",
+  "generatedAt": "2026-11-18T14:12:30+03:00",
+  "scope": {
+    "method": "HTTP GET of public qic.online HTML-linked portal.static.qic.online JavaScript/CSS/image assets; static text extraction only; no browser; no bundle execution.",
+    "assetRootUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/",
+    "localRoot": "/home/ubuntu/qichome/reference/public-app",
+    "jsTraversalLimit": 30,
+    "jsFetchedCount": 26,
+    "jsFetchedWithinLimit": true,
+    "backendOrAuthAccess": "none",
+    "userDataUsed": "none",
+    "sourceMaps": "No sourceMappingURL marker was explicitly present in fetched JS/CSS; no source map was requested."
+  },
+  "build": {
+    "buildId": "5f703432-86c6-4a7c-b8dc-210c5c9921f3",
+    "cdnBaseFromSuppliedHtml": "https://portal.static.qic.online/13eb2dba",
+    "nuxtAssetsDir": "/_qatarnuxt/",
+    "entryModule": {
+      "file": "C1tPBOd7.js",
+      "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/C1tPBOd7.js",
+      "localPath": "reference/public-app/assets/js/C1tPBOd7.js"
+    }
+  },
+  "routeRegistry": {
+    "status": "static-template-known/common registry extracted; routes were not visited.",
+    "source": "reference/public-app/assets/js/C1tPBOd7.js",
+    "sourceUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/C1tPBOd7.js",
+    "routeCount": 103,
+    "carMotorRouteCount": 12,
+    "routes": [
+      {
+        "name": "index",
+        "path": "/",
+        "componentFile": "BE7u2sJt.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BE7u2sJt.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "insurance-claim-travel-form___en",
+        "path": "/en/insurance-claim/travel/form",
+        "componentFile": "BEW_GAXN.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BEW_GAXN.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "insurance-claim-travel-form___ar",
+        "path": "/ar/insurance-claim/travel/form",
+        "componentFile": "BEW_GAXN.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BEW_GAXN.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "car-insurance-comprehensive___en",
+        "path": "/en/car-insurance/comprehensive",
+        "componentFile": "CueK6KwM.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CueK6KwM.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "car-insurance-comprehensive___ar",
+        "path": "/ar/car-insurance/comprehensive",
+        "componentFile": "CueK6KwM.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CueK6KwM.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "car-insurance-tpl___en",
+        "path": "/en/car-insurance/tpl",
+        "componentFile": "DkhT3xoN.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DkhT3xoN.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "car-insurance-tpl___ar",
+        "path": "/ar/car-insurance/tpl",
+        "componentFile": "DkhT3xoN.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DkhT3xoN.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "claims-boat-claim___en",
+        "path": "/en/claims/boat-claim",
+        "componentFile": "C_N3jozb.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/C_N3jozb.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "claims-boat-claim___ar",
+        "path": "/ar/claims/boat-claim",
+        "componentFile": "C_N3jozb.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/C_N3jozb.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "claims-home-claim___en",
+        "path": "/en/claims/home-claim",
+        "componentFile": "UTmrndKY.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/UTmrndKY.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "claims-home-claim___ar",
+        "path": "/ar/claims/home-claim",
+        "componentFile": "UTmrndKY.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/UTmrndKY.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "claims-motor___en",
+        "path": "/en/claims/motor",
+        "componentFile": "C7aJV3l-.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/C7aJV3l-.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "claims-motor___ar",
+        "path": "/ar/claims/motor",
+        "componentFile": "C7aJV3l-.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/C7aJV3l-.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "claims-pab-claim___en",
+        "path": "/en/claims/pab-claim",
+        "componentFile": "DZicBNoV.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DZicBNoV.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "claims-pab-claim___ar",
+        "path": "/ar/claims/pab-claim",
+        "componentFile": "DZicBNoV.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DZicBNoV.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "claims-track___en",
+        "path": "/en/claims/track",
+        "componentFile": "BwhB4NrF.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BwhB4NrF.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "claims-track___ar",
+        "path": "/ar/claims/track",
+        "componentFile": "BwhB4NrF.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BwhB4NrF.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "insurance-claim-travel___en",
+        "path": "/en/insurance-claim/travel",
+        "componentFile": "BCM24ymR.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BCM24ymR.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "insurance-claim-travel___ar",
+        "path": "/ar/insurance-claim/travel",
+        "componentFile": "BCM24ymR.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BCM24ymR.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "insurance-renewal-confirm-policy___en",
+        "path": "/en/insurance-renewal/confirm-policy",
+        "componentFile": "ChYsGec1.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/ChYsGec1.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "insurance-renewal-confirm-policy___ar",
+        "path": "/ar/insurance-renewal/confirm-policy",
+        "componentFile": "ChYsGec1.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/ChYsGec1.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "insurance-renewal-select-policy___en",
+        "path": "/en/insurance-renewal/select-policy",
+        "componentFile": "Bg3uQQ_g.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/Bg3uQQ_g.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "insurance-renewal-select-policy___ar",
+        "path": "/ar/insurance-renewal/select-policy",
+        "componentFile": "Bg3uQQ_g.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/Bg3uQQ_g.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "about___en",
+        "path": "/en/about",
+        "componentFile": "jnrWuEaj.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/jnrWuEaj.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "about___ar",
+        "path": "/ar/about",
+        "componentFile": "jnrWuEaj.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/jnrWuEaj.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "affinity___en",
+        "path": "/en/affinity",
+        "componentFile": "BUB8x-_h.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BUB8x-_h.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "affinity___ar",
+        "path": "/ar/affinity",
+        "componentFile": "BUB8x-_h.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BUB8x-_h.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "app___en",
+        "path": "/en/app",
+        "componentFile": "BPQIi1Rj.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BPQIi1Rj.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "app___ar",
+        "path": "/ar/app",
+        "componentFile": "BPQIi1Rj.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BPQIi1Rj.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "boat-yacht-insurance___en",
+        "path": "/en/boat-yacht-insurance",
+        "componentFile": "B5KY6tT6.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/B5KY6tT6.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "boat-yacht-insurance___ar",
+        "path": "/ar/boat-yacht-insurance",
+        "componentFile": "B5KY6tT6.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/B5KY6tT6.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "business-insurance___en",
+        "path": "/en/business-insurance",
+        "componentFile": "D5d7RMVv.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/D5d7RMVv.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "business-insurance___ar",
+        "path": "/ar/business-insurance",
+        "componentFile": "D5d7RMVv.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/D5d7RMVv.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "business-shield___en",
+        "path": "/en/business-shield",
+        "componentFile": "eWqm0cO1.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/eWqm0cO1.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "business-shield___ar",
+        "path": "/ar/business-shield",
+        "componentFile": "eWqm0cO1.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/eWqm0cO1.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "car-insurance___en",
+        "path": "/en/car-insurance",
+        "componentFile": "CB2VHhSp.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CB2VHhSp.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "car-insurance___ar",
+        "path": "/ar/car-insurance",
+        "componentFile": "CB2VHhSp.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CB2VHhSp.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "car-insurance-coins___en",
+        "path": "/en/car-insurance-coins",
+        "componentFile": "D5DBjKuG.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/D5DBjKuG.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "car-insurance-coins___ar",
+        "path": "/ar/car-insurance-coins",
+        "componentFile": "D5DBjKuG.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/D5DBjKuG.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "car-visitors___en",
+        "path": "/en/car-visitors",
+        "componentFile": "5dFEZl87.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/5dFEZl87.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "car-visitors___ar",
+        "path": "/ar/car-visitors",
+        "componentFile": "5dFEZl87.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/5dFEZl87.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "checkout___en",
+        "path": "/en/checkout",
+        "componentFile": "DmVtOrfy.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DmVtOrfy.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "checkout___ar",
+        "path": "/ar/checkout",
+        "componentFile": "DmVtOrfy.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DmVtOrfy.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "claims___en",
+        "path": "/en/claims",
+        "componentFile": "CrKtjByN.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CrKtjByN.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "claims___ar",
+        "path": "/ar/claims",
+        "componentFile": "CrKtjByN.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CrKtjByN.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "coins___en",
+        "path": "/en/coins",
+        "componentFile": "BbSCEszv.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BbSCEszv.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "coins___ar",
+        "path": "/ar/coins",
+        "componentFile": "BbSCEszv.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BbSCEszv.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "complaint___en",
+        "path": "/en/complaint",
+        "componentFile": "CaZImqgX.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CaZImqgX.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "complaint___ar",
+        "path": "/ar/complaint",
+        "componentFile": "CaZImqgX.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CaZImqgX.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "contacts___en",
+        "path": "/en/contacts",
+        "componentFile": "BX5HzVrb.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BX5HzVrb.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "contacts___ar",
+        "path": "/ar/contacts",
+        "componentFile": "BX5HzVrb.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BX5HzVrb.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "critical-illness-insurance___en",
+        "path": "/en/critical-illness-insurance",
+        "componentFile": "DX6eVasG.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DX6eVasG.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "critical-illness-insurance___ar",
+        "path": "/ar/critical-illness-insurance",
+        "componentFile": "DX6eVasG.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DX6eVasG.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "education-insurance___en",
+        "path": "/en/education-insurance",
+        "componentFile": "DXaeqCc2.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DXaeqCc2.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "education-insurance___ar",
+        "path": "/ar/education-insurance",
+        "componentFile": "DXaeqCc2.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DXaeqCc2.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "error___en",
+        "path": "/en/error",
+        "componentFile": "B47L5qS2.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/B47L5qS2.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "error___ar",
+        "path": "/ar/error",
+        "componentFile": "B47L5qS2.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/B47L5qS2.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "error-429___en",
+        "path": "/en/error-429",
+        "componentFile": "NtjrkBtJ.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/NtjrkBtJ.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "error-429___ar",
+        "path": "/ar/error-429",
+        "componentFile": "NtjrkBtJ.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/NtjrkBtJ.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "feedback___en",
+        "path": "/en/feedback",
+        "componentFile": "BoYbvwSY.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BoYbvwSY.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "feedback___ar",
+        "path": "/ar/feedback",
+        "componentFile": "BoYbvwSY.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BoYbvwSY.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "golf-insurance___en",
+        "path": "/en/golf-insurance",
+        "componentFile": "aato9qqo.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/aato9qqo.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "golf-insurance___ar",
+        "path": "/ar/golf-insurance",
+        "componentFile": "aato9qqo.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/aato9qqo.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "home-insurance___en",
+        "path": "/en/home-insurance",
+        "componentFile": "BrSApe1_.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BrSApe1_.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "home-insurance___ar",
+        "path": "/ar/home-insurance",
+        "componentFile": "BrSApe1_.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BrSApe1_.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "income-protection-insurance___en",
+        "path": "/en/income-protection-insurance",
+        "componentFile": "CmBkugZu.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CmBkugZu.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "income-protection-insurance___ar",
+        "path": "/ar/income-protection-insurance",
+        "componentFile": "CmBkugZu.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CmBkugZu.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "installment___en",
+        "path": "/en/installment",
+        "componentFile": "_CQC-hJ7.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/_CQC-hJ7.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "installment___ar",
+        "path": "/ar/installment",
+        "componentFile": "_CQC-hJ7.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/_CQC-hJ7.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "insurance-renewal___en",
+        "path": "/en/insurance-renewal",
+        "componentFile": "Cf9owM6C.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/Cf9owM6C.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "insurance-renewal___ar",
+        "path": "/ar/insurance-renewal",
+        "componentFile": "Cf9owM6C.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/Cf9owM6C.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "life-classic___en",
+        "path": "/en/life-classic",
+        "componentFile": "D3KWQXgO.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/D3KWQXgO.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "life-classic___ar",
+        "path": "/ar/life-classic",
+        "componentFile": "D3KWQXgO.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/D3KWQXgO.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "life-health-protection___en",
+        "path": "/en/life-health-protection",
+        "componentFile": "a4JJx6hm.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/a4JJx6hm.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "life-health-protection___ar",
+        "path": "/ar/life-health-protection",
+        "componentFile": "a4JJx6hm.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/a4JJx6hm.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "medical-insurance___en",
+        "path": "/en/medical-insurance",
+        "componentFile": "CH2je741.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CH2je741.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "medical-insurance___ar",
+        "path": "/ar/medical-insurance",
+        "componentFile": "CH2je741.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CH2je741.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "personal-accident-insurance___en",
+        "path": "/en/personal-accident-insurance",
+        "componentFile": "MvgqyVdU.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/MvgqyVdU.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "personal-accident-insurance___ar",
+        "path": "/ar/personal-accident-insurance",
+        "componentFile": "MvgqyVdU.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/MvgqyVdU.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "retirement-insurance___en",
+        "path": "/en/retirement-insurance",
+        "componentFile": "CcWVWjYJ.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CcWVWjYJ.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "retirement-insurance___ar",
+        "path": "/ar/retirement-insurance",
+        "componentFile": "CcWVWjYJ.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CcWVWjYJ.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "roadside-assistance___en",
+        "path": "/en/roadside-assistance",
+        "componentFile": "CrT3HQey.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CrT3HQey.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "roadside-assistance___ar",
+        "path": "/ar/roadside-assistance",
+        "componentFile": "CrT3HQey.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CrT3HQey.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "sitemap___en",
+        "path": "/en/sitemap",
+        "componentFile": "CLenv16j.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CLenv16j.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "sitemap___ar",
+        "path": "/ar/sitemap",
+        "componentFile": "CLenv16j.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CLenv16j.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "travel-insurance___en",
+        "path": "/en/travel-insurance",
+        "componentFile": "DucEvNVR.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DucEvNVR.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "travel-insurance___ar",
+        "path": "/ar/travel-insurance",
+        "componentFile": "DucEvNVR.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DucEvNVR.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "travel-ooredoo___en",
+        "path": "/en/travel-ooredoo",
+        "componentFile": "DKpuXvVR.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DKpuXvVR.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "travel-ooredoo___ar",
+        "path": "/ar/travel-ooredoo",
+        "componentFile": "DKpuXvVR.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DKpuXvVR.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "travel-outbound-20-off___en",
+        "path": "/en/travel-outbound-20-off",
+        "componentFile": "C_MnPf2Y.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/C_MnPf2Y.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "travel-outbound-20-off___ar",
+        "path": "/ar/travel-outbound-20-off",
+        "componentFile": "C_MnPf2Y.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/C_MnPf2Y.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "visitors___en",
+        "path": "/en/visitors",
+        "componentFile": "CZJPxXLD.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CZJPxXLD.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "visitors___ar",
+        "path": "/ar/visitors",
+        "componentFile": "CZJPxXLD.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CZJPxXLD.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "woman-insurance___en",
+        "path": "/en/woman-insurance",
+        "componentFile": "hCR543Sm.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/hCR543Sm.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "woman-insurance___ar",
+        "path": "/ar/woman-insurance",
+        "componentFile": "hCR543Sm.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/hCR543Sm.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "woqod-voucher___en",
+        "path": "/en/woqod-voucher",
+        "componentFile": "DUBiE4NC.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DUBiE4NC.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "woqod-voucher___ar",
+        "path": "/ar/woqod-voucher",
+        "componentFile": "DUBiE4NC.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DUBiE4NC.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "wordings___en",
+        "path": "/en/wordings",
+        "componentFile": "BcoNCgXS.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BcoNCgXS.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "wordings___ar",
+        "path": "/ar/wordings",
+        "componentFile": "BcoNCgXS.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BcoNCgXS.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "slug___en",
+        "path": "/en/:slug(.*)*",
+        "componentFile": "BQUnxGDV.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BQUnxGDV.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "slug___ar",
+        "path": "/ar/:slug(.*)*",
+        "componentFile": "BQUnxGDV.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BQUnxGDV.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "index___en",
+        "path": "/en",
+        "componentFile": "BE7u2sJt.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BE7u2sJt.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "index___ar",
+        "path": "/ar",
+        "componentFile": "BE7u2sJt.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BE7u2sJt.js",
+        "source": "C1tPBOd7.js common client route registry"
+      }
+    ],
+    "carMotorRoutes": [
+      {
+        "name": "car-insurance-comprehensive___en",
+        "path": "/en/car-insurance/comprehensive",
+        "componentFile": "CueK6KwM.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CueK6KwM.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "car-insurance-comprehensive___ar",
+        "path": "/ar/car-insurance/comprehensive",
+        "componentFile": "CueK6KwM.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CueK6KwM.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "car-insurance-tpl___en",
+        "path": "/en/car-insurance/tpl",
+        "componentFile": "DkhT3xoN.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DkhT3xoN.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "car-insurance-tpl___ar",
+        "path": "/ar/car-insurance/tpl",
+        "componentFile": "DkhT3xoN.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DkhT3xoN.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "claims-motor___en",
+        "path": "/en/claims/motor",
+        "componentFile": "C7aJV3l-.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/C7aJV3l-.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "claims-motor___ar",
+        "path": "/ar/claims/motor",
+        "componentFile": "C7aJV3l-.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/C7aJV3l-.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "car-insurance___en",
+        "path": "/en/car-insurance",
+        "componentFile": "CB2VHhSp.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CB2VHhSp.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "car-insurance___ar",
+        "path": "/ar/car-insurance",
+        "componentFile": "CB2VHhSp.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CB2VHhSp.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "car-insurance-coins___en",
+        "path": "/en/car-insurance-coins",
+        "componentFile": "D5DBjKuG.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/D5DBjKuG.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "car-insurance-coins___ar",
+        "path": "/ar/car-insurance-coins",
+        "componentFile": "D5DBjKuG.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/D5DBjKuG.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "car-visitors___en",
+        "path": "/en/car-visitors",
+        "componentFile": "5dFEZl87.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/5dFEZl87.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "car-visitors___ar",
+        "path": "/ar/car-visitors",
+        "componentFile": "5dFEZl87.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/5dFEZl87.js",
+        "source": "C1tPBOd7.js common client route registry"
+      }
+    ],
+    "otherProductRoutesStaticOnly": [
+      {
+        "name": "index",
+        "path": "/",
+        "componentFile": "BE7u2sJt.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BE7u2sJt.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "insurance-claim-travel-form___en",
+        "path": "/en/insurance-claim/travel/form",
+        "componentFile": "BEW_GAXN.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BEW_GAXN.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "insurance-claim-travel-form___ar",
+        "path": "/ar/insurance-claim/travel/form",
+        "componentFile": "BEW_GAXN.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BEW_GAXN.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "claims-boat-claim___en",
+        "path": "/en/claims/boat-claim",
+        "componentFile": "C_N3jozb.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/C_N3jozb.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "claims-boat-claim___ar",
+        "path": "/ar/claims/boat-claim",
+        "componentFile": "C_N3jozb.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/C_N3jozb.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "claims-home-claim___en",
+        "path": "/en/claims/home-claim",
+        "componentFile": "UTmrndKY.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/UTmrndKY.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "claims-home-claim___ar",
+        "path": "/ar/claims/home-claim",
+        "componentFile": "UTmrndKY.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/UTmrndKY.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "claims-pab-claim___en",
+        "path": "/en/claims/pab-claim",
+        "componentFile": "DZicBNoV.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DZicBNoV.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "claims-pab-claim___ar",
+        "path": "/ar/claims/pab-claim",
+        "componentFile": "DZicBNoV.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DZicBNoV.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "claims-track___en",
+        "path": "/en/claims/track",
+        "componentFile": "BwhB4NrF.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BwhB4NrF.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "claims-track___ar",
+        "path": "/ar/claims/track",
+        "componentFile": "BwhB4NrF.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BwhB4NrF.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "insurance-claim-travel___en",
+        "path": "/en/insurance-claim/travel",
+        "componentFile": "BCM24ymR.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BCM24ymR.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "insurance-claim-travel___ar",
+        "path": "/ar/insurance-claim/travel",
+        "componentFile": "BCM24ymR.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BCM24ymR.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "insurance-renewal-confirm-policy___en",
+        "path": "/en/insurance-renewal/confirm-policy",
+        "componentFile": "ChYsGec1.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/ChYsGec1.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "insurance-renewal-confirm-policy___ar",
+        "path": "/ar/insurance-renewal/confirm-policy",
+        "componentFile": "ChYsGec1.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/ChYsGec1.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "insurance-renewal-select-policy___en",
+        "path": "/en/insurance-renewal/select-policy",
+        "componentFile": "Bg3uQQ_g.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/Bg3uQQ_g.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "insurance-renewal-select-policy___ar",
+        "path": "/ar/insurance-renewal/select-policy",
+        "componentFile": "Bg3uQQ_g.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/Bg3uQQ_g.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "about___en",
+        "path": "/en/about",
+        "componentFile": "jnrWuEaj.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/jnrWuEaj.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "about___ar",
+        "path": "/ar/about",
+        "componentFile": "jnrWuEaj.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/jnrWuEaj.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "affinity___en",
+        "path": "/en/affinity",
+        "componentFile": "BUB8x-_h.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BUB8x-_h.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "affinity___ar",
+        "path": "/ar/affinity",
+        "componentFile": "BUB8x-_h.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BUB8x-_h.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "app___en",
+        "path": "/en/app",
+        "componentFile": "BPQIi1Rj.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BPQIi1Rj.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "app___ar",
+        "path": "/ar/app",
+        "componentFile": "BPQIi1Rj.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BPQIi1Rj.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "boat-yacht-insurance___en",
+        "path": "/en/boat-yacht-insurance",
+        "componentFile": "B5KY6tT6.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/B5KY6tT6.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "boat-yacht-insurance___ar",
+        "path": "/ar/boat-yacht-insurance",
+        "componentFile": "B5KY6tT6.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/B5KY6tT6.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "business-insurance___en",
+        "path": "/en/business-insurance",
+        "componentFile": "D5d7RMVv.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/D5d7RMVv.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "business-insurance___ar",
+        "path": "/ar/business-insurance",
+        "componentFile": "D5d7RMVv.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/D5d7RMVv.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "business-shield___en",
+        "path": "/en/business-shield",
+        "componentFile": "eWqm0cO1.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/eWqm0cO1.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "business-shield___ar",
+        "path": "/ar/business-shield",
+        "componentFile": "eWqm0cO1.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/eWqm0cO1.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "checkout___en",
+        "path": "/en/checkout",
+        "componentFile": "DmVtOrfy.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DmVtOrfy.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "checkout___ar",
+        "path": "/ar/checkout",
+        "componentFile": "DmVtOrfy.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DmVtOrfy.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "claims___en",
+        "path": "/en/claims",
+        "componentFile": "CrKtjByN.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CrKtjByN.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "claims___ar",
+        "path": "/ar/claims",
+        "componentFile": "CrKtjByN.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CrKtjByN.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "coins___en",
+        "path": "/en/coins",
+        "componentFile": "BbSCEszv.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BbSCEszv.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "coins___ar",
+        "path": "/ar/coins",
+        "componentFile": "BbSCEszv.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BbSCEszv.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "complaint___en",
+        "path": "/en/complaint",
+        "componentFile": "CaZImqgX.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CaZImqgX.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "complaint___ar",
+        "path": "/ar/complaint",
+        "componentFile": "CaZImqgX.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CaZImqgX.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "contacts___en",
+        "path": "/en/contacts",
+        "componentFile": "BX5HzVrb.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BX5HzVrb.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "contacts___ar",
+        "path": "/ar/contacts",
+        "componentFile": "BX5HzVrb.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BX5HzVrb.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "critical-illness-insurance___en",
+        "path": "/en/critical-illness-insurance",
+        "componentFile": "DX6eVasG.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DX6eVasG.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "critical-illness-insurance___ar",
+        "path": "/ar/critical-illness-insurance",
+        "componentFile": "DX6eVasG.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DX6eVasG.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "education-insurance___en",
+        "path": "/en/education-insurance",
+        "componentFile": "DXaeqCc2.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DXaeqCc2.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "education-insurance___ar",
+        "path": "/ar/education-insurance",
+        "componentFile": "DXaeqCc2.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DXaeqCc2.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "error___en",
+        "path": "/en/error",
+        "componentFile": "B47L5qS2.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/B47L5qS2.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "error___ar",
+        "path": "/ar/error",
+        "componentFile": "B47L5qS2.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/B47L5qS2.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "error-429___en",
+        "path": "/en/error-429",
+        "componentFile": "NtjrkBtJ.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/NtjrkBtJ.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "error-429___ar",
+        "path": "/ar/error-429",
+        "componentFile": "NtjrkBtJ.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/NtjrkBtJ.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "feedback___en",
+        "path": "/en/feedback",
+        "componentFile": "BoYbvwSY.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BoYbvwSY.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "feedback___ar",
+        "path": "/ar/feedback",
+        "componentFile": "BoYbvwSY.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BoYbvwSY.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "golf-insurance___en",
+        "path": "/en/golf-insurance",
+        "componentFile": "aato9qqo.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/aato9qqo.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "golf-insurance___ar",
+        "path": "/ar/golf-insurance",
+        "componentFile": "aato9qqo.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/aato9qqo.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "home-insurance___en",
+        "path": "/en/home-insurance",
+        "componentFile": "BrSApe1_.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BrSApe1_.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "home-insurance___ar",
+        "path": "/ar/home-insurance",
+        "componentFile": "BrSApe1_.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BrSApe1_.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "income-protection-insurance___en",
+        "path": "/en/income-protection-insurance",
+        "componentFile": "CmBkugZu.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CmBkugZu.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "income-protection-insurance___ar",
+        "path": "/ar/income-protection-insurance",
+        "componentFile": "CmBkugZu.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CmBkugZu.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "installment___en",
+        "path": "/en/installment",
+        "componentFile": "_CQC-hJ7.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/_CQC-hJ7.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "installment___ar",
+        "path": "/ar/installment",
+        "componentFile": "_CQC-hJ7.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/_CQC-hJ7.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "insurance-renewal___en",
+        "path": "/en/insurance-renewal",
+        "componentFile": "Cf9owM6C.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/Cf9owM6C.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "insurance-renewal___ar",
+        "path": "/ar/insurance-renewal",
+        "componentFile": "Cf9owM6C.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/Cf9owM6C.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "life-classic___en",
+        "path": "/en/life-classic",
+        "componentFile": "D3KWQXgO.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/D3KWQXgO.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "life-classic___ar",
+        "path": "/ar/life-classic",
+        "componentFile": "D3KWQXgO.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/D3KWQXgO.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "life-health-protection___en",
+        "path": "/en/life-health-protection",
+        "componentFile": "a4JJx6hm.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/a4JJx6hm.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "life-health-protection___ar",
+        "path": "/ar/life-health-protection",
+        "componentFile": "a4JJx6hm.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/a4JJx6hm.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "medical-insurance___en",
+        "path": "/en/medical-insurance",
+        "componentFile": "CH2je741.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CH2je741.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "medical-insurance___ar",
+        "path": "/ar/medical-insurance",
+        "componentFile": "CH2je741.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CH2je741.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "personal-accident-insurance___en",
+        "path": "/en/personal-accident-insurance",
+        "componentFile": "MvgqyVdU.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/MvgqyVdU.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "personal-accident-insurance___ar",
+        "path": "/ar/personal-accident-insurance",
+        "componentFile": "MvgqyVdU.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/MvgqyVdU.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "retirement-insurance___en",
+        "path": "/en/retirement-insurance",
+        "componentFile": "CcWVWjYJ.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CcWVWjYJ.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "retirement-insurance___ar",
+        "path": "/ar/retirement-insurance",
+        "componentFile": "CcWVWjYJ.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CcWVWjYJ.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "roadside-assistance___en",
+        "path": "/en/roadside-assistance",
+        "componentFile": "CrT3HQey.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CrT3HQey.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "roadside-assistance___ar",
+        "path": "/ar/roadside-assistance",
+        "componentFile": "CrT3HQey.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CrT3HQey.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "sitemap___en",
+        "path": "/en/sitemap",
+        "componentFile": "CLenv16j.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CLenv16j.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "sitemap___ar",
+        "path": "/ar/sitemap",
+        "componentFile": "CLenv16j.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CLenv16j.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "travel-insurance___en",
+        "path": "/en/travel-insurance",
+        "componentFile": "DucEvNVR.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DucEvNVR.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "travel-insurance___ar",
+        "path": "/ar/travel-insurance",
+        "componentFile": "DucEvNVR.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DucEvNVR.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "travel-ooredoo___en",
+        "path": "/en/travel-ooredoo",
+        "componentFile": "DKpuXvVR.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DKpuXvVR.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "travel-ooredoo___ar",
+        "path": "/ar/travel-ooredoo",
+        "componentFile": "DKpuXvVR.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DKpuXvVR.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "travel-outbound-20-off___en",
+        "path": "/en/travel-outbound-20-off",
+        "componentFile": "C_MnPf2Y.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/C_MnPf2Y.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "travel-outbound-20-off___ar",
+        "path": "/ar/travel-outbound-20-off",
+        "componentFile": "C_MnPf2Y.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/C_MnPf2Y.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "visitors___en",
+        "path": "/en/visitors",
+        "componentFile": "CZJPxXLD.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CZJPxXLD.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "visitors___ar",
+        "path": "/ar/visitors",
+        "componentFile": "CZJPxXLD.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CZJPxXLD.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "woman-insurance___en",
+        "path": "/en/woman-insurance",
+        "componentFile": "hCR543Sm.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/hCR543Sm.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "woman-insurance___ar",
+        "path": "/ar/woman-insurance",
+        "componentFile": "hCR543Sm.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/hCR543Sm.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "woqod-voucher___en",
+        "path": "/en/woqod-voucher",
+        "componentFile": "DUBiE4NC.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DUBiE4NC.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "woqod-voucher___ar",
+        "path": "/ar/woqod-voucher",
+        "componentFile": "DUBiE4NC.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DUBiE4NC.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "wordings___en",
+        "path": "/en/wordings",
+        "componentFile": "BcoNCgXS.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BcoNCgXS.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "wordings___ar",
+        "path": "/ar/wordings",
+        "componentFile": "BcoNCgXS.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BcoNCgXS.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "slug___en",
+        "path": "/en/:slug(.*)*",
+        "componentFile": "BQUnxGDV.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BQUnxGDV.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "slug___ar",
+        "path": "/ar/:slug(.*)*",
+        "componentFile": "BQUnxGDV.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BQUnxGDV.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "index___en",
+        "path": "/en",
+        "componentFile": "BE7u2sJt.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BE7u2sJt.js",
+        "source": "C1tPBOd7.js common client route registry"
+      },
+      {
+        "name": "index___ar",
+        "path": "/ar",
+        "componentFile": "BE7u2sJt.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BE7u2sJt.js",
+        "source": "C1tPBOd7.js common client route registry"
+      }
+    ]
+  },
+  "carFlow": {
+    "status": "base-flow-and-phone-entry-known; downstream runtime screens/user-specific quote unavailable without protected flow execution.",
+    "basePath": {
+      "value": "car-insurance/flow",
+      "localizedPaths": [
+        "/en/car-insurance/flow",
+        "/ar/car-insurance/flow"
+      ],
+      "sourceFile": "reference/public-app/assets/js/BSqQ3eTW.js",
+      "sourceUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BSqQ3eTW.js",
+      "evidence": "CAR_FLOW_USER_STORE:`UserStore`,PHONE_MOTO:`moto_user`,ENTRY_POINT_CHASSIS:`car-insurance_entry-chassis`,ENTRY_POINT:`car-insurance_entrypoint`,VISITORS:`visitors-cache_visitors-state`,VISITORS_AB_TEST:`qic-visitors_flow_ab_state`,VISITORS_OTP:`visitors-cache_visitors-otp`,CAR_FORM_AB_TEST:`qic-car_form_ab_state`,TRAVEL:`qic-qatar-travel`,TRAVEL_AB_TEST:`qic-qatar-travel_flow_ab_state`,CAR_AB_TEST:`qic-qatar-car_ab_state`,HOME"
+    },
+    "publicPhoneEntry": {
+      "localizedPaths": [
+        "/en/car-insurance/flow/phone",
+        "/ar/car-insurance/flow/phone"
+      ],
+      "sourceFiles": [
+        "reference/public-app/assets/js/CB2VHhSp.js",
+        "reference/public-app/assets/js/CueK6KwM.js",
+        "reference/public-app/assets/js/DkhT3xoN.js"
+      ],
+      "sourceUrls": [
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CB2VHhSp.js",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CueK6KwM.js",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DkhT3xoN.js"
+      ],
+      "sourceType": "public structured-data target and static navigation target; not entered."
+    },
+    "redirectEvidence": [
+      {
+        "from": "/en/car-insurance/vehicle-brand",
+        "to": "/en/car-insurance/flow/phone",
+        "source": "C1tPBOd7.js redirect map"
+      },
+      {
+        "from": "/ar/car-insurance/vehicle-brand",
+        "to": "/ar/car-insurance/flow/phone",
+        "source": "C1tPBOd7.js redirect map"
+      }
+    ],
+    "registeredRouteFinding": {
+      "flowRouteLiteralInCommonRegistry": false,
+      "literalFlowPathsSeenInStaticText": [
+        "https://qic.online/ar/car-insurance/flow/phone",
+        "https://qic.online/en/car-insurance/flow/phone"
+      ],
+      "explanation": "The common registry has literal public landing/plan/checkout paths, but no path:`...` entry for car-insurance/flow/*; flow base is a shared constant and flow/phone appears in public structured-data/navigation text."
+    },
+    "staticSequenceKnown": [
+      {
+        "order": 1,
+        "screen": "Phone gate / main car quote form",
+        "status": "static-template-known",
+        "componentFile": "CB2VHhSp.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CB2VHhSp.js",
+        "sourceLabels": [
+          "landing.common.main_form.title",
+          "input-qc",
+          "car-insurance_phone"
+        ]
+      },
+      {
+        "order": 2,
+        "screen": "Choose-your-plan modal (feature-flagged)",
+        "status": "static-template-known",
+        "componentFile": "CB2VHhSp.js",
+        "componentUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CB2VHhSp.js",
+        "componentName": "CarPlansPopup",
+        "featureFlag": "car_qatar_choose_plan_popup",
+        "sourceLabels": [
+          ".car-plans-popup",
+          ".car-plans__list",
+          ".car-plans__item",
+          "landing.car.popup.title",
+          "landing.car.popup.subtitle"
+        ],
+        "choices": [
+          "Comprehensive/OD branch: choose-plan-od -> entrypoint=od",
+          "TPL branch: choose-plan-tpl -> entrypoint=tpl",
+          "Enter car details: go-to-car-details -> flow without a plan entrypoint"
+        ]
+      },
+      {
+        "order": 3,
+        "screen": "Car-flow downstream step(s) after phone/modal",
+        "status": "runtime/user-specific-screen-unavailable",
+        "knownPath": "/en|ar/car-insurance/flow with public phone entry at /phone",
+        "componentFile": null,
+        "componentUrl": null,
+        "reason": "No separately registered flow-step component is present in the public common route manifest or the bounded static imports; reaching it would require entering the protected flow and user/customer state."
+      }
+    ],
+    "notClaimed": [
+      "vehicle details page",
+      "vehicle brand/model page as a visited screen",
+      "price/quote results",
+      "add-ons/coverage selection",
+      "checkout/payment completion"
+    ],
+    "staticBranchEvidence": "g=async e=>{s.value=!0,await U(`click_proceed`,{label:`carIns`,category:`OCR`,page:`phone_number`,category_test:n.categoryTest,phone_number:e}),d.value=!0;try{y(),localStorage.setItem(B.PHONE,e),m.value?(await U(`view_popup`,{product:`carIns`,page:`main_page`,popup_name:`choose_your_plan`}),h.value=!0,v()):E()}catch(e){console.error(e)}finally{s.value=!1}},v=()=>{let e=document.activeElement;e instanceof HTMLInputElement&&e.dataset.testid===`input-qc`&&e.blur()},y=()=>{let e=p.query.chassis;typeof e==`string`&&f.setByKey(`chassis`,e)},b=()=>{U(`click_btn`,{product:`carIns`,page:`main_page`,popup_name:`choose_your_plan`,btn_title:`close`}),h.value=!1},x=e=>{U(`click_btn`,{product:`carIns`,page:`main_page`,popup_name:`choose_your_plan`,btn_title:`choose_${e}`}),localStorage.setItem(B.ENTRY_POINT,e),E({entrypoint:e})},T=()=>{U(`click_btn`,{product:`carIns`,page:`main_page`,popup_name:`choose_your_plan`,btn_title:`enter_car_details`}),E()},E=e=>{let t=`/${r.value}/${ne}`,i={...e};`isMainCar`in p.meta||(i.entrypoint=n.entry),e&&Object.entries(e).forEach(([e,t])=>{e===`entrypoint`&&(i.entrypoint=t)}),a(t,i,!0),c.value=!0},k=C(!1),A=()=>{k.value=window.scrollY>Ut};return P(()=>{m.value=!!Oe().$featuresMap.get(`car_qatar_choose_plan_popup`),window.addEventListener(`scroll`,A)}),i(()=>{window.removeEventListener(`scroll`,A)}),(e,r)=>(u(),w(`section`,{class:l([`offer__wrapper`,{\"offer-car_header-scrolled\":k.value}])},[S(`div`,Ot,[S(`picture`,kt,[S(`source`,{srcset:o($e),type:`image/webp`},null,8,At),S(`img`,{src:o(Qe),alt:n.alt,fetchpriority:`high`},null,8,jt)]),S(`picture`,Mt,[S(`source`,{srcset:o(et),type:`image/webp`},null,8,Nt),S(`img`,{src:o(tt),alt:n.alt,fetchpriority:`high`},null,8,Pt)]),S(`picture`,Ft,[S(`source`,{srcset:o(rt),type:`image/webp`},null,8,It),S(`img`,{src:o(nt),alt:n.alt,fetchpriority:`high`},null,8,Lt)])]),S(`div`,Rt,[S(`div`,zt,[S(`h1`,null,_(e.$t(n.title)),1),o(t)?D(``,!0):(u(),w(`p`,Bt,_(e.$t(`landing.travel.heading.description`)),1))]),S(`div`,Vt,[S(`div`,Ht,[N(je,{title:`landing.common.main_form.title`,onSubmit:g})])])]),h.value?(u(),O(Dt,{key:0,onClose:b,onChoosePlanOd:r[0]||(r[0]=e=>x(`od`)),onChoosePlanTpl:r[1]||(r[1]=e=>x(`tpl`)),onGoToCarDetails:T})):D(``,!0)],2))}}),[[`__scopeId`,`data-v-a9a0f7fd`]]),{__name:`LandingOffersCarHeroBlockOfferCarMainB`}),Gt=h(()=>Me(()=>import(`./eMSiUVJt.js`).then(e=>e.n).then(e=>e.default||e),__vite__mapDeps([0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32]),im"
+  },
+  "carPlanModal": {
+    "status": "exact public component template and artwork known; rendered translation text and runtime values not executed.",
+    "component": {
+      "name": "CarPlansPopup",
+      "sourceFile": "reference/public-app/assets/js/CB2VHhSp.js",
+      "sourceUrl": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CB2VHhSp.js",
+      "scopeId": "data-v-a9a0f7fd",
+      "emits": [
+        "close",
+        "choose-plan-od",
+        "choose-plan-tpl",
+        "go-to-car-details"
+      ]
+    },
+    "translationKeys": [
+      "landing.car.popup.title",
+      "landing.car.popup.subtitle",
+      "landing.car.popup.comprehensive.label",
+      "qic.common.comprehensive_plan.title",
+      "landing.car.popup.comprehensive.subtitle",
+      "landing.car.popup.comprehensive.option1",
+      "landing.car.popup.comprehensive.option2",
+      "landing.car.popup.comprehensive.option3",
+      "landing.car.popup.common_button",
+      "landing.car.popup.tpl.label",
+      "landing.car.popup.tpl.title",
+      "landing.car.popup.tpl.subtitle",
+      "common.or.word",
+      "landing.car.popup.button",
+      "qic.close.button"
+    ],
+    "fieldAndStateLabels": [
+      "input-qc",
+      "car-insurance_phone",
+      "car-insurance_entrypoint",
+      "car-insurance_entry-chassis",
+      "entrypoint query parameter",
+      "chassis query parameter"
+    ],
+    "images": [
+      {
+        "file": "car_plan_comprehensive.Dk96kT8n.webp",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/car_plan_comprehensive.Dk96kT8n.webp",
+        "localPath": "reference/public-app/assets/images/car_plan_comprehensive.Dk96kT8n.webp",
+        "bytes": 9952,
+        "role": "CarPlansPopup plan artwork; webp source with png fallback"
+      },
+      {
+        "file": "car_plan_comprehensive.DwRw41pW.png",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/car_plan_comprehensive.DwRw41pW.png",
+        "localPath": "reference/public-app/assets/images/car_plan_comprehensive.DwRw41pW.png",
+        "bytes": 27055,
+        "role": "CarPlansPopup plan artwork; webp source with png fallback"
+      },
+      {
+        "file": "car_plan_tpl.CrABWVn-.webp",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/car_plan_tpl.CrABWVn-.webp",
+        "localPath": "reference/public-app/assets/images/car_plan_tpl.CrABWVn-.webp",
+        "bytes": 8614,
+        "role": "CarPlansPopup plan artwork; webp source with png fallback"
+      },
+      {
+        "file": "car_plan_tpl.BwdChNNA.png",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/car_plan_tpl.BwdChNNA.png",
+        "localPath": "reference/public-app/assets/images/car_plan_tpl.BwdChNNA.png",
+        "bytes": 24606,
+        "role": "CarPlansPopup plan artwork; webp source with png fallback"
+      }
+    ],
+    "css": [
+      {
+        "file": "car-insurance.DdQqSCGE.css",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/car-insurance.DdQqSCGE.css",
+        "localPath": "reference/public-app/assets/css/car-insurance.DdQqSCGE.css",
+        "bytes": 119816,
+        "source": "public HTML/module stylesheet reference"
+      },
+      {
+        "file": "LandingCalculator.DVSScJ9R.css",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingCalculator.DVSScJ9R.css",
+        "localPath": "reference/public-app/assets/css/LandingCalculator.DVSScJ9R.css",
+        "bytes": 5477,
+        "source": "public HTML/module stylesheet reference"
+      },
+      {
+        "file": "PopupCompare.Ddc2TIEk.css",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/PopupCompare.Ddc2TIEk.css",
+        "localPath": "reference/public-app/assets/css/PopupCompare.Ddc2TIEk.css",
+        "bytes": 2125,
+        "source": "public HTML/module stylesheet reference"
+      },
+      {
+        "file": "CarInputGroup.CsHX7ot9.css",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CarInputGroup.CsHX7ot9.css",
+        "localPath": "reference/public-app/assets/css/CarInputGroup.CsHX7ot9.css",
+        "bytes": 10153,
+        "source": "public HTML/module stylesheet reference"
+      },
+      {
+        "file": "OfferCar.De7-x3OH.css",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/OfferCar.De7-x3OH.css",
+        "localPath": "reference/public-app/assets/css/OfferCar.De7-x3OH.css",
+        "bytes": 4556,
+        "source": "public HTML/module stylesheet reference"
+      },
+      {
+        "file": "entry.DmM_Dwyu.css",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/entry.DmM_Dwyu.css",
+        "localPath": "reference/public-app/assets/css/entry.DmM_Dwyu.css",
+        "bytes": 209,
+        "source": "public HTML/module stylesheet reference"
+      },
+      {
+        "file": "BasePopup.DqUKY5p4.css",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BasePopup.DqUKY5p4.css",
+        "localPath": "reference/public-app/assets/css/BasePopup.DqUKY5p4.css",
+        "bytes": 2557,
+        "source": "public HTML/module stylesheet reference"
+      },
+      {
+        "file": "AppHeader.dVPc0dV0.css",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppHeader.dVPc0dV0.css",
+        "localPath": "reference/public-app/assets/css/AppHeader.dVPc0dV0.css",
+        "bytes": 26738,
+        "source": "public HTML/module stylesheet reference"
+      },
+      {
+        "file": "LanguageSwitcher.Bje9iroA.css",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LanguageSwitcher.Bje9iroA.css",
+        "localPath": "reference/public-app/assets/css/LanguageSwitcher.Bje9iroA.css",
+        "bytes": 236,
+        "source": "public HTML/module stylesheet reference"
+      }
+    ],
+    "inlineCssEvidence": {
+      "en": {
+        "sourceLocalPath": "reference/products/car/en-source.html",
+        "sourceUrl": "https://qic.online/en/car-insurance",
+        "selectorsFound": [
+          ".car-plans-popup",
+          ".car-plans__list",
+          ".car-plans__item",
+          ".car-plans__divider",
+          ".car-plans__buttons"
+        ],
+        "snippet": ".car-plans-popup .ds-modal__root{max-height:calc(100dvh - 24px)}@media (max-width:768px){.car-plans-popup .ds-modal__root{padding:var(--spacing-4) calc(-8px + var(--spacing-7)) var(--spacing-7) var(--spacing-7)!important}}.car-plans-popup .ds-modal__header{gap:4px;margin-bottom:16px}.car-plans-popup .ds-modal__header-subtitle{color:#62627b;font-size:14px;line-height:20px}.car-plans-popup .ds-modal__content{padding-inline-end:8px}.car-plans__list{flex-direction:column;gap:8px;margin-top:16px;display:flex}.car-plans__item{border-radius:var(--radius-4);box-sizing:border-box;border:1px solid #dedaf1;flex-direction:row;align-items:flex-start;padding:16px;display:flex;position:relative;overflow:hidden}.car-plans__item.focus{border-color:#7555fd}.car-plans__item picture img{top:16px;position:absolute;inset-inline-end:0}.car-plans__item--comprehensive picture img{height:162px}@media (max-width:480px){.car-plans__item--comprehensive picture img{height:115px}}@media (max-width:380px){.car-plans__item--comprehensive picture img{height:104px}}.car-plans__item--tpl picture img{height:146px}@media (max-width:480px){.car-plans__item--tpl picture img{height:100px}}@media (max-width:380px){.car-plans__item--tpl picture img{height:94px}}.car-plans__item-content{flex-direction:column;gap:12px;width:100%;display:flex}.car-plans__item-title{white-space:break-spaces;flex-direction:column;gap:4px;width:256px;max-width:64%;display:flex}@media (max-width:460px){.car-plans__item-label .ds-base-badge{padding:1px 4px}.car-plans__item-label .ds-base-badge__text{font-size:12px;line-height:14px}.car-plans__item-title{white-space:normal;width:202px}}@media (max-width:390px){.car-plans__item-title{max-width:70%}}@media (max-width:375px){.car-plans__item-title{max-width:68%}}.car-plans__item-badges{flex-direction:column;gap:6px;display:flex}.car-plans__item-badges .ds-base-badge__text{flex-direction:row;align-items:center;gap:4px;padding:0 1px;font-size:12px;display:flex}.car-plans__item-button{width:128px}@media (hover:hover){.car-plans__item-button:hover{background-color:#494bb5}.car-plans__item-button:focus{background-color:#6568f4}}@media (max-width:480px){.car-plans__item-button{width:100%}",
+        "note": "Inline SSR CSS evidence from supplied HTML; not executed."
+      },
+      "ar": {
+        "sourceLocalPath": "reference/products/car/ar-source.html",
+        "sourceUrl": "https://qic.online/ar/car-insurance",
+        "selectorsFound": [
+          ".car-plans-popup",
+          ".car-plans__list",
+          ".car-plans__item",
+          ".car-plans__divider",
+          ".car-plans__buttons"
+        ],
+        "snippet": ".car-plans-popup .ds-modal__root{max-height:calc(100dvh - 24px)}@media (max-width:768px){.car-plans-popup .ds-modal__root{padding:var(--spacing-4) calc(-8px + var(--spacing-7)) var(--spacing-7) var(--spacing-7)!important}}.car-plans-popup .ds-modal__header{gap:4px;margin-bottom:16px}.car-plans-popup .ds-modal__header-subtitle{color:#62627b;font-size:14px;line-height:20px}.car-plans-popup .ds-modal__content{padding-inline-end:8px}.car-plans__list{flex-direction:column;gap:8px;margin-top:16px;display:flex}.car-plans__item{border-radius:var(--radius-4);box-sizing:border-box;border:1px solid #dedaf1;flex-direction:row;align-items:flex-start;padding:16px;display:flex;position:relative;overflow:hidden}.car-plans__item.focus{border-color:#7555fd}.car-plans__item picture img{top:16px;position:absolute;inset-inline-end:0}.car-plans__item--comprehensive picture img{height:162px}@media (max-width:480px){.car-plans__item--comprehensive picture img{height:115px}}@media (max-width:380px){.car-plans__item--comprehensive picture img{height:104px}}.car-plans__item--tpl picture img{height:146px}@media (max-width:480px){.car-plans__item--tpl picture img{height:100px}}@media (max-width:380px){.car-plans__item--tpl picture img{height:94px}}.car-plans__item-content{flex-direction:column;gap:12px;width:100%;display:flex}.car-plans__item-title{white-space:break-spaces;flex-direction:column;gap:4px;width:256px;max-width:64%;display:flex}@media (max-width:460px){.car-plans__item-label .ds-base-badge{padding:1px 4px}.car-plans__item-label .ds-base-badge__text{font-size:12px;line-height:14px}.car-plans__item-title{white-space:normal;width:202px}}@media (max-width:390px){.car-plans__item-title{max-width:70%}}@media (max-width:375px){.car-plans__item-title{max-width:68%}}.car-plans__item-badges{flex-direction:column;gap:6px;display:flex}.car-plans__item-badges .ds-base-badge__text{flex-direction:row;align-items:center;gap:4px;padding:0 1px;font-size:12px;display:flex}.car-plans__item-button{width:128px}@media (hover:hover){.car-plans__item-button:hover{background-color:#494bb5}.car-plans__item-button:focus{background-color:#6568f4}}@media (max-width:480px){.car-plans__item-button{width:100%}",
+        "note": "Inline SSR CSS evidence from supplied HTML; not executed."
+      }
+    },
+    "templateEvidence": "CarPlansPopup`,emits:[`close`,`choose-plan-od`,`choose-plan-tpl`,`go-to-car-details`],setup(e,{emit:t}){let{locale:n}=pe(),r=t;return(e,t)=>(u(),O(o(Ae),{locale:o(n),\"close-button-variant\":`outline`,class:`car-plans-popup`,\"hide-controls\":``,onClose:t[4]||(t[4]=e=>r(`close`))},{title:T(()=>[y(_(e.$t(`landing.car.popup.title`)),1)]),\"after-title\":T(()=>[S(`div`,ut,_(e.$t(`landing.car.popup.subtitle`)),1)]),content:T(()=>[S(`div`,dt,[S(`div`,ft,[S(`div`,pt,[S(`div`,mt,[N(o(W),{\"background-color\":`#E7F5D0`,\"border-color\":`transparent`,variant:`success`},{default:T(()=>[y(_(e.$t(`landing.car.popup.comprehensive.label`)),1)]),_:1})]),S(`div`,ht,[S(`div`,gt,_(e.$t(`qic.common.comprehensive_plan.title`)),1),S(`div`,_t,_(e.$t(`landing.car.popup.comprehensive.subtitle`)),1)]),S(`div`,vt,[N(o(W),{\"background-color\":`#F1EFFA`,\"border-color\":`transparent`,variant:`neutral`},{default:T(()=>[N(o(G),{color:`#6568F4`,name:`car-fill`,size:`sm`}),y(_(e.$t(`landing.car.popup.comprehensive.option1`)),1)]),_:1}),N(o(W),{\"background-color\":`#F1EFFA`,\"border-color\":`transparent`,variant:`neutral`},{default:T(()=>[N(o(G),{color:`#6568F4`,name:`settings-gear-fill`,size:`sm`}),y(_(e.$t(`landing.car.popup.comprehensive.option2`)),1)]),_:1}),N(o(W),{\"background-color\":`#F1EFFA`,\"border-color\":`transparent`,variant:`neutral`},{default:T(()=>[N(o(G),{color:`#6568F4`,name:`check-circle-fill`,size:`sm`}),y(_(e.$t(`landing.car.popup.comprehensive.option3`)),1)]),_:1})]),S(`div`,{onClick:t[0]||(t[0]=e=>r(`choose-plan-od`))},[N(o(K),{size:`small`,variant:`primary`,class:`car-plans__item-button`},{default:T(()=>[y(_(e.$t(`landing.car.popup.common_button`)),1)]),_:1})])]),t[5]||(t[5]=S(`picture`,null,[S(`source`,{srcset:ct,type:`image/webp`}),S(`img`,{src:at})],-1))]),S(`div`,yt,[S(`div`,bt,[S(`div`,xt,[N(o(W),{\"background-color\":`#F1EFFA`,\"border-color\":`transparent`,variant:`neutral`},{default:T(()=>[y(_(e.$t(`landing.car.popup.tpl.label`)),1)]),_:1})]),S(`div`,St,[S(`div`,Ct,_(e.$t(`landing.car.popup.tpl.title`)),1),S(`div`,wt,_(e.$t(`landing.car.popup.tpl.subtitle`)),1)]),S(`div`,{onClick:t[1]||(t[1]=e=>r(`choose-plan-tpl`))},[N(o(K),{size:`small`,variant:`primary`,class:`car-plans__item-button`},{default:T(()=>[y(_(e.$t(`landing.car.popup.common_button`)),1)]),_:1})])]),t[6]||(t[6]=S(`picture`,null,[S(`source`,{srcset:lt,type:`image/webp`}),S(`img`,{src:st})],-1))])]),S(`div`,Tt,[t[7]||(t[7]=S(`div`,null,null,-1)),S(`div`,null,_(e.$t(`common.or.word`)),1),t[8]||(t[8]=S(`div`,null,null,-1))]),S(`div`,Et,[N(o(K),{size:`medium`,variant:`outline`,wide:``,\"icon-after-content\":`arrow-narrow-${o(n)===`en`?`right`:`left`}`,class:`car-plans__item-button`,onClick:t[2]||(t[2]=e=>r(`go-to-car-details`))},{default:T(()=>[y(_(e.$t(`landing.car.popup.button`)),1)]),_:1},8,[`icon-after-content`]),N(o(K),{size:`medium`,variant:`ghost`,wide:``,class:`car-plans__item-close`,onClick:t[3]||(t[3]=e=>r(`close`))},{default:T(()=>[y(_(e.$t(`qic.close.button`)),1)]),_:1})])]),_:1},8,[`locale`]))}}),{__name:`CarPlansPopup`}),Ot={class:`offer__image`},kt={class:`offer__image--default`},At=[`srcset`],jt=[`src`,`alt`],Mt={class:`offer__image--mobile`},Nt=[`srcset`],Pt=[`src`,`alt`],Ft={class:`offer__image--car`},It=[`srcset`],Lt=[`src`,`alt`],Rt={class:`offer`},zt={class:`offer__content`},Bt={key:0,class:`offer__description`},Vt={class:`offer__form`},Ht={class:`offer__form-content`},Ut=96,Wt=Object.assign(J(a({__name:`OfferCarMainB`,props:{title:{type:String,default:`landing.car_ocr.heading.title`},entry:{type:String,default:``},categoryTest:{type:String,default:``},alt:{type:String,default:``}},setup(e){let{isMobile:t}=q(640),n=e,{locale:r}=I(),{assignUrl:a}=ke(),s=C(!1),c=C(!1),d=C(!1),f=ee(B.ENTRY_POINT_CHASSIS),p=De(),m=C(!1),h=C(!1),g=async e=>{s.value=!0,await U(`click_proceed`,{label:`carIns`,category:`OCR`,page:`phone_number`,category_test:n.categoryTest,phone_number:e}),d.value=!0;try{y(),localStorage.setItem(B.PHONE,e),m.value?(await U(`view_popup`,{product:`carIns`,page:`main_page`,popup_name:`choose_your_plan`}),h.value=!0,v()):E()}catch(e){console.error(e)}finally{s.value=!1}},v=()=>{let e=document.activeElement;e instanceof HTMLInputElement&&e.dataset.testid===`input-qc`&&e.blur()},y=()=>{let e=p.query.chassis;typeof e==`string`&&f.setByKey(`chassis`,e)},b=()=>{U(`click_btn`,{product:`carIns`,page:`main_page`,popup_name:`choose_your_plan`,btn_title:`close`}),h.value=!1},x=e=>{U(`click_btn`,{product:`carIns`,page:`main_page`,popup_name:`choose_your_plan`,btn_title:`choose_${e}`}),localStorage.setItem(B.ENTRY_POINT,e),E({entrypoint:e})},T=()=>{U(`click_btn`,{product:`carIns`,page:`main_page`,popup_name:`choose_your_plan`,btn_title:`enter_car_details`}),E()},E=e=>{let t=`/${r.value}/${ne}`,i={...e};`isMainCar`in p.meta||(i.entrypoint=n.entry),e&&Object.entries(e).forEach(([e,t])=>{e===`entrypoint`&&(i.entrypoint=t)}),a(t,i,!0),c.value=!0},k=C(!1),A=()=>{k.value=window.scrollY>Ut};return P(()=>{m.value=!!Oe().$featuresMap.get(`car_qatar_choose_plan_popup`),window.addEventListener(`scroll`,A)}),i(()=>{window.removeEventListener(`scroll`,A)}),(e,r)=>(u(),w(`section`,{class:l([`offer__wrapper`,{\"offer-car_header-scrolled\":k.value}])},[S(`div`,Ot,[S(`picture`,kt,[S(`source`,{srcset:o($e),type:`image/webp`},null,8,At),S(`img`,{src:o(Qe),alt:n.alt,fetchpriority:`high`},null,8,jt)]),S(`picture`,Mt,[S(`source`,{srcset:o(et),type:`image/webp`},null,8,Nt),S(`img`,{src:o(tt),alt:n.alt,fetchpriority:`high`},null,8,Pt)]),S(`picture`,Ft,[S(`source`,{srcset:o(rt),type:`image/webp`},null,8,It),S(`img`,{src:o(nt),alt:n.alt,fetchpriority:`high`},null,8,Lt)])]),S(`"
+  },
+  "fetchedAssets": {
+    "javascript": [
+      {
+        "file": "-lsyHr2c.js",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/-lsyHr2c.js",
+        "localPath": "reference/public-app/assets/js/-lsyHr2c.js",
+        "bytes": 916,
+        "sha256": "7e1776b97b2e3aeef46c81e2519b09292dd70c9cdf63941bf1914966735c79e0"
+      },
+      {
+        "file": "94Vyzg1m.js",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/94Vyzg1m.js",
+        "localPath": "reference/public-app/assets/js/94Vyzg1m.js",
+        "bytes": 1072,
+        "sha256": "1d3835b01e69c8c3f4850c06b4813352cc9c93ff6b2c9aa4e15b0b33aa2b38dc"
+      },
+      {
+        "file": "BJA19G8J.js",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BJA19G8J.js",
+        "localPath": "reference/public-app/assets/js/BJA19G8J.js",
+        "bytes": 1371,
+        "sha256": "efee64061a109cdf94b63b3a9b79e378b4b4400aa9371cbf5c34d86757caaf73"
+      },
+      {
+        "file": "BN4DoIso.js",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BN4DoIso.js",
+        "localPath": "reference/public-app/assets/js/BN4DoIso.js",
+        "bytes": 7884,
+        "sha256": "eddd27c810895adcb444db06230aacc55e44848c7b674e270f9121dccb714929"
+      },
+      {
+        "file": "BSqQ3eTW.js",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BSqQ3eTW.js",
+        "localPath": "reference/public-app/assets/js/BSqQ3eTW.js",
+        "bytes": 2127,
+        "sha256": "bd1adf6a1d1d9de5291c5882c08a221ef4924628b16bd062c9793c180e5360fb"
+      },
+      {
+        "file": "C1tPBOd7.js",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/C1tPBOd7.js",
+        "localPath": "reference/public-app/assets/js/C1tPBOd7.js",
+        "bytes": 371575,
+        "sha256": "14d891d2f2432ebec7cf7c3307d0d65ffd9bb0adff1f297444901fd5b9d8389f"
+      },
+      {
+        "file": "CAcQI-02.js",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CAcQI-02.js",
+        "localPath": "reference/public-app/assets/js/CAcQI-02.js",
+        "bytes": 8490,
+        "sha256": "506962af4cbf9c9038c674932d41373641c3b91c6931c86928f1dc018afb28cb"
+      },
+      {
+        "file": "CB2VHhSp.js",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CB2VHhSp.js",
+        "localPath": "reference/public-app/assets/js/CB2VHhSp.js",
+        "bytes": 85151,
+        "sha256": "76a910831ab5ebddc428ed7b912a56b4293ef3717430245e3f968f5bed10ebb0"
+      },
+      {
+        "file": "CPmCf5Rb.js",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CPmCf5Rb.js",
+        "localPath": "reference/public-app/assets/js/CPmCf5Rb.js",
+        "bytes": 9605,
+        "sha256": "04cdcc81ad9b82f9fd2488dcfb2905b358dc2145776af4dd038b8c7b92896fd8"
+      },
+      {
+        "file": "CSYTPUmI.js",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CSYTPUmI.js",
+        "localPath": "reference/public-app/assets/js/CSYTPUmI.js",
+        "bytes": 1961,
+        "sha256": "4604dccd6d2c402169b71afa1b117d9a777c24e2656a2396e797ceee94986d94"
+      },
+      {
+        "file": "CYV7XTsq.js",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CYV7XTsq.js",
+        "localPath": "reference/public-app/assets/js/CYV7XTsq.js",
+        "bytes": 43402,
+        "sha256": "5d71e0b0265e38a4b8de6aca4ce05eabfd2510638b35abdad07943364baceb6e"
+      },
+      {
+        "file": "Cd9SmCVf.js",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/Cd9SmCVf.js",
+        "localPath": "reference/public-app/assets/js/Cd9SmCVf.js",
+        "bytes": 434,
+        "sha256": "2b848cc22c26e5f2a707166f72f443e9da5c73e99847e2f2f3c7981eb64eeb12"
+      },
+      {
+        "file": "CfAChHX9.js",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CfAChHX9.js",
+        "localPath": "reference/public-app/assets/js/CfAChHX9.js",
+        "bytes": 82306,
+        "sha256": "41fed050d454aece4b9768173cd35d83c081d0833873805731fae670d3230c36"
+      },
+      {
+        "file": "CtmIR4yR.js",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CtmIR4yR.js",
+        "localPath": "reference/public-app/assets/js/CtmIR4yR.js",
+        "bytes": 481,
+        "sha256": "fcb5a557306ff2537739fb1de41424babd958e62d567e016dc40b0ea1d50111b"
+      },
+      {
+        "file": "CueK6KwM.js",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CueK6KwM.js",
+        "localPath": "reference/public-app/assets/js/CueK6KwM.js",
+        "bytes": 8929,
+        "sha256": "c64fffc51d93e66d42cd14a5a234f6b6b20d0d4f13f257a80d131e78ed37341f"
+      },
+      {
+        "file": "D47jUhD7.js",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/D47jUhD7.js",
+        "localPath": "reference/public-app/assets/js/D47jUhD7.js",
+        "bytes": 7906,
+        "sha256": "9eb65cb1ce3bd74d70ec03ebb776bdd159a43d1c0963a265f1acca3f3aac242e"
+      },
+      {
+        "file": "D6FLJa1A.js",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/D6FLJa1A.js",
+        "localPath": "reference/public-app/assets/js/D6FLJa1A.js",
+        "bytes": 15504,
+        "sha256": "4c6a3a00a81ff9ea5394fe6f27a3fc307559416aeb259d260d8bbdc78ee1acc4"
+      },
+      {
+        "file": "DFpaSGje.js",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DFpaSGje.js",
+        "localPath": "reference/public-app/assets/js/DFpaSGje.js",
+        "bytes": 7120,
+        "sha256": "b14803561af674174efb052768cd41a2b70e9a065332a2c06babdeea85ee2897"
+      },
+      {
+        "file": "D_3_1671.js",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/D_3_1671.js",
+        "localPath": "reference/public-app/assets/js/D_3_1671.js",
+        "bytes": 765,
+        "sha256": "cfa92643f161dc699258156c202238c25cca472cbf1e6a0e300d0b8523224bd2"
+      },
+      {
+        "file": "DkhT3xoN.js",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DkhT3xoN.js",
+        "localPath": "reference/public-app/assets/js/DkhT3xoN.js",
+        "bytes": 5497,
+        "sha256": "da15a3800dc7592bbe918449c663dadab49686baa86749c271e214369aacfd36"
+      },
+      {
+        "file": "DmVtOrfy.js",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DmVtOrfy.js",
+        "localPath": "reference/public-app/assets/js/DmVtOrfy.js",
+        "bytes": 21293,
+        "sha256": "9e46ba87b467e171541a4ed568bb6b050ca171a291011ccef2715dff25f3a870"
+      },
+      {
+        "file": "JU02FvUo.js",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/JU02FvUo.js",
+        "localPath": "reference/public-app/assets/js/JU02FvUo.js",
+        "bytes": 69204,
+        "sha256": "1c77e26cf786eaf02b914bb94cf6360566c667a733bdaa4b7634ee1942120efb"
+      },
+      {
+        "file": "aNljNQB2.js",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/aNljNQB2.js",
+        "localPath": "reference/public-app/assets/js/aNljNQB2.js",
+        "bytes": 15177,
+        "sha256": "0fc4daf51b9e3dbdfeb3f7dbd582a4868261e7ed1bd6719ff180e00a8f595c81"
+      },
+      {
+        "file": "bEaKxeB7.js",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/bEaKxeB7.js",
+        "localPath": "reference/public-app/assets/js/bEaKxeB7.js",
+        "bytes": 1098,
+        "sha256": "b9a66c0e6d5ed835456f31f19e1b00654b0d1dc6989318b1d6d7a36aa3d44ea6"
+      },
+      {
+        "file": "bRakFKfP.js",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/bRakFKfP.js",
+        "localPath": "reference/public-app/assets/js/bRakFKfP.js",
+        "bytes": 4924,
+        "sha256": "3635ad5f69789bd778e9be8d663bb270ed7101d83ebb904cc3749a1f90a059cd"
+      },
+      {
+        "file": "r7uJ2OiT.js",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/r7uJ2OiT.js",
+        "localPath": "reference/public-app/assets/js/r7uJ2OiT.js",
+        "bytes": 63813,
+        "sha256": "cbf5ffa87e83e44a0bb0a9864b5a77aae67567785e0db1f53f40d22dbce512b4"
+      }
+    ],
+    "stylesheets": [
+      {
+        "file": "car-insurance.DdQqSCGE.css",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/car-insurance.DdQqSCGE.css",
+        "localPath": "reference/public-app/assets/css/car-insurance.DdQqSCGE.css",
+        "bytes": 119816,
+        "source": "public HTML/module stylesheet reference"
+      },
+      {
+        "file": "LandingCalculator.DVSScJ9R.css",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingCalculator.DVSScJ9R.css",
+        "localPath": "reference/public-app/assets/css/LandingCalculator.DVSScJ9R.css",
+        "bytes": 5477,
+        "source": "public HTML/module stylesheet reference"
+      },
+      {
+        "file": "PopupCompare.Ddc2TIEk.css",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/PopupCompare.Ddc2TIEk.css",
+        "localPath": "reference/public-app/assets/css/PopupCompare.Ddc2TIEk.css",
+        "bytes": 2125,
+        "source": "public HTML/module stylesheet reference"
+      },
+      {
+        "file": "CarInputGroup.CsHX7ot9.css",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CarInputGroup.CsHX7ot9.css",
+        "localPath": "reference/public-app/assets/css/CarInputGroup.CsHX7ot9.css",
+        "bytes": 10153,
+        "source": "public HTML/module stylesheet reference"
+      },
+      {
+        "file": "OfferCar.De7-x3OH.css",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/OfferCar.De7-x3OH.css",
+        "localPath": "reference/public-app/assets/css/OfferCar.De7-x3OH.css",
+        "bytes": 4556,
+        "source": "public HTML/module stylesheet reference"
+      },
+      {
+        "file": "entry.DmM_Dwyu.css",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/entry.DmM_Dwyu.css",
+        "localPath": "reference/public-app/assets/css/entry.DmM_Dwyu.css",
+        "bytes": 209,
+        "source": "public HTML/module stylesheet reference"
+      },
+      {
+        "file": "BasePopup.DqUKY5p4.css",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BasePopup.DqUKY5p4.css",
+        "localPath": "reference/public-app/assets/css/BasePopup.DqUKY5p4.css",
+        "bytes": 2557,
+        "source": "public HTML/module stylesheet reference"
+      },
+      {
+        "file": "AppHeader.dVPc0dV0.css",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppHeader.dVPc0dV0.css",
+        "localPath": "reference/public-app/assets/css/AppHeader.dVPc0dV0.css",
+        "bytes": 26738,
+        "source": "public HTML/module stylesheet reference"
+      },
+      {
+        "file": "LanguageSwitcher.Bje9iroA.css",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LanguageSwitcher.Bje9iroA.css",
+        "localPath": "reference/public-app/assets/css/LanguageSwitcher.Bje9iroA.css",
+        "bytes": 236,
+        "source": "public HTML/module stylesheet reference"
+      }
+    ],
+    "images": [
+      {
+        "file": "car_plan_comprehensive.Dk96kT8n.webp",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/car_plan_comprehensive.Dk96kT8n.webp",
+        "localPath": "reference/public-app/assets/images/car_plan_comprehensive.Dk96kT8n.webp",
+        "bytes": 9952,
+        "role": "CarPlansPopup plan artwork; webp source with png fallback"
+      },
+      {
+        "file": "car_plan_comprehensive.DwRw41pW.png",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/car_plan_comprehensive.DwRw41pW.png",
+        "localPath": "reference/public-app/assets/images/car_plan_comprehensive.DwRw41pW.png",
+        "bytes": 27055,
+        "role": "CarPlansPopup plan artwork; webp source with png fallback"
+      },
+      {
+        "file": "car_plan_tpl.CrABWVn-.webp",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/car_plan_tpl.CrABWVn-.webp",
+        "localPath": "reference/public-app/assets/images/car_plan_tpl.CrABWVn-.webp",
+        "bytes": 8614,
+        "role": "CarPlansPopup plan artwork; webp source with png fallback"
+      },
+      {
+        "file": "car_plan_tpl.BwdChNNA.png",
+        "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/car_plan_tpl.BwdChNNA.png",
+        "localPath": "reference/public-app/assets/images/car_plan_tpl.BwdChNNA.png",
+        "bytes": 24606,
+        "role": "CarPlansPopup plan artwork; webp source with png fallback"
+      }
+    ]
+  },
+  "limitations": [
+    "The manifest/static files establish route existence, component filenames, CSS labels, feature flags, and source-level branches only; they do not establish that a downstream screen rendered for this session.",
+    "No phone number, OTP, credentials, token, names, records, POST, API/backend call, or auth/customer route data was used.",
+    "Prices and availability in marketing/structured-data source are not treated as a runtime quote; no quote amount or customer-specific screen is claimed.",
+    "The public flow base and phone target are known, but the exact ordered vehicle-details/quote/payment pages cannot be verified from the publicly linked bounded asset set without executing the protected flow."
+  ],
+  "references": [
+    {
+      "id": 1,
+      "url": "https://qic.online/en/car-insurance",
+      "local": "reference/products/car/en-source.html",
+      "description": "Supplied English SSR source HTML; static asset links and inline modal CSS."
+    },
+    {
+      "id": 2,
+      "url": "https://qic.online/ar/car-insurance",
+      "local": "reference/products/car/ar-source.html",
+      "description": "Supplied Arabic SSR source HTML; static asset links and inline modal CSS."
+    },
+    {
+      "id": 3,
+      "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/C1tPBOd7.js",
+      "local": "reference/public-app/assets/js/C1tPBOd7.js",
+      "description": "Common Nuxt client route/component registry and import map."
+    },
+    {
+      "id": 4,
+      "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CB2VHhSp.js",
+      "local": "reference/public-app/assets/js/CB2VHhSp.js",
+      "description": "Public car landing component containing phone gate, feature-flagged plan modal, and flow navigation branch."
+    },
+    {
+      "id": 5,
+      "url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BSqQ3eTW.js",
+      "local": "reference/public-app/assets/js/BSqQ3eTW.js",
+      "description": "Public shared constants module defining CAR_FLOW as car-insurance/flow."
+    }
+  ]
+}

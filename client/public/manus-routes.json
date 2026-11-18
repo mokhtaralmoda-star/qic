@@ -13,300 +13,120 @@
       "title": "تأمين السيارة"
     },
     {
-      "path": "/ar/car-insurance/demo/1",
-      "title": "تأمين السيارة — اختيار عينة"
-    },
-    {
-      "path": "/ar/car-insurance/demo/2",
-      "title": "تأمين السيارة — خيارات التغطية"
-    },
-    {
-      "path": "/ar/car-insurance/demo/3",
-      "title": "تأمين السيارة — المراجعة"
-    },
-    {
-      "path": "/ar/car-insurance/demo/complete",
-      "title": "تأمين السيارة — إنهاء العرض"
+      "path": "/ar/car-insurance/flow",
+      "title": "تأمين السيارة — الشاشة المرصودة"
     },
     {
       "path": "/ar/visitors",
       "title": "تأمين الزائرين"
     },
     {
-      "path": "/ar/visitors/demo/1",
-      "title": "تأمين الزائرين — اختيار عينة"
-    },
-    {
-      "path": "/ar/visitors/demo/2",
-      "title": "تأمين الزائرين — خيارات التغطية"
-    },
-    {
-      "path": "/ar/visitors/demo/3",
-      "title": "تأمين الزائرين — المراجعة"
-    },
-    {
-      "path": "/ar/visitors/demo/complete",
-      "title": "تأمين الزائرين — إنهاء العرض"
-    },
-    {
       "path": "/ar/travel-insurance",
       "title": "تأمين السفر"
     },
     {
-      "path": "/ar/travel-insurance/demo/1",
-      "title": "تأمين السفر — اختيار عينة"
-    },
-    {
-      "path": "/ar/travel-insurance/demo/2",
-      "title": "تأمين السفر — خيارات التغطية"
-    },
-    {
-      "path": "/ar/travel-insurance/demo/3",
-      "title": "تأمين السفر — المراجعة"
-    },
-    {
-      "path": "/ar/travel-insurance/demo/complete",
-      "title": "تأمين السفر — إنهاء العرض"
+      "path": "/ar/travel-insurance/flow",
+      "title": "تأمين السفر — الشاشة المرصودة"
     },
     {
       "path": "/ar/travel/hotels",
       "title": "الفنادق"
     },
     {
-      "path": "/ar/travel/hotels/demo/1",
-      "title": "الفنادق — اختيار عينة"
-    },
-    {
-      "path": "/ar/travel/hotels/demo/2",
-      "title": "الفنادق — خيارات التغطية"
-    },
-    {
-      "path": "/ar/travel/hotels/demo/3",
-      "title": "الفنادق — المراجعة"
-    },
-    {
-      "path": "/ar/travel/hotels/demo/complete",
-      "title": "الفنادق — إنهاء العرض"
+      "path": "/ar/travel/hotels/flow",
+      "title": "الفنادق — الشاشة المرصودة"
     },
     {
       "path": "/ar/life-health-protection",
       "title": "التأمين على الحياة والصحة"
     },
     {
-      "path": "/ar/life-health-protection/demo/1",
-      "title": "التأمين على الحياة والصحة — اختيار عينة"
-    },
-    {
-      "path": "/ar/life-health-protection/demo/2",
-      "title": "التأمين على الحياة والصحة — خيارات التغطية"
-    },
-    {
-      "path": "/ar/life-health-protection/demo/3",
-      "title": "التأمين على الحياة والصحة — المراجعة"
-    },
-    {
-      "path": "/ar/life-health-protection/demo/complete",
-      "title": "التأمين على الحياة والصحة — إنهاء العرض"
+      "path": "/ar/life-health-protection/flow",
+      "title": "التأمين على الحياة والصحة — الشاشة المرصودة"
     },
     {
       "path": "/ar/home-insurance",
       "title": "تأمين محتويات المنزل"
     },
     {
-      "path": "/ar/home-insurance/demo/1",
-      "title": "تأمين محتويات المنزل — اختيار عينة"
-    },
-    {
-      "path": "/ar/home-insurance/demo/2",
-      "title": "تأمين محتويات المنزل — خيارات التغطية"
-    },
-    {
-      "path": "/ar/home-insurance/demo/3",
-      "title": "تأمين محتويات المنزل — المراجعة"
-    },
-    {
-      "path": "/ar/home-insurance/demo/complete",
-      "title": "تأمين محتويات المنزل — إنهاء العرض"
-    },
-    {
       "path": "/ar/personal-accident-insurance",
       "title": "تأمين الحوادث الشخصية"
     },
     {
-      "path": "/ar/personal-accident-insurance/demo/1",
-      "title": "تأمين الحوادث الشخصية — اختيار عينة"
-    },
-    {
-      "path": "/ar/personal-accident-insurance/demo/2",
-      "title": "تأمين الحوادث الشخصية — خيارات التغطية"
-    },
-    {
-      "path": "/ar/personal-accident-insurance/demo/3",
-      "title": "تأمين الحوادث الشخصية — المراجعة"
-    },
-    {
-      "path": "/ar/personal-accident-insurance/demo/complete",
-      "title": "تأمين الحوادث الشخصية — إنهاء العرض"
+      "path": "/ar/personal-accident-insurance/flow",
+      "title": "تأمين الحوادث الشخصية — الشاشة المرصودة"
     },
     {
       "path": "/ar/boat-yacht-insurance",
       "title": "تأمين القوارب واليخوت"
     },
     {
-      "path": "/ar/boat-yacht-insurance/demo/1",
-      "title": "تأمين القوارب واليخوت — اختيار عينة"
-    },
-    {
-      "path": "/ar/boat-yacht-insurance/demo/2",
-      "title": "تأمين القوارب واليخوت — خيارات التغطية"
-    },
-    {
-      "path": "/ar/boat-yacht-insurance/demo/3",
-      "title": "تأمين القوارب واليخوت — المراجعة"
-    },
-    {
-      "path": "/ar/boat-yacht-insurance/demo/complete",
-      "title": "تأمين القوارب واليخوت — إنهاء العرض"
-    },
-    {
       "path": "/ar/golf-insurance",
       "title": "تأمين الغولف"
     },
     {
-      "path": "/ar/golf-insurance/demo/1",
-      "title": "تأمين الغولف — اختيار عينة"
-    },
-    {
-      "path": "/ar/golf-insurance/demo/2",
-      "title": "تأمين الغولف — خيارات التغطية"
-    },
-    {
-      "path": "/ar/golf-insurance/demo/3",
-      "title": "تأمين الغولف — المراجعة"
-    },
-    {
-      "path": "/ar/golf-insurance/demo/complete",
-      "title": "تأمين الغولف — إنهاء العرض"
+      "path": "/ar/golf-insurance/flow",
+      "title": "تأمين الغولف — الشاشة المرصودة"
     },
     {
       "path": "/ar/business-shield",
       "title": "تأمين الأعمال التجارية"
     },
     {
-      "path": "/ar/business-shield/demo/1",
-      "title": "تأمين الأعمال التجارية — اختيار عينة"
-    },
-    {
-      "path": "/ar/business-shield/demo/2",
-      "title": "تأمين الأعمال التجارية — خيارات التغطية"
-    },
-    {
-      "path": "/ar/business-shield/demo/3",
-      "title": "تأمين الأعمال التجارية — المراجعة"
-    },
-    {
-      "path": "/ar/business-shield/demo/complete",
-      "title": "تأمين الأعمال التجارية — إنهاء العرض"
-    },
-    {
       "path": "/ar/product/school-fees",
       "title": "حماية الرسوم الدراسية"
     },
     {
-      "path": "/ar/product/school-fees/demo/1",
-      "title": "حماية الرسوم الدراسية — اختيار عينة"
-    },
-    {
-      "path": "/ar/product/school-fees/demo/2",
-      "title": "حماية الرسوم الدراسية — خيارات التغطية"
-    },
-    {
-      "path": "/ar/product/school-fees/demo/3",
-      "title": "حماية الرسوم الدراسية — المراجعة"
-    },
-    {
-      "path": "/ar/product/school-fees/demo/complete",
-      "title": "حماية الرسوم الدراسية — إنهاء العرض"
+      "path": "/ar/product/school-fees/flow",
+      "title": "حماية الرسوم الدراسية — الشاشة المرصودة"
     },
     {
       "path": "/ar/retirement-insurance",
       "title": "تأمين التقاعد"
     },
     {
-      "path": "/ar/retirement-insurance/demo/1",
-      "title": "تأمين التقاعد — اختيار عينة"
-    },
-    {
-      "path": "/ar/retirement-insurance/demo/2",
-      "title": "تأمين التقاعد — خيارات التغطية"
-    },
-    {
-      "path": "/ar/retirement-insurance/demo/3",
-      "title": "تأمين التقاعد — المراجعة"
-    },
-    {
-      "path": "/ar/retirement-insurance/demo/complete",
-      "title": "تأمين التقاعد — إنهاء العرض"
-    },
-    {
       "path": "/ar/education-insurance",
       "title": "تأمين التعليم"
-    },
-    {
-      "path": "/ar/education-insurance/demo/1",
-      "title": "تأمين التعليم — اختيار عينة"
-    },
-    {
-      "path": "/ar/education-insurance/demo/2",
-      "title": "تأمين التعليم — خيارات التغطية"
-    },
-    {
-      "path": "/ar/education-insurance/demo/3",
-      "title": "تأمين التعليم — المراجعة"
-    },
-    {
-      "path": "/ar/education-insurance/demo/complete",
-      "title": "تأمين التعليم — إنهاء العرض"
     },
     {
       "path": "/ar/product/bill-protect",
       "title": "حماية الفواتير"
     },
     {
-      "path": "/ar/product/bill-protect/demo/1",
-      "title": "حماية الفواتير — اختيار عينة"
-    },
-    {
-      "path": "/ar/product/bill-protect/demo/2",
-      "title": "حماية الفواتير — خيارات التغطية"
-    },
-    {
-      "path": "/ar/product/bill-protect/demo/3",
-      "title": "حماية الفواتير — المراجعة"
-    },
-    {
-      "path": "/ar/product/bill-protect/demo/complete",
-      "title": "حماية الفواتير — إنهاء العرض"
-    },
-    {
       "path": "/ar/product/gadget-insurance",
       "title": "تأمين الأجهزة"
     },
     {
-      "path": "/ar/product/gadget-insurance/demo/1",
-      "title": "تأمين الأجهزة — اختيار عينة"
+      "path": "/ar/personal-accident-insurance/user-name",
+      "title": "⛑️ اشترِ تأمين الحوادث الشخصية في دقيقتين | احصل على عرض سعر من QIC"
     },
     {
-      "path": "/ar/product/gadget-insurance/demo/2",
-      "title": "تأمين الأجهزة — خيارات التغطية"
+      "path": "/ar/car-insurance/flow/phone",
+      "title": "🚗 Car Insurance in 2 Mins / Get a QIC Quote"
     },
     {
-      "path": "/ar/product/gadget-insurance/demo/3",
-      "title": "تأمين الأجهزة — المراجعة"
+      "path": "/ar/travel/hotels/qatar/doha",
+      "title": "فنادق في الدوحة | قطر للتأمين"
     },
     {
-      "path": "/ar/product/gadget-insurance/demo/complete",
-      "title": "تأمين الأجهزة — إنهاء العرض"
+      "path": "/ar/travel/hotels/qatar/doha/the-avenue-hotel-XN7C5ZuzpO0l",
+      "title": "فندق ذا أفينيو — فندق 5 نجوم في الدوحة | قطر للتأمين"
+    },
+    {
+      "path": "/ar/life-classic",
+      "title": "تأمين كلاسيك | خطة تأمين على الحياة وتوفير في قطر | قطر للتأمين"
+    },
+    {
+      "path": "/ar/school-fees/about",
+      "title": "Calculate Your School Fees Insurance Quote | QIC"
+    },
+    {
+      "path": "/ar/school-fees/personal-details",
+      "title": "School Fees | QIC"
+    },
+    {
+      "path": "/ar/travel-insurance/outbound/contacts",
+      "title": "قطر للتأمين | اشترِ تأمين السفر في دقيقتين🧳"
     },
     {
       "path": "/ar/insurance-renewal",
@@ -345,300 +165,112 @@
       "title": "Car insurance"
     },
     {
-      "path": "/en/car-insurance/demo/1",
-      "title": "Car insurance — Sample selection"
-    },
-    {
-      "path": "/en/car-insurance/demo/2",
-      "title": "Car insurance — Coverage options"
-    },
-    {
-      "path": "/en/car-insurance/demo/3",
-      "title": "Car insurance — Review"
-    },
-    {
-      "path": "/en/car-insurance/demo/complete",
-      "title": "Car insurance — Demo complete"
+      "path": "/en/car-insurance/flow",
+      "title": "Car insurance — Observed screen"
     },
     {
       "path": "/en/visitors",
       "title": "Visitors insurance"
     },
     {
-      "path": "/en/visitors/demo/1",
-      "title": "Visitors insurance — Sample selection"
-    },
-    {
-      "path": "/en/visitors/demo/2",
-      "title": "Visitors insurance — Coverage options"
-    },
-    {
-      "path": "/en/visitors/demo/3",
-      "title": "Visitors insurance — Review"
-    },
-    {
-      "path": "/en/visitors/demo/complete",
-      "title": "Visitors insurance — Demo complete"
-    },
-    {
       "path": "/en/travel-insurance",
       "title": "Travel insurance"
     },
     {
-      "path": "/en/travel-insurance/demo/1",
-      "title": "Travel insurance — Sample selection"
-    },
-    {
-      "path": "/en/travel-insurance/demo/2",
-      "title": "Travel insurance — Coverage options"
-    },
-    {
-      "path": "/en/travel-insurance/demo/3",
-      "title": "Travel insurance — Review"
-    },
-    {
-      "path": "/en/travel-insurance/demo/complete",
-      "title": "Travel insurance — Demo complete"
+      "path": "/en/travel-insurance/flow",
+      "title": "Travel insurance — Observed screen"
     },
     {
       "path": "/en/travel/hotels",
       "title": "Hotels"
     },
     {
-      "path": "/en/travel/hotels/demo/1",
-      "title": "Hotels — Sample selection"
-    },
-    {
-      "path": "/en/travel/hotels/demo/2",
-      "title": "Hotels — Coverage options"
-    },
-    {
-      "path": "/en/travel/hotels/demo/3",
-      "title": "Hotels — Review"
-    },
-    {
-      "path": "/en/travel/hotels/demo/complete",
-      "title": "Hotels — Demo complete"
-    },
-    {
       "path": "/en/life-health-protection",
       "title": "Life & health insurance"
     },
     {
-      "path": "/en/life-health-protection/demo/1",
-      "title": "Life & health insurance — Sample selection"
-    },
-    {
-      "path": "/en/life-health-protection/demo/2",
-      "title": "Life & health insurance — Coverage options"
-    },
-    {
-      "path": "/en/life-health-protection/demo/3",
-      "title": "Life & health insurance — Review"
-    },
-    {
-      "path": "/en/life-health-protection/demo/complete",
-      "title": "Life & health insurance — Demo complete"
+      "path": "/en/life-health-protection/flow",
+      "title": "Life & health insurance — Observed screen"
     },
     {
       "path": "/en/home-insurance",
       "title": "Home contents insurance"
     },
     {
-      "path": "/en/home-insurance/demo/1",
-      "title": "Home contents insurance — Sample selection"
-    },
-    {
-      "path": "/en/home-insurance/demo/2",
-      "title": "Home contents insurance — Coverage options"
-    },
-    {
-      "path": "/en/home-insurance/demo/3",
-      "title": "Home contents insurance — Review"
-    },
-    {
-      "path": "/en/home-insurance/demo/complete",
-      "title": "Home contents insurance — Demo complete"
-    },
-    {
       "path": "/en/personal-accident-insurance",
       "title": "Personal accident insurance"
     },
     {
-      "path": "/en/personal-accident-insurance/demo/1",
-      "title": "Personal accident insurance — Sample selection"
-    },
-    {
-      "path": "/en/personal-accident-insurance/demo/2",
-      "title": "Personal accident insurance — Coverage options"
-    },
-    {
-      "path": "/en/personal-accident-insurance/demo/3",
-      "title": "Personal accident insurance — Review"
-    },
-    {
-      "path": "/en/personal-accident-insurance/demo/complete",
-      "title": "Personal accident insurance — Demo complete"
+      "path": "/en/personal-accident-insurance/flow",
+      "title": "Personal accident insurance — Observed screen"
     },
     {
       "path": "/en/boat-yacht-insurance",
       "title": "Boat & yacht insurance"
     },
     {
-      "path": "/en/boat-yacht-insurance/demo/1",
-      "title": "Boat & yacht insurance — Sample selection"
-    },
-    {
-      "path": "/en/boat-yacht-insurance/demo/2",
-      "title": "Boat & yacht insurance — Coverage options"
-    },
-    {
-      "path": "/en/boat-yacht-insurance/demo/3",
-      "title": "Boat & yacht insurance — Review"
-    },
-    {
-      "path": "/en/boat-yacht-insurance/demo/complete",
-      "title": "Boat & yacht insurance — Demo complete"
-    },
-    {
       "path": "/en/golf-insurance",
       "title": "Golf insurance"
     },
     {
-      "path": "/en/golf-insurance/demo/1",
-      "title": "Golf insurance — Sample selection"
-    },
-    {
-      "path": "/en/golf-insurance/demo/2",
-      "title": "Golf insurance — Coverage options"
-    },
-    {
-      "path": "/en/golf-insurance/demo/3",
-      "title": "Golf insurance — Review"
-    },
-    {
-      "path": "/en/golf-insurance/demo/complete",
-      "title": "Golf insurance — Demo complete"
+      "path": "/en/golf-insurance/flow",
+      "title": "Golf insurance — Observed screen"
     },
     {
       "path": "/en/business-shield",
       "title": "Business shield"
     },
     {
-      "path": "/en/business-shield/demo/1",
-      "title": "Business shield — Sample selection"
-    },
-    {
-      "path": "/en/business-shield/demo/2",
-      "title": "Business shield — Coverage options"
-    },
-    {
-      "path": "/en/business-shield/demo/3",
-      "title": "Business shield — Review"
-    },
-    {
-      "path": "/en/business-shield/demo/complete",
-      "title": "Business shield — Demo complete"
-    },
-    {
       "path": "/en/product/school-fees",
       "title": "School fees protection"
     },
     {
-      "path": "/en/product/school-fees/demo/1",
-      "title": "School fees protection — Sample selection"
-    },
-    {
-      "path": "/en/product/school-fees/demo/2",
-      "title": "School fees protection — Coverage options"
-    },
-    {
-      "path": "/en/product/school-fees/demo/3",
-      "title": "School fees protection — Review"
-    },
-    {
-      "path": "/en/product/school-fees/demo/complete",
-      "title": "School fees protection — Demo complete"
+      "path": "/en/product/school-fees/flow",
+      "title": "School fees protection — Observed screen"
     },
     {
       "path": "/en/retirement-insurance",
       "title": "Retirement insurance"
     },
     {
-      "path": "/en/retirement-insurance/demo/1",
-      "title": "Retirement insurance — Sample selection"
-    },
-    {
-      "path": "/en/retirement-insurance/demo/2",
-      "title": "Retirement insurance — Coverage options"
-    },
-    {
-      "path": "/en/retirement-insurance/demo/3",
-      "title": "Retirement insurance — Review"
-    },
-    {
-      "path": "/en/retirement-insurance/demo/complete",
-      "title": "Retirement insurance — Demo complete"
-    },
-    {
       "path": "/en/education-insurance",
       "title": "Education insurance"
-    },
-    {
-      "path": "/en/education-insurance/demo/1",
-      "title": "Education insurance — Sample selection"
-    },
-    {
-      "path": "/en/education-insurance/demo/2",
-      "title": "Education insurance — Coverage options"
-    },
-    {
-      "path": "/en/education-insurance/demo/3",
-      "title": "Education insurance — Review"
-    },
-    {
-      "path": "/en/education-insurance/demo/complete",
-      "title": "Education insurance — Demo complete"
     },
     {
       "path": "/en/product/bill-protect",
       "title": "Bill protect"
     },
     {
-      "path": "/en/product/bill-protect/demo/1",
-      "title": "Bill protect — Sample selection"
-    },
-    {
-      "path": "/en/product/bill-protect/demo/2",
-      "title": "Bill protect — Coverage options"
-    },
-    {
-      "path": "/en/product/bill-protect/demo/3",
-      "title": "Bill protect — Review"
-    },
-    {
-      "path": "/en/product/bill-protect/demo/complete",
-      "title": "Bill protect — Demo complete"
-    },
-    {
       "path": "/en/product/gadget-insurance",
       "title": "Gadget insurance"
     },
     {
-      "path": "/en/product/gadget-insurance/demo/1",
-      "title": "Gadget insurance — Sample selection"
+      "path": "/en/personal-accident-insurance/user-name",
+      "title": "⛑️ Buy Personal Accident Benefit Insurance in 2 Mins | QIC"
     },
     {
-      "path": "/en/product/gadget-insurance/demo/2",
-      "title": "Gadget insurance — Coverage options"
+      "path": "/en/car-insurance/flow/phone",
+      "title": "🚗 Car Insurance in 2 Mins / Get a QIC Quote"
     },
     {
-      "path": "/en/product/gadget-insurance/demo/3",
-      "title": "Gadget insurance — Review"
+      "path": "/en/travel/hotels/qatar/doha/the-avenue-hotel-XN7C5ZuzpO0l",
+      "title": "hotels"
     },
     {
-      "path": "/en/product/gadget-insurance/demo/complete",
-      "title": "Gadget insurance — Demo complete"
+      "path": "/en/life-classic",
+      "title": "Life Classic | Life Insurance & Savings Plan in Qatar | QIC"
+    },
+    {
+      "path": "/en/school-fees/about",
+      "title": "Calculate Your School Fees Insurance Quote | QIC"
+    },
+    {
+      "path": "/en/school-fees/personal-details",
+      "title": "School Fees | QIC"
+    },
+    {
+      "path": "/en/travel-insurance/outbound/contacts",
+      "title": "🧳 Buy Travel Insurance Policy in 2 Mins | QIC"
     },
     {
       "path": "/en/insurance-renewal",

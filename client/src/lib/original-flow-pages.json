@@ -1,0 +1,371 @@
+{
+  "captures": [
+    {
+      "productId": "accidents",
+      "locale": "ar",
+      "route": "personal-accident-insurance/user-name",
+      "entryRoute": "personal-accident-insurance/flow",
+      "title": "⛑️ اشترِ تأمين الحوادث الشخصية في دقيقتين | احصل على عرض سعر من QIC",
+      "htmlKey": "accidents/ar-user-name.html",
+      "styleHref": "/qic-pages/accidents-flow-user-name-ar.css",
+      "sourceUrl": "https://qic.online/ar/personal-accident-insurance/user-name",
+      "blocker": "الشاشات التالية غير مكتملة دون مرجع إضافي؛ لا إرسال بيانات.",
+      "entry": true,
+      "sourceFailures": []
+    },
+    {
+      "productId": "accidents",
+      "locale": "en",
+      "route": "personal-accident-insurance/user-name",
+      "entryRoute": "personal-accident-insurance/flow",
+      "title": "⛑️ Buy Personal Accident Benefit Insurance in 2 Mins | QIC",
+      "htmlKey": "accidents/en-user-name.html",
+      "styleHref": "/qic-pages/accidents-flow-user-name-en.css",
+      "sourceUrl": "https://qic.online/en/personal-accident-insurance/user-name",
+      "blocker": "Following screens are incomplete without additional reference; no data is sent.",
+      "entry": true,
+      "sourceFailures": []
+    },
+    {
+      "productId": "car",
+      "locale": "ar",
+      "route": "car-insurance/flow/phone",
+      "entryRoute": "car-insurance/flow",
+      "title": "🚗 Car Insurance in 2 Mins / Get a QIC Quote",
+      "htmlKey": "car/ar-phone.html",
+      "styleHref": "/qic-pages/car-flow-phone-ar.css",
+      "sourceUrl": "https://qic.online/ar/car-insurance/flow/phone",
+      "blocker": "الشاشات التالية غير مكتملة دون مرجع إضافي؛ لا إرسال بيانات.",
+      "entry": true,
+      "sourceFailures": []
+    },
+    {
+      "productId": "car",
+      "locale": "en",
+      "route": "car-insurance/flow/phone",
+      "entryRoute": "car-insurance/flow",
+      "title": "🚗 Car Insurance in 2 Mins / Get a QIC Quote",
+      "htmlKey": "car/en-phone.html",
+      "styleHref": "/qic-pages/car-flow-phone-en.css",
+      "sourceUrl": "https://qic.online/en/car-insurance/flow/phone",
+      "blocker": "Following screens are incomplete without additional reference; no data is sent.",
+      "entry": true,
+      "sourceFailures": []
+    },
+    {
+      "productId": "golf",
+      "locale": "ar",
+      "route": "golf-insurance/flow",
+      "entryRoute": "golf-insurance/flow",
+      "title": "QIC Insured | Golf Insurance",
+      "htmlKey": "golf/ar-form.html",
+      "styleHref": "/qic-pages/golf-flow-form-ar.css",
+      "sourceUrl": "https://www.qic-insured.com/Online/GolfInsurance.do",
+      "blocker": "الشاشات التالية غير مكتملة دون مرجع إضافي؛ لا إرسال بيانات.",
+      "entry": true,
+      "sourceFailures": [
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_boat_b.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_boat_b.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_boat_w.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_boat_w.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_car_b.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_car_b.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_car_w.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_car_w.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_Motorcycle_b.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_Motorcycle_b.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_Motorcycle_w.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_Motorcycle_w.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_flight_b.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_flight_b.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_flight_w.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_flight_w.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_Home_b.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_Home_b.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_Home_w.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_Home_w.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_boat_b.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_boat_b.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_boat_w.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_boat_w.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/products/boat_icon_thumb.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/products/boat_icon_thumb.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/products/yatch_icon_thumb.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/products/yatch_icon_thumb.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/plus.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/plus.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/oman_Home_Insurance_banner.jpg",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/oman_Home_Insurance_banner.jpg"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/oman_Home_Insurance_banner.jpg",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/oman_Home_Insurance_banner.jpg"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/motor_banner_image.jpg",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/motor_banner_image.jpg"
+        }
+      ]
+    },
+    {
+      "productId": "golf",
+      "locale": "en",
+      "route": "golf-insurance/flow",
+      "entryRoute": "golf-insurance/flow",
+      "title": "QIC Insured | Golf Insurance",
+      "htmlKey": "golf/en-form.html",
+      "styleHref": "/qic-pages/golf-flow-form-en.css",
+      "sourceUrl": "https://www.qic-insured.com/Online/GolfInsurance.do",
+      "blocker": "Following screens are incomplete without additional reference; no data is sent.",
+      "entry": true,
+      "sourceFailures": [
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_boat_b.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_boat_b.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_boat_w.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_boat_w.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_car_b.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_car_b.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_car_w.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_car_w.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_Motorcycle_b.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_Motorcycle_b.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_Motorcycle_w.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_Motorcycle_w.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_flight_b.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_flight_b.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_flight_w.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_flight_w.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_Home_b.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_Home_b.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_Home_w.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_Home_w.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_boat_b.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_boat_b.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/l_boat_w.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/l_boat_w.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/products/boat_icon_thumb.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/products/boat_icon_thumb.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/products/yatch_icon_thumb.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/products/yatch_icon_thumb.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/plus.png",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/plus.png"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/oman_Home_Insurance_banner.jpg",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/oman_Home_Insurance_banner.jpg"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/oman_Home_Insurance_banner.jpg",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/oman_Home_Insurance_banner.jpg"
+        },
+        {
+          "url": "https://www.qic-insured.com/Online/assets/images/motor_banner_image.jpg",
+          "error": "404 Client Error: Not Found for url: https://www.qic-insured.com/Online/assets/images/motor_banner_image.jpg"
+        }
+      ]
+    },
+    {
+      "productId": "hotels",
+      "locale": "ar",
+      "route": "travel/hotels/qatar/doha",
+      "entryRoute": "travel/hotels/flow",
+      "title": "فنادق في الدوحة | قطر للتأمين",
+      "htmlKey": "hotels/ar-results.html",
+      "styleHref": "/qic-pages/hotels-flow-results-ar.css",
+      "sourceUrl": "https://qic.online/ar/travel/hotels/qatar/doha?checkin_date=2026-11-20&checkout_date=2026-11-22&qty_adults=2&qty_children=0",
+      "blocker": "الشاشات التالية غير مكتملة دون مرجع إضافي؛ لا إرسال بيانات.",
+      "entry": true,
+      "sourceFailures": []
+    },
+    {
+      "productId": "hotels",
+      "locale": "ar",
+      "route": "travel/hotels/qatar/doha/the-avenue-hotel-XN7C5ZuzpO0l",
+      "entryRoute": "travel/hotels/flow",
+      "title": "فندق ذا أفينيو — فندق 5 نجوم في الدوحة | قطر للتأمين",
+      "htmlKey": "hotels/ar-hotel-details.html",
+      "styleHref": "/qic-pages/hotels-flow-hotel-details-ar.css",
+      "sourceUrl": "https://qic.online/ar/travel/hotels/qatar/doha/the-avenue-hotel-XN7C5ZuzpO0l?checkin_date=2026-11-20&checkout_date=2026-11-22&qty_adults=2&qty_children=0",
+      "blocker": "الشاشات التالية غير مكتملة دون مرجع إضافي؛ لا إرسال بيانات.",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "hotels",
+      "locale": "en",
+      "route": "travel/hotels/qatar/doha/the-avenue-hotel-XN7C5ZuzpO0l",
+      "entryRoute": "travel/hotels/flow",
+      "title": "hotels",
+      "htmlKey": "hotels/en-hotel-details.html",
+      "styleHref": "/qic-pages/hotels-flow-hotel-details-en.css",
+      "sourceUrl": "https://qic.online/en/travel/hotels/qatar/doha/the-avenue-hotel-XN7C5ZuzpO0l?checkin_date=2026-11-20&checkout_date=2026-11-22&qty_adults=2&qty_children=0",
+      "blocker": "Following screens are incomplete without additional reference; no data is sent.",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "life-health",
+      "locale": "ar",
+      "route": "life-classic",
+      "entryRoute": "life-health-protection/flow",
+      "title": "تأمين كلاسيك | خطة تأمين على الحياة وتوفير في قطر | قطر للتأمين",
+      "htmlKey": "life-health/ar-classic.html",
+      "styleHref": "/qic-pages/life-health-flow-classic-ar.css",
+      "sourceUrl": "https://qic.online/ar/life-classic",
+      "blocker": "الشاشات التالية غير مكتملة دون مرجع إضافي؛ لا إرسال بيانات.",
+      "entry": true,
+      "sourceFailures": []
+    },
+    {
+      "productId": "life-health",
+      "locale": "en",
+      "route": "life-classic",
+      "entryRoute": "life-health-protection/flow",
+      "title": "Life Classic | Life Insurance & Savings Plan in Qatar | QIC",
+      "htmlKey": "life-health/en-classic.html",
+      "styleHref": "/qic-pages/life-health-flow-classic-en.css",
+      "sourceUrl": "https://qic.online/en/life-classic",
+      "blocker": "Following screens are incomplete without additional reference; no data is sent.",
+      "entry": true,
+      "sourceFailures": []
+    },
+    {
+      "productId": "school",
+      "locale": "ar",
+      "route": "school-fees/about",
+      "entryRoute": "product/school-fees/flow",
+      "title": "Calculate Your School Fees Insurance Quote | QIC",
+      "htmlKey": "school/ar-about.html",
+      "styleHref": "/qic-pages/school-flow-about-ar.css",
+      "sourceUrl": "https://school.qic.online/en/about",
+      "blocker": "الشاشات التالية غير مكتملة دون مرجع إضافي؛ لا إرسال بيانات.",
+      "entry": true,
+      "sourceFailures": []
+    },
+    {
+      "productId": "school",
+      "locale": "ar",
+      "route": "school-fees/personal-details",
+      "entryRoute": "product/school-fees/flow",
+      "title": "School Fees | QIC",
+      "htmlKey": "school/ar-personal-details.html",
+      "styleHref": "/qic-pages/school-flow-personal-details-ar.css",
+      "sourceUrl": "https://qic.online/en/school-fees/personal-details",
+      "blocker": "الشاشات التالية غير مكتملة دون مرجع إضافي؛ لا إرسال بيانات.",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "school",
+      "locale": "en",
+      "route": "school-fees/about",
+      "entryRoute": "product/school-fees/flow",
+      "title": "Calculate Your School Fees Insurance Quote | QIC",
+      "htmlKey": "school/en-about.html",
+      "styleHref": "/qic-pages/school-flow-about-en.css",
+      "sourceUrl": "https://school.qic.online/en/about",
+      "blocker": "Following screens are incomplete without additional reference; no data is sent.",
+      "entry": true,
+      "sourceFailures": []
+    },
+    {
+      "productId": "school",
+      "locale": "en",
+      "route": "school-fees/personal-details",
+      "entryRoute": "product/school-fees/flow",
+      "title": "School Fees | QIC",
+      "htmlKey": "school/en-personal-details.html",
+      "styleHref": "/qic-pages/school-flow-personal-details-en.css",
+      "sourceUrl": "https://qic.online/en/school-fees/personal-details",
+      "blocker": "Following screens are incomplete without additional reference; no data is sent.",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "travel",
+      "locale": "ar",
+      "route": "travel-insurance/outbound/contacts",
+      "entryRoute": "travel-insurance/flow",
+      "title": "قطر للتأمين | اشترِ تأمين السفر في دقيقتين🧳",
+      "htmlKey": "travel/ar-contacts.html",
+      "styleHref": "/qic-pages/travel-flow-contacts-ar.css",
+      "sourceUrl": "https://qic.online/ar/travel-insurance/outbound/contacts",
+      "blocker": "الشاشات التالية غير مكتملة دون مرجع إضافي؛ لا إرسال بيانات.",
+      "entry": true,
+      "sourceFailures": []
+    },
+    {
+      "productId": "travel",
+      "locale": "en",
+      "route": "travel-insurance/outbound/contacts",
+      "entryRoute": "travel-insurance/flow",
+      "title": "🧳 Buy Travel Insurance Policy in 2 Mins | QIC",
+      "htmlKey": "travel/en-contacts.html",
+      "styleHref": "/qic-pages/travel-flow-contacts-en.css",
+      "sourceUrl": "https://qic.online/en/travel-insurance/outbound/contacts",
+      "blocker": "Following screens are incomplete without additional reference; no data is sent.",
+      "entry": true,
+      "sourceFailures": []
+    }
+  ]
+}

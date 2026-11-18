@@ -1,0 +1,76 @@
+import captureRegistry from "./original-flow-pages.json";
+
+export interface OriginalFlowCapture {
+  productId: string;
+  locale: "ar" | "en";
+  route: string;
+  entryRoute: string;
+  title: string;
+  htmlKey: string;
+  styleHref: string;
+  sourceUrl: string;
+  blocker: string;
+  entry: boolean;
+}
+
+type OriginalFlowRegistry = {
+  captures: OriginalFlowCapture[];
+};
+
+const registry = captureRegistry as OriginalFlowRegistry;
+
+export const captures: readonly OriginalFlowCapture[] = registry.captures;
+
+function routeParts(path: string) {
+  const withoutQueryOrHash = path.split(/[?#]/, 1)[0] ?? "";
+  const withoutSlashes = withoutQueryOrHash.replace(/^\/+|\/+$/g, "");
+  const localeMatch = withoutSlashes.match(/^(ar|en)(?:\/|$)/);
+  const locale = localeMatch?.[1] as "ar" | "en" | undefined;
+  const route = localeMatch
+    ? withoutSlashes.slice(localeMatch[0].length)
+    : withoutSlashes;
+  return { locale, route };
+}
+
+export function captureForPath(path: string): OriginalFlowCapture | null {
+  const { locale, route } = routeParts(path);
+  return (
+    captures.find(
+      capture =>
+        (!locale || capture.locale === locale) &&
+        (capture.route === route ||
+          (capture.entry && capture.entryRoute === route))
+    ) ?? null
+  );
+}
+
+export function flowEntryPath(
+  productId: string,
+  locale: "ar" | "en"
+): string | null {
+  const capture = captures.find(
+    item => item.productId === productId && item.locale === locale && item.entry
+  );
+  return capture ? `/${locale}/${capture.entryRoute}` : null;
+}
+
+export function previousCapturedPath(
+  capture: OriginalFlowCapture,
+  productRoute: string
+): string {
+  if (
+    capture.productId === "school" &&
+    capture.route === "school-fees/personal-details"
+  )
+    return `/${capture.locale}/school-fees/about`;
+  if (
+    capture.productId === "hotels" &&
+    capture.route.startsWith("travel/hotels/qatar/doha/")
+  ) {
+    const previous = `/${capture.locale}/travel/hotels/qatar/doha`;
+    return captureForPath(previous)
+      ? previous
+      : `/${capture.locale}/${productRoute}`;
+  }
+  return `/${capture.locale}/${productRoute}`;
+}

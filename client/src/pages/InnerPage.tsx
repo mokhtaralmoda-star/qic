@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { useLocation } from "wouter";
+import { Redirect, useLocation } from "wouter";
 import Home from "./Home";
 import ServicePage from "./ServicePage";
-import DemoFlow from "@/components/DemoFlow";
+import OriginalFlowPage from "./OriginalFlowPage";
 import {
   localeOf,
   productForPath,
@@ -74,19 +74,10 @@ export default function InnerPage() {
   const product = productForPath(path);
   const route = routeWithoutLocale(path);
   if (product && route.startsWith(`${product.route}/demo/`)) {
-    return (
-      <Home
-        title={`${product.title[locale]} — ${locale === "ar" ? "تجربة العرض" : "Demo journey"}`}
-        content={
-          <main>
-            <DemoFlow product={product} />
-          </main>
-        }
-        product={product}
-        viewKey={path}
-      />
-    );
+    return <Redirect to={`/${locale}/${product.route}`} replace />;
   }
+  if (product && route !== product.route)
+    return <OriginalFlowPage product={product} locale={locale} path={path} />;
   if (product)
     return <ProductLanding product={product} locale={locale} path={path} />;
   if (

@@ -13,6 +13,13 @@ import arMarkup from "@/lib/reference/ar.html?raw";
 import enMenu from "@/lib/reference/en-menu.html?raw";
 import arMenu from "@/lib/reference/ar-menu.html?raw";
 import actionData from "@/lib/reference/snapshot-actions.json";
+import CarPlanDialog from "@/components/CarPlanDialog";
+import { flowEntryPath } from "@/lib/original-flow-pages";
+import {
+  formatQatarPhone,
+  isCompleteQatarPhone,
+  qatarPhoneDigits,
+} from "@/lib/local-phone";
 import {
   changeLocalePath,
   homepageShell,
@@ -36,6 +43,7 @@ type Panel =
   | "health-support"
   | "callback"
   | "wordings"
+  | "uncaptured"
   | null;
 
 const copy = {
@@ -46,6 +54,9 @@ const copy = {
     "health-support": "التأمين الصحي الإلزامي",
     callback: "معاودة الاتصال",
     wordings: "نص الوثيقة",
+    uncaptured: "هذه المرحلة لم تُنقل بعد",
+    uncapturedNote:
+      "نقل التسلسل الأصلي لهذا النوع لم يكتمل. لا نستبدله بخطوات عينات أو نتيجة عرض وهمية، ولا ترسل هذه النسخة أي طلب أو بيانات إلى خدمة الشركة.",
     close: "إغلاق",
     contact: "التواصل مع قطر للتأمين",
     email: "البريد الإلكتروني",
@@ -63,6 +74,9 @@ const copy = {
     "health-support": "Mandatory health insurance",
     callback: "Request a callback",
     wordings: "Policy wordings",
+    uncaptured: "This stage has not been transferred yet",
+    uncapturedNote:
+      "The original sequence for this product is incomplete. We do not replace it with sample steps or a fabricated quote, and this version sends no request or data to the company service.",
     close: "Close",
     contact: "Contact Qatar Insurance Company",
     email: "Email",
@@ -98,11 +112,13 @@ export default function Home({
   const text = copy[locale];
   const actions = (actionData as Record<Locale, Actions>)[locale];
   const [panel, setPanel] = useState<Panel>(null);
+  const [carPlanOpen, setCarPlanOpen] = useState(false);
   const [anchorRect, setAnchorRect] = useState<DOMRect | null>(null);
   const root = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const lastTrigger = useRef<HTMLElement | null>(null);
   const closedNav = useRef<string>("");
+  const localPhone = useRef("");
   const baseMarkup = useMemo(
     () => localizeMarkup(locale === "ar" ? arMarkup : enMarkup, locale),
     [locale]
@@ -113,20 +129,13 @@ export default function Home({
   );
   const shell = useMemo(() => homepageShell(baseMarkup), [baseMarkup]);
   const notice = showDemoNotice
-    ? `<div class="qic-local-notice" role="note">${locale === "ar" ? "نسخة واجهة تجريبية — ليست خدمة QIC الرسمية. لا تدخل بيانات شخصية أو بيانات دفع." : "Demo recreation — not an official QIC service. Do not enter personal or payment data."}</div>`
+    ? `<div class="qic-local-notice" role="note">${locale === "ar" ? "نسخة واجهة غير رسمية — الهاتف للمعاينة داخل المتصفح فقط، بلا حفظ أو إرسال." : "Unofficial interface recreation — phone entry stays in this browser only; not saved or sent."}</div>`
     : "";
-  const productJourney =
-    showDemoNotice && product
-      ? `<div class="qic-local-journey-link"><a href="/${locale}/${product.route}/demo/1">${locale === "ar" ? "متابعة خطوات العرض التجريبي" : "Continue the demo journey"}<span aria-hidden="true">${locale === "ar" ? "←" : "→"}</span></a></div>`
-      : "";
   const markup =
     mainHtml !== undefined
-      ? shell.nav +
-        notice +
-        productJourney +
-        localizeMarkup(mainHtml, locale) +
-        shell.footer
+      ? shell.nav + notice + localizeMarkup(mainHtml, locale) + shell.footer
       : baseMarkup;
+  const markupPayload = useMemo(() => ({ __html: markup }), [markup]);
   const official = (path: string) => `https://qic.online/${locale}${path}`;
 
   useLayoutEffect(() => {
@@ -143,6 +152,7 @@ export default function Home({
         : "Qatar Insurance Company | Homepage");
     window.scrollTo({ top: 0, behavior: "instant" });
     setPanel(null);
+    setCarPlanOpen(false);
   }, [locale, viewKey, title]);
 
   useLayoutEffect(() => {
@@ -200,6 +210,56 @@ export default function Home({
       }
     >();
     const cleanups: (() => void)[] = [];
+
+    if (product) {
+      element
+        .querySelectorAll<HTMLInputElement>(
+          'input[data-test*="phone"], .ds-base-phone-input input, .offer-visitors-prefill__field input, input[type="tel"]'
+        )
+        .forEach(phone => {
+          let localValue = product.id === "car" ? localPhone.current : "";
+          phone.disabled = false;
+          phone.readOnly = false;
+          phone.removeAttribute("aria-disabled");
+          phone.type = "tel";
+          phone.autocomplete = "off";
+          phone.inputMode = "tel";
+          phone.maxLength = 20;
+          phone.dir = "ltr";
+          phone.placeholder = "+974 0000 0000";
+          phone.setAttribute(
+            "aria-label",
+            locale === "ar"
+              ? "رقم الهاتف — معاينة محلية فقط"
+              : "Phone number — local preview only"
+          );
+          phone.setAttribute("data-private", "true");
+          phone.setAttribute("data-hj-suppress", "");
+          phone.classList.remove("ds-base-input__field--only-placeholder");
+          phone
+            .closest(".ds-base-input")
+            ?.setAttribute("data-client-phone", "");
+          phone
+            .closest(".ds-base-input__wrapper")
+            ?.classList.remove("ds-base-input__wrapper--loading-overlay");
+          phone.value = formatQatarPhone(localValue);
+          const input = () => {
+            localValue = qatarPhoneDigits(phone.value);
+            if (product.id === "car") localPhone.current = localValue;
+            phone.setCustomValidity("");
+            phone.removeAttribute("aria-invalid");
+          };
+          const blur = () => {
+            phone.value = formatQatarPhone(localValue);
+          };
+          phone.addEventListener("input", input);
+          phone.addEventListener("blur", blur);
+          cleanups.push(() => {
+            phone.removeEventListener("input", input);
+            phone.removeEventListener("blur", blur);
+          });
+        });
+    }
 
     element
       .querySelectorAll<HTMLElement>("[data-qic-carousel]")
@@ -468,7 +528,47 @@ export default function Home({
           product
         ) {
           event.preventDefault();
-          navigate(`/${locale}/${product.route}/demo/1`);
+          if (product.id === "car") {
+            const phone = element.querySelector<HTMLInputElement>(
+              'input[data-test="car-form-phone-input-input"]'
+            );
+            const phoneForm = phone?.closest(".car-input-group-qc__form");
+            if (
+              phone &&
+              phoneForm?.contains(localAction) &&
+              !isCompleteQatarPhone(phone.value)
+            ) {
+              phone.setCustomValidity(
+                locale === "ar"
+                  ? "أدخل رقم الهاتف المكوّن من 8 أرقام."
+                  : "Enter an eight-digit phone number."
+              );
+              phone.setAttribute("aria-invalid", "true");
+              phone.focus();
+              phone.reportValidity();
+              return;
+            }
+            setCarPlanOpen(true);
+          } else {
+            const inlinePhone = localAction
+              .closest(
+                "[data-local-demo-form], .form-wrapper__fields, .offer-visitors-prefill"
+              )
+              ?.querySelector<HTMLInputElement>('input[type="tel"]');
+            if (inlinePhone && !isCompleteQatarPhone(inlinePhone.value)) {
+              inlinePhone.setCustomValidity(
+                locale === "ar"
+                  ? "أدخل رقم جوالك."
+                  : "Enter your mobile number."
+              );
+              inlinePhone.focus();
+              inlinePhone.reportValidity();
+              return;
+            }
+            const next = flowEntryPath(product.id, locale);
+            if (next) navigate(next);
+            else setPanel("uncaptured");
+          }
           return;
         }
       }
@@ -599,7 +699,11 @@ export default function Home({
 
   useEffect(() => {
     const modal = dialog.current;
-    if (panel === "callback" || panel === "wordings") {
+    if (
+      panel === "callback" ||
+      panel === "wordings" ||
+      panel === "uncaptured"
+    ) {
       if (modal && !modal.open) modal.showModal();
     } else if (modal?.open) modal.close();
     const close = (event: KeyboardEvent) => {
@@ -653,7 +757,7 @@ export default function Home({
         key={`${locale}:${viewKey}`}
         className="qic-reference-page"
         {...(content === undefined
-          ? { dangerouslySetInnerHTML: { __html: markup } }
+          ? { dangerouslySetInnerHTML: markupPayload }
           : {})}
       >
         {content !== undefined ? (
@@ -673,39 +777,62 @@ export default function Home({
           </>
         ) : undefined}
       </div>
-      {panel && !["menu", "callback", "wordings"].includes(panel) && (
-        <div
-          className="qic-local-popover"
-          role="menu"
-          aria-label={text[panel]}
-          style={{
-            top: anchorRect
-              ? Math.min(anchorRect.bottom + 8, window.innerHeight - 300)
-              : 80,
-            left: anchorRect
-              ? Math.max(16, Math.min(anchorRect.left, window.innerWidth - 292))
-              : 16,
-          }}
-        >
-          {popoverLinks.map(link => (
-            <a
-              key={link.href}
-              role="menuitem"
-              href={localHref(link.href, locale) ?? link.href}
-              target={
-                link.href.startsWith("http") && !localHref(link.href, locale)
-                  ? "_blank"
-                  : undefined
-              }
-              rel="noopener noreferrer"
-              onClick={closePanel}
-            >
-              {link.label}
-              <ArrowUpRight size={18} />
-            </a>
-          ))}
-        </div>
-      )}
+      <CarPlanDialog
+        open={carPlanOpen}
+        locale={locale}
+        onClose={() => setCarPlanOpen(false)}
+        onSelect={plan => {
+          setCarPlanOpen(false);
+          navigate(
+            flowEntryPath("car", locale) ?? `/${locale}/car-insurance/flow`,
+            { state: { plan } }
+          );
+        }}
+        onVehicleFirst={() => {
+          setCarPlanOpen(false);
+          navigate(
+            flowEntryPath("car", locale) ?? `/${locale}/car-insurance/flow`,
+            { state: { vehicleFirst: true } }
+          );
+        }}
+      />
+      {panel &&
+        !["menu", "callback", "wordings", "uncaptured"].includes(panel) && (
+          <div
+            className="qic-local-popover"
+            role="menu"
+            aria-label={text[panel]}
+            style={{
+              top: anchorRect
+                ? Math.min(anchorRect.bottom + 8, window.innerHeight - 300)
+                : 80,
+              left: anchorRect
+                ? Math.max(
+                    16,
+                    Math.min(anchorRect.left, window.innerWidth - 292)
+                  )
+                : 16,
+            }}
+          >
+            {popoverLinks.map(link => (
+              <a
+                key={link.href}
+                role="menuitem"
+                href={localHref(link.href, locale) ?? link.href}
+                target={
+                  link.href.startsWith("http") && !localHref(link.href, locale)
+                    ? "_blank"
+                    : undefined
+                }
+                rel="noopener noreferrer"
+                onClick={closePanel}
+              >
+                {link.label}
+                <ArrowUpRight size={18} />
+              </a>
+            ))}
+          </div>
+        )}
       <dialog
         ref={dialog}
         className="qic-local-dialog qic-local-callback"
@@ -722,27 +849,42 @@ export default function Home({
             </button>
           </div>
           <section>
-            <h2>{panel === "wordings" ? text.wordings : text.callback}</h2>
-            <p>
+            <h2>
               {panel === "wordings"
-                ? locale === "ar"
-                  ? "هذا عرض تجريبي للواجهة. لم يُرفق ملف نص الوثيقة لهذا المنتج في المحتوى العام الذي نُقل، ولا تصدر هذه النسخة أي وثيقة تأمين. يمكنك متابعة خطوات العرض محلياً دون بيانات شخصية."
-                  : "This is an interface demo. No wording file for this product was included in the captured public content, and this recreation does not issue insurance policies. You can continue the local demo without personal data."
-                : text.callbackNote}
+                ? text.wordings
+                : panel === "uncaptured"
+                  ? text.uncaptured
+                  : text.callback}
+            </h2>
+            <p>
+              {panel === "uncaptured"
+                ? text.uncapturedNote
+                : panel === "wordings"
+                  ? locale === "ar"
+                    ? "هذا عرض تجريبي للواجهة. لم يُرفق ملف نص الوثيقة لهذا المنتج في المحتوى العام الذي نُقل، ولا تصدر هذه النسخة أي وثيقة تأمين. يمكنك متابعة خطوات العرض محلياً دون بيانات شخصية."
+                    : "This is an interface demo. No wording file for this product was included in the captured public content, and this recreation does not issue insurance policies. You can continue the local demo without personal data."
+                  : text.callbackNote}
             </p>
             <a
               className="qic-local-primary"
               href={
-                panel === "wordings" && product
-                  ? `/${locale}/${product.route}/demo/1`
-                  : `/${locale}/contacts`
+                panel === "uncaptured" && product
+                  ? `/${locale}/${product.route}`
+                  : panel === "wordings" && product
+                    ? (flowEntryPath(product.id, locale) ??
+                      `/${locale}/${product.route}`)
+                    : `/${locale}/contacts`
               }
             >
-              {panel === "wordings"
+              {panel === "uncaptured"
                 ? locale === "ar"
-                  ? "متابعة العرض التجريبي"
-                  : "Continue demo"
-                : text.contact}
+                  ? "العودة إلى صفحة المنتج"
+                  : "Back to the product"
+                : panel === "wordings"
+                  ? locale === "ar"
+                    ? "متابعة العرض التجريبي"
+                    : "Continue demo"
+                  : text.contact}
               <ArrowUpRight size={18} />
             </a>
             <a className="qic-local-phone" href="tel:8000742" dir="ltr">

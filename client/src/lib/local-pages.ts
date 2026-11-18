@@ -1,3 +1,5 @@
+import { captureForPath, captures, flowEntryPath } from "./original-flow-pages";
+
 export type Locale = "ar" | "en";
 export type LocalProduct = {
   id: string;
@@ -107,11 +109,14 @@ export function routeWithoutLocale(path: string) {
 }
 export function productForPath(path: string) {
   const route = routeWithoutLocale(path);
+  const capture = captureForPath(path);
   return [...localProducts]
     .sort((a, b) => b.route.length - a.route.length)
     .find(
       product =>
         route === product.route ||
+        route === `${product.route}/flow` ||
+        capture?.productId === product.id ||
         ["1", "2", "3", "complete"].some(
           step => route === `${product.route}/demo/${step}`
         )
@@ -138,6 +143,12 @@ export function localHref(href: string, currentLocale: Locale): string | null {
   } catch {
     return null;
   }
+  if (!["http:", "https:"].includes(url.protocol)) return null;
+  if (
+    url.hostname === "school.qic.online" &&
+    /^\/(?:ar|en)?\/?$/.test(url.pathname)
+  )
+    return `/${currentLocale}/product/school-fees`;
   const hostIsQic = ["qic.online", "www.qic.online"].includes(url.hostname);
   const hostIsLocal = url.origin === window.location.origin;
   if (!hostIsQic && !hostIsLocal) return null;
@@ -150,9 +161,13 @@ export function localHref(href: string, currentLocale: Locale): string | null {
     localProducts.some(
       product =>
         route === product.route ||
+        route === `${product.route}/flow` ||
         ["1", "2", "3", "complete"].some(
           step => route === `${product.route}/demo/${step}`
         )
+    ) ||
+    captures.some(
+      capture => capture.locale === locale && capture.route === route
     ) ||
     serviceRoots.some(root => route === root || route.startsWith(root + "/"))
   ) {
@@ -226,7 +241,8 @@ export function localizeMarkup(html: string, locale: Locale) {
       );
     const local =
       pageProduct && isDemoAction
-        ? `/${locale}/${pageProduct.route}/demo/1`
+        ? (flowEntryPath(pageProduct.id, locale) ??
+          `/${locale}/${pageProduct.route}`)
         : localHref(anchor.getAttribute("href") ?? "", locale);
     if (local) {
       anchor.href = local;

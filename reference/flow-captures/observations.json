@@ -1,0 +1,1741 @@
+{
+  "items": [
+    {
+      "access_blocker": "The actual public flow reaches the Arabic phone gate at https://qic.online/ar/car-insurance/flow/phone. The only next control is متابعة and it requires a real phone number that would initiate OTP/SMS. Per safety boundary, no phone was entered and no SMS/OTP was requested; therefore later plan-modal, vehicle-information, quotation, submission, booking, payment, claim, and record stages are not observable from this anonymous session.",
+      "artifact_url": "https://files.manuscdn.com/user_upload_by_module/session_file/310519663645633110/ivGFqPBZcqIvZbUX.zip",
+      "branches": [
+        "Empty Arabic main CTA click: unchanged landing URL and no visible inline validation in browser_view.",
+        "Arabic visible plan selector اختر: actual next public route is /ar/car-insurance/flow/phone.",
+        "English counterpart: Check your price / Select / Mobile number / Continue wording confirmed.",
+        "Requested modal title اختر خطة تأمينك, comprehensive/TPL cards, and أدخل معلومات السيارة أولاً were not observed because the public flow blocks at the phone gate.",
+        "No vehicle-information-first screen or quotation window was accessed or invented."
+      ],
+      "full_sequence_observable": false,
+      "id": "car",
+      "notes": "Uploaded /home/ubuntu/flow-capture/car.zip contains sanitized browser_view HTML snapshots with script/noscript removed, clean screenshots, and manifest.json. Manifest lists exact source URLs, selectors, linked stylesheet URLs, and DOM-resolved external image URLs. No cookies, local storage values, network logs, tokens, hidden customer data, or executable scripts were included. The modal selector is explicitly marked not observed; no claim of full-flow cloning is made.",
+      "observed_steps": [
+        {
+          "actions": [
+            "main CTA: عرض السعر الخاص بك",
+            "visible plan selector: اختر",
+            "visible plan wording: التأمين الشامل / التأمين ضد الغير"
+          ],
+          "fields": [
+            "أدخل رقم جوالك لتبدأ",
+            "country prefix +974",
+            "phone input visual placeholder 0000 0000"
+          ],
+          "kind": "landing",
+          "step": 1,
+          "title": "تأمين السيارة في دقيقتين",
+          "transition": "Public Arabic landing captured. Main CTA selector is button.car-input-group-qc__button; plan selector is under .comprehensive-and-tpl__plan--details-wrapper.",
+          "url": "https://qic.online/ar/car-insurance"
+        },
+        {
+          "actions": [
+            "Clicked عرض السعر الخاص بك with the phone field empty"
+          ],
+          "fields": [
+            "phone input remained empty",
+            "country prefix +974"
+          ],
+          "kind": "validation_boundary",
+          "step": 2,
+          "title": "تأمين السيارة في دقيقتين (بعد empty CTA click)",
+          "transition": "URL stayed https://qic.online/ar/car-insurance; browser_view showed no visible inline error or public next screen.",
+          "url": "https://qic.online/ar/car-insurance"
+        },
+        {
+          "actions": [
+            "Clicked the visible UI-only plan selector اختر"
+          ],
+          "fields": [
+            "اختر",
+            "التأمين الشامل",
+            "التأمين ضد الغير"
+          ],
+          "kind": "branch",
+          "step": 3,
+          "title": "Public plan-selector branch",
+          "transition": "The real public route reached was https://qic.online/ar/car-insurance/flow/phone; it did not expose a plan modal before the phone gate.",
+          "url": "https://qic.online/ar/car-insurance"
+        },
+        {
+          "actions": [
+            "متابعة",
+            "هل تحتاج مساعدة؟ اتصل بنا",
+            "back link to /ar/car-insurance"
+          ],
+          "fields": [
+            "phone input: input.ds-base-input__field.ds-base-input__field--default.text-medium.ds-base-input__field--only-placeholder.ds-base-input__field--is-ltr",
+            "country prefix +974",
+            "visual placeholder 0000 0000",
+            "جميع البيانات التي نجمعها محمية وتستعمل فقط لتحسين تجربتك"
+          ],
+          "kind": "protected_entry_gate",
+          "step": 4,
+          "title": "رقم الجوال",
+          "transition": "STOP: Continue requires a real phone number and would initiate OTP/SMS. No phone, OTP, identity/customer data, login, quote submission, booking, payment, claim, or record creation was attempted.",
+          "url": "https://qic.online/ar/car-insurance/flow/phone"
+        },
+        {
+          "actions": [
+            "main CTA: Check your price",
+            "visible plan selector: Select",
+            "visible plan wording: Comprehensive / Third party liability (TPL)"
+          ],
+          "fields": [
+            "Enter your mobile number to get started",
+            "country prefix +974",
+            "visual placeholder +974 0000 0000"
+          ],
+          "kind": "landing",
+          "step": 5,
+          "title": "Car insurance in 2 minutes",
+          "transition": "English counterpart captured for wording only; no full duplicate exploration.",
+          "url": "https://qic.online/en/car-insurance"
+        },
+        {
+          "actions": [
+            "Continue",
+            "Need help? Contact us",
+            "back link to /en/car-insurance"
+          ],
+          "fields": [
+            "phone input: input.ds-base-input__field.ds-base-input__field--default.text-medium.ds-base-input__field--only-placeholder.ds-base-input__field--is-ltr",
+            "country prefix +974",
+            "visual placeholder +974 0000 0000",
+            "All data we collect is protected. We only use it to improve your user experience"
+          ],
+          "kind": "protected_entry_gate",
+          "step": 6,
+          "title": "Mobile number",
+          "transition": "STOP: same protected phone/OTP boundary; no data entered and no continuation attempted.",
+          "url": "https://qic.online/en/car-insurance/flow/phone"
+        }
+      ],
+      "source_url": "https://qic.online/ar/car-insurance",
+      "product_id": "car"
+    },
+    {
+      "access_blocker": "CTA العام الفعلي للزائرين يتطلب رقم هاتف. عند الضغط على عرض السعر دون إدخال أي رقم ظهرت الرسالة inline الدقيقة أدخل رقم جوالك، مع .offer-visitors-prefill__field--error و .offer-visitors-prefill__error، وبقيت الصفحة على https://qic.online/ar/visitors. لم أدخل هاتفاً، ولم أطلب OTP/SMS، ولم أتجاوز البوابة. لذلك لم يمكن ملاحظة route أو آخر مرحلة عامة للاقتباس/الخطة أو quotation window.",
+      "artifact_url": "https://files.manuscdn.com/user_upload_by_module/session_file/310519663645633110/mRvRTmwHEJrkDXbp.zip",
+      "branches": [
+        "Arabic عرض السعر مع حقل الهاتف الفارغ: inline validation فقط، الرسالة الدقيقة أدخل رقم جوالك، ولا route لاحق.",
+        "Arabic أول عرض التفاصيل: modal عام للتأمين الصحي داخل نفس URL.",
+        "Arabic ثاني عرض التفاصيل: modal عام للممتلكات والرحلات داخل نفس URL.",
+        "English counterpart: wording checked فقط؛ Check your price يعادل عرض السعر.",
+        "لم أفتح منتج CAR لأن النطاق المطلوب كان exactly one product flow: visitors؛ لذلك لم أزعم رؤية العنوان الخاص بالسيارة اختر خطة تأمينك أو بطاقات comprehensive/TPL."
+      ],
+      "full_sequence_observable": false,
+      "id": "qic-visitors-public-flow-capture",
+      "notes": "تمت حزمة captures عامة فقط في visitors.zip: خمس حالات browser_view (Arabic entry، empty-submit validation، health modal، belongings/trips modal، English entry)، HTML snapshots منزوعة scripts/styles/iframes/hidden nodes/input values/data-image payloads، screenshots، وmanifest.json. الـ manifest يسجل source URLs، selectors الدقيقة، linked stylesheet URLs، وDOM-resolved public image URLs. لم تشمل الحزمة cookies أو localStorage أو network logs أو tokens أو customer data. المسار المحلي الناتج هو /home/ubuntu/flow-capture/visitors.zip؛ الرابط المباشر أعلاه هو artifact_url.",
+      "observed_steps": [
+        {
+          "actions": [
+            "فتح الصفحة العامة https://qic.online/ar/visitors",
+            "لم يُدخل أي رقم هاتف",
+            "CTA المرصود: .offer-visitors-prefill__button"
+          ],
+          "fields": [
+            "أدخل رقم جوالك لتبدأ",
+            "+974 (بادئة الدولة الظاهرة؛ لم يُدخل رقم)",
+            "عرض السعر",
+            "هل تحتاج إلى تأمين للشركات أو المجموعات؟",
+            "بمتابعتك فإنك توافق على سياسة الخصوصية"
+          ],
+          "kind": "entry",
+          "step": 1,
+          "title": "صفحة الدخول العامة — التأمين الصحي الإلزامي للزوار في قطر",
+          "transition": "لم يحدث انتقال في هذه الحالة؛ زر عرض السعر مرتبط بنموذج .offer-visitors-prefill.",
+          "url": "https://qic.online/ar/visitors"
+        },
+        {
+          "actions": [
+            "الضغط على عرض السعر مع ترك حقل الهاتف فارغاً",
+            "لم يُطلب SMS ولم يُدخل رقم عشوائي أو حقيقي"
+          ],
+          "fields": [
+            "أدخل رقم جوالك لتبدأ",
+            "+974 (بادئة الدولة الظاهرة؛ لم يُدخل رقم)",
+            "أدخل رقم جوالك (رسالة خطأ inline)",
+            "حقل الخطأ: .offer-visitors-prefill__field--error",
+            "رسالة الخطأ: .offer-visitors-prefill__error",
+            "عرض السعر"
+          ],
+          "kind": "validation",
+          "step": 2,
+          "title": "حالة التحقق بعد الضغط على عرض السعر دون رقم",
+          "transition": "بقيت الصفحة على نفس URL؛ لم يفتح modal أو route لاحق. هذا هو blocker الفعلي قبل أي quote/plan stage.",
+          "url": "https://qic.online/ar/visitors"
+        },
+        {
+          "actions": [
+            "الضغط على أول زر عرض التفاصيل: .visitors-covers-card__button",
+            "فتح modal عام داخل نفس URL",
+            "إغلاق النافذة عبر زر UI غير معنّون"
+          ],
+          "fields": [
+            "التأمين الصحي",
+            "تغطية إلزامية تصل إلى 150,000 ر.ق",
+            "تفاصيل التغطية",
+            "حد التعويضات",
+            "المساعدة الطبية الطارئة — 35,000 ر.ق",
+            "كوفيد-19 — 50,000 ر.ق",
+            "الإعادة إلى الوطن — 10,000 ر.ق",
+            "التفاقم المفاجئ للأمراض المزمنة",
+            "لا توجد فترة انتظار",
+            "ما لا يتم تغطيته",
+            "الحالات المرضية المسبقة",
+            "نص الوثيقة",
+            "قائمة المزايا",
+            "Modal selector: .ds-modal__root .modal-content",
+            "Modal title selector: .ds-modal__root .modal-content__title"
+          ],
+          "kind": "public_modal",
+          "step": 3,
+          "title": "نافذة تفاصيل التغطية — التأمين الصحي",
+          "transition": "Public coverage modal only؛ لا حقول مستخدم ولا إرسال أو record creation.",
+          "url": "https://qic.online/ar/visitors"
+        },
+        {
+          "actions": [
+            "الضغط على ثاني زر عرض التفاصيل: .visitors-covers-card__button",
+            "فتح modal عام داخل نفس URL",
+            "إغلاق النافذة عبر زر UI غير معنّون"
+          ],
+          "fields": [
+            "الممتلكات والرحلات",
+            "تغطية اختيارية للحماية الشاملة",
+            "الممتلكات",
+            "فقدان الأمتعة أو تلفها — 10,000 ر.ق",
+            "تأخر وصول الأمتعة — 1,000 ر.ق",
+            "فقدان جواز السفر — 1,500 ر.ق",
+            "فقدان الأجهزة الإلكترونية والنقود — 1,000 ر.ق",
+            "الرحلات",
+            "إلغاء الرحلات — 1,500 ر.ق",
+            "تأخير الرحلات — 1,500 ر.ق",
+            "نص الوثيقة",
+            "Modal selector: .ds-modal__root .modal-content",
+            "Modal title selector: .ds-modal__root .modal-content__title"
+          ],
+          "kind": "public_modal",
+          "step": 4,
+          "title": "نافذة تفاصيل التغطية — الممتلكات والرحلات",
+          "transition": "Public coverage modal only؛ لا حقول مستخدم ولا إرسال أو record creation.",
+          "url": "https://qic.online/ar/visitors"
+        },
+        {
+          "actions": [
+            "فتح https://qic.online/en/visitors للفظ/label comparison فقط",
+            "لم يُضغط Check your price ولم يُدخل هاتف",
+            "CTA selector: .offer-visitors-prefill__button"
+          ],
+          "fields": [
+            "Enter your mobile number to get started",
+            "+974 (country prefix visible; no number entered)",
+            "Check your price",
+            "Need corporate or group insurance?",
+            "By continuing, you agree to our Privacy Notice"
+          ],
+          "kind": "language_comparison",
+          "step": 5,
+          "title": "English public entry — Mandatory visitors' health insurance for Qatar",
+          "transition": "Limited English wording check only؛ لم تُكرر full exploration ولم تُفتح protected stage.",
+          "url": "https://qic.online/en/visitors"
+        }
+      ],
+      "source_url": "https://qic.online/ar/visitors",
+      "product_id": "visitors"
+    },
+    {
+      "access_blocker": "The real anonymous flow stops at https://qic.online/ar/travel-insurance/outbound/contacts. It requires an email and a Qatar phone field with +974 and placeholder 0000 0000; pressing متابعة empty shows the exact public errors البريد الإلكتروني: املأ الحقل and phone: Invalid format. I did not enter a phone, request SMS/OTP, enter identity/customer data, log in, submit a quote, book, pay, create a record, or proceed to coverage/personal-information/price stages.",
+      "artifact_url": "https://files.manuscdn.com/user_upload_by_module/session_file/310519663645633110/ogNrlmilRXOQiJha.zip",
+      "branches": [
+        "Empty Arabic CTA branch: the landing form remains on the same URL and shows inline required-field validation.",
+        "Destination branch: selecting جميع دول العالم changes the single-trip constraint from the initial 90-day label to 60 days and exposes the November/December 2026 calendar.",
+        "Anonymous quote branch: selecting public destination and dates advances to /ar/travel-insurance/outbound/contacts.",
+        "Protected contacts branch: the first next stage requires email and a Qatar +974 phone; empty Continue yields املأ الحقل and Invalid format.",
+        "English comparison branch: only the counterpart landing wording was checked; no second full flow was explored."
+      ],
+      "full_sequence_observable": false,
+      "id": "qic-travel-public-flow-capture",
+      "notes": "The uploaded archive contains 9 sanitized browser-view HTML DOM snapshots, 9 public state screenshots plus a clean hero asset, and manifest.json. manifest.json records the exact public selectors (.offer-travel__form .travel-form, .flow-card.ds-flow-card.flow-contacts, and related CTA/input selectors), linked stylesheet URLs, and DOM-resolved public image URLs. Scripts and executable/hidden payloads were removed from copied HTML snapshots; no cookies, local storage values, network logs, tokens, or hidden customer data were included. The travel flow did not expose a plan-choice/vehicle-information modal; no CAR flow was inspected because this capture is exactly one product flow: السفر / travel.",
+      "observed_steps": [
+        {
+          "actions": [
+            "Clicked the real visible CTA عرض السعر الخاص بك with all fields empty."
+          ],
+          "fields": [
+            "رحلة واحدة — تصل إلى 90 يوما",
+            "رحلات متعددة — خلال عام واحد",
+            "زيارة قطر",
+            "الوجهة",
+            "الانطلاق",
+            "العودة",
+            "المسافرون — شخص واحد",
+            "عرض السعر الخاص بك"
+          ],
+          "kind": "landing",
+          "step": 1,
+          "title": "Arabic landing — أحصل على تأمين السفر في دقيقتين",
+          "transition": "Stayed on the same URL; inline validation appeared for the empty departure and return fields.",
+          "url": "https://qic.online/ar/travel-insurance"
+        },
+        {
+          "actions": [
+            "Observed the empty-form validation state without entering data."
+          ],
+          "fields": [
+            "الوجهة — اختر دولة",
+            "الانطلاق — املأ الحقل",
+            "العودة — املأ الحقل",
+            "المسافرون — شخص واحد",
+            "عرض السعر الخاص بك"
+          ],
+          "kind": "validation",
+          "step": 2,
+          "title": "Arabic landing — empty CTA validation",
+          "transition": "No navigation and no record creation.",
+          "url": "https://qic.online/ar/travel-insurance"
+        },
+        {
+          "actions": [
+            "Opened the real destination selector through the public UI."
+          ],
+          "fields": [
+            "دول الخليج",
+            "جميع أنحاء العالم",
+            "دول شنغن",
+            "جورجيا",
+            "جميع دول العالم",
+            "دول مجلس التعاون الخليجي",
+            "جورجيا",
+            "الولايات المتحدة الأمريكية",
+            "المملكة المتحدة"
+          ],
+          "kind": "dropdown",
+          "step": 3,
+          "title": "Arabic landing — destination dropdown open",
+          "transition": "Same URL; the destination dropdown expanded with real country/group options.",
+          "url": "https://qic.online/ar/travel-insurance"
+        },
+        {
+          "actions": [
+            "Selected the public destination option جميع دول العالم.",
+            "Opened the departure date field."
+          ],
+          "fields": [
+            "الوجهة — جميع دول العالم",
+            "نوفمبر 2026",
+            "ديسمبر 2026",
+            "الأحد",
+            "الإثنين",
+            "الثلاثاء",
+            "الأربعاء",
+            "الخميس",
+            "الجمعة",
+            "السبت",
+            "يمكن أن تصل مدة الرحلة إلى 60 يومًا"
+          ],
+          "kind": "calendar",
+          "step": 4,
+          "title": "Arabic landing — two-month date picker",
+          "transition": "Same URL; an inline two-month calendar opened.",
+          "url": "https://qic.online/ar/travel-insurance"
+        },
+        {
+          "actions": [
+            "Selected 20 November 2026 in the public date picker."
+          ],
+          "fields": [
+            "الوجهة — جميع دول العالم",
+            "الانطلاق — 20 نوفمبر 2026",
+            "العودة — empty",
+            "يمكن أن تصل مدة الرحلة إلى 60 يومًا"
+          ],
+          "kind": "calendar-selection",
+          "step": 5,
+          "title": "Arabic landing — departure date selected",
+          "transition": "Same URL; departure was filled and the picker remained available for return selection.",
+          "url": "https://qic.online/ar/travel-insurance"
+        },
+        {
+          "actions": [
+            "Selected 1 December 2026 in the public date picker.",
+            "Clicked عرض السعر الخاص بك with only public destination and dates selected."
+          ],
+          "fields": [
+            "الوجهة — جميع دول العالم",
+            "الانطلاق — 20 نوفمبر 2026",
+            "العودة — 1 ديسمبر 2026",
+            "المسافرون — شخص واحد",
+            "عرض السعر الخاص بك"
+          ],
+          "kind": "form-complete-anonymous",
+          "step": 6,
+          "title": "Arabic landing — dates filled before quote CTA",
+          "transition": "Navigated to https://qic.online/ar/travel-insurance/outbound/contacts.",
+          "url": "https://qic.online/ar/travel-insurance"
+        },
+        {
+          "actions": [
+            "Observed the real next public screen.",
+            "Did not enter email, phone, OTP, identity, or customer data."
+          ],
+          "fields": [
+            "تفاصيل السفر",
+            "معلومات الاتصال",
+            "التغطية",
+            "المعلومات الشخصية",
+            "عرض السعر",
+            "البريد الإلكتروني",
+            "Qatar flag / +974",
+            "0000 0000",
+            "استخدم رمز ترويجي",
+            "أوافق على تلقي المعلومات والتحديثات حول المنتجات والخدمات، والعروض الترويجية، والمزايا والمكافآت الجديدة",
+            "متابعة",
+            "سياسة الخصوصية"
+          ],
+          "kind": "protected-data-gate",
+          "step": 7,
+          "title": "Arabic outbound flow — بيانات التواصل",
+          "transition": "Reached the protected contact-data stage; stopped before submitting Continue.",
+          "url": "https://qic.online/ar/travel-insurance/outbound/contacts"
+        },
+        {
+          "actions": [
+            "Clicked متابعة with email and phone empty solely to observe validation."
+          ],
+          "fields": [
+            "البريد الإلكتروني — املأ الحقل",
+            "الهاتف +974 0000 0000 — Invalid format",
+            "متابعة"
+          ],
+          "kind": "validation-protected-gate",
+          "step": 8,
+          "title": "Arabic outbound flow — empty contact validation",
+          "transition": "Stayed on the contacts URL; exact errors appeared. No phone was entered and no SMS/OTP was requested.",
+          "url": "https://qic.online/ar/travel-insurance/outbound/contacts"
+        },
+        {
+          "actions": [
+            "Opened the English counterpart for wording comparison only; did not duplicate the full exploration."
+          ],
+          "fields": [
+            "Travel insurance in 2 minutes",
+            "Single trip — Up to 60 days",
+            "Multi-trip — Within a year",
+            "Visiting Qatar",
+            "Destination country — Worldwide",
+            "Departure",
+            "Return",
+            "Travelers — 1 person",
+            "Check your price"
+          ],
+          "kind": "language-comparison",
+          "step": 9,
+          "title": "English counterpart — landing wording only",
+          "transition": "English landing rendered with the same public form; the anonymous selections persisted as Worldwide, 20 Nov 2026, 1 Dec 2026, 1 person.",
+          "url": "https://qic.online/en/travel-insurance"
+        }
+      ],
+      "source_url": "https://qic.online/ar/travel-insurance",
+      "product_id": "travel"
+    },
+    {
+      "access_blocker": "The real public flow was safely observed through room availability, but the next visible action was اختر on a room card, which crosses into booking/checkout. I stopped before it as required; no site phone/OTP gate was reached. No random phone, SMS, identity/customer data, login, quote/booking submission, payment, claim, or record creation occurred.",
+      "artifact_url": "https://files.manuscdn.com/user_upload_by_module/session_file/310519663645633110/PUoGuFZexiCHspET.zip",
+      "branches": [
+        "Empty destination -> بحث -> runtime validation أدخل وجهة لبدء البحث; route unchanged.",
+        "Select Doha -> div[role=dialog] date picker -> select 20 Nov 2026 and 22 Nov 2026 -> public Doha results route.",
+        "Doha results -> first hotel card -> فندق ذا أفينيو details -> تحقق من التوفر -> public room/board/bed choices.",
+        "English counterpart inspected only at entry: Where do you want to go?, Check-in, Check-out, Guests, Search."
+      ],
+      "full_sequence_observable": false,
+      "id": "qic-hotels-public-flow-2026-11-18",
+      "notes": "Sanitized package is at /home/ubuntu/flow-capture/hotels.zip and contains manifest.json, 6 sanitized browser_view HTML snapshots, 7 clean screenshots including the date-picker state, 20 resolved stylesheet URLs, and 152 resolved public image URLs. The observed product is QIC Hotels (الفنادق), not a car-insurance flow; no car plan/vehicle-information modal was invented or claimed. The manifest records exact main selectors such as form.hotels-search-form button.hotels-search-form__submit, a.hotel-card, button.hotel-details-header__select, and section#hotel-rooms article.hotel-room-card.hotel-rooms-section__card. The transient validation toast is recorded by exact text because it was omitted from SSR HTML.",
+      "observed_steps": [
+        {
+          "actions": [
+            "Observed the primary بحث button; no personal data entered"
+          ],
+          "fields": [
+            "إلى أين تريد السفر؟ — destination input; placeholder: المدينة، أو المعلم السياحي، أو الفندق",
+            "الوصول — check-in date",
+            "المغادرة — check-out date",
+            "الضيوف — visible default ضيفين",
+            "Destination chips: الدوحة, لندن, دبي"
+          ],
+          "kind": "landing",
+          "step": 1,
+          "title": "Arabic hotels landing/search form",
+          "transition": "Pressing بحث with no destination stays on /ar/travel/hotels and produces the runtime validation text أدخل وجهة لبدء البحث.",
+          "url": "https://qic.online/ar/travel/hotels"
+        },
+        {
+          "actions": [
+            "Pressed بحث while destination text was empty; no phone or personal data entered"
+          ],
+          "fields": [
+            "Runtime text: أدخل وجهة لبدء البحث",
+            "Destination placeholder: المدينة، أو المعلم السياحي، أو الفندق",
+            "Visible options: الدوحة · 20 – 22 نوفمبر · ضيفين, لندن, دبي",
+            "الوصول: 20 نوفمبر 2026",
+            "المغادرة: 22 نوفمبر 2026",
+            "الضيوف: ضيفين"
+          ],
+          "kind": "validation",
+          "step": 2,
+          "title": "Arabic empty-destination validation/dropdown",
+          "transition": "No navigation; a destination must be selected. The transient validation toast is runtime-only and is not present in the SSR HTML snapshot.",
+          "url": "https://qic.online/ar/travel/hotels"
+        },
+        {
+          "actions": [
+            "Selected the public Doha chip",
+            "Selected 20 November 2026 and then 22 November 2026 in the visible calendar"
+          ],
+          "fields": [
+            "Selected destination: الدوحة, قطر",
+            "Dialog months: نوفمبر 2026 and ديسمبر 2026",
+            "Weekday order: الأحد, الإثنين, الثلاثاء, الأربعاء, الخميس, الجمعة, السبت",
+            "Check-in became 20 نوفمبر 2026",
+            "Runtime prompt after arrival selection: اختر تواريخ رحلتك",
+            "Check-out became 22 نوفمبر 2026",
+            "Guests remained ضيفين"
+          ],
+          "kind": "date-picker",
+          "step": 3,
+          "title": "Arabic destination-selected date picker",
+          "transition": "With destination and dates selected, بحث navigated to /ar/travel/hotels/qatar/doha?checkin_date=2026-11-20&checkout_date=2026-11-22&qty_adults=2&qty_children=0.",
+          "url": "https://qic.online/ar/travel/hotels"
+        },
+        {
+          "actions": [
+            "Opened the public results route from بحث",
+            "Opened only the first public hotel card"
+          ],
+          "fields": [
+            "خيارات البحث",
+            "ميزانيتك: أقل سعر، ر.ق / أعلى سعر، ر.ق",
+            "تصنيف النجوم: 5 نجوم, 4 نجوم, 3 نجوم, نجمتين, نجمة واحدة",
+            "المسافة: 2 كم, 8 كم, 16 كم, 32 كم, 50 كم",
+            "اختر سلسلة الفنادق",
+            "126 فندق في الدوحة",
+            "ترتيب حسب: تصنيف النجوم",
+            "First visible card: فندق ذا أفينيو, فندق 5 نجوم, 4.2 جيد · 186 تقييم, 637 ر.ق. لليلتين"
+          ],
+          "kind": "results",
+          "step": 4,
+          "title": "Arabic public Doha hotel results",
+          "transition": "The first card opened /ar/travel/hotels/qatar/doha/the-avenue-hotel-XN7C5ZuzpO0l with the same date and guest query parameters.",
+          "url": "https://qic.online/ar/travel/hotels/qatar/doha?checkin_date=2026-11-20&checkout_date=2026-11-22&qty_adults=2&qty_children=0"
+        },
+        {
+          "actions": [
+            "Clicked the public تحقق من التوفر CTA; did not enter booking or guest data"
+          ],
+          "fields": [
+            "فندق ذا أفينيو",
+            "فندق 5 نجوم",
+            "شارع الجوعان, الدوحة, QA",
+            "4.2 جيد · 186 تقييم",
+            "تحقق من التوفر",
+            "Tabs/sections: نظرة عامة, الغرف, الموقع, تسجيل الوصول والمغادرة, سياسات الفندق, التقييمات",
+            "Public 58-image gallery"
+          ],
+          "kind": "details",
+          "step": 5,
+          "title": "Arabic public hotel details",
+          "transition": "The availability/room section appeared on the same public hotel-details URL; no login, phone, OTP, identity, or payment prompt was observed at this point.",
+          "url": "https://qic.online/ar/travel/hotels/qatar/doha/the-avenue-hotel-XN7C5ZuzpO0l?checkin_date=2026-11-20&checkout_date=2026-11-22&qty_adults=2&qty_children=0"
+        },
+        {
+          "actions": [
+            "Viewed room, board, bed, price-detail, and اختر controls only",
+            "Did not click اختر; did not enter guest, phone, identity, or payment data"
+          ],
+          "fields": [
+            "3 غرف",
+            "20 – 22 نوفمبر · ضيفين",
+            "Visible room cards: Superior Double Room and Deluxe Double Room; each showed 8 غرف متبقية",
+            "Board choices as rendered: Room only, Breakfast buffet, Half board (buffet dinner), Full board",
+            "Bed choices: 1 Queen Bed, 1 King Bed",
+            "تفاصيل السعر",
+            "Per-card اختر action",
+            "Captured totals visibly included 637 ر.ق. and 681 ر.ق. for two nights",
+            "Repeated side form: arrival, departure, guests, تحقق من التوفر"
+          ],
+          "kind": "availability",
+          "step": 6,
+          "title": "Arabic public availability and room choices",
+          "transition": "The next selectable action was room اختر, the booking/checkout boundary. Exploration stopped there.",
+          "url": "https://qic.online/ar/travel/hotels/qatar/doha/the-avenue-hotel-XN7C5ZuzpO0l?checkin_date=2026-11-20&checkout_date=2026-11-22&qty_adults=2&qty_children=0"
+        },
+        {
+          "actions": [
+            "Compared the English landing wording only; did not duplicate the Arabic exploration"
+          ],
+          "fields": [
+            "Where do you want to go?",
+            "Check-in",
+            "Check-out",
+            "Guests — visible default 2 guests",
+            "Destination chips: Doha, London, Dubai",
+            "Primary CTA: Search"
+          ],
+          "kind": "english-entry",
+          "step": 7,
+          "title": "English counterpart entry wording",
+          "transition": "English wording matched the Arabic entry; no additional protected stage was inspected.",
+          "url": "https://qic.online/en/travel/hotels"
+        }
+      ],
+      "source_url": "https://qic.online/ar/travel/hotels",
+      "product_id": "hotels"
+    },
+    {
+      "access_blocker": "The actual Life Classic gate requires Date of birth and a Qatar mobile number with +974 before Check your price or عرض السعر الخاص بك. Empty validation showed Fill in the field, املأ الحقل, Enter your mobile number, and أدخل رقم جوالك. Continuing would require protected customer data and possibly OTP, so observation stopped.",
+      "artifact_url": "https://files.manuscdn.com/user_upload_by_module/session_file/310519663645633110/PBAPipeHkpXomkAw.zip",
+      "branches": [
+        "Arabic and English landing wording were inspected; duplicate exploration was avoided.",
+        "Only the safe linked Classic branch was explored; no other life-health product card was opened.",
+        "The requested car modal اختر خطة تأمينك with comprehensive and TPL cards was not explored because scope was exactly life-health; no car navigation was performed."
+      ],
+      "full_sequence_observable": false,
+      "id": "qic-life-health-public-observation-2026-11-18",
+      "notes": "The ZIP contains public screenshots, script-free HTML snapshots, manifest.json, linked stylesheet URLs, and externally resolved image URLs. No claim of full-flow cloning or last-stage observation is made.",
+      "observed_steps": [
+        {
+          "actions": [
+            "Observed exact primary CTA: استكشاف المنتجات.",
+            "No personal data was entered."
+          ],
+          "fields": [],
+          "kind": "landing",
+          "step": 1,
+          "title": "Arabic life-health public landing",
+          "transition": "The CTA is an in-page jump to الحماية التي نقدمها, not a quote modal.",
+          "url": "https://qic.online/ar/life-health-protection"
+        },
+        {
+          "actions": [
+            "Clicked Explore products.",
+            "Observed card order: Classic, Medical, Personal accident, Critical Illness, Income, Woman care.",
+            "Clicked Classic Learn more."
+          ],
+          "fields": [],
+          "kind": "landing-section",
+          "step": 2,
+          "title": "English life-health protection section",
+          "transition": "Explore products scrolls to Protection we offer; Classic routes to https://qic.online/en/life-classic.",
+          "url": "https://qic.online/en/life-health-protection"
+        },
+        {
+          "actions": [
+            "Observed Smart life insurance that works for you.",
+            "Observed From QAR 370 and Qatar ID wording.",
+            "Observed public plans: plus, From QAR 450, 18-70, Select plan; classic, From QAR 370, 18-65, Select plan."
+          ],
+          "fields": [],
+          "kind": "product-page",
+          "step": 3,
+          "title": "English Life Classic public product page",
+          "transition": "The product page shows the quote gate before protected continuation.",
+          "url": "https://qic.online/en/life-classic"
+        },
+        {
+          "actions": [
+            "Observed heading Fill in your details to get plans.",
+            "Observed button Check your price.",
+            "Did not enter date of birth or phone."
+          ],
+          "fields": [
+            "Date of birth, blank text input",
+            "Qatar mobile number, Qatar flag, +974 prefix, blank, visual placeholder +974 0000 0000",
+            "Privacy Notice agreement text"
+          ],
+          "kind": "quotation-gate",
+          "step": 4,
+          "title": "English Life Classic quotation gate",
+          "transition": "The next quote stage is guarded by date of birth and phone fields.",
+          "url": "https://qic.online/en/life-classic"
+        },
+        {
+          "actions": [
+            "Clicked empty Check your price only to observe validation."
+          ],
+          "fields": [
+            "Date of birth error: Fill in the field",
+            "Mobile number remained blank"
+          ],
+          "kind": "validation",
+          "step": 5,
+          "title": "English empty validation",
+          "transition": "No quote, OTP, record, or route advance occurred.",
+          "url": "https://qic.online/en/life-classic"
+        },
+        {
+          "actions": [
+            "Observed heading أدخل بياناتك للاطلاع على خطط التأمين.",
+            "Observed button عرض السعر الخاص بك.",
+            "Observed hero تأمين ذكي على الحياة ومصمم لأجلك and price from 370 ر.ق.",
+            "Did not enter any data."
+          ],
+          "fields": [
+            "تاريخ الميلاد, blank text input",
+            "رقم جوال قطري, Qatar flag, +974 prefix, blank, visual 0000 0000",
+            "سياسة الخصوصية"
+          ],
+          "kind": "quotation-gate",
+          "step": 6,
+          "title": "Arabic Life Classic quotation gate",
+          "transition": "Arabic order is date of birth, then phone, then quote button.",
+          "url": "https://qic.online/ar/life-classic"
+        },
+        {
+          "actions": [
+            "Clicked empty عرض السعر الخاص بك only."
+          ],
+          "fields": [
+            "تاريخ الميلاد error: املأ الحقل",
+            "رقم الجوال error: أدخل رقم جوالك"
+          ],
+          "kind": "validation",
+          "step": 7,
+          "title": "Arabic empty validation",
+          "transition": "Stopped at required date-of-birth and mobile fields; no phone, SMS, OTP, identity data, quote, booking, payment, claim, or record creation.",
+          "url": "https://qic.online/ar/life-classic"
+        }
+      ],
+      "source_url": "https://qic.online/ar/life-health-protection",
+      "product_id": "life-health"
+    },
+    {
+      "access_blocker": "The actual home quote CTA requires a real mobile number before any next quote stage. Safe blank-field validation was observed: Arabic shows أدخل رقم جوالك and English shows Enter your mobile number. I did not enter a number, request SMS, use OTP, login, submit a quote, or create any record. Therefore the first protected/unknown stage after the phone gate is missing.",
+      "artifact_url": "https://files.manuscdn.com/user_upload_by_module/session_file/310519663645633110/tRoiIsqwhvHGygjb.zip",
+      "branches": [
+        "Arabic owner UI-only branch: clicking المالك changes the coverage list in place and exposes تأمين المباني للمالكين; no route or quote stage.",
+        "Arabic tenant UI-only branch: clicking المستأجر exposes تغطية الأغراض المستأجرة; no route or quote stage.",
+        "English counterpart checked for wording only: the same public form uses Enter your mobile number to get started, Check your price, and Enter your mobile number.",
+        "No home plan-choice modal was observed before the phone gate; no vehicle-information stage applies to this home flow.",
+        "The requested protected progression after a real phone/OTP was not attempted."
+      ],
+      "full_sequence_observable": false,
+      "id": "qic-home-contents-public-flow-2026-11-18",
+      "notes": "Public captures and manifest are packaged in /home/ubuntu/flow-capture/home.zip. The archive contains sanitized browser_view HTML snapshots and screenshots for Arabic landing, Arabic empty-phone validation, Arabic owner tab, Arabic tenant tab, and English empty-phone validation. Manifest exact main selector: .offer-home__form; phone input: .offer-home__form input.ds-base-input__field.ds-base-input__field--default; CTA: .offer-home__form button.ds-base-button.ds-base-button--large.ds-base-button--primary; no modal selector because no modal was observed. Manifest includes the resolved linked stylesheet URLs and public DOM image asset URLs. HTML snapshots were sanitized to remove scripts, inline event-handler attributes, comments, and empty recaptcha scaffolding; no cookies, storage values, network logs, tokens, hidden customer data, or personal data are included.",
+      "observed_steps": [
+        {
+          "actions": [
+            "Observed visible hero heading: أمّن منزلك ضد الحوادث غير المتوقعة",
+            "Observed visible quote CTA: عرض السعر الخاص بك",
+            "Entered no phone or personal data"
+          ],
+          "fields": [
+            "Mobile-number text input with +974 country prefix; blank; placeholder is a single space",
+            "Privacy link: سياسة الخصوصية"
+          ],
+          "kind": "landing",
+          "step": 1,
+          "title": "Arabic landing / hero quote entry",
+          "transition": "The CTA was tested only with the phone field blank; the next captured state is inline validation on the same URL.",
+          "url": "https://qic.online/ar/home-insurance"
+        },
+        {
+          "actions": [
+            "Clicked عرض السعر الخاص بك with the field empty"
+          ],
+          "fields": [
+            "Mobile-number text input with +974 country prefix; remains blank",
+            "Inline validation text: أدخل رقم جوالك",
+            "Privacy link: سياسة الخصوصية"
+          ],
+          "kind": "validation",
+          "step": 2,
+          "title": "Arabic hero quote entry — empty-phone validation",
+          "transition": "Inline validation appears; URL remains https://qic.online/ar/home-insurance. No modal, route change, quote window, or plan-choice screen is exposed without a real phone number.",
+          "url": "https://qic.online/ar/home-insurance"
+        },
+        {
+          "actions": [
+            "Clicked المالك as a UI-only public toggle"
+          ],
+          "fields": [
+            "Coverage tabs: المستأجر and المالك",
+            "Owner coverage card: تأمين المباني للمالكين",
+            "Shared cards include ضرر الممتلكات and الإقامة المؤقتة"
+          ],
+          "kind": "public_branch",
+          "step": 3,
+          "title": "Arabic coverage toggle — owner branch",
+          "transition": "The coverage list changes in place; URL remains https://qic.online/ar/home-insurance and no quote stage opens.",
+          "url": "https://qic.online/ar/home-insurance"
+        },
+        {
+          "actions": [
+            "Clicked المستأجر as a UI-only public toggle"
+          ],
+          "fields": [
+            "Coverage tabs: المستأجر and المالك",
+            "Tenant coverage card: تغطية الأغراض المستأجرة",
+            "Shared cards include ضرر الممتلكات and الإقامة المؤقتة"
+          ],
+          "kind": "public_branch",
+          "step": 4,
+          "title": "Arabic coverage toggle — tenant branch",
+          "transition": "The coverage list changes in place; URL remains https://qic.online/ar/home-insurance and no quote stage opens.",
+          "url": "https://qic.online/ar/home-insurance"
+        },
+        {
+          "actions": [
+            "Clicked Check your price with the field empty",
+            "Observed form heading: Enter your mobile number to get started"
+          ],
+          "fields": [
+            "Mobile-number text input with +974 country prefix; remains blank",
+            "Inline validation text: Enter your mobile number",
+            "Privacy link: Privacy Notice"
+          ],
+          "kind": "validation",
+          "step": 5,
+          "title": "English hero quote entry — empty-phone validation",
+          "transition": "Inline validation appears; URL remains https://qic.online/en/home-insurance. No later public quote stage was observed.",
+          "url": "https://qic.online/en/home-insurance"
+        }
+      ],
+      "source_url": "https://qic.online/ar/home-insurance",
+      "product_id": "home"
+    },
+    {
+      "access_blocker": "The first post-CTA screen requires customer name data: Arabic الإسم الشخصي and الإسم العائلي with متابعة, or English First Name and Family Name with Proceed. Per safety bounds I did not enter any name, phone, OTP, identity, login, quote-submission, booking, payment, claim, or record data. The actual flow therefore stops at this protected-data gate.",
+      "artifact_url": "https://files.manuscdn.com/user_upload_by_module/session_file/310519663645633110/uvJhRoQQBEOqwFWo.zip",
+      "branches": [
+        "No selection: عرض السعر remains on the Arabic landing and shows اختر تأمينك للمتابعة.",
+        "نفسي / individual: proceeds to /ar/personal-accident-insurance/user-name.",
+        "أفراد الأسرة / family: proceeds to the same /ar/personal-accident-insurance/user-name route.",
+        "The other Arabic cards were observed exactly as labels العمال المنزليين and العمال المنزليين وعائلاتهم but were not followed beyond bounded exploration.",
+        "English Myself / individual: proceeds to /en/personal-accident-insurance/user-name."
+      ],
+      "full_sequence_observable": false,
+      "id": "qic-personal-accidents-public-flow-capture",
+      "notes": "Uploaded ZIP contains browser_view-derived public DOM snapshots (scripts/runtime executable content removed), clean screenshots, and manifest.json under /home/ubuntu/flow-capture/accidents when materialized. The manifest lists each state’s resolved linked stylesheet URLs, asset image URLs, exact main selector, source URL, and state title. The accidents flow did not expose a CAR-style plan-choice modal, vehicle-information-first stage, or quotation window: its real public next route is the full-name entry screen. The captured last observable public screen is the name gate, so this is not a claim of full-flow cloning.",
+      "observed_steps": [
+        {
+          "actions": [
+            "Observed heading تأمين الحوادث الشخصية and subheading احصل على تغطية ضد كل المخاطر",
+            "Observed exact main selector .offer-pab__form and button selector .offer-pab__form button.form-pab__btn labeled عرض السعر"
+          ],
+          "fields": [
+            "Protection choice radio cards: نفسي; أفراد الأسرة; العمال المنزليين; العمال المنزليين وعائلاتهم; all initially unselected"
+          ],
+          "kind": "landing",
+          "step": 1,
+          "title": "Arabic landing — initial public CTA",
+          "transition": "Remained on the public landing page until a protection card was selected.",
+          "url": "https://qic.online/ar/personal-accident-insurance"
+        },
+        {
+          "actions": [
+            "Clicked عرض السعر with no card selected"
+          ],
+          "fields": [
+            "No protection choice selected"
+          ],
+          "kind": "validation",
+          "step": 2,
+          "title": "Arabic landing — empty CTA validation",
+          "transition": "Stayed on the same URL and rendered the exact inline warning اختر تأمينك للمتابعة above the CTA.",
+          "url": "https://qic.online/ar/personal-accident-insurance"
+        },
+        {
+          "actions": [
+            "Clicked the نفسي card",
+            "Clicked عرض السعر"
+          ],
+          "fields": [
+            "نفسي; radio value individual; selected"
+          ],
+          "kind": "selection",
+          "step": 3,
+          "title": "Arabic landing — Myself selected",
+          "transition": "Navigated to https://qic.online/ar/personal-accident-insurance/user-name.",
+          "url": "https://qic.online/ar/personal-accident-insurance"
+        },
+        {
+          "actions": [
+            "Observed button متابعة",
+            "Observed consent text بمتابعتك فإنك توافق على سياسة الخصوصية",
+            "Did not type or submit name data"
+          ],
+          "fields": [
+            "الإسم الشخصي; text input",
+            "الإسم العائلي; text input"
+          ],
+          "kind": "protected-data-gate",
+          "step": 4,
+          "title": "Arabic entry — full-name gate",
+          "transition": "Stopped before protected customer data; no quote, phone, OTP, identity, payment, or record-creation stage was observed.",
+          "url": "https://qic.online/ar/personal-accident-insurance/user-name"
+        },
+        {
+          "actions": [
+            "Clicked أفراد الأسرة",
+            "Clicked عرض السعر"
+          ],
+          "fields": [
+            "أفراد الأسرة; radio value family; selected"
+          ],
+          "kind": "branch",
+          "step": 5,
+          "title": "Arabic landing — أفراد الأسرة branch",
+          "transition": "Navigated to the same public next route https://qic.online/ar/personal-accident-insurance/user-name and the same full-name gate.",
+          "url": "https://qic.online/ar/personal-accident-insurance"
+        },
+        {
+          "actions": [
+            "Observed exact main selector .offer-pab__form and button selector .offer-pab__form button.form-pab__btn labeled Check your price"
+          ],
+          "fields": [
+            "Myself; Family members; Domestic staff; Domestic staff & family"
+          ],
+          "kind": "landing",
+          "step": 6,
+          "title": "English landing — public CTA wording",
+          "transition": "English counterpart mirrors the Arabic public protection-choice step.",
+          "url": "https://qic.online/en/personal-accident-insurance"
+        },
+        {
+          "actions": [
+            "Clicked Myself",
+            "Clicked Check your price"
+          ],
+          "fields": [
+            "Myself; radio value individual; selected"
+          ],
+          "kind": "selection",
+          "step": 7,
+          "title": "English landing — Myself selected",
+          "transition": "Navigated to https://qic.online/en/personal-accident-insurance/user-name.",
+          "url": "https://qic.online/en/personal-accident-insurance"
+        },
+        {
+          "actions": [
+            "Observed button Proceed",
+            "Observed consent text By continuing, you agree to our Privacy Policy",
+            "Did not type or submit name data"
+          ],
+          "fields": [
+            "First Name; text input",
+            "Family Name; text input"
+          ],
+          "kind": "protected-data-gate",
+          "step": 8,
+          "title": "English entry — full-name gate",
+          "transition": "Stopped at the required customer-name gate; no further public quote stage was observable.",
+          "url": "https://qic.online/en/personal-accident-insurance/user-name"
+        }
+      ],
+      "source_url": "https://qic.online/ar/personal-accident-insurance",
+      "product_id": "accidents"
+    },
+    {
+      "access_blocker": "The actual Arabic CTA عرض السعر الخاص بك cannot advance with an empty field and shows the exact validation أدخل رقم جوالك. The English CTA Check your price similarly shows Enter your mobile number. Proceeding beyond this point requires entering a real mobile number and potentially OTP/customer data, so no phone, SMS, OTP, identity, quote submission, booking, payment, claim, login, or record creation was attempted.",
+      "artifact_url": "https://files.manuscdn.com/user_upload_by_module/session_file/310519663645633110/iEttxqDnviNbtvvI.zip",
+      "branches": [
+        "Arabic comprehensive public tab: التأمين الشامل is active initially and exposes the comprehensive coverage cards.",
+        "Arabic TPL public tab: التأمين ضد الغير is selectable on-page and changes the cards and policy link to PleasureTP_Wordings.pdf.",
+        "English counterpart checked only for wording: Comprehensive, Third party liability, Check your price, and Enter your mobile number.",
+        "No vehicle/boat-information-first route or quotation window was observable before the phone gate; the public tabs do not navigate."
+      ],
+      "full_sequence_observable": false,
+      "id": "qic-boat-yacht-public-flow-2026-11-18",
+      "notes": "Public browser-only capture archive includes five clean screenshots, Arabic and English browser_view text snapshots, runtime HTML snapshots, and manifest.json under /home/ubuntu/flow-capture/boat/ before upload. manifest.json records the exact main CTA selector div.main__form > div.main__form-wrapper > div.form-wrapper > div.form-wrapper__fields > button.ds-base-button.ds-base-button--large.ds-base-button--primary, hero selector, phone input selector, plan-tab selectors, linked stylesheet URLs, and DOM-resolved image URLs. No modal selector is claimed because no modal rendered before the protected phone step.",
+      "observed_steps": [
+        {
+          "actions": [
+            "Opened the supplied Arabic public URL",
+            "Observed the hero boat/yacht landing and exact CTA",
+            "Observed the two public plan tabs"
+          ],
+          "fields": [
+            "رقم جوال: input type=text, inputmode=numeric, public masked display +974 0000 0000, empty",
+            "خطة: التأمين الشامل (active)",
+            "خطة: التأمين ضد الغير",
+            "CTA: عرض السعر الخاص بك"
+          ],
+          "kind": "public landing / comprehensive tab active",
+          "step": 1,
+          "title": "تأمين القوارب واليخوت — التأمين الشامل",
+          "transition": "No route change. This is a phone-gated landing state; no public modal or later form is rendered.",
+          "url": "https://qic.online/ar/boat-yacht-insurance"
+        },
+        {
+          "actions": [
+            "Clicked عرض السعر الخاص بك with the phone field empty",
+            "Did not type a phone number"
+          ],
+          "fields": [
+            "رقم جوال left empty with public mask +974 0000 0000",
+            "Inline validation: أدخل رقم جوالك"
+          ],
+          "kind": "public landing / empty CTA validation",
+          "step": 2,
+          "title": "أدخل رقم جوالك",
+          "transition": "Stayed on the same URL. No OTP, quotation window, boat-information form, or record-creating action appeared.",
+          "url": "https://qic.online/ar/boat-yacht-insurance"
+        },
+        {
+          "actions": [
+            "Clicked the public التأمين ضد الغير tab",
+            "Observed the reduced public coverage-card branch"
+          ],
+          "fields": [
+            "Active tab: التأمين ضد الغير",
+            "Coverage card: فقدان أو تلف القارب",
+            "Coverage card: التأمين ضد الغير",
+            "Coverage card: تغطية التزلج على الماء تغطية إضافية",
+            "Policy link: نص الوثيقة -> /pdf/PleasureTP_Wordings.pdf",
+            "Phone CTA remains present and empty"
+          ],
+          "kind": "public plan-tab branch",
+          "step": 3,
+          "title": "التأمين ضد الغير",
+          "transition": "Same public URL; only visible coverage content changed. No quote flow opened.",
+          "url": "https://qic.online/ar/boat-yacht-insurance"
+        },
+        {
+          "actions": [
+            "Opened the English counterpart once",
+            "Recorded the exact English CTA and plan labels"
+          ],
+          "fields": [
+            "Mobile number: input type=text, inputmode=numeric, public masked display +974 0000 0000, empty",
+            "Plan: Comprehensive (active)",
+            "Plan: Third party liability",
+            "CTA: Check your price"
+          ],
+          "kind": "English public landing / wording comparison",
+          "step": 4,
+          "title": "Boat & yacht insurance in 2 minutes — Comprehensive",
+          "transition": "No route change. English page is also phone-gated.",
+          "url": "https://qic.online/en/boat-yacht-insurance"
+        },
+        {
+          "actions": [
+            "Activated the public CTA with the mobile field empty",
+            "Did not type a mobile number"
+          ],
+          "fields": [
+            "Mobile number left empty with public mask +974 0000 0000",
+            "Inline validation: Enter your mobile number"
+          ],
+          "kind": "English public landing / empty CTA validation",
+          "step": 5,
+          "title": "Enter your mobile number",
+          "transition": "Stayed on the same URL. No public modal, OTP, quotation, boat-information, or later route was observable.",
+          "url": "https://qic.online/en/boat-yacht-insurance"
+        }
+      ],
+      "source_url": "https://qic.online/ar/boat-yacht-insurance",
+      "product_id": "boat"
+    },
+    {
+      "access_blocker": "The external public form visibly requires Email Address*, Mobile Number*, CAPTCHA, and Get Your Quote before any later quote/price stage. I stopped before entering any real or random phone, requesting SMS/OTP, entering personal or identity data, or submitting the form. Consequently the protected submission result and any later quote/booking/payment/record stages were not observed.",
+      "artifact_url": "https://files.manuscdn.com/user_upload_by_module/session_file/310519663645633110/dEybLOpNYHBwdBBo.zip",
+      "branches": [
+        "Adult-count UI-only branch: options 0–30; selecting 1 keeps the same participant/contact form.",
+        "Arabic language-button branch on qic-insured: RTL presentation observed, but quote labels remained English.",
+        "No plan-choice cards/modal were observed in the golf flow.",
+        "No vehicle-information-first screen was observed in the golf flow.",
+        "Arabic and English public landing pages use different CTA wording but the same external quote URL."
+      ],
+      "full_sequence_observable": false,
+      "id": "qic-golf-public-flow-observation",
+      "notes": "Uploaded ZIP contains manifest.json, sanitized public HTML snapshots, and clean browser screenshots for the Arabic landing, English landing, loaded quote form, adult-count menu, one-adult form, and Arabic-locale rendering. CSS and DOM-resolved image URLs are listed in manifest.json. Session-cookie query material, hidden inputs, scripts, inline data-URI images, tracking URLs, and field values were excluded. The golf route’s observed form POST target is /Online/CreateGolfQuote.do, but no submission was made.",
+      "observed_steps": [
+        {
+          "actions": [
+            "Observed exact Arabic CTA: عرض السعر الخاص بك",
+            "CTA selector: a[href=\"https://www.qic-insured.com/Online/GolfInsurance.do\"]",
+            "Clicked the visible CTA only"
+          ],
+          "fields": [],
+          "kind": "public_landing",
+          "step": 1,
+          "title": "تأمين الغولف في دقيقتين",
+          "transition": "Navigated to https://www.qic-insured.com/Online/GolfInsurance.do.",
+          "url": "https://qic.online/ar/golf-insurance"
+        },
+        {
+          "actions": [
+            "Observed exact order: Golf Insurance, Total Adult, Total Child, Tell us about you, Email Address*, Mobile Number*, Promo Code, CAPTCHA, Get Your Quote",
+            "Main selector: form#GolfInsurance",
+            "Did not enter email, phone, CAPTCHA, or any other data",
+            "Did not click Get Your Quote"
+          ],
+          "fields": [
+            "Total Adult* (Age 18 - 70): select#adultCountId[name=totalAdult], options 0–30",
+            "Total Child (Age 5 - 17): select#GolfInsurance_totalChild[name=totalChild], options 0–30",
+            "Email Address*: input#emailId[name=emailId]",
+            "Mobile Number*: input#GolfInsurance_mobileNo[name=mobileNo]",
+            "Promo Code: input#GolfInsurance_promoCode[name=promoCode]",
+            "CAPTCHA: input#captcha[name=jcaptcha], placeholder TYPE THE CAPTCHA"
+          ],
+          "kind": "public_quote_form",
+          "step": 2,
+          "title": "Golf Insurance",
+          "transition": "The next visible action is a protected quote submission; no public quote, price, plan, booking, payment, claim, or record stage was opened.",
+          "url": "https://www.qic-insured.com/Online/GolfInsurance.do"
+        },
+        {
+          "actions": [
+            "Opened the adult-count UI control only",
+            "Observed the public options 0, 1, 2, …, 30",
+            "Selected UI-only option 1"
+          ],
+          "fields": [
+            "Total Adult selector options visibly run from 0 through 30"
+          ],
+          "kind": "ui_only_control_branch",
+          "step": 3,
+          "title": "Total Adult options menu open",
+          "transition": "Returned to the same quote form; no form submission or protected-data request occurred.",
+          "url": "https://www.qic-insured.com/Online/GolfInsurance.do"
+        },
+        {
+          "actions": [
+            "Observed exact order unchanged: Golf Insurance, Total Adult 1, Total Child 0, Tell us about you, Email Address*, Mobile Number*, Promo Code, CAPTCHA, Get Your Quote",
+            "No contact data was entered"
+          ],
+          "fields": [
+            "Total Adult = 1",
+            "Total Child = 0",
+            "Email Address* empty",
+            "Mobile Number* empty",
+            "Promo Code empty",
+            "CAPTCHA empty"
+          ],
+          "kind": "public_quote_form_branch",
+          "step": 4,
+          "title": "Golf Insurance with one adult selected",
+          "transition": "No further public stage appeared without the protected contact/CAPTCHA fields and quote submission.",
+          "url": "https://www.qic-insured.com/Online/GolfInsurance.do"
+        },
+        {
+          "actions": [
+            "Clicked the visible العربية language button only",
+            "Observed RTL layout rendering",
+            "Did not submit or enter data"
+          ],
+          "fields": [
+            "Adult and child selectors remained visible",
+            "Email Address*, Mobile Number*, Promo Code, and TYPE THE CAPTCHA remained visible",
+            "Observed labels remained English in the rendered quote form"
+          ],
+          "kind": "locale_branch",
+          "step": 5,
+          "title": "Arabic-locale toggle rendering on the external quote page",
+          "transition": "The external page switched to RTL presentation, but the observed quote labels stayed English; no new public stage opened.",
+          "url": "https://www.qic-insured.com/Online/GolfInsurance.do"
+        },
+        {
+          "actions": [
+            "Observed English wording only, without repeating the quote exploration",
+            "Exact visible CTA: Check your price",
+            "CTA points to the same https://www.qic-insured.com/Online/GolfInsurance.do route"
+          ],
+          "fields": [],
+          "kind": "english_counterpart_landing",
+          "step": 6,
+          "title": "Golf insurance in 2 minutes",
+          "transition": "English counterpart confirms the same external quote entry route.",
+          "url": "https://qic.online/en/golf-insurance"
+        }
+      ],
+      "source_url": "https://qic.online/ar/golf-insurance",
+      "product_id": "golf"
+    },
+    {
+      "access_blocker": "Exact blocker: the business CTA is a callback/quote form requiring company name, real mobile number, and business type before any next step. I did not enter a real/random phone, request SMS, enter identity/customer data, login, or submit a quote. Therefore the actual protected/quote stage and any later route could not be observed safely.",
+      "artifact_url": "",
+      "branches": [
+        "Arabic and English callback CTA branches both stop at empty-field validation unless company name, mobile number, and business type are supplied.",
+        "Arabic and English first Shops coverage buttons open the same in-place coverage modal pattern with an embedded quote form.",
+        "No public plan-choice, vehicle-information-first, quotation-result, submission, booking, payment, claim, login, OTP, or record-creation screen was exposed by the business-shield flow anonymously.",
+        "The requested car modal title اختر خطة تأمينك with comprehensive/TPL cards was not observed because opening /ar/car-insurance would be a second product flow, contrary to the exactly-one business-flow constraint."
+      ],
+      "full_sequence_observable": false,
+      "id": "qic-business-shield-public-observation-2026-11-18",
+      "notes": "Capture directory contains the public screenshots and scrubbed browser_view HTML snapshots at /home/ubuntu/flow-capture/business: arabic_landing.webp, arabic_empty_validation.webp, arabic_store_modal.webp, english_landing.webp, english_empty_validation.webp, english_shops_modal.webp and matching *.sanitized.html files. Raw browser HTML was removed after scrubbing runtime content; no cookies, local storage, network logs, scripts, hidden customer data, or token values are included. Manifest/zip/upload were not completed, so artifact_url is empty. Exact selectors observed: main section.property-offer .property-offer__form; main CTA .property-offer__form .ds-base-button.ds-base-button--large.ds-base-button--primary (Arabic adds .rtl); modal .ds-modal.ds-modal--center.property-covers__popup; modal embedded CTA .property-covers__popup .contacts-form__btn; modal close .ds-modal__close-btn. Public linked stylesheet URLs observed: https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppHeader.dVPc0dV0.css, https://portal.static.qic.online/13eb2dba/_qatarnuxt/OfferRenewLegacy.DXcNtmhG.css, https://portal.static.qic.online/13eb2dba/_qatarnuxt/BasePopup.DqUKY5p4.css, https://portal.static.qic.online/13eb2dba/_qatarnuxt/ErrorText.C0Pv4zTL.css, https://portal.static.qic.online/13eb2dba/_qatarnuxt/ContactsPopup.nCLg6v0w.css, https://portal.static.qic.online/13eb2dba/_qatarnuxt/PrivPolicyLink.BZJMXrpE.css, https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppFaqSection.DoY4rz6i.css, https://portal.static.qic.online/13eb2dba/_qatarnuxt/ButtonWhatsapp.C0ejYhrF.css, https://portal.static.qic.online/13eb2dba/_qatarnuxt/CustomerCare.DKFpR4Ik.css, https://portal.static.qic.online/13eb2dba/_qatarnuxt/business-shield.C52yEVP3.css, https://portal.static.qic.online/13eb2dba/_qatarnuxt/LanguageSwitcher.Bje9iroA.css, https://portal.static.qic.online/13eb2dba/_qatarnuxt/entry.DmM_Dwyu.css, https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppFooter.h32c5tUX.css. Public image URLs observed: https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=qa.svg; https://portal.static.qic.online/13eb2dba/_qatarnuxt/shield-rebrand.CW8FFnAn.png; shops.DZyJom_0.png; restaurants.MKkbuyO2.png; offices.CKTTS_ph.png; contractors.CcRHj7j1.png; schools.CPLv5CkI.png; garages.DTomgX88.png; saloons.DW2tLs8x.png; gyms.CrbfKMEP.png; clinics.CTJ8iMiE.png; qd-logo-2.eCmxvcyG.png.",
+      "observed_steps": [
+        {
+          "actions": [
+            "Main CTA: متابعة",
+            "Privacy link: سياسة الخصوصية"
+          ],
+          "fields": [
+            "اسم الشركة",
+            "الهاتف: +974 / 0000 0000",
+            "نوع نشاطك التجاري",
+            "عنوان الشركة",
+            "البريد الإلكتروني"
+          ],
+          "kind": "landing_callback_form",
+          "step": 1,
+          "title": "Arabic landing — طلب معاودة الاتصال",
+          "transition": "Public landing state; no route change. The callback CTA is the primary business entry and is not a plan-choice or vehicle-information screen.",
+          "url": "https://qic.online/ar/business-shield"
+        },
+        {
+          "actions": [
+            "Clicked متابعة with every field empty; no customer data entered"
+          ],
+          "fields": [
+            "اسم الشركة — error: أدخل اسم شركتك",
+            "الهاتف +974 / 0000 0000 — error: أدخل رقم جوالك",
+            "نوع نشاطك التجاري — error: حدد نوع نشاطك",
+            "عنوان الشركة",
+            "البريد الإلكتروني"
+          ],
+          "kind": "validation",
+          "step": 2,
+          "title": "Arabic empty CTA validation",
+          "transition": "Stayed on the same URL. No public next route; address and email showed no empty-field error in this state.",
+          "url": "https://qic.online/ar/business-shield"
+        },
+        {
+          "actions": [
+            "Clicked first عرض كل التغطيات card button (Shops)",
+            "Embedded action: متابعة",
+            "Privacy link: سياسة الخصوصية",
+            "Visible close control is an X; DOM also exposes a Close control"
+          ],
+          "fields": [
+            "Modal title: المتاجر",
+            "Description: نضمن حماية متجرك من مخاطر السرقة والحرائق وغيرها من المخاطر",
+            "التغطيات: تأمين العقار; توقف الأعمال (اختياري); التأمين ضد الغير; تعويضات العمال; تغطية الخزينة ونقل الأموال (اختياري); تغطية خيانة الأمانة (اختياري); الحوادث الشخصية الجماعية (اختياري); تعطل الآلات (اختياري); تعطل الآلات الكهربائية (اختياري)",
+            "التغطيات الإضافية: تغطية الدراجات الهوائية; تغطية تدهور المخزون",
+            "Embedded quote form title: احصل على عرض سعر لمشروعك",
+            "Embedded fields in order: اسم الشركة; +974 / 0000 0000"
+          ],
+          "kind": "coverage_modal",
+          "step": 3,
+          "title": "Arabic Shops coverage modal — المتاجر",
+          "transition": "Centered modal overlay opened in place; URL remained https://qic.online/ar/business-shield. Embedded quote form still requires company/mobile data; no quote route was reached.",
+          "url": "https://qic.online/ar/business-shield"
+        },
+        {
+          "actions": [
+            "Main CTA: Continue",
+            "Privacy link: Privacy Notice"
+          ],
+          "fields": [
+            "Company name",
+            "Phone: +974 / 0000 0000",
+            "Business type",
+            "Company address",
+            "Email"
+          ],
+          "kind": "landing_callback_form",
+          "step": 4,
+          "title": "English landing — Request a callback",
+          "transition": "Public English counterpart; no route change. Wording corresponds to the Arabic landing state.",
+          "url": "https://qic.online/en/business-shield"
+        },
+        {
+          "actions": [
+            "Clicked Continue with every field empty; no customer data entered"
+          ],
+          "fields": [
+            "Company name — error: Enter your company name",
+            "Phone +974 / 0000 0000 — error: Enter your mobile number",
+            "Business type — error: Select your business type",
+            "Company address",
+            "Email"
+          ],
+          "kind": "validation",
+          "step": 5,
+          "title": "English empty CTA validation",
+          "transition": "Stayed on the same URL. No public next route; address and email showed no empty-field error in this state.",
+          "url": "https://qic.online/en/business-shield"
+        },
+        {
+          "actions": [
+            "Clicked first Explore all coverages card button (Shops)",
+            "Embedded action: Continue",
+            "Privacy link: Privacy Notice",
+            "Visible close control is an X; DOM also exposes Close"
+          ],
+          "fields": [
+            "Modal title: Shops",
+            "Description: Keep your retail establishment secure. From theft to fire, we've got you covered",
+            "Coverages in order: Property All Risk; Business Interruption (Optional); Third party liability; Workmen Compensation; Money in Safe & Transit (Optional); Fidelity Guarantee (Optional); Group Personal Accident (Optional); Machinery Breakdown (Optional); Electronic Equipment Breakdown (Optional)",
+            "Add-ons: Pedal Cycle Cover; Deterioration of Stock Cover",
+            "Embedded quote form title: Get a quote for your business",
+            "Embedded fields in order: Company name; +974 / 0000 0000"
+          ],
+          "kind": "coverage_modal",
+          "step": 6,
+          "title": "English Shops coverage modal",
+          "transition": "Centered modal overlay opened in place; URL remained https://qic.online/en/business-shield. The modal has no plan-choice or vehicle-information-first stage.",
+          "url": "https://qic.online/en/business-shield"
+        }
+      ],
+      "source_url": "https://qic.online/ar/business-shield",
+      "product_id": "business"
+    },
+    {
+      "access_blocker": "The actual next screen after the public quote is /en/school-fees/personal-details and requires real parent full name/date of birth, QID number/expiry, child full name/date of birth, school name, phone, and email. An empty Continue only produced Fill in the field for required fields and Invalid format for the empty phone, then stayed on that screen. I stopped before entering any personal data or reaching the protected Quote stage.",
+      "artifact_url": "https://files.manuscdn.com/user_upload_by_module/session_file/310519663645633110/ODTCNQJuPwSxPAXh.zip",
+      "branches": [
+        "Arabic requested URL https://qic.online/ar/product/school-fees redirected to https://school.qic.online/en; no Arabic-rendered screen was available to duplicate.",
+        "English requested URL https://qic.online/en/product/school-fees also resolves to https://school.qic.online/en.",
+        "Public quote radio branches observed: School QAR 450 at 1.00%; Kindergarten QAR 234 at 0.52%; University QAR 288 at 0.64%, each with QAR 45,000 tuition and 18/11/2026 start date.",
+        "Public rate-table modal observed with exact A/B/C rows for Kindergarten, School, and University.",
+        "Empty Continue validation and one benefit accordion observed; no phone, OTP, identity, customer data, quote submission, booking, payment, claim, or record creation attempted."
+      ],
+      "full_sequence_observable": false,
+      "id": "qic-school-fees-public-flow-2026-11-18",
+      "notes": "Browser-only anonymous captures are packaged in the ZIP. It contains seven clean screenshots, seven sanitized full HTML snapshots with scripts/tracking tokens removed, and manifest.json listing exact source URLs, state order, selectors, stylesheet URLs, and DOM-resolved image URLs. The requested CAR-specific modal was not inspected because this task was bounded to exactly one product: school fees.",
+      "observed_steps": [
+        {
+          "actions": [
+            "Opened the requested Arabic URL anonymously; it redirected to https://school.qic.online/en.",
+            "Observed the exact visible CTA Check your price, whose href is /en/about."
+          ],
+          "fields": [
+            "Academic year 2026-27",
+            "Cover up to QAR 75,000",
+            "Kindergarten",
+            "School",
+            "University or college"
+          ],
+          "kind": "landing",
+          "step": 1,
+          "title": "Landing – Secure your child’s education",
+          "transition": "Clicking Check your price opens https://school.qic.online/en/about.",
+          "url": "https://school.qic.online/en"
+        },
+        {
+          "actions": [
+            "Observed the default School radio state, QAR 45,000 tuition, and live price without typing.",
+            "Observed the three-step header order: School, Personal details, Quote."
+          ],
+          "fields": [
+            "What does the child attend?",
+            "Kindergarten / School / University radio choices",
+            "Annual tuition fee - up to QAR 75,000",
+            "Quick fee buttons 30,000, 45,000, 60,000, 75,000",
+            "Policy start date; default visible 18/11/2026",
+            "Approximate price; QAR 450",
+            "QAR 45,000 fees × 1.00% rate",
+            "Continue QAR 450"
+          ],
+          "kind": "quotation",
+          "step": 2,
+          "title": "About School quote – default School selection",
+          "transition": "Clicking Continue QAR 450 opens the personal-details route with typeOfSchooling=02, sumInsured=45000, and policyFromDate; no record is created.",
+          "url": "https://school.qic.online/en/about"
+        },
+        {
+          "actions": [
+            "Observed the empty form only.",
+            "Did not enter a phone, OTP, identity, customer, school, or email value."
+          ],
+          "fields": [
+            "Parent’s full name",
+            "Parent’s date of birth",
+            "QID number",
+            "QID expiry date",
+            "Child’s full name",
+            "Child’s date of birth",
+            "School name",
+            "Contact details: +974 0000 0000",
+            "Email",
+            "I agree to receive information and updates about new products, services, promotions, benefits, and rewards",
+            "Continue",
+            "Benefit accordions: Missed exams due to hospitalization; Missed exams due to loss of a relative; Study break for medical reasons; Parent’s work incapacity; Parent’s unemployment; Parent’s permanent disability; Parent’s accidental death"
+          ],
+          "kind": "personal-details",
+          "step": 3,
+          "title": "Personal details – empty public form",
+          "transition": "The only visible forward action is Continue, which requires the listed personal/customer fields.",
+          "url": "https://qic.online/en/school-fees/personal-details?typeOfSchooling=02&instituteName=&sumInsured=45000&policyFromDate=2026-11-18T00%3A00%3A00.000Z"
+        },
+        {
+          "actions": [
+            "Clicked Continue with every field empty solely to observe client-side validation.",
+            "Opened the Missed exams due to hospitalization accordion; no data was entered and no submission occurred."
+          ],
+          "fields": [
+            "Fill in the field on parent name/date, QID, QID expiry, child name/date, school name, and email",
+            "Invalid format on the empty phone control",
+            "Expanded text: We’ll pay exam fees if a child stays in hospital for more than 48 hours within 15 days before or during exams"
+          ],
+          "kind": "validation",
+          "step": 4,
+          "title": "Personal details – empty validation plus expanded benefit",
+          "transition": "Stayed on personal-details; no public Quote screen became available.",
+          "url": "https://qic.online/en/school-fees/personal-details"
+        },
+        {
+          "actions": [
+            "Opened the public See rates control.",
+            "Observed the modal and closed it; no protected action."
+          ],
+          "fields": [
+            "Rate table",
+            "Your current rate",
+            "Columns A, B, C",
+            "Kindergarten: 0.29%, 0.52%, 0.78%",
+            "School: 1.00%, 1.00%, 1.11%",
+            "University: 0.36%, 0.64%, 0.96%",
+            "QAR 45,000 fees × 1.00% rate",
+            "Close"
+          ],
+          "kind": "modal",
+          "step": 5,
+          "title": "Rate table modal – School current rate",
+          "transition": "Close returns to the About School quote screen.",
+          "url": "https://school.qic.online/en/about"
+        },
+        {
+          "actions": [
+            "Selected the Kindergarten radio label as a UI-only branch.",
+            "Observed the recalculated public quote without entering data."
+          ],
+          "fields": [
+            "Kindergarten selected",
+            "QAR 45,000 tuition",
+            "Policy start date 18/11/2026",
+            "QAR 45,000 fees × 0.52% rate",
+            "Approximate price QAR 234",
+            "Continue QAR 234"
+          ],
+          "kind": "quotation-branch",
+          "step": 6,
+          "title": "About Kindergarten quote branch",
+          "transition": "The visible continuation href uses typeOfSchooling=01 and would lead to the same personal-details gate.",
+          "url": "https://school.qic.online/en/about"
+        },
+        {
+          "actions": [
+            "Selected the University radio label as a UI-only branch.",
+            "Observed the recalculated public quote without entering data."
+          ],
+          "fields": [
+            "University selected",
+            "QAR 45,000 tuition",
+            "Policy start date 18/11/2026",
+            "QAR 45,000 fees × 0.64% rate",
+            "Approximate price QAR 288",
+            "Continue QAR 288"
+          ],
+          "kind": "quotation-branch",
+          "step": 7,
+          "title": "About University quote branch",
+          "transition": "The visible continuation href uses typeOfSchooling=03 and would lead to the same personal-details gate.",
+          "url": "https://school.qic.online/en/about"
+        }
+      ],
+      "source_url": "https://qic.online/ar/product/school-fees",
+      "product_id": "school"
+    },
+    {
+      "access_blocker": "The actual retirement CTA is blocked at the first personal-data gate: the public inline form requires a full name, Qatar phone number, and privacy consent (visible errors after an empty click: املأ الحقل, أدخل رقم جوالك, يرجى الموافقة على الشروط للمتابعة). The next protected stage cannot be observed safely without entering real/customer data and potentially requesting contact/quote processing, so I stopped before any name, phone, email, OTP, login, submission, booking, payment, claim, or record creation.",
+      "artifact_url": "https://files.manuscdn.com/user_upload_by_module/session_file/310519663645633110/RVJBZderUwjviOUU.zip",
+      "branches": [
+        "Observed branch: Arabic primary CTA with empty fields -> same-URL inline validation.",
+        "Observed language counterpart: English landing/form wording uses Request quote, Full name *, Email, privacy consent, and Privacy Notice.",
+        "No separate retirement plan-choice cards, vehicle-information-first screen, modal, or public next route appeared in the bounded anonymous observation.",
+        "The car-specific title اختر خطة تأمينك was not part of this retirement flow and was not invented or substituted."
+      ],
+      "full_sequence_observable": false,
+      "id": "qic-retirement-public-capture-2026-11-18",
+      "notes": "Public-only archive contains Arabic landing and empty-CTA-validation HTML snapshots, English landing HTML snapshot, clean screenshots, extracted page text, and manifest.json with exact selectors, fields/order, linked stylesheet URLs, and DOM-resolved image URLs. Local archive path: /home/ubuntu/flow-capture/retirement.zip. The observed primary selector is .offer-retirement__form button.ds-base-button--primary; no modal selector exists for this retirement flow.",
+      "observed_steps": [
+        {
+          "actions": [
+            "Opened the official anonymous Arabic retirement page.",
+            "Observed the primary CTA اطلب عرض السعر in the embedded .offer-retirement__form.",
+            "Observed the second CTA اطلب عرض السعر in the benefits section; no separate modal was present."
+          ],
+          "fields": [
+            "الإسم الكامل * — text",
+            "+974 0000 0000 — numeric phone field with Qatar flag",
+            "البريد الإلكتروني — email",
+            "موافقة الخصوصية — checkbox"
+          ],
+          "kind": "public_landing",
+          "step": 1,
+          "title": "الصفحة العامة العربية: اضمن تقاعدك مع مدخرات واستثمارات ذكية",
+          "transition": "The product starts with an inline personalized-offer form on the same landing URL; no plan-choice window or separate quotation route is shown before data entry.",
+          "url": "https://qic.online/ar/retirement-insurance"
+        },
+        {
+          "actions": [
+            "Clicked the visible primary اطلب عرض السعر with every field empty.",
+            "Did not type a name, phone number, email, OTP, or any personal/customer data.",
+            "Did not submit a quote or create a record."
+          ],
+          "fields": [
+            "الإسم الكامل * — validation: املأ الحقل",
+            "+974 / 0000 0000 — empty numeric phone; validation: أدخل رقم جوالك",
+            "البريد الإلكتروني — empty email field; no separate visible error observed in this click",
+            "موافقة الخصوصية — unchecked; validation: يرجى الموافقة على الشروط للمتابعة"
+          ],
+          "kind": "public_inline_validation",
+          "step": 2,
+          "title": "التحقق العربي بعد نقر اطلب عرض السعر فارغاً",
+          "transition": "The browser stayed on the same URL and showed inline validation. There was no next public route, quotation window, plan-choice modal, or vehicle-information screen.",
+          "url": "https://qic.online/ar/retirement-insurance"
+        },
+        {
+          "actions": [
+            "Opened the official English counterpart for wording comparison only.",
+            "Observed Request quote, Full name *, Email, the QLM consent text, and Privacy Notice.",
+            "Did not click or submit the English form."
+          ],
+          "fields": [
+            "Full name * — text",
+            "+974 0000 0000 — numeric phone field with Qatar flag",
+            "Email — email",
+            "Privacy consent — checkbox"
+          ],
+          "kind": "public_landing_language_comparison",
+          "step": 3,
+          "title": "English public counterpart: Secure Your Retirement with Smart Savings & Investments",
+          "transition": "English wording corresponds to the Arabic embedded form; exploration was not duplicated beyond the public landing state.",
+          "url": "https://qic.online/en/retirement-insurance"
+        }
+      ],
+      "source_url": "https://qic.online/ar/retirement-insurance",
+      "product_id": "retirement"
+    },
+    {
+      "access_blocker": "The anonymous flow stops at the quote-entry form. Proceeding requires a real full name, phone number, email, and consent; I did not enter random or real data, request SMS/OTP, log in, submit a quote, or create any record. The real last stage was therefore not observable.",
+      "artifact_url": "https://files.manuscdn.com/user_upload_by_module/session_file/310519663645633110/WgwVzpMkLEqhSyah.zip",
+      "branches": [
+        "Arabic empty CTA branch: same URL with inline validation only.",
+        "Education has no observed public plan-choice, vehicle-information-first, or quotation modal/window before the personal-data gate.",
+        "English counterpart mirrors the same public quote-entry structure and was checked for wording only."
+      ],
+      "full_sequence_observable": false,
+      "id": "qic-education-insurance-public-flow",
+      "notes": "ZIP contains public-safe sanitized browser_view HTML snapshots and clean screenshots: 01-arabic-landing, 02-arabic-empty-validation, 03-english-landing, plus manifest.json. Manifest records exact main/form/CTA selectors, 14 linked stylesheet URLs, and DOM-resolved public image URLs including the Qatar flag, backpack, calendar, and QIC logo. Scripts, frames, inline data blobs, input values, and data-* attributes were removed from packaged HTML.",
+      "observed_steps": [
+        {
+          "actions": [
+            "Visible main CTA: اطلب عرض السعر",
+            "Privacy link: سياسة الخصوصية (/pdf/QIC_Data_Privacy_Notice.pdf)"
+          ],
+          "fields": [
+            "الإسم الكامل *",
+            "رقم الجوال with +974 prefix and visible 0000 0000 example",
+            "البريد الإلكتروني",
+            "Consent checkbox: أقر بأن شركة كيو إل إم لتأمينات الحياة والتأمين الصحي ش.م.ع.ق (كيو إل إم) هي المزود لوثيقة التأمين/المنتج المشار إليه، وأوافق على قيام شركة قطر للتأمين بمشاركة بياناتي الشخصية مع شركة كيو إل إم لأغراض الاشتراك"
+          ],
+          "kind": "public_landing_entry",
+          "step": 1,
+          "title": "Arabic education landing / quote-entry",
+          "transition": "Initial public state. Exact main selector: .offer-education__form; form wrapper: .offer-education__form .form-wrapper. No modal, plan-choice, vehicle-information-first, or quotation window is shown.",
+          "url": "https://qic.online/ar/education-insurance"
+        },
+        {
+          "actions": [
+            "Clicked اطلب عرض السعر with all fields empty only; no data entered and no submission created"
+          ],
+          "fields": [
+            "الإسم الكامل * remains empty; exact error: املأ الحقل",
+            "رقم الجوال remains empty; exact error: أدخل رقم جوالك",
+            "البريد الإلكتروني remains empty; no separate visible error in this state",
+            "Consent checkbox unchecked; exact error: يرجى الموافقة على الشروط للمتابعة"
+          ],
+          "kind": "public_validation_state",
+          "step": 2,
+          "title": "Arabic empty quote-form validation",
+          "transition": "Stayed on the same URL; inline validation appeared. No next public route or modal opened.",
+          "url": "https://qic.online/ar/education-insurance"
+        },
+        {
+          "actions": [
+            "Visible main CTA: Request quote",
+            "Privacy link: Privacy Notice (/pdf/QIC_Data_Privacy_Notice.pdf)"
+          ],
+          "fields": [
+            "Full name *",
+            "Qatar phone with +974 prefix and visible 0000 0000 example",
+            "Email",
+            "Consent checkbox: I acknowledge that QLM Life & Medical Insurance Company Q.P.S.C. (QLM) is the provider of this insurance policy/product and consent to QIC sharing my personal data with QLM for subscription purposes"
+          ],
+          "kind": "public_landing_entry",
+          "step": 3,
+          "title": "English education landing / quote-entry wording",
+          "transition": "English wording checked at the public entry state only; no duplicate full exploration and no personal data entered.",
+          "url": "https://qic.online/en/education-insurance"
+        }
+      ],
+      "source_url": "https://qic.online/ar/education-insurance",
+      "product_id": "education"
+    },
+    {
+      "access_blocker": "The bills flow is gated by the callback phone form. A valid 11-digit phone is required before any callback processing; progressing would require phone/SMS or customer data, which was not entered. No anonymous public plan-choice or quotation window was available to observe, so exploration stopped before any protected stage.",
+      "artifact_url": "https://files.manuscdn.com/user_upload_by_module/session_file/310519663645633110/oPViGuPuDnqCnpWI.zip",
+      "branches": [
+        "Arabic empty callback branch: clicking the primary callback button with no phone produces only the inline error يجب أن يتكون من 11 رقم; URL remains unchanged.",
+        "English wording branch: the same public form is labeled Request a consultation and Call me back; no separate anonymous quote or plan screen is exposed."
+      ],
+      "full_sequence_observable": false,
+      "id": "qic-bill-protect-public-flow-observation",
+      "notes": "Uploaded ZIP contains manifest.json, sanitized full runtime HTML snapshots (Arabic idle, Arabic empty-validation, English idle), and clean screenshots at /home/ubuntu/flow-capture/bills/ before upload. Manifest records exact selector div.form-car.row-group.position_scroll.is_bill, validation selector, 8 linked stylesheet URLs, and 33 resolved public image URLs. Scripts, data URLs, origin-trial values, tracking attributes, input values, cookies/local storage, network logs, tokens, hidden customer data, and personal submissions were excluded. No modal was observed for this bills product; the referenced car-only plan modal was not substituted into this single-bills-flow inspection.",
+      "observed_steps": [
+        {
+          "actions": [
+            "Observed the exact entry title احصل على عرض شخصي الآن",
+            "Observed the primary button طلب معاودة الاتصال",
+            "Did not enter a phone number or personal data"
+          ],
+          "fields": [
+            "Phone input: type=text, placeholder=\" \" and autocomplete=off",
+            "Country prefix +974; visible empty mask displays 0000 0000",
+            "Privacy text: المتابعة تعني موافقتك على سياسة الخصوصية"
+          ],
+          "kind": "public landing / entry form",
+          "step": 1,
+          "title": "Arabic bills landing — callback form idle",
+          "transition": "No route change; the only public product entry is the callback phone form selector div.form-car.row-group.position_scroll.is_bill.",
+          "url": "https://qic.online/ar/product/bill-protect"
+        },
+        {
+          "actions": [
+            "Clicked طلب معاودة الاتصال once with the phone field empty",
+            "Did not type, submit, request SMS, or navigate"
+          ],
+          "fields": [
+            "Phone input remains empty except the public +974 prefix",
+            "Exact inline error: يجب أن يتكون من 11 رقم",
+            "Validation selector: div.ds-base-phone-input.ds-base-phone-input--error ul.ds-errors-list li.ds-errors-list__item"
+          ],
+          "kind": "public client-side validation",
+          "step": 2,
+          "title": "Arabic bills landing — empty callback validation",
+          "transition": "No route change; the inline 11-digit validation error appears under the phone input. This is the only safe anonymous next state observed.",
+          "url": "https://qic.online/ar/product/bill-protect"
+        },
+        {
+          "actions": [
+            "Observed the exact entry title Request a consultation",
+            "Observed the primary button Call me back",
+            "Did not enter a phone number and did not duplicate the validation click"
+          ],
+          "fields": [
+            "Phone input: type=text, placeholder=\" \" and autocomplete=off",
+            "Country prefix +974; visible mask +974 0000 0000",
+            "Privacy text: By continuing, you agree to our Privacy Policy"
+          ],
+          "kind": "public landing / wording comparison",
+          "step": 3,
+          "title": "English bills landing — callback form idle",
+          "transition": "Same callback gate as Arabic; no public plan-choice, vehicle-information-first, quotation, or alternate product route was exposed on the bills page.",
+          "url": "https://qic.online/en/product/bill-protect"
+        }
+      ],
+      "source_url": "https://qic.online/ar/product/bill-protect",
+      "product_id": "bills"
+    },
+    {
+      "access_blocker": "The actual public entry requires a valid 11-digit mobile number. Empty CTA clicks only produced inline validation (Arabic: يجب أن يتكون من 11 رقم; English: It has to consist of 11 digits) while staying on the same URL. I did not enter a random or real phone number or request SMS, so the next stage and any protected/record-producing path were not observed.",
+      "artifact_url": "https://files.manuscdn.com/user_upload_by_module/session_file/310519663645633110/RzevmNgQMTfwdhar.zip",
+      "branches": [
+        "Arabic CTA -> empty phone -> inline error يجب أن يتكون من 11 رقم; no navigation.",
+        "English CTA -> empty phone -> inline error It has to consist of 11 digits; no navigation.",
+        "No selectable gadget plan cards or modal were exposed before the phone gate in either observed runtime page.",
+        "No public quotation, vehicle-information-first, OTP, identity, customer, booking, payment, claim, or record stage was reached."
+      ],
+      "full_sequence_observable": false,
+      "id": "qic-gadget-public-flow-capture-2026-11-18",
+      "notes": "Uploaded gadget.zip contains four public browser states, clean screenshots, sanitized full HTML snapshots from browser-observed DOM (scripts, hidden inputs, values, inline data images, origin-trial/token material removed), and manifest.json with source URLs, exact CTA/input selectors, DOM-resolved stylesheet URLs, and external asset image URLs. No cookies, local storage, network logs, tokens, hidden customer data, or implementation artifacts are included. The English counterpart was checked only for translated entry and validation wording, not fully re-explored.",
+      "observed_steps": [
+        {
+          "actions": [
+            "Loaded the public Arabic product URL in the independent browser.",
+            "Observed the main CTA at selector div.container.container--full > div.hero-block__wrapper > div.hero-block__end > div#hero-form > div.main__form-wrapper > div.form-wrapper.form-wrapper_gadget.row-group > div.row-list > button.ds-base-button.ds-base-button--medium.ds-base-button--primary.",
+            "Entered no phone number and did not submit any data."
+          ],
+          "fields": [
+            "Hero title: تأمين الأجهزة المحمولة للاستخدام اليومي",
+            "Subtitle: حماية متكاملة للهاتف، والحاسوب المحمول، والجهاز اللوحي",
+            "CTA prompt: احصل على عرض شخصي من خلال مكالمة سريعة",
+            "Qatar country flag/prefix: +974",
+            "Visible mobile input: type=text, placeholder is a single blank space",
+            "Button: احصل على العرض",
+            "Consent: بمتابعتك فإنك توافق على سياسة الخصوصية"
+          ],
+          "kind": "public_landing_cta",
+          "step": 1,
+          "title": "Arabic gadget landing – phone CTA visible",
+          "transition": "The CTA is an inline hero phone form on the same URL. No gadget plan card, modal, vehicle-information screen, quotation window, or next public route was visible before the phone gate.",
+          "url": "https://qic.online/ar/product/gadget-insurance"
+        },
+        {
+          "actions": [
+            "Clicked the Arabic احصل على العرض button with the input empty as a UI-only validation test.",
+            "No value was entered; no SMS, OTP, network submission, record creation, or protected action was requested."
+          ],
+          "fields": [
+            "Qatar prefix: +974",
+            "Inline validation: يجب أن يتكون من 11 رقم",
+            "Button remains: احصل على العرض",
+            "Consent remains: بمتابعتك فإنك توافق على سياسة الخصوصية"
+          ],
+          "kind": "public_inline_validation",
+          "step": 2,
+          "title": "Arabic gadget landing – empty phone validation",
+          "transition": "URL stayed https://qic.online/ar/product/gadget-insurance and an inline error appeared: يجب أن يتكون من 11 رقم. The flow stopped before any later screen.",
+          "url": "https://qic.online/ar/product/gadget-insurance"
+        },
+        {
+          "actions": [
+            "Opened the English counterpart only for wording and entry-state comparison.",
+            "Observed the same main CTA selector ending in div.row-list > button.ds-base-button.ds-base-button--medium.ds-base-button--primary.",
+            "Entered no phone number and did not submit any data."
+          ],
+          "fields": [
+            "Hero title: Gadget insurance for everyday tech",
+            "Subtitle: Hassle-free protection for your phone, laptop, and tablet",
+            "CTA prompt: Enter your mobile number to get started",
+            "Visible phone display: +974 0000 0000",
+            "Button: Get an offer",
+            "Consent: By continuing, you agree to our Privacy Policy"
+          ],
+          "kind": "public_landing_cta",
+          "step": 3,
+          "title": "English gadget landing – phone CTA visible",
+          "transition": "The English page also exposes only the inline phone gate before any plan or quotation screen. No modal was observed.",
+          "url": "https://qic.online/en/product/gadget-insurance"
+        },
+        {
+          "actions": [
+            "Clicked the English Get an offer button with the input empty as a UI-only validation test.",
+            "No value was entered; no SMS, OTP, identity/customer data, login, quote submission, booking, payment, claim, or record action occurred."
+          ],
+          "fields": [
+            "Phone display: +974 0000 0000",
+            "Inline validation: It has to consist of 11 digits",
+            "Button remains: Get an offer",
+            "Consent remains: By continuing, you agree to our Privacy Policy"
+          ],
+          "kind": "public_inline_validation",
+          "step": 4,
+          "title": "English gadget landing – empty phone validation",
+          "transition": "URL stayed https://qic.online/en/product/gadget-insurance and the inline error appeared: It has to consist of 11 digits. No actual next route or later public stage was observable without providing a valid phone.",
+          "url": "https://qic.online/en/product/gadget-insurance"
+        }
+      ],
+      "source_url": "https://qic.online/ar/product/gadget-insurance",
+      "product_id": "gadget"
+    }
+  ],
+  "observedOnly": true
+}
