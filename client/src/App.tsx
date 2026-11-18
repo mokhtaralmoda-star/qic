@@ -12,6 +12,7 @@ function Router() {
     <Switch>
       <Route path={"/"} component={Home} />
       <Route path={"/en"} component={Home} />
+      <Route path={"/ar"} component={Home} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

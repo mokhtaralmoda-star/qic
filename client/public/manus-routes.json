@@ -1,6 +1,7 @@
 {
   "routes": [
-    { "path": "/", "title": "QIC — Insurance in Qatar" },
-    { "path": "/en", "title": "QIC — Insurance in Qatar" }
+    { "path": "/", "title": "قطر للتأمين — العربية" },
+    { "path": "/ar", "title": "قطر للتأمين — الصفحة الرئيسية" },
+    { "path": "/en", "title": "QIC — English homepage" }
   ]
 }

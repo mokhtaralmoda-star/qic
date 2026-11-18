@@ -1,574 +1,529 @@
-import { useEffect, useState } from "react";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  ChevronDown,
-  ChevronUp,
-  Star,
-  Trophy,
-} from "lucide-react";
-import QicHeader from "@/components/QicHeader";
-import QicFooter from "@/components/QicFooter";
-import {
-  awards,
-  image,
-  legacySlides,
-  official,
-  products,
-  promos,
-  reviews,
-} from "@/lib/qic-data";
-import articles from "@/lib/qic-articles.json";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLocation } from "wouter";
+import { X, ArrowUpRight } from "lucide-react";
+import enMarkup from "@/lib/reference/en.html?raw";
+import arMarkup from "@/lib/reference/ar.html?raw";
+import enMenu from "@/lib/reference/en-menu.html?raw";
+import arMenu from "@/lib/reference/ar-menu.html?raw";
+import actionData from "@/lib/reference/snapshot-actions.json";
 
-function ExternalLink({
-  href,
-  children,
-  className = "",
-}: {
-  href: string;
-  children: React.ReactNode;
-  className?: string;
-}) {
-  return (
-    <a
-      href={href}
-      className={className}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      {children}
-    </a>
-  );
-}
+type Locale = "ar" | "en";
+type MenuLink = { label: string; href: string };
+type MenuGroup = { label: string; links: MenuLink[] };
+type Actions = {
+  groups: MenuGroup[];
+  claims: MenuLink[];
+  support?: MenuLink[];
+};
+type Panel =
+  | "menu"
+  | "claims"
+  | "support"
+  | "health-support"
+  | "callback"
+  | null;
 
-function CarouselControls({
-  count,
-  active,
-  onChange,
-  label,
-}: {
-  count: number;
-  active: number;
-  onChange: (next: number) => void;
-  label: string;
-}) {
-  return (
-    <div className="carousel-controls" aria-label={`${label} controls`}>
-      <button
-        aria-label={`Previous ${label}`}
-        onClick={() => onChange((active - 1 + count) % count)}
-      >
-        <ChevronUp size={18} />
-      </button>
-      <div className="carousel-dots">
-        {Array.from({ length: count }, (_, i) => (
-          <button
-            key={i}
-            className={active === i ? "active" : ""}
-            aria-label={`Show ${label} ${i + 1}`}
-            aria-current={active === i ? "true" : undefined}
-            onClick={() => onChange(i)}
-          >
-            <span />
-          </button>
-        ))}
-      </div>
-      <button
-        aria-label={`Next ${label}`}
-        onClick={() => onChange((active + 1) % count)}
-      >
-        <ChevronDown size={18} />
-      </button>
-    </div>
-  );
-}
-
-function InsuranceSection() {
-  return (
-    <section className="insurance-section page-shell" id="insurance">
-      <div className="hero-heading">
-        <h1>The best insurance company in Qatar</h1>
-        <span className="award-caption">
-          <Trophy size={20} /> Insurer of The Year in Qatar 2026
-        </span>
-      </div>
-      <nav className="mobile-quick-actions" aria-label="Quick services">
-        <ExternalLink href="https://app.qic.online/en">
-          <span>
-            <img src="/qic-assets/qic-app-shortcut.svg" alt="" />
-          </span>
-          Get QIC App
-        </ExternalLink>
-        <ExternalLink href={official("/insurance-renewal")}>
-          <span>
-            <img src="/qic-assets/renew-shortcut.svg" alt="" />
-          </span>
-          Renew policy
-        </ExternalLink>
-        <ExternalLink href={official("/claims")}>
-          <span>
-            <img src="/qic-assets/claims-shortcut.svg" alt="" />
-          </span>
-          Claims
-        </ExternalLink>
-      </nav>
-      <div className="insurance-layout">
-        <div className="insurance-main">
-          <ExternalLink
-            className="car-card insurance-card"
-            href={official("/car-insurance")}
-          >
-            <div className="card-copy">
-              <h2>Car insurance</h2>
-              <p>
-                <span className="desktop-label">
-                  TPL or comprehensive coverage
-                </span>
-                <span className="mobile-label">TPL or comprehensive</span>
-              </p>
-              <span className="qic-button white buy-policy">Buy policy</span>
-            </div>
-            <picture>
-              <source
-                media="(max-width: 640px)"
-                srcSet={image("car-with-coins-mobile.BvV46SlE.webp")}
-              />
-              <img
-                src={image("car-with-coins.CtcJpaoV.webp")}
-                alt="White SUV with QIC Coins"
-                fetchPriority="high"
-              />
-            </picture>
-          </ExternalLink>
-          <div className="insurance-small-row">
-            <ExternalLink
-              className="visitors-card insurance-card"
-              href={official("/visitors")}
-            >
-              <div className="card-copy">
-                <h2>
-                  <span className="desktop-label">
-                    Mandatory visitors'
-                    <br />
-                    insurance
-                  </span>
-                  <span className="mobile-label">Visitors</span>
-                </h2>
-                <p>
-                  Obligatory insurance
-                  <br />
-                  to visit Qatar
-                </p>
-              </div>
-              <img
-                src={image("visitors-en.C-qrlrGf.webp")}
-                alt="Qatar visitor insurance illustration"
-              />
-            </ExternalLink>
-            <ExternalLink
-              className="travel-card insurance-card"
-              href={official("/travel-insurance")}
-            >
-              <div className="card-copy">
-                <h2>
-                  <span className="desktop-label">
-                    Travel outbound
-                    <br />
-                    insurance
-                  </span>
-                  <span className="mobile-label">Travel</span>
-                </h2>
-                <p>
-                  Coverage for trips
-                  <br />
-                  abroad from Qatar
-                </p>
-              </div>
-              <img
-                src={image("travel-en.DNH56G8c.webp")}
-                alt="Globe with a location pin"
-              />
-            </ExternalLink>
-          </div>
-        </div>
-        <div className="insurance-side">
-          <ExternalLink
-            className="hotels-card insurance-card"
-            href={official("/travel/hotels")}
-          >
-            <div className="card-copy">
-              <h2>
-                Hotels <span className="new-badge">New</span>
-              </h2>
-              <p>
-                Find & book your stay in Qatar
-                <br />
-                or abroad
-              </p>
-            </div>
-          </ExternalLink>
-          <ExternalLink
-            className="health-card insurance-card"
-            href={official("/life-health-protection")}
-          >
-            <div className="card-copy">
-              <h2>Life & health insurance</h2>
-              <p>
-                Protection for you and your
-                <br className="desktop-break" /> family, whatever life brings
-              </p>
-            </div>
-            <img
-              src={image("health.BEvDjoeU.png")}
-              alt="Life and health protection"
-            />
-          </ExternalLink>
-        </div>
-      </div>
-      <nav className="product-shortcuts" aria-label="More insurance products">
-        {products.map(p => (
-          <ExternalLink key={p.label} href={official(p.path)}>
-            <span>
-              <img src={image(p.image)} alt="" />
-            </span>
-            <span>{p.label}</span>
-          </ExternalLink>
-        ))}
-      </nav>
-    </section>
-  );
-}
-
-function CityServices() {
-  return (
-    <section className="city-section page-shell">
-      <h2>City services</h2>
-      <div className="city-cards">
-        <ExternalLink
-          className="city-card market-card"
-          href={official("/market")}
-        >
-          <div>
-            <h3>QIC Market</h3>
-            <p>Buy & sell cars in Qatar</p>
-          </div>
-        </ExternalLink>
-        <ExternalLink
-          className="city-card events-card"
-          href={official("/travel/experiences")}
-        >
-          <div>
-            <h3>Events</h3>
-            <p>
-              Get tickets to concerts,
-              <br />
-              desert safaris, and more
-            </p>
-          </div>
-          <img
-            className="event-girl"
-            src={image("events-girl.BF2LZZLc.webp")}
-            alt="Enjoy events in Qatar"
-          />
-          <img
-            className="event-calendar"
-            src={image("events-calendar-en.BMZZgU7i.webp")}
-            alt=""
-          />
-        </ExternalLink>
-        <ExternalLink className="city-card reads-card" href={official("/blog")}>
-          <div>
-            <h3>QIC Reads</h3>
-            <p>
-              Explore your guide
-              <br />
-              to living in Qatar
-            </p>
-          </div>
-        </ExternalLink>
-      </div>
-    </section>
-  );
-}
-
-function TrustStatistics() {
-  const stats = [
-    { src: "/qic-rating.svg", label: "Review rating" },
-    { src: image("age.Co8pyfgY.svg"), label: "Proven legacy" },
-    { src: "/qic-clients.svg", label: "Clients in GCC" },
-    { src: image("esg-rating.DQpM99N0.svg"), label: "Top ESG rating" },
-  ];
-  return (
-    <section
-      className="trust-statistics page-shell"
-      aria-label="QIC in numbers"
-    >
-      {stats.map(stat => (
-        <div key={stat.label}>
-          <div className="stat-image">
-            <img
-              src={stat.src}
-              alt={
-                stat.label === "Review rating"
-                  ? "4.7 stars"
-                  : stat.label === "Clients in GCC"
-                    ? "2 million plus"
-                    : stat.label
-              }
-              loading="lazy"
-            />
-          </div>
-          <p>{stat.label}</p>
-        </div>
-      ))}
-    </section>
-  );
-}
-
-function PromoCarousel() {
-  const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-  useEffect(() => {
-    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-      return;
-    const timer = window.setInterval(
-      () => setActive(i => (i + 1) % promos.length),
-      6500
-    );
-    return () => window.clearInterval(timer);
-  }, [paused]);
-  const promo = promos[active];
-  return (
-    <section
-      className="promo-section page-shell"
-      aria-label="QIC offers"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={e => {
-        if (!e.currentTarget.contains(e.relatedTarget)) setPaused(false);
-      }}
-    >
-      <div className={`promo-banner promo-${promo.theme}`}>
-        <div className="promo-copy" key={promo.title}>
-          <h2>{promo.title}</h2>
-          <p>{promo.description}</p>
-          <ExternalLink className="qic-button white" href={promo.href}>
-            {promo.action}
-          </ExternalLink>
-        </div>
-        <img
-          className="promo-image"
-          src={image(promo.image)}
-          alt={promo.title}
-          loading="lazy"
-        />
-        <CarouselControls
-          count={promos.length}
-          active={active}
-          onChange={setActive}
-          label="offer"
-        />
-      </div>
-    </section>
-  );
-}
-
-function LegacyCarousel() {
-  const [active, setActive] = useState(0);
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(
-      () => setActive(i => (i + 1) % legacySlides.length),
-      7200
-    );
-    return () => window.clearInterval(timer);
-  }, []);
-  return (
-    <section className="legacy-section page-shell" aria-label="Our story">
-      <div className="legacy-banner">
-        <img src={image(legacySlides[active].image)} alt="" loading="lazy" />
-        <h2 key={active}>{legacySlides[active].title}</h2>
-        <CarouselControls
-          count={legacySlides.length}
-          active={active}
-          onChange={setActive}
-          label="story"
-        />
-      </div>
-      <div className="legacy-mobile">
-        {legacySlides.map(slide => (
-          <div key={slide.title}>
-            <p>{slide.title}</p>
-            <img src={image(slide.image)} alt="" loading="lazy" />
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function AwardsSection() {
-  return (
-    <section className="awards-section page-shell section-gap">
-      <h2>Our awards</h2>
-      <div className="award-cards">
-        {awards.map(award => (
-          <article key={award.title} className="award-card">
-            <img
-              src={image("qic-awards.e_NKHUJT.png")}
-              alt="QIC award shield and laurel"
-              loading="lazy"
-            />
-            <h3>{award.title}</h3>
-            <p>{award.source}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function ReadsSection() {
-  return (
-    <section className="reads-section page-shell section-gap">
-      <div className="section-heading">
-        <h2>Your guide to living in Qatar</h2>
-        <ExternalLink className="qic-button outline" href={official("/blog")}>
-          Open QIC Reads <ArrowUpRight size={19} />
-        </ExternalLink>
-      </div>
-      <div className="article-cards">
-        {articles.map(article => (
-          <ExternalLink
-            key={article.href}
-            href={article.href}
-            className="article-card"
-          >
-            <div className="article-picture">
-              <img src={article.image} alt="" loading="lazy" />
-            </div>
-            <span className="read-time">{article.minutes}</span>
-            <h3>{article.title}</h3>
-            <span className="article-arrow">
-              <ArrowUpRight size={23} />
-            </span>
-          </ExternalLink>
-        ))}
-        <ExternalLink className="article-more" href={official("/blog")}>
-          <span>
-            Read more on
-            <br />
-            QIC Reads
-          </span>
-          <ArrowRight size={30} />
-        </ExternalLink>
-      </div>
-    </section>
-  );
-}
-
-function ReviewsSection() {
-  return (
-    <section className="reviews-section section-gap" id="reviews">
-      <div className="page-shell">
-        <div className="reviews-heading">
-          <h2>
-            Trusted by over 650,000
-            <br />
-            customers in Qatar
-          </h2>
-          <div>
-            <p>4.7 rating based on 3,500 reviews on Google</p>
-            <span className="google-stars" aria-label="4.7 out of 5 stars">
-              {Array.from({ length: 5 }, (_, i) => (
-                <Star key={i} size={21} fill="currentColor" strokeWidth={0} />
-              ))}
-            </span>
-          </div>
-        </div>
-        <div className="review-masonry">
-          {reviews.map(review => (
-            <article
-              key={review.name}
-              className={`review-card ${review.highlighted ? "highlighted" : ""}`}
-            >
-              <div className="review-stars" aria-label="5 stars">
-                {Array.from({ length: 5 }, (_, i) => (
-                  <Star key={i} size={15} fill="currentColor" strokeWidth={0} />
-                ))}
-              </div>
-              <p>{review.text}</p>
-              <div className="review-author">
-                <img src={image(review.avatar)} alt="" loading="lazy" />
-                <div>
-                  <h3>{review.name}</h3>
-                  <span>{review.date}</span>
-                </div>
-                <span className="google-mark" aria-label="Google">
-                  G
-                </span>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function GroupSection() {
-  return (
-    <section className="group-section page-shell section-gap">
-      <div className="group-card">
-        <div className="group-copy">
-          <h2>QIC Group</h2>
-          <p>
-            Founded in 1964, QIC was the first domestic insurance company in the
-            State of Qatar. Today, QIC is the market leader in Qatar, a dominant
-            insurer in the MENA region, and one of the highest rated insurers in
-            the Gulf region.
-          </p>
-          <div className="group-mobile-statistics">
-            <div>
-              <strong>700</strong>
-              <span>Team Members</span>
-            </div>
-            <div>
-              <strong>54</strong>
-              <span>Countries Around the World</span>
-            </div>
-          </div>
-          <ExternalLink href="https://qic-group.com/">
-            Visit QIC Group website <ArrowUpRight size={18} />
-          </ExternalLink>
-        </div>
-        <img
-          src={image("map-en.bmRaWCtL.png")}
-          alt="QIC Group's global presence"
-          loading="lazy"
-        />
-      </div>
-    </section>
-  );
-}
+const copy = {
+  ar: {
+    menu: "القائمة",
+    claims: "المطالبات",
+    support: "استفسارات عامة",
+    "health-support": "التأمين الصحي الإلزامي",
+    callback: "معاودة الاتصال",
+    close: "إغلاق",
+    contact: "التواصل مع قطر للتأمين",
+    email: "البريد الإلكتروني",
+    phone: "اتصل بنا",
+    callbackNote:
+      "لإرسال طلب معاودة الاتصال، يرجى التواصل مباشرةً مع قطر للتأمين. هذه النسخة للواجهة ولا تجمع بياناتك الشخصية.",
+    language: "English",
+    previous: "السابق",
+    next: "التالي",
+  },
+  en: {
+    menu: "Menu",
+    claims: "Claims",
+    support: "General questions",
+    "health-support": "Mandatory health insurance",
+    callback: "Request a callback",
+    close: "Close",
+    contact: "Contact Qatar Insurance Company",
+    email: "Email",
+    phone: "Call us",
+    callbackNote:
+      "Please contact QIC directly to request a callback. This interface recreation does not collect or submit your personal information.",
+    language: "العربية",
+    previous: "Previous",
+    next: "Next",
+  },
+};
 
 export default function Home() {
+  const [location, navigate] = useLocation();
+  const locale: Locale = location.startsWith("/en") ? "en" : "ar";
+  const text = copy[locale];
+  const actions = (actionData as Record<Locale, Actions>)[locale];
+  const [panel, setPanel] = useState<Panel>(null);
+  const [anchorRect, setAnchorRect] = useState<DOMRect | null>(null);
+  const root = useRef<HTMLDivElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const lastTrigger = useRef<HTMLElement | null>(null);
+  const closedNav = useRef<string>("");
+  const markup = locale === "ar" ? arMarkup : enMarkup;
+  const official = (path: string) => `https://qic.online/${locale}${path}`;
+
+  useLayoutEffect(() => {
+    document.documentElement.lang = locale;
+    document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
+    document.body.classList.toggle("rtl", locale === "ar");
+    document.body.dir = locale === "ar" ? "rtl" : "ltr";
+    closedNav.current =
+      root.current?.querySelector("nav.navbar")?.outerHTML ?? "";
+    document.title =
+      locale === "ar"
+        ? "شركة قطر للتأمين | الصفحة الرئيسية"
+        : "Qatar Insurance Company | Homepage";
+    setPanel(null);
+  }, [locale]);
+
+  useLayoutEffect(() => {
+    const nav = root.current?.querySelector("nav.navbar");
+    if (nav && closedNav.current) {
+      nav.outerHTML =
+        panel === "menu"
+          ? locale === "ar"
+            ? arMenu
+            : enMenu
+          : closedNav.current;
+      root.current
+        ?.querySelectorAll<HTMLElement>("[data-qic-action='language']")
+        .forEach(button => {
+          button.title = text.language;
+          button.setAttribute("aria-label", text.language);
+        });
+    }
+    document.body.classList.toggle("overflow-hidden", panel === "menu");
+    return () => {
+      document.body.classList.remove("overflow-hidden");
+    };
+  }, [panel, locale, text.language]);
+
+  useEffect(() => {
+    const element = root.current;
+    if (!element) return;
+    const carouselStates = new Map<
+      HTMLElement,
+      {
+        active: number;
+        count: number;
+        activate: (index: number) => void;
+        paused: boolean;
+      }
+    >();
+    const cleanups: (() => void)[] = [];
+
+    element
+      .querySelectorAll<HTMLElement>("[data-qic-carousel]")
+      .forEach(container => {
+        const wrapper = container.querySelector<HTMLElement>(".swiper-wrapper");
+        if (!wrapper) return;
+        const slides = Array.from(wrapper.children).filter(
+          node =>
+            node instanceof HTMLElement &&
+            node.classList.contains("swiper-slide")
+        ) as HTMLElement[];
+        if (!slides.length) return;
+        const state = {
+          active: 0,
+          count: slides.length,
+          paused: false,
+          activate: (_index: number) => {},
+        };
+        state.activate = index => {
+          const next = (index + slides.length) % slides.length;
+          state.active = next;
+          wrapper.style.transform = "none";
+          slides.forEach((slide, i) => {
+            slide.style.display = i === next ? "" : "none";
+            slide.classList.toggle("swiper-slide-active", i === next);
+            slide.classList.toggle(
+              "swiper-slide-prev",
+              i === (next - 1 + slides.length) % slides.length
+            );
+            slide.classList.toggle(
+              "swiper-slide-next",
+              i === (next + 1) % slides.length
+            );
+            slide.setAttribute("aria-hidden", i === next ? "false" : "true");
+          });
+          container
+            .querySelectorAll<HTMLElement>(".swiper-pagination-bullet")
+            .forEach((bullet, i) => {
+              bullet.classList.toggle(
+                "swiper-pagination-bullet-active",
+                i === next
+              );
+              bullet.setAttribute(
+                "aria-current",
+                i === next ? "true" : "false"
+              );
+            });
+        };
+        const capturedIndex = Array.from(
+          container.querySelectorAll(".swiper-pagination-bullet")
+        ).findIndex(bullet =>
+          bullet.classList.contains("swiper-pagination-bullet-active")
+        );
+        state.activate(Math.max(0, capturedIndex));
+        carouselStates.set(container, state);
+        const pause = () => {
+          state.paused = true;
+        };
+        const resume = () => {
+          state.paused = false;
+        };
+        container.addEventListener("mouseenter", pause);
+        container.addEventListener("mouseleave", resume);
+        container.addEventListener("focusin", pause);
+        container.addEventListener("focusout", resume);
+        let pointerStart: { x: number; y: number } | null = null;
+        let swiped = false;
+        const pointerDown = (event: PointerEvent) => {
+          if (event.pointerType === "mouse" && event.button !== 0) return;
+          pointerStart = { x: event.clientX, y: event.clientY };
+          swiped = false;
+          pause();
+        };
+        const pointerUp = (event: PointerEvent) => {
+          if (!pointerStart) return;
+          const dx = event.clientX - pointerStart.x;
+          const dy = event.clientY - pointerStart.y;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+            swiped = true;
+            const forward = locale === "ar" ? dx > 0 : dx < 0;
+            state.activate(state.active + (forward ? 1 : -1));
+          }
+          pointerStart = null;
+          resume();
+        };
+        const pointerCancel = () => {
+          pointerStart = null;
+          resume();
+        };
+        const suppressSwipeClick = (event: MouseEvent) => {
+          if (swiped) {
+            event.preventDefault();
+            event.stopPropagation();
+            swiped = false;
+          }
+        };
+        container.addEventListener("pointerdown", pointerDown);
+        container.addEventListener("pointerup", pointerUp);
+        container.addEventListener("pointercancel", pointerCancel);
+        container.addEventListener("click", suppressSwipeClick, true);
+        cleanups.push(() => {
+          container.removeEventListener("mouseenter", pause);
+          container.removeEventListener("mouseleave", resume);
+          container.removeEventListener("focusin", pause);
+          container.removeEventListener("focusout", resume);
+          container.removeEventListener("pointerdown", pointerDown);
+          container.removeEventListener("pointerup", pointerUp);
+          container.removeEventListener("pointercancel", pointerCancel);
+          container.removeEventListener("click", suppressSwipeClick, true);
+        });
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          const interval = window.setInterval(
+            () => {
+              if (!state.paused && !document.hidden)
+                state.activate(state.active + 1);
+            },
+            container.dataset.qicCarousel === "offers" ? 6500 : 7200
+          );
+          cleanups.push(() => window.clearInterval(interval));
+        }
+      });
+
+    const openPanel = (name: Exclude<Panel, null>, trigger: HTMLElement) => {
+      lastTrigger.current = trigger;
+      setAnchorRect(trigger.getBoundingClientRect());
+      setPanel(current => (current === name ? null : name));
+    };
+    const productSwiper = element.querySelector<HTMLElement>(
+      ".offer-main__bottom .swiper"
+    );
+    const updateProductAlignment = () => {
+      const wrapper =
+        productSwiper?.querySelector<HTMLElement>(".swiper-wrapper");
+      if (!productSwiper || !wrapper) return;
+      const totalWidth = Array.from(wrapper.children).reduce((total, child) => {
+        const el = child as HTMLElement;
+        const style = getComputedStyle(el);
+        return (
+          total +
+          el.getBoundingClientRect().width +
+          parseFloat(style.marginLeft || "0") +
+          parseFloat(style.marginRight || "0")
+        );
+      }, 0);
+      wrapper.style.justifyContent =
+        totalWidth <= productSwiper.clientWidth ? "center" : "flex-start";
+    };
+    updateProductAlignment();
+    const resizeObserver = new ResizeObserver(updateProductAlignment);
+    if (productSwiper) resizeObserver.observe(productSwiper);
+    cleanups.push(() => resizeObserver.disconnect());
+    const articleSwiper = element.querySelector<HTMLElement>(".rss .swiper");
+    const updateArticleBullets = () => {
+      if (!articleSwiper) return;
+      const maxScroll = articleSwiper.scrollWidth - articleSwiper.clientWidth;
+      const bullets = element.querySelectorAll(
+        ".rss__swiper-pagination .swiper-pagination-bullet"
+      );
+      const index = Math.round(
+        (Math.abs(articleSwiper.scrollLeft) / Math.max(1, maxScroll)) *
+          (bullets.length - 1)
+      );
+      bullets.forEach((bullet, i) =>
+        bullet.classList.toggle("swiper-pagination-bullet-active", i === index)
+      );
+    };
+    articleSwiper?.addEventListener("scroll", updateArticleBullets);
+    cleanups.push(() =>
+      articleSwiper?.removeEventListener("scroll", updateArticleBullets)
+    );
+    const onClick = (event: MouseEvent) => {
+      const target = event.target as Element;
+      const trigger = target.closest<HTMLElement>(
+        "[data-qic-action], [data-qic-slide]"
+      );
+      if (!trigger || !element.contains(trigger)) return;
+      const slideAction = trigger.dataset.qicSlide;
+      if (slideAction !== undefined) {
+        const container = trigger.closest<HTMLElement>("[data-qic-carousel]");
+        if (!container) {
+          const rss = trigger.closest<HTMLElement>(".rss");
+          const scroller = rss?.querySelector<HTMLElement>(".swiper");
+          if (!scroller) return;
+          event.preventDefault();
+          const direction = locale === "ar" ? -1 : 1;
+          const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+          ).matches;
+          if (slideAction === "next" || slideAction === "prev")
+            scroller.scrollBy({
+              left:
+                direction *
+                (slideAction === "next" ? 1 : -1) *
+                Math.min(scroller.clientWidth, 560),
+              behavior: reducedMotion ? "instant" : "smooth",
+            });
+          else {
+            const count = rss!.querySelectorAll(
+              ".swiper-pagination-bullet"
+            ).length;
+            scroller.scrollTo({
+              left:
+                (direction *
+                  (scroller.scrollWidth - scroller.clientWidth) *
+                  Number(slideAction)) /
+                Math.max(1, count - 1),
+              behavior: reducedMotion ? "instant" : "smooth",
+            });
+          }
+          return;
+        }
+        const state = carouselStates.get(container);
+        if (!state) return;
+        event.preventDefault();
+        state.activate(
+          slideAction === "next"
+            ? state.active + 1
+            : slideAction === "prev"
+              ? state.active - 1
+              : Number(slideAction)
+        );
+        return;
+      }
+      const action = trigger.dataset.qicAction;
+      if (
+        trigger instanceof HTMLAnchorElement &&
+        trigger.hasAttribute("href") &&
+        action !== "language"
+      )
+        return;
+      event.preventDefault();
+      if (action === "language") {
+        navigate(locale === "ar" ? "/en" : "/ar");
+        window.scrollTo({ top: 0, behavior: "instant" });
+      } else if (action === "renew") {
+        window.open(
+          official("/insurance-renewal"),
+          "_blank",
+          "noopener,noreferrer"
+        );
+      } else if (action === "login") {
+        window.open(
+          official("/account/login"),
+          "_blank",
+          "noopener,noreferrer"
+        );
+      } else if (action === "reads") {
+        window.open(official("/blog"), "_blank", "noopener,noreferrer");
+      } else if (
+        ["menu", "claims", "support", "health-support", "callback"].includes(
+          action ?? ""
+        )
+      ) {
+        openPanel(action as Exclude<Panel, null>, trigger);
+      }
+    };
+    const onKey = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement;
+      if (
+        (event.key === "Enter" || event.key === " ") &&
+        target.matches(
+          "[role='button'][data-qic-action], [role='button'][data-qic-slide]"
+        )
+      ) {
+        event.preventDefault();
+        target.click();
+      }
+    };
+    const languageButton = element.querySelector<HTMLElement>(
+      "[data-qic-action='language']"
+    );
+    if (languageButton) {
+      languageButton.setAttribute("aria-label", text.language);
+      languageButton.title = text.language;
+    }
+    element.addEventListener("click", onClick);
+    element.addEventListener("keydown", onKey);
+    return () => {
+      cleanups.forEach(cleanup => cleanup());
+      element.removeEventListener("click", onClick);
+      element.removeEventListener("keydown", onKey);
+    };
+  }, [locale, navigate, text.language]);
+
+  useEffect(() => {
+    const modal = dialog.current;
+    if (panel === "callback") {
+      if (modal && !modal.open) modal.showModal();
+    } else if (modal?.open) modal.close();
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setPanel(null);
+    };
+    const outside = (event: MouseEvent) => {
+      if (
+        !(event.target as Element).closest(
+          ".qic-local-popover, .qic-local-dialog, .navbar__menu, [data-qic-action]"
+        )
+      )
+        setPanel(null);
+    };
+    document.addEventListener("keydown", close);
+    document.addEventListener("click", outside);
+    return () => {
+      document.removeEventListener("keydown", close);
+      document.removeEventListener("click", outside);
+    };
+  }, [panel]);
+
+  const closePanel = () => {
+    setPanel(null);
+    lastTrigger.current?.focus();
+  };
+  const popoverLinks: MenuLink[] =
+    panel === "claims"
+      ? actions.claims
+      : panel === "health-support"
+        ? [
+            {
+              label: locale === "ar" ? "البريد الإلكتروني" : "Email",
+              href: "mailto:medicalinsurance@qic.com.qa",
+            },
+            {
+              label: locale === "ar" ? "تأمين الزائرين" : "Visitors insurance",
+              href: official("/visitors"),
+            },
+            { label: text.phone, href: "tel:8000742" },
+          ]
+        : [
+            { label: "info@qic.com.qa", href: "mailto:info@qic.com.qa" },
+            { label: text.contact, href: official("/contacts") },
+            { label: text.phone, href: "tel:8000742" },
+          ];
+
   return (
     <>
-      <QicHeader />
-      <main id="main-content">
-        <InsuranceSection />
-        <CityServices />
-        <TrustStatistics />
-        <PromoCarousel />
-        <LegacyCarousel />
-        <AwardsSection />
-        <ReadsSection />
-        <ReviewsSection />
-        <GroupSection />
-        <QicFooter />
-      </main>
+      <div
+        ref={root}
+        key={locale}
+        className="qic-reference-page"
+        dangerouslySetInnerHTML={{ __html: markup }}
+      />
+      {panel && !["menu", "callback"].includes(panel) && (
+        <div
+          className="qic-local-popover"
+          role="menu"
+          aria-label={text[panel]}
+          style={{
+            top: anchorRect
+              ? Math.min(anchorRect.bottom + 8, window.innerHeight - 300)
+              : 80,
+            left: anchorRect
+              ? Math.max(16, Math.min(anchorRect.left, window.innerWidth - 292))
+              : 16,
+          }}
+        >
+          {popoverLinks.map(link => (
+            <a
+              key={link.href}
+              role="menuitem"
+              href={link.href}
+              target={link.href.startsWith("http") ? "_blank" : undefined}
+              rel="noopener noreferrer"
+              onClick={closePanel}
+            >
+              {link.label}
+              <ArrowUpRight size={18} />
+            </a>
+          ))}
+        </div>
+      )}
+      <dialog
+        ref={dialog}
+        className="qic-local-dialog qic-local-callback"
+        onCancel={closePanel}
+        onClick={event => {
+          if (event.target === event.currentTarget) closePanel();
+        }}
+      >
+        <div className="qic-local-dialog-content">
+          <div className="qic-local-dialog-heading">
+            <img src="/qic-logo.svg" alt="QIC" />
+            <button aria-label={text.close} onClick={closePanel}>
+              <X size={24} />
+            </button>
+          </div>
+          <section>
+            <h2>{text.callback}</h2>
+            <p>{text.callbackNote}</p>
+            <a
+              className="qic-local-primary"
+              href={official("/contacts")}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {text.contact}
+              <ArrowUpRight size={18} />
+            </a>
+            <a className="qic-local-phone" href="tel:8000742" dir="ltr">
+              8 000 742
+            </a>
+          </section>
+        </div>
+      </dialog>
     </>
   );
 }
