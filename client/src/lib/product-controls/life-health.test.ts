@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   LIFE_CLASSIC_BRANCH_AGE,
   isLifeClassicControlsRoute,
+  isLifeHealthRecoveredPlansRoute,
   isLifeHealthQatarPhone,
   lifeClassicAgeAt,
   lifeClassicPreviewBranch,
@@ -17,6 +18,17 @@ describe("life-health public source rules", () => {
     ])
       expect(isLifeClassicControlsRoute(route)).toBe(true);
     expect(isLifeClassicControlsRoute("life-health-protection")).toBe(false);
+  });
+
+  it("recognizes only the local recovered comparison step", () => {
+    expect(isLifeHealthRecoveredPlansRoute("life-classic/coverage")).toBe(true);
+    expect(
+      isLifeHealthRecoveredPlansRoute("/ar/life-classic/coverage?source=public")
+    ).toBe(true);
+    expect(isLifeHealthRecoveredPlansRoute("life-classic")).toBe(false);
+    expect(isLifeHealthRecoveredPlansRoute("life-health-protection")).toBe(
+      false
+    );
   });
   it.each([
     ["97431234567", true],

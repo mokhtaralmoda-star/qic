@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import {
   preserveVisitorQuery,
   validateVisitorPhone,
+  visitorCoverageModalData,
   visitorFlowQueryKeys,
   visitorPhoneError,
 } from "./visitors";
@@ -40,9 +41,7 @@ describe("visitor local controls", () => {
         "/ar/visitors/travel-date?entryValue=V60",
         new URLSearchParams("visitDate=2026-11-18&name=private")
       )
-    ).toBe(
-      "/ar/visitors/travel-date?entryValue=V60&visitDate=2026-11-18"
-    );
+    ).toBe("/ar/visitors/travel-date?entryValue=V60&visitDate=2026-11-18");
   });
 
   it("does not navigate or call a service from the pure query helper", () => {
@@ -53,5 +52,33 @@ describe("visitor local controls", () => {
     );
     expect(navigate).not.toHaveBeenCalled();
     expect(notice).not.toHaveBeenCalled();
+  });
+
+  it("keeps captured coverage modal order and bilingual public values", () => {
+    expect(
+      visitorCoverageModalData.ar.health.sections[0].items.map(
+        item => item.title
+      )
+    ).toEqual([
+      "المساعدة الطبية الطارئة",
+      "كوفيد-19",
+      "الإعادة إلى الوطن",
+      "التفاقم المفاجئ للأمراض المزمنة",
+      "لا توجد فترة انتظار",
+    ]);
+    expect(
+      visitorCoverageModalData.en.health.sections[0].items[0]
+    ).toMatchObject({
+      title: "Emergency medical assistance",
+      payout: "QAR 35,000",
+    });
+    expect(
+      visitorCoverageModalData.en.belongings.sections.map(
+        section => section.title
+      )
+    ).toEqual(["Belongings", "Trip", "Extra health cover"]);
+    expect(visitorCoverageModalData.ar.belongings.footerLinks).toEqual([
+      { label: "نص الوثيقة", href: "/pdf/visitors/policy-wording.pdf" },
+    ]);
   });
 });

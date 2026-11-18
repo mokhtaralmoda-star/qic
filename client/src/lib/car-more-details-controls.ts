@@ -1,5 +1,6 @@
 import type { CarLocale } from "./car-vehicle-controls";
 import { getCarPublicVehicleSelection } from "./car-vehicle-state";
+import { captureForPath } from "./original-flow-pages";
 
 type GlobValue = string | { default?: unknown } | undefined;
 
@@ -79,6 +80,15 @@ function routeWithoutLocale(route: string): string {
 
 export function isCarMoreDetailsRoute(route: string): boolean {
   return routeWithoutLocale(route) === "car-insurance/flow/more-details";
+}
+
+export function recoveredCarPlansPath(locale: CarLocale): string | null {
+  const path = `/${locale}/car-insurance/flow/plans`;
+  const capture = captureForPath(path);
+  return capture?.productId === "car" &&
+    capture.provenance === "public-template"
+    ? path
+    : null;
 }
 
 function sourceFile(locale: CarLocale, stem: string): string | null {
@@ -594,7 +604,9 @@ export function installCarMoreDetailsControls(
     ) {
       event.preventDefault();
       event.stopImmediatePropagation();
-      context.onNotice(copy[context.locale].boundary);
+      const next = recoveredCarPlansPath(context.locale);
+      if (next) context.navigate(next);
+      else context.onNotice(copy[context.locale].boundary);
     }
   };
 
@@ -643,7 +655,9 @@ export function installCarMoreDetailsControls(
     if (!(form instanceof HTMLFormElement) || !scope.contains(form)) return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    context.onNotice(copy[context.locale].boundary);
+    const next = recoveredCarPlansPath(context.locale);
+    if (next) context.navigate(next);
+    else context.onNotice(copy[context.locale].boundary);
   };
 
   scope.addEventListener("click", onClick, true);

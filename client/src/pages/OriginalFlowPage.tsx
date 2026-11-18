@@ -10,6 +10,8 @@ import {
 import { enableLocalPreviewControls } from "@/lib/local-form-controls";
 import { installCarVehicleControls } from "@/lib/car-vehicle-controls";
 import { installCarMoreDetailsControls } from "@/lib/car-more-details-controls";
+import { installCarDownstreamControls } from "@/lib/car-downstream-controls";
+import { installCarCalendarControls } from "@/lib/car-calendar-controls";
 import { clearCarPublicVehicleSelection } from "@/lib/car-vehicle-state";
 import { installRegisteredProductControls } from "@/lib/product-controls";
 import {
@@ -18,6 +20,7 @@ import {
 } from "@/lib/school-quote-controls";
 import {
   captureForPath,
+  nextCapturedPath,
   previousCapturedPath,
   type OriginalFlowCapture,
 } from "@/lib/original-flow-pages";
@@ -62,6 +65,11 @@ const loadErrorCopy = {
 const unofficialCopy = {
   ar: "نسخة غير رسمية",
   en: "Unofficial local capture",
+};
+
+const recoveredCopy = {
+  ar: "نسخة غير رسمية — قالب واجهة مستعاد",
+  en: "Unofficial recovered UI template",
 };
 
 const blockerLabel = {
@@ -247,6 +255,16 @@ export default function OriginalFlowPage({
       navigate,
       onNotice: setStatusNote,
     });
+    const cleanupCarDownstream = installCarDownstreamControls(main, {
+      locale,
+      route: capture.route,
+      navigate,
+      onNotice: setStatusNote,
+    });
+    const cleanupCarCalendar = installCarCalendarControls(main, {
+      locale,
+      onNotice: setStatusNote,
+    });
     const cleanupSchool =
       product.id === "school" && capture.route === "school-fees/about"
         ? installSchoolQuoteControls(main, search)
@@ -353,8 +371,21 @@ export default function OriginalFlowPage({
 
     const goToNext = (trigger: Element) => {
       const carNext = `/${locale}/car-insurance/flow/chassis-number`;
+      const requested = trigger.getAttribute("data-original-flow-next");
+      const explicitPath = requested?.startsWith(`/${locale}/`)
+        ? requested
+        : requested && !requested.startsWith("/")
+          ? `/${locale}/${requested}`
+          : null;
+      const explicitCapture = explicitPath
+        ? captureForPath(explicitPath)
+        : null;
       const next =
-        trigger.getAttribute("data-original-flow-next") ||
+        (explicitCapture?.productId === capture.productId &&
+        explicitCapture.locale === locale
+          ? explicitPath
+          : null) ||
+        nextCapturedPath(capture) ||
         (capture.productId === "school" && capture.route === "school-fees/about"
           ? `/${locale}/school-fees/personal-details`
           : capture.productId === "car" &&
@@ -451,7 +482,7 @@ export default function OriginalFlowPage({
       }
 
       const gate = target.closest<HTMLElement>(
-        "[data-original-flow-gate], .hotel-details-header__select"
+        "[data-original-flow-gate], [data-original-flow-next], .hotel-details-header__select"
       );
       if (gate && main.contains(gate)) {
         event.preventDefault();
@@ -509,6 +540,8 @@ export default function OriginalFlowPage({
     return () => {
       cleanupCar();
       cleanupCarDetails();
+      cleanupCarDownstream();
+      cleanupCarCalendar();
       cleanupSchool();
       cleanupSummary();
       cleanupProduct();
@@ -572,7 +605,13 @@ export default function OriginalFlowPage({
       <aside className="qic-original-flow-badge" role="note">
         <details>
           <summary>
-            <strong>{unofficialCopy[locale]}</strong>
+            <strong>
+              {
+                (capture.provenance === "public-template"
+                  ? recoveredCopy
+                  : unofficialCopy)[locale]
+              }
+            </strong>
           </summary>
           {capture.blocker ? (
             <span>

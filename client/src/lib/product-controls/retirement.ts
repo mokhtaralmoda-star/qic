@@ -27,9 +27,72 @@ export type RetirementOfferValidation = {
   valid: boolean;
 };
 
+export type RetirementRecoveredStep =
+  | "inline-offer"
+  | "inline-offer-validation";
+
+export type RetirementSourceField = {
+  id: "full-name" | "phone" | "email" | "privacy-consent";
+  label: Readonly<Record<RetirementLocale, string>>;
+  type: "text" | "checkbox";
+  required: boolean;
+  inputMode?: "text" | "numeric" | "email";
+  sourceRule: "required" | "presence-only" | "none";
+};
+
+/** Exact public field order and attributes recovered from the inline source form. */
+export const RETIREMENT_SOURCE_FIELD_ORDER: readonly RetirementSourceField[] =
+  Object.freeze([
+    {
+      id: "full-name",
+      label: Object.freeze({ ar: "الإسم الكامل *", en: "Full name *" }),
+      type: "text",
+      required: true,
+      inputMode: "text",
+      sourceRule: "required",
+    },
+    {
+      id: "phone",
+      label: Object.freeze({ ar: "+974 0000 0000", en: "+974 0000 0000" }),
+      type: "text",
+      required: true,
+      inputMode: "numeric",
+      sourceRule: "presence-only",
+    },
+    {
+      id: "email",
+      label: Object.freeze({ ar: "البريد الإلكتروني", en: "Email" }),
+      type: "text",
+      required: false,
+      inputMode: "email",
+      sourceRule: "none",
+    },
+    {
+      id: "privacy-consent",
+      label: Object.freeze({
+        ar: "أقر بأن شركة كيو إل إم لتأمينات الحياة والتأمين الصحي ش.م.ع.ق (كيو إل إم) هي المزود لوثيقة التأمين/المنتج المشار إليه، وأوافق على قيام شركة قطر للتأمين بمشاركة بياناتي الشخصية مع شركة كيو إل إم لأغراض الاشتراك.",
+        en: "I acknowledge that QLM Life & Medical Insurance Company Q.P.S.C. (QLM) is the provider of this insurance policy/product and consent to QIC sharing my personal data with QLM for subscription purposes",
+      }),
+      type: "checkbox",
+      required: true,
+      sourceRule: "required",
+    },
+  ]);
+
+/** Only public same-page states are registered; no downstream route is inferred. */
+export const RETIREMENT_RECOVERED_SCREENS: Readonly<
+  Record<RetirementLocale, readonly RetirementRecoveredStep[]>
+> = Object.freeze({
+  ar: Object.freeze(["inline-offer", "inline-offer-validation"] as const),
+  en: Object.freeze(["inline-offer"] as const),
+});
+
 /** Exact public Arabic empty-click copy; English empty-state copy was not observed. */
 export const RETIREMENT_EMPTY_VALIDATION_COPY: Readonly<
-  Record<RetirementLocale, Readonly<Record<RetirementValidationField, string | null>>>
+  Record<
+    RetirementLocale,
+    Readonly<Record<RetirementValidationField, string | null>>
+  >
 > = Object.freeze({
   ar: Object.freeze({
     "full-name": "املأ الحقل",
@@ -98,9 +161,16 @@ function emptyCleanup(): () => void {
 }
 
 function retirementScope(root: HTMLElement): HTMLElement {
-  if (root.matches('main[data-product-id="retirement"]')) return root;
+  if (
+    root.matches(
+      'main[data-product-id="retirement"], main[data-original-flow-product="retirement"]'
+    )
+  )
+    return root;
   return (
-    root.querySelector<HTMLElement>('main[data-product-id="retirement"]') ?? root
+    root.querySelector<HTMLElement>(
+      'main[data-product-id="retirement"], main[data-original-flow-product="retirement"]'
+    ) ?? root
   );
 }
 
@@ -286,10 +356,7 @@ function addInputError(
 
   const describedBy = field.getAttribute("aria-describedby") ?? "";
   if (!describedBy.split(/\s+/).includes(errorId))
-    field.setAttribute(
-      "aria-describedby",
-      `${describedBy} ${errorId}`.trim()
-    );
+    field.setAttribute("aria-describedby", `${describedBy} ${errorId}`.trim());
 }
 
 function addPrivacyError(
@@ -337,7 +404,9 @@ export function installRetirementControls(
     '[data-local-field="privacy-consent"], input[data-test="CheckboxQC"]'
   );
   const quoteButtons = Array.from(
-    scope.querySelectorAll<HTMLButtonElement>('button[data-local-action="quote"]')
+    scope.querySelectorAll<HTMLButtonElement>(
+      'button[data-local-action="quote"]'
+    )
   );
   const formButtons =
     privacy?.closest<HTMLElement>(".form-wrapper__buttons") ?? null;
@@ -348,6 +417,30 @@ export function installRetirementControls(
   const restores: CleanupAction[] = [];
   const listenerRemovals: CleanupAction[] = [];
   const errorNodes: HTMLElement[] = [];
+  const staticErrorNodes = Array.from(
+    scope.querySelectorAll<HTMLElement>("[data-local-retirement-error]")
+  ).map(node => ({
+    node,
+    parent: node.parentElement,
+    nextSibling: node.nextSibling,
+  }));
+  const removeStaticErrorNodes = (key?: string) => {
+    staticErrorNodes.forEach(record => {
+      if (!key || record.node.dataset.localRetirementError === key)
+        record.node.remove();
+    });
+  };
+  const restoreStaticErrorNodes = () => {
+    staticErrorNodes.forEach(record => {
+      if (!record.parent || record.node.isConnected) return;
+      record.parent.insertBefore(
+        record.node,
+        record.nextSibling && record.nextSibling.parentNode === record.parent
+          ? record.nextSibling
+          : null
+      );
+    });
+  };
   let cleaned = false;
 
   if (fullName) configureInput(fullName, restores, false);
@@ -363,9 +456,9 @@ export function installRetirementControls(
     if (!element) return;
     initialErrorClasses.push({ element, className: element.className });
     restores.push(() => {
-      element.className = initialErrorClasses.find(
-        record => record.element === element
-      )?.className ?? element.className;
+      element.className =
+        initialErrorClasses.find(record => record.element === element)
+          ?.className ?? element.className;
     });
   };
   if (fullName) {
@@ -377,11 +470,17 @@ export function installRetirementControls(
   if (phone) {
     rememberErrorClass(fieldRoot(phone));
     rememberErrorClass(phone.closest('[data-test="PhoneQC"]'));
+    rememberErrorClass(
+      phone
+        .closest('[data-test="PhoneQC"]')
+        ?.querySelector('[data-test="PhoneQC-country-select"]') ?? null
+    );
   }
   if (privacy) rememberErrorClass(privacy);
 
   const clearErrors = () => {
     while (errorNodes.length) errorNodes.pop()?.remove();
+    removeStaticErrorNodes();
     [fullName, phone, email, privacy].forEach(field => {
       if (!field) return;
       field.removeAttribute("aria-invalid");
@@ -396,6 +495,10 @@ export function installRetirementControls(
     phone
       ?.closest<HTMLElement>('[data-test="PhoneQC"]')
       ?.classList.remove("ds-base-phone-input--error");
+    phone
+      ?.closest<HTMLElement>('[data-test="PhoneQC"]')
+      ?.querySelector<HTMLElement>('[data-test="PhoneQC-country-select"]')
+      ?.classList.remove("ds-country-select--error");
     fullName
       ?.closest<HTMLElement>('[data-test="InputQC-root"]')
       ?.querySelector<HTMLElement>('[data-test="InputQC-label"]')
@@ -405,6 +508,15 @@ export function installRetirementControls(
 
   const clearFieldError = (field: RetirementField | null) => {
     if (!field) return;
+    const staticErrorKey =
+      field === fullName
+        ? "full-name"
+        : field === phone
+          ? "phone"
+          : field === privacy
+            ? "privacy"
+            : undefined;
+    removeStaticErrorNodes(staticErrorKey);
     field.removeAttribute("aria-invalid");
     field.removeAttribute("aria-describedby");
     field
@@ -414,7 +526,11 @@ export function installRetirementControls(
       .closest<HTMLElement>('[data-test="PhoneQC"]')
       ?.classList.remove("ds-base-phone-input--error");
     field
-      .closest<HTMLElement>("[data-test=\"InputQC-root\"]")
+      .closest<HTMLElement>('[data-test="PhoneQC"]')
+      ?.querySelector<HTMLElement>('[data-test="PhoneQC-country-select"]')
+      ?.classList.remove("ds-country-select--error");
+    field
+      .closest<HTMLElement>('[data-test="InputQC-root"]')
       ?.querySelector<HTMLElement>('[data-test="InputQC-label"]')
       ?.classList.remove("ds-base-input__label--error");
     if (field === privacy)
@@ -422,7 +538,8 @@ export function installRetirementControls(
     for (let index = errorNodes.length - 1; index >= 0; index -= 1) {
       const node = errorNodes[index];
       if (
-        (field === privacy && node.dataset.localRetirementError === "privacy") ||
+        (field === privacy &&
+          node.dataset.localRetirementError === "privacy") ||
         (field !== privacy && node.parentElement === fieldRoot(field))
       ) {
         node.remove();
@@ -439,14 +556,10 @@ export function installRetirementControls(
     target.addEventListener(type, listener);
     listenerRemovals.push(() => target.removeEventListener(type, listener));
   };
-  if (fullName)
-    addListener(fullName, "input", () => clearFieldError(fullName));
-  if (phone)
-    addListener(phone, "input", () => clearFieldError(phone));
-  if (email)
-    addListener(email, "input", () => clearFieldError(email));
-  if (privacy)
-    addListener(privacy, "change", () => clearFieldError(privacy));
+  if (fullName) addListener(fullName, "input", () => clearFieldError(fullName));
+  if (phone) addListener(phone, "input", () => clearFieldError(phone));
+  if (email) addListener(email, "input", () => clearFieldError(email));
+  if (privacy) addListener(privacy, "change", () => clearFieldError(privacy));
 
   const handleQuoteClick: EventListener = event => {
     const mouseEvent = event as MouseEvent;
@@ -486,12 +599,7 @@ export function installRetirementControls(
         errorNodes
       );
     if (privacy)
-      addPrivacyError(
-        privacy,
-        formButtons,
-        validation.privacy,
-        errorNodes
-      );
+      addPrivacyError(privacy, formButtons, validation.privacy, errorNodes);
 
     const firstInvalid =
       validation.firstInvalid === "full-name"
@@ -502,7 +610,8 @@ export function installRetirementControls(
             ? privacy
             : null;
     firstInvalid?.focus({ preventScroll: true });
-    if (validation.valid) context.onNotice(RETIREMENT_NOT_SENT_NOTICE[context.locale]);
+    if (validation.valid)
+      context.onNotice(RETIREMENT_NOT_SENT_NOTICE[context.locale]);
   };
   scope.addEventListener("click", handleQuoteClick, true);
   listenerRemovals.push(() =>
@@ -514,6 +623,7 @@ export function installRetirementControls(
     cleaned = true;
     listenerRemovals.forEach(remove => remove());
     while (errorNodes.length) errorNodes.pop()?.remove();
+    restoreStaticErrorNodes();
     for (let index = restores.length - 1; index >= 0; index -= 1)
       restores[index]();
     installedRoots.delete(root);

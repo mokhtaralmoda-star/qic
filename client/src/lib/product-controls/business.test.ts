@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  BUSINESS_COVERAGE_DETAILS,
   BUSINESS_EMPTY_ERRORS,
   BUSINESS_TYPE_OPTIONS,
   normalizeBusinessAddress,
@@ -7,6 +8,40 @@ import {
 } from "./business";
 
 describe("business source controls", () => {
+  it("keeps the nine recovered coverage states in source order", () => {
+    expect(BUSINESS_COVERAGE_DETAILS.map(item => item.value)).toEqual([
+      "shops",
+      "restaurants",
+      "offices",
+      "contractors",
+      "schools",
+      "garages",
+      "saloons",
+      "gyms",
+      "clinics",
+    ]);
+    expect(BUSINESS_COVERAGE_DETAILS[0].coverages.map(item => item.en)).toEqual(
+      [
+        "Property All Risk",
+        "Business Interruption",
+        "Third party liability",
+        "Workmen Compensation",
+        "Money in Safe & Transit",
+        "Fidelity Guarantee",
+        "Group Personal Accident",
+        "Machinery Breakdown",
+        "Electronic Equipment Breakdown",
+      ]
+    );
+    expect(BUSINESS_COVERAGE_DETAILS[1].addons.map(item => item.en)).toEqual([
+      "Food Poisoning Liability",
+      "Deterioration of Stock Cover",
+      "Liquor Liability",
+      "Hibachi Style Cooking Liability",
+      "Entertainment Liability",
+    ]);
+  });
+
   it("keeps the nine published business types in source order", () => {
     expect(BUSINESS_TYPE_OPTIONS.map(option => option.en)).toEqual([
       "Shops",

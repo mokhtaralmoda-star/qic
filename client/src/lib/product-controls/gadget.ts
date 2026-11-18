@@ -1,7 +1,4 @@
-import {
-  formatProductPhone,
-  sourcePhoneError,
-} from "../source-phone-rules";
+import { formatProductPhone, sourcePhoneError } from "../source-phone-rules";
 
 export type GadgetLocale = "ar" | "en";
 export type GadgetControlContext = {
@@ -38,6 +35,8 @@ type PhoneSnapshot = {
 type ActionSnapshot = {
   button: HTMLButtonElement;
   action: AttributeSnapshot;
+  disabled: boolean;
+  type: AttributeSnapshot;
 };
 
 function snapshotAttribute(element: Element, name: string): AttributeSnapshot {
@@ -92,16 +91,15 @@ export function isValidGadgetPhone(value: string): boolean {
   return subscriber.length === 8 && /^[3567]/.test(subscriber);
 }
 
-export function gadgetPhoneError(
-  locale: GadgetLocale,
-  value: string
-): string {
+export function gadgetPhoneError(locale: GadgetLocale, value: string): string {
   return sourcePhoneError("gadget", locale, value);
 }
 
 function gadgetMain(root: HTMLElement): HTMLElement | null {
-  if (root.matches('main[data-product-id="gadget"]')) return root;
-  return root.querySelector<HTMLElement>('main[data-product-id="gadget"]');
+  const selector =
+    'main[data-product-id="gadget"], main[data-original-flow-product="gadget"]';
+  if (root.matches(selector)) return root;
+  return root.querySelector<HTMLElement>(selector);
 }
 
 function gadgetPhones(main: HTMLElement): HTMLInputElement[] {
@@ -195,24 +193,161 @@ function prepareAction(button: HTMLButtonElement): ActionSnapshot {
   const snapshot = {
     button,
     action: snapshotAttribute(button, "data-local-action"),
+    disabled: button.disabled,
+    type: snapshotAttribute(button, "type"),
   };
   if (button.dataset.localAction === GADGET_SOURCE_CALLBACK_ACTION)
     button.dataset.localAction = GADGET_LOCAL_CALLBACK_ACTION;
+  button.disabled = false;
+  button.type = "button";
   return snapshot;
 }
 
 function restoreAction(snapshot: ActionSnapshot): void {
   restoreAttribute(snapshot.button, "data-local-action", snapshot.action);
+  snapshot.button.disabled = snapshot.disabled;
+  restoreAttribute(snapshot.button, "type", snapshot.type);
 }
 
-/**
- * Align the gadget landing controls with the saved HeroForm source skeleton.
- *
- * This intentionally does not implement a callback request or result state:
- * `source-product-dialogs` owns the already-working local callback preview and
- * its explicit no-request notice. This module only normalizes the public
- * control shape and the source-confirmed phone mask, with no storage/network.
- */
+function clearGadgetValidation(form: HTMLElement): void {
+  form
+    .querySelectorAll("[data-source-phone-error]")
+    .forEach(node => node.remove());
+  form
+    .querySelectorAll(
+      ".ds-base-phone-input--error, .ds-base-input__wrapper--error"
+    )
+    .forEach(node =>
+      node.classList.remove(
+        "ds-base-phone-input--error",
+        "ds-base-input__wrapper--error"
+      )
+    );
+  const phone = form.querySelector<HTMLInputElement>(
+    'input[data-local-field="phone"]'
+  );
+  phone?.removeAttribute("aria-invalid");
+  phone?.setCustomValidity("");
+}
+
+function renderGadgetValidation(form: HTMLElement, locale: GadgetLocale): void {
+  clearGadgetValidation(form);
+  const phone = form.querySelector<HTMLInputElement>(
+    'input[data-local-field="phone"]'
+  );
+  if (!phone) return;
+  phone.setAttribute("aria-invalid", "true");
+  const phoneShell = phone.closest<HTMLElement>(".ds-base-phone-input");
+  phoneShell?.classList.add("ds-base-phone-input--error");
+  phone
+    .closest<HTMLElement>(".ds-base-input__wrapper")
+    ?.classList.add("ds-base-input__wrapper--error");
+  const errors = form.ownerDocument.createElement("ul");
+  errors.className = "ds-errors-list text-small-regular";
+  errors.dataset.sourcePhoneError = "true";
+  const item = form.ownerDocument.createElement("li");
+  item.className = "ds-errors-list__item";
+  item.textContent = gadgetPhoneError(locale, phone.value);
+  errors.append(item);
+  phoneShell?.append(errors);
+}
+
+function installGadgetAccordions(main: HTMLElement): GadgetCleanup {
+  const triggers = Array.from(
+    main.querySelectorAll<HTMLButtonElement>("[data-local-accordion-trigger]")
+  );
+  const snapshots = triggers.map(trigger => ({
+    ariaExpanded: snapshotAttribute(trigger, "aria-expanded"),
+    trigger,
+    panel:
+      trigger
+        .closest<HTMLElement>("[data-local-accordion-item]")
+        ?.querySelector<HTMLElement>("[data-local-accordion-panel]") ?? null,
+    panelHidden:
+      trigger
+        .closest<HTMLElement>("[data-local-accordion-item]")
+        ?.querySelector<HTMLElement>("[data-local-accordion-panel]")?.hidden ??
+      true,
+  }));
+  const listeners = snapshots.map(({ trigger, panel }) => {
+    const onClick = () => {
+      if (!panel) return;
+      const open = panel.hidden;
+      const group = trigger.closest<HTMLElement>(
+        "[data-local-accordion-group]"
+      );
+      group
+        ?.querySelectorAll<HTMLElement>("[data-local-accordion-panel]")
+        .forEach(other => {
+          if (other !== panel) other.hidden = true;
+        });
+      group
+        ?.querySelectorAll<HTMLButtonElement>("[data-local-accordion-trigger]")
+        .forEach(other => {
+          if (other !== trigger) other.setAttribute("aria-expanded", "false");
+        });
+      panel.hidden = !open;
+      trigger.setAttribute("aria-expanded", String(open));
+    };
+    trigger.addEventListener("click", onClick);
+    return { onClick, trigger };
+  });
+  return () => {
+    listeners.forEach(({ trigger, onClick }) =>
+      trigger.removeEventListener("click", onClick)
+    );
+    snapshots.forEach(({ trigger, panel, ariaExpanded, panelHidden }) => {
+      restoreAttribute(trigger, "aria-expanded", ariaExpanded);
+      if (panel) panel.hidden = panelHidden;
+    });
+  };
+}
+
+function installGadgetCallbackPreview(
+  main: HTMLElement,
+  locale: GadgetLocale,
+  onNotice: (text: string) => void
+): GadgetCleanup {
+  if (main.dataset.sourceTemplateRecovered !== "true") return () => {};
+  const form = main.querySelector<HTMLElement>(".form-wrapper_gadget");
+  if (!form || form.dataset.localState) return () => {};
+  const phone = form.querySelector<HTMLInputElement>(
+    'input[data-local-field="phone"]'
+  );
+  const buttons = Array.from(
+    form.querySelectorAll<HTMLButtonElement>(
+      'button[data-local-action="source-callback-preview"]'
+    )
+  );
+  if (!phone || !buttons.length) return () => {};
+  const submit = (event: Event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (!isValidGadgetPhone(phone.value)) {
+      renderGadgetValidation(form, locale);
+      phone.focus({ preventScroll: true });
+      return;
+    }
+    clearGadgetValidation(form);
+    onNotice(
+      locale === "ar"
+        ? "تم التحقق محلياً من التنسيق فقط؛ لم يُرسل طلب اتصال أو أي بيانات."
+        : "Only the format was checked locally; no callback request or data was sent."
+    );
+  };
+  const onPhoneInput = () => clearGadgetValidation(form);
+  buttons.forEach(button => button.addEventListener("click", submit, true));
+  phone.addEventListener("input", onPhoneInput);
+  return () => {
+    buttons.forEach(button =>
+      button.removeEventListener("click", submit, true)
+    );
+    phone.removeEventListener("input", onPhoneInput);
+    clearGadgetValidation(form);
+  };
+}
+
+/** Align the public HeroGadget control shape with a safe local-only preview. */
 export function installGadgetControls(
   root: HTMLElement,
   context: GadgetControlContext
@@ -241,10 +376,20 @@ export function installGadgetControls(
     return { field, onBlur, onInput };
   });
   const actionSnapshots = gadgetCallbackButtons(main)
-    .filter(button => button.dataset.localAction === GADGET_SOURCE_CALLBACK_ACTION)
+    .filter(
+      button => button.dataset.localAction === GADGET_SOURCE_CALLBACK_ACTION
+    )
     .map(prepareAction);
+  const cleanupAccordions = installGadgetAccordions(main);
+  const cleanupCallback = installGadgetCallbackPreview(
+    main,
+    context.locale,
+    context.onNotice
+  );
 
   const cleanup = () => {
+    cleanupCallback();
+    cleanupAccordions();
     phoneListeners.forEach(({ field, onBlur, onInput }) => {
       field.removeEventListener("input", onInput, true);
       field.removeEventListener("blur", onBlur, true);

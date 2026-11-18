@@ -121,12 +121,28 @@
       "title": "بيانات سيارتك"
     },
     {
+      "path": "/ar/car-insurance/flow/insured-info",
+      "title": "أدخل البيانات"
+    },
+    {
       "path": "/ar/car-insurance/flow/more-details",
       "title": "معلومات إضافية"
     },
     {
       "path": "/ar/car-insurance/flow/phone",
       "title": "🚗 Car Insurance in 2 Mins / Get a QIC Quote"
+    },
+    {
+      "path": "/ar/car-insurance/flow/plans",
+      "title": "إختر نوع التأمين"
+    },
+    {
+      "path": "/ar/car-insurance/flow/policy-date",
+      "title": "حدد تاريخ بدء التأمين"
+    },
+    {
+      "path": "/ar/car-insurance/flow/select-insurance-plan",
+      "title": "إختر نوع التأمين"
     },
     {
       "path": "/ar/travel/hotels/qatar/doha",
@@ -158,23 +174,15 @@
     },
     {
       "path": "/ar/insurance-renewal",
-      "title": "تجديد التأمين — عرض تجريبي"
+      "title": "تجديد التأمين — خدمة غير مرتبطة"
     },
     {
       "path": "/ar/claims",
-      "title": "المطالبات — عرض تجريبي"
+      "title": "المطالبات — خدمة غير مرتبطة"
     },
     {
       "path": "/ar/insurance-claim/travel",
-      "title": "مطالبات السفر — عرض تجريبي"
-    },
-    {
-      "path": "/ar/claims/demo/review",
-      "title": "مراجعة المطالبة التجريبية"
-    },
-    {
-      "path": "/ar/claims/demo/complete",
-      "title": "إنهاء عرض المطالبة"
+      "title": "مطالبات السفر — خدمة غير مرتبطة"
     },
     {
       "path": "/ar/account/login",
@@ -297,12 +305,28 @@
       "title": "Your car details"
     },
     {
+      "path": "/en/car-insurance/flow/insured-info",
+      "title": "Fill in the information"
+    },
+    {
       "path": "/en/car-insurance/flow/more-details",
       "title": "More details"
     },
     {
       "path": "/en/car-insurance/flow/phone",
       "title": "🚗 Car Insurance in 2 Mins / Get a QIC Quote"
+    },
+    {
+      "path": "/en/car-insurance/flow/plans",
+      "title": "Select plan"
+    },
+    {
+      "path": "/en/car-insurance/flow/policy-date",
+      "title": "Select policy start date"
+    },
+    {
+      "path": "/en/car-insurance/flow/select-insurance-plan",
+      "title": "Select plan"
     },
     {
       "path": "/en/travel/hotels/qatar/doha/the-avenue-hotel-XN7C5ZuzpO0l",
@@ -326,23 +350,15 @@
     },
     {
       "path": "/en/insurance-renewal",
-      "title": "Renew policy — demo"
+      "title": "Renew policy — service not connected"
     },
     {
       "path": "/en/claims",
-      "title": "Claims — demo"
+      "title": "Claims — service not connected"
     },
     {
       "path": "/en/insurance-claim/travel",
-      "title": "Travel claims — demo"
-    },
-    {
-      "path": "/en/claims/demo/review",
-      "title": "Demo claim review"
-    },
-    {
-      "path": "/en/claims/demo/complete",
-      "title": "Claim demo complete"
+      "title": "Travel claims — service not connected"
     },
     {
       "path": "/en/account/login",
@@ -354,11 +370,11 @@
     },
     {
       "path": "/ar/claims/:type",
-      "title": "مطالبة تجريبية"
+      "title": "المطالبة — خدمة غير مرتبطة"
     },
     {
       "path": "/en/claims/:type",
-      "title": "Demo claim type"
+      "title": "Claim — service not connected"
     }
   ]
 }

@@ -1,0 +1,35 @@
+main[data-source-template-recovered="true"] [hidden] {
+  display: none !important;
+}
+
+main[data-source-template-recovered="true"] .recovered-car-language {
+  display: flex;
+  align-items: center;
+  margin-inline-start: auto;
+}
+
+main[data-source-template-recovered="true"]
+  .recovered-local-modal:not([hidden]) {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+main[data-source-template-recovered="true"]
+  .recovered-local-modal
+  > .ds-modal__root {
+  position: relative;
+  z-index: 1;
+  max-height: calc(100dvh - var(--spacing-8, 32px));
+  overflow-y: auto;
+}
+
+body:has(
+  main[data-source-template-recovered="true"]
+    .recovered-local-modal:not([hidden])
+) {
+  overflow: hidden;
+}

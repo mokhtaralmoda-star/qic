@@ -4,6 +4,12 @@ import {
   sourcePhoneError,
 } from "../source-phone-rules";
 import { qatarPhoneDigits } from "../local-phone";
+import {
+  BUSINESS_COVERAGE_DETAILS,
+  businessCoverageDetails,
+} from "./business/coverage-data";
+
+export { BUSINESS_COVERAGE_DETAILS, businessCoverageDetails };
 
 export type BusinessLocale = "ar" | "en";
 
@@ -165,7 +171,8 @@ function restoreField(snapshot: FieldSnapshot): void {
   field.inputMode = snapshot.inputMode;
   field.maxLength = snapshot.maxLength;
   field.placeholder = snapshot.placeholder;
-  for (const name of editableAttributes) restoreAttribute(field, name, snapshot.attrs[name]);
+  for (const name of editableAttributes)
+    restoreAttribute(field, name, snapshot.attrs[name]);
   for (const token of [
     "ds-base-input__field--only-placeholder",
     "ds-base-input__wrapper--loading-overlay",
@@ -183,12 +190,16 @@ function findField(main: HTMLElement, name: string): InputField | null {
 function phoneField(main: HTMLElement): InputField | null {
   return (
     findField(main, "phone") ??
-    main.querySelector<InputField>('.ds-base-phone-input input, input[type="tel"]')
+    main.querySelector<InputField>(
+      '.ds-base-phone-input input, input[type="tel"]'
+    )
   );
 }
 
 function errorHost(field: InputField): HTMLElement {
-  return field.closest<HTMLElement>(".ds-base-input") ?? field.parentElement ?? field;
+  return (
+    field.closest<HTMLElement>(".ds-base-input") ?? field.parentElement ?? field
+  );
 }
 
 function clearFieldError(field: InputField | null): void {
@@ -202,7 +213,12 @@ function clearFieldError(field: InputField | null): void {
     .querySelectorAll<HTMLElement>(
       ".ds-base-input__wrapper--error,.ds-base-input__label--error"
     )
-    .forEach(node => node.classList.remove("ds-base-input__wrapper--error", "ds-base-input__label--error"));
+    .forEach(node =>
+      node.classList.remove(
+        "ds-base-input__wrapper--error",
+        "ds-base-input__label--error"
+      )
+    );
 }
 
 function setFieldError(field: InputField, message: string): void {
@@ -211,12 +227,12 @@ function setFieldError(field: InputField, message: string): void {
   field.setCustomValidity(message);
   field.classList.add("ds-base-input__field--error");
   const host = errorHost(field);
-  host.querySelector<HTMLElement>(".ds-base-input__wrapper")?.classList.add(
-    "ds-base-input__wrapper--error"
-  );
-  host.querySelector<HTMLElement>(".ds-base-input__label")?.classList.add(
-    "ds-base-input__label--error"
-  );
+  host
+    .querySelector<HTMLElement>(".ds-base-input__wrapper")
+    ?.classList.add("ds-base-input__wrapper--error");
+  host
+    .querySelector<HTMLElement>(".ds-base-input__label")
+    ?.classList.add("ds-base-input__label--error");
   const errors = document.createElement("ul");
   errors.className = "ds-errors-list text-small-regular";
   errors.dataset.businessError = "true";
@@ -227,15 +243,18 @@ function setFieldError(field: InputField, message: string): void {
   host.append(errors);
 }
 
-function setEditableField(field: InputField, kind: "text" | "phone" | "select"): void {
+function setEditableField(
+  field: InputField,
+  kind: "text" | "phone" | "select"
+): void {
   field.disabled = false;
   field.removeAttribute("aria-disabled");
   field.setAttribute("autocomplete", "off");
   field.setAttribute("data-private", "true");
   field.setAttribute("data-hj-suppress", "");
-  field.closest<HTMLElement>(".ds-base-input__wrapper")?.classList.remove(
-    "ds-base-input__wrapper--loading-overlay"
-  );
+  field
+    .closest<HTMLElement>(".ds-base-input__wrapper")
+    ?.classList.remove("ds-base-input__wrapper--loading-overlay");
   if (kind === "phone") {
     field.type = "tel";
     field.inputMode = "numeric";
@@ -243,7 +262,9 @@ function setEditableField(field: InputField, kind: "text" | "phone" | "select"):
     field.placeholder = "0000 0000";
     field.dir = "ltr";
     field.classList.remove("ds-base-input__field--only-placeholder");
-    field.closest<HTMLElement>(".ds-base-input")?.setAttribute("data-client-phone", "");
+    field
+      .closest<HTMLElement>(".ds-base-input")
+      ?.setAttribute("data-client-phone", "");
   } else if (kind === "select") {
     field.readOnly = true;
     field.setAttribute("role", "combobox");
@@ -254,7 +275,10 @@ function setEditableField(field: InputField, kind: "text" | "phone" | "select"):
   }
 }
 
-function optionLabel(option: BusinessTypeOption, locale: BusinessLocale): string {
+function optionLabel(
+  option: BusinessTypeOption,
+  locale: BusinessLocale
+): string {
   return option[locale];
 }
 
@@ -274,7 +298,10 @@ function createDropdown(
   const menu = document.createElement("div");
   menu.className = `ds-base-dropdown${locale === "ar" ? " ds-base-dropdown--rtl" : ""}`;
   menu.setAttribute("role", "listbox");
-  menu.setAttribute("aria-label", selectInput.getAttribute("aria-label") ?? "Business type");
+  menu.setAttribute(
+    "aria-label",
+    selectInput.getAttribute("aria-label") ?? "Business type"
+  );
   const inner = document.createElement("div");
   inner.className = "ds-base-dropdown__inner";
   const optionElements: HTMLElement[] = [];
@@ -376,7 +403,9 @@ function installBusinessLanding(
   };
   const openDropdown = () => {
     if (!businessType || dropdown) return;
-    const host = businessType.closest<HTMLElement>(".ds-base-select") ?? businessType.parentElement;
+    const host =
+      businessType.closest<HTMLElement>(".ds-base-select") ??
+      businessType.parentElement;
     if (!host) return;
     const created = createDropdown(
       businessType,
@@ -399,7 +428,11 @@ function installBusinessLanding(
     clearFieldError(phone);
   };
   const onPhoneBlur = () => {
-    if (phone) phone.value = formatProductPhone("business", qatarPhoneDigits(phone.value));
+    if (phone)
+      phone.value = formatProductPhone(
+        "business",
+        qatarPhoneDigits(phone.value)
+      );
   };
   const onAddressInput = () => {
     if (!address) return;
@@ -423,7 +456,11 @@ function installBusinessLanding(
       closeDropdown();
       return;
     }
-    if (event.key === "ArrowDown" || event.key === "Enter" || event.key === " ") {
+    if (
+      event.key === "ArrowDown" ||
+      event.key === "Enter" ||
+      event.key === " "
+    ) {
       event.preventDefault();
       event.stopPropagation();
       if (!dropdown) openDropdown();
@@ -432,7 +469,10 @@ function installBusinessLanding(
   const onChevronClick = (event: Event) => onTypeClick(event);
   const onOutsideClick = (event: Event) => {
     if (!dropdown || !(event.target instanceof Node)) return;
-    if (!dropdown.contains(event.target) && !businessType?.contains(event.target))
+    if (
+      !dropdown.contains(event.target) &&
+      !businessType?.contains(event.target)
+    )
       closeDropdown();
   };
   const onDropdownKeydown = (event: KeyboardEvent) => {
@@ -445,12 +485,16 @@ function installBusinessLanding(
       businessType?.focus({ preventScroll: true });
     } else if (event.key === "ArrowDown") {
       event.preventDefault();
-      dropdownOptions[(index + 1 + dropdownOptions.length) % dropdownOptions.length]?.focus({
+      dropdownOptions[
+        (index + 1 + dropdownOptions.length) % dropdownOptions.length
+      ]?.focus({
         preventScroll: true,
       });
     } else if (event.key === "ArrowUp") {
       event.preventDefault();
-      dropdownOptions[(index - 1 + dropdownOptions.length) % dropdownOptions.length]?.focus({
+      dropdownOptions[
+        (index - 1 + dropdownOptions.length) % dropdownOptions.length
+      ]?.focus({
         preventScroll: true,
       });
     }
@@ -475,7 +519,8 @@ function installBusinessLanding(
       (errors.phone && phone) ||
       (errors.businessType && businessType) ||
       null;
-    if (errors.companyName && company) setFieldError(company, errors.companyName);
+    if (errors.companyName && company)
+      setFieldError(company, errors.companyName);
     if (errors.phone && phone) setFieldError(phone, errors.phone);
     if (errors.businessType && businessType)
       setFieldError(businessType, errors.businessType);
@@ -526,6 +571,57 @@ function installBusinessLanding(
 }
 
 /** Install only the public business landing controls; protected stages remain inert. */
+function installBusinessRecoveredScreen(main: HTMLElement): Cleanup {
+  const modal = main.querySelector<HTMLElement>(".ds-modal");
+  if (!modal) return () => {};
+
+  const closeControls = Array.from(
+    modal.querySelectorAll<HTMLElement>(
+      '[data-local-action="modal-close"], .ds-modal__close-btn, .ds-modal__footer-close'
+    )
+  );
+  const protectedCallback = modal.querySelector<HTMLButtonElement>(
+    '[data-local-action="protected-callback-unavailable"]'
+  );
+  const initiallyHidden = modal.hidden;
+  const initiallyAriaHidden = modal.getAttribute("aria-hidden");
+  const initiallyClosed = main.getAttribute("data-local-modal-closed");
+
+  const close = (event: Event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    modal.hidden = true;
+    modal.setAttribute("aria-hidden", "true");
+    main.dataset.localModalClosed = "true";
+  };
+  const onKeydown = (event: KeyboardEvent) => {
+    if (event.key === "Escape" && !modal.hidden) close(event);
+  };
+
+  closeControls.forEach(control =>
+    control.addEventListener("click", close, true)
+  );
+  document.addEventListener("keydown", onKeydown, true);
+  if (protectedCallback) {
+    protectedCallback.disabled = true;
+    protectedCallback.type = "button";
+    protectedCallback.setAttribute("aria-disabled", "true");
+  }
+
+  return () => {
+    closeControls.forEach(control =>
+      control.removeEventListener("click", close, true)
+    );
+    document.removeEventListener("keydown", onKeydown, true);
+    modal.hidden = initiallyHidden;
+    if (initiallyAriaHidden === null) modal.removeAttribute("aria-hidden");
+    else modal.setAttribute("aria-hidden", initiallyAriaHidden);
+    if (initiallyClosed === null)
+      main.removeAttribute("data-local-modal-closed");
+    else main.setAttribute("data-local-modal-closed", initiallyClosed);
+  };
+}
+
 export function installBusinessControls(
   root: HTMLElement,
   context: BusinessControlContext
@@ -535,7 +631,10 @@ export function installBusinessControls(
     ? root
     : root.querySelector<HTMLElement>('main[data-product-id="business"]');
   if (!main) return () => {};
-  const cleanup = installBusinessLanding(main, context);
+  const cleanup =
+    main.dataset.sourceTemplateRecovered === "true"
+      ? installBusinessRecoveredScreen(main)
+      : installBusinessLanding(main, context);
   installedRoots.set(root, cleanup);
   return () => {
     cleanup();

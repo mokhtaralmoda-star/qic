@@ -4,6 +4,7 @@ import {
   captureForPath,
   captures,
   flowEntryPath,
+  nextCapturedPath,
   previousCapturedPath,
 } from "./original-flow-pages";
 import {
@@ -149,6 +150,42 @@ describe("local product routing", () => {
     expect(captureForPath("/ar/car-insurance/flow/quote")).toBeNull();
     expect(productForPath("/ar/car-insurance/flow/quote")).toBeUndefined();
     expect(flowEntryPath("retirement", "ar")).toBeNull();
+  });
+  it("accepts only source-defined navigation to a registered screen of the same product", () => {
+    const capture = captureForPath("/ar/car-insurance/flow/phone")!;
+    expect(nextCapturedPath(capture)).toBeNull();
+    expect(
+      nextCapturedPath({
+        ...capture,
+        nextRoute: "car-insurance/flow/chassis-number",
+      })
+    ).toBe("/ar/car-insurance/flow/chassis-number");
+    for (const nextRoute of [
+      "https://qic.online/ar/car-insurance/flow/quote",
+      "car-insurance/flow/unknown",
+      "school-fees/about",
+      "../car-insurance/flow/chassis-number",
+      "car-insurance/flow/chassis-number?phone=unwanted",
+    ])
+      expect(nextCapturedPath({ ...capture, nextRoute })).toBeNull();
+    expect(
+      previousCapturedPath(
+        {
+          ...capture,
+          previousRoute: "car-insurance/flow/more-details",
+        },
+        "car-insurance"
+      )
+    ).toBe("/ar/car-insurance/flow/more-details");
+    expect(
+      previousCapturedPath(
+        {
+          ...capture,
+          previousRoute: "https://example.com",
+        },
+        "car-insurance"
+      )
+    ).toBe("/ar/car-insurance");
   });
   it("backs out to an existing captured step or the local product, not an unobserved route", () => {
     expect(

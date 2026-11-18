@@ -43,9 +43,17 @@ const DESTINATIONS: ReadonlyArray<{
   { key: "worldwide", ar: "جميع أنحاء العالم", en: "Worldwide" },
   { key: "schengen", ar: "دول شنغن", en: "Schengen" },
   { key: "georgia", ar: "جورجيا", en: "Georgia" },
-  { key: "worldwide-all", ar: "جميع دول العالم", en: "All countries worldwide" },
+  {
+    key: "worldwide-all",
+    ar: "جميع دول العالم",
+    en: "All countries worldwide",
+  },
   { key: "gcc-countries", ar: "دول مجلس التعاون الخليجي", en: "GCC countries" },
-  { key: "usa", ar: "الولايات المتحدة الأمريكية", en: "United States of America" },
+  {
+    key: "usa",
+    ar: "الولايات المتحدة الأمريكية",
+    en: "United States of America",
+  },
   { key: "uk", ar: "المملكة المتحدة", en: "United Kingdom" },
 ];
 
@@ -55,7 +63,15 @@ const MONTHS = {
 } as const;
 const WEEKDAYS = {
   ar: ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"],
-  en: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+  en: [
+    "Sunday",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+  ],
 } as const;
 const COPY = {
   ar: {
@@ -150,14 +166,17 @@ function rememberProperty<T>(
   actions.push(() => write(old));
 }
 
-function inputFor(scope: HTMLElement, field: TravelField): HTMLInputElement | null {
+function inputFor(
+  scope: HTMLElement,
+  field: TravelField
+): HTMLInputElement | null {
   const direct = scope.querySelector<HTMLInputElement>(
     `input[data-local-field="${field}"]`
   );
   if (direct) return direct;
   if (field === "destination")
     return scope.querySelector<HTMLInputElement>(
-      ".travel-form__destination input[data-test=\"SelectQC-input\"]"
+      '.travel-form__destination input[data-test="SelectQC-input"]'
     );
   if (field === "travelers")
     return scope.querySelector<HTMLInputElement>(".travellers-widget input");
@@ -166,7 +185,7 @@ function inputFor(scope: HTMLElement, field: TravelField): HTMLInputElement | nu
       '[data-test="InputDateQC"] input[data-test="InputQC"]'
     )
   );
-  return field === "departure" ? inputs[0] ?? null : inputs[1] ?? null;
+  return field === "departure" ? (inputs[0] ?? null) : (inputs[1] ?? null);
 }
 
 function fieldContainer(input: HTMLInputElement): HTMLElement | null {
@@ -175,7 +194,8 @@ function fieldContainer(input: HTMLInputElement): HTMLElement | null {
 
 function inputLabel(input: HTMLInputElement): string {
   return (
-    fieldContainer(input)?.querySelector<HTMLElement>(".ds-base-input__label")
+    fieldContainer(input)
+      ?.querySelector<HTMLElement>(".ds-base-input__label")
       ?.textContent?.trim() ?? ""
   );
 }
@@ -183,7 +203,8 @@ function inputLabel(input: HTMLInputElement): string {
 function parseQuery(route: string): URLSearchParams {
   const suffix = route.match(/[?#].*$/)?.[0] ?? "";
   if (suffix) return new URLSearchParams(suffix.replace(/^\?/, ""));
-  if (typeof window !== "undefined") return new URLSearchParams(window.location.search);
+  if (typeof window !== "undefined")
+    return new URLSearchParams(window.location.search);
   return new URLSearchParams();
 }
 
@@ -198,7 +219,8 @@ function validDestination(value: string | null): TravelDestination | null {
 }
 
 function validIso(value: string | null): string | null {
-  return value && /^2026-(?:11-(?:1[89]|2\d|30)|12-(?:0[1-9]|[12]\d|3[01]))$/.test(value)
+  return value &&
+    /^2026-(?:11-(?:1[89]|2\d|30)|12-(?:0[1-9]|[12]\d|3[01]))$/.test(value)
     ? value
     : null;
 }
@@ -227,19 +249,27 @@ export function travelQueryFromState(state: TravelPublicState): string {
 function labelForDate(locale: TravelLocale, iso: string): string {
   const [, month, dayText] = iso.split("-");
   const day = Number(dayText);
-  if (locale === "ar") return month === "11" ? `${day} نوفمبر 2026` : `${day} ديسمبر 2026`;
+  if (locale === "ar")
+    return month === "11" ? `${day} نوفمبر 2026` : `${day} ديسمبر 2026`;
   return month === "11" ? `${day} November 2026` : `${day} December 2026`;
 }
 
-export function formatTravelDate(locale: TravelLocale, iso: string | null): string {
+export function formatTravelDate(
+  locale: TravelLocale,
+  iso: string | null
+): string {
   return iso ? labelForDate(locale, iso) : "";
 }
 
-function destinationKeyFromLabel(locale: TravelLocale, label: string): TravelDestination | null {
+function destinationKeyFromLabel(
+  locale: TravelLocale,
+  label: string
+): TravelDestination | null {
   const normalized = label.normalize("NFKC").replace(/\s+/g, " ").trim();
   return (
     DESTINATIONS.find(item => item[locale] === normalized)?.key ??
-    (DESTINATIONS.find(item => item.key === normalized)?.key ?? null)
+    DESTINATIONS.find(item => item.key === normalized)?.key ??
+    null
   );
 }
 
@@ -257,12 +287,17 @@ function publicStateFromDom(
       selected.destination ??
       (destination ? destinationKeyFromLabel(locale, destination.value) : null),
     departure: selected.departure ?? departure?.dataset.localTravelIso ?? null,
-    returnDate: selected.returnDate ?? returnInput?.dataset.localTravelIso ?? null,
+    returnDate:
+      selected.returnDate ?? returnInput?.dataset.localTravelIso ?? null,
     travelers: 1,
   };
 }
 
-function markError(input: HTMLInputElement, message: string, actions: Cleanup[]): void {
+function markError(
+  input: HTMLInputElement,
+  message: string,
+  actions: Cleanup[]
+): void {
   const base = fieldContainer(input);
   if (!base) return;
   const wrapper = base.querySelector<HTMLElement>(".ds-base-input__wrapper");
@@ -298,12 +333,12 @@ function clearError(input: HTMLInputElement): void {
   input.removeAttribute("aria-invalid");
   input.setCustomValidity("");
   const base = fieldContainer(input);
-  base?.querySelector<HTMLElement>(".ds-base-input__wrapper")?.classList.remove(
-    "ds-base-input__wrapper--error"
-  );
-  base?.querySelector<HTMLElement>(".ds-base-input__label")?.classList.remove(
-    "ds-base-input__label--error"
-  );
+  base
+    ?.querySelector<HTMLElement>(".ds-base-input__wrapper")
+    ?.classList.remove("ds-base-input__wrapper--error");
+  base
+    ?.querySelector<HTMLElement>(".ds-base-input__label")
+    ?.classList.remove("ds-base-input__label--error");
   base?.querySelector("ul.ds-errors-list")?.remove();
 }
 
@@ -315,10 +350,12 @@ function makeCalendar(
   maximumDays: number
 ): HTMLElement {
   const menu = document.createElement("div");
-  menu.className =
-    "dp__menu ds-base-calendar-menu ds-base-calendar-menu-multi";
+  menu.className = "dp__menu ds-base-calendar-menu ds-base-calendar-menu-multi";
   menu.setAttribute("role", "dialog");
-  menu.setAttribute("aria-label", locale === "ar" ? "اختيار تاريخ السفر" : "Choose travel date");
+  menu.setAttribute(
+    "aria-label",
+    locale === "ar" ? "اختيار تاريخ السفر" : "Choose travel date"
+  );
   menu.setAttribute("data-test", "InputDateQC-calendar");
   menu.setAttribute("data-local-travel-calendar", activeField);
   menu.setAttribute("data-v-f0d0aab0", "");
@@ -369,7 +406,8 @@ function makeCalendar(
         item.className = "dp__calendar_item";
         const empty = (rowIndex === 0 && column < firstDay) || day > days;
         if (empty) {
-          item.appendChild(document.createElement("div")).className = "dp__cell_inner";
+          item.appendChild(document.createElement("div")).className =
+            "dp__cell_inner";
         } else {
           const iso = `2026-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
           const button = document.createElement("button");
@@ -379,12 +417,15 @@ function makeCalendar(
           button.setAttribute("aria-label", labelForDate(locale, iso));
           button.dataset.localTravelDate = iso;
           button.dataset.localTravelField = activeField;
-          if (iso === selectedDeparture) button.classList.add("dp__range_start");
+          if (iso === selectedDeparture)
+            button.classList.add("dp__range_start");
           if (iso === "2026-11-20" || iso === "2026-12-01")
             button.setAttribute("data-observed-travel-date", "true");
           const beforeObservedCapture = iso < "2026-11-18";
           const beforeDeparture =
-            activeField === "return" && selectedDeparture ? iso <= selectedDeparture : false;
+            activeField === "return" && selectedDeparture
+              ? iso <= selectedDeparture
+              : false;
           const beyondTripLimit =
             activeField === "return" && selectedDeparture
               ? Date.parse(`${iso}T00:00:00Z`) -
@@ -423,18 +464,23 @@ function prepareDestinationList(
   rememberClass(list, actions);
   rememberAttribute(list, "hidden", actions);
   rememberAttribute(list, "data-local-travel-popup", actions);
-  list.classList.add("ds-base-dropdown", `ds-base-dropdown--${locale === "ar" ? "rtl" : "ltr"}`);
+  list.classList.add(
+    "ds-base-dropdown",
+    `ds-base-dropdown--${locale === "ar" ? "rtl" : "ltr"}`
+  );
   list.setAttribute("data-local-travel-popup", "destination");
 
   const present = new Set<TravelDestination>();
-  Array.from(list.querySelectorAll<HTMLElement>(":scope > li")).forEach(option => {
-    const key = destinationKeyFromLabel(locale, option.textContent ?? "");
-    if (!key) return;
-    present.add(key);
-    option.classList.add("ds-dropdown-option__inner");
-    option.setAttribute("data-local-travel-destination", key);
-    option.setAttribute("role", "option");
-  });
+  Array.from(list.querySelectorAll<HTMLElement>(":scope > li")).forEach(
+    option => {
+      const key = destinationKeyFromLabel(locale, option.textContent ?? "");
+      if (!key) return;
+      present.add(key);
+      option.classList.add("ds-dropdown-option__inner");
+      option.setAttribute("data-local-travel-destination", key);
+      option.setAttribute("role", "option");
+    }
+  );
 
   DESTINATIONS.forEach(item => {
     if (present.has(item.key)) return;
@@ -450,7 +496,11 @@ function prepareDestinationList(
   list.hidden = true;
 }
 
-function setInputEnabled(input: HTMLInputElement, actions: Cleanup[], readOnly: boolean): void {
+function setInputEnabled(
+  input: HTMLInputElement,
+  actions: Cleanup[],
+  readOnly: boolean
+): void {
   rememberProperty(
     () => input.disabled,
     value => {
@@ -499,7 +549,10 @@ function setProtected(input: HTMLInputElement, actions: Cleanup[]): void {
   input.removeAttribute("data-local-phone");
 }
 
-function setLocalContactField(input: HTMLInputElement, actions: Cleanup[]): void {
+function setLocalContactField(
+  input: HTMLInputElement,
+  actions: Cleanup[]
+): void {
   rememberProperty(
     () => input.disabled,
     value => {
@@ -537,7 +590,10 @@ function setLocalContactField(input: HTMLInputElement, actions: Cleanup[]): void
     input.setAttribute("data-local-phone", "true");
 }
 
-function protectTravelSensitiveContacts(scope: HTMLElement, actions: Cleanup[]): void {
+function protectTravelSensitiveContacts(
+  scope: HTMLElement,
+  actions: Cleanup[]
+): void {
   const protectedFields = scope.querySelectorAll<HTMLInputElement>(
     [
       'input[data-local-field="date-of-birth"]',
@@ -585,11 +641,18 @@ function findButton(scope: HTMLElement, text: string): HTMLElement | null {
   );
 }
 
-function contactField(scope: HTMLElement, field: "email" | "phone" | "marketing-consent"): HTMLInputElement | null {
+function contactField(
+  scope: HTMLElement,
+  field: "email" | "phone" | "marketing-consent"
+): HTMLInputElement | null {
   return (
-    scope.querySelector<HTMLInputElement>(`input[data-local-field="${field}"]`) ??
+    scope.querySelector<HTMLInputElement>(
+      `input[data-local-field="${field}"]`
+    ) ??
     (field === "marketing-consent"
-      ? scope.querySelector<HTMLInputElement>("input.flow-contacts__agreed, input#agreed")
+      ? scope.querySelector<HTMLInputElement>(
+          "input.flow-contacts__agreed, input#agreed"
+        )
       : null)
   );
 }
@@ -630,7 +693,8 @@ function landingInputs(
     );
     destination.setAttribute("aria-expanded", "false");
     destination.value = state.destination
-      ? DESTINATIONS.find(item => item.key === state.destination)?.[locale] ?? ""
+      ? (DESTINATIONS.find(item => item.key === state.destination)?.[locale] ??
+        "")
       : "";
   }
   if (departure) {
@@ -693,7 +757,11 @@ function maximumTravelDays(
   return locale === "ar" && destination !== "worldwide" ? 90 : 60;
 }
 
-function updateTabClasses(scope: HTMLElement, selected: TravelTripType, actions: Cleanup[]): void {
+function updateTabClasses(
+  scope: HTMLElement,
+  selected: TravelTripType,
+  actions: Cleanup[]
+): void {
   const byType: Record<TravelTripType, string> = {
     single: ".offer-travel__tab--single",
     multi: ".offer-travel__tab--multi",
@@ -716,7 +784,10 @@ export function installTravelControls(
 ): () => void {
   const previous = installedRoots.get(root);
   if (previous) previous();
-  if (!isTravelLandingRoute(context.route) && !isTravelContactsRoute(context.route))
+  if (
+    !isTravelLandingRoute(context.route) &&
+    !isTravelContactsRoute(context.route)
+  )
     return () => {};
   const scope = scopeFor(root);
   if (!scope) return () => {};
@@ -739,11 +810,44 @@ export function installTravelControls(
     ".travel-form__destination .travel-form__options-list"
   );
   const destinationInput = inputFor(scope, "destination");
+  const promoRoot = scope.querySelector<HTMLElement>(".contacts-promocode");
+  const promoToggle =
+    promoRoot?.querySelector<HTMLElement>(".accordion-qc__header") ?? null;
+  let promoOpen = false;
+  const setPromoOpen = (open: boolean): void => {
+    promoOpen = open;
+    if (promoRoot) {
+      promoRoot.setAttribute(
+        "data-local-travel-promo-state",
+        open ? "open" : "closed"
+      );
+      promoRoot.classList.toggle("accordion-qc--open", open);
+    }
+    if (promoToggle)
+      promoToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  };
   if (isTravelContactsRoute(context.route)) {
     setContactsBoundary(scope, actions);
+    if (promoRoot && promoToggle) {
+      rememberAttribute(promoRoot, "data-local-travel-promo-state", actions);
+      rememberClass(promoRoot, actions);
+      rememberAttribute(promoToggle, "aria-expanded", actions);
+      rememberAttribute(promoToggle, "role", actions);
+      rememberProperty(
+        () => promoToggle.tabIndex,
+        value => {
+          promoToggle.tabIndex = value;
+        },
+        actions
+      );
+      promoToggle.setAttribute("role", "button");
+      promoToggle.tabIndex = 0;
+      setPromoOpen(false);
+    }
     const continueButton =
-      scope.querySelector<HTMLElement>('[data-local-action="preview-no-submit"]') ??
-      findButton(scope, COPY[context.locale].continue);
+      scope.querySelector<HTMLElement>(
+        '[data-local-action="preview-no-submit"]'
+      ) ?? findButton(scope, COPY[context.locale].continue);
     if (continueButton) {
       rememberProperty(
         () => (continueButton as HTMLButtonElement).disabled,
@@ -760,6 +864,21 @@ export function installTravelControls(
     }
   } else {
     landingInputs(scope, context.locale, state, actions);
+    const quoteButton = scope.querySelector<HTMLButtonElement>(
+      '[data-local-action="demo"], [data-test="travel-quote-cta"]'
+    );
+    if (quoteButton) {
+      rememberProperty(
+        () => quoteButton.disabled,
+        value => {
+          quoteButton.disabled = value;
+        },
+        actions
+      );
+      rememberAttribute(quoteButton, "aria-disabled", actions);
+      quoteButton.disabled = false;
+      quoteButton.removeAttribute("aria-disabled");
+    }
     const tabs: Array<[TravelTripType, string]> = [
       ["single", ".offer-travel__tab--single"],
       ["multi", ".offer-travel__tab--multi"],
@@ -801,7 +920,8 @@ export function installTravelControls(
       destinationKeyFromLabel(context.locale, option.textContent ?? "");
     if (!key || !destinationInput) return;
     state = { ...state, destination: key };
-    destinationInput.value = DESTINATIONS.find(item => item.key === key)?.[context.locale] ?? "";
+    destinationInput.value =
+      DESTINATIONS.find(item => item.key === key)?.[context.locale] ?? "";
     clearError(destinationInput);
     hideDestination();
   };
@@ -832,7 +952,10 @@ export function installTravelControls(
       const maximumDays = maximumTravelDays(context.locale, state.destination);
       if (end - start > maximumDays * 24 * 60 * 60 * 1000) return;
     }
-    state = field === "departure" ? { ...state, departure: iso, returnDate: null } : { ...state, returnDate: iso };
+    state =
+      field === "departure"
+        ? { ...state, departure: iso, returnDate: null }
+        : { ...state, returnDate: iso };
     const input = inputFor(scope, field);
     if (input) setInputValueWithoutSnapshot(context.locale, input, iso);
     if (input) clearError(input);
@@ -889,6 +1012,15 @@ export function installTravelControls(
       return;
     }
     if (isTravelContactsRoute(context.route)) {
+      const promoTarget = target.closest<HTMLElement>(
+        '[data-local-travel-promo-toggle="true"], .contacts-promocode .accordion-qc__header'
+      );
+      if (promoTarget && promoToggle && promoRoot?.contains(promoTarget)) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        setPromoOpen(!promoOpen);
+        return;
+      }
       const back = target.closest<HTMLElement>(
         ".back-button-qc, .flow-widget__header-return, .return_rr"
       );
@@ -897,7 +1029,9 @@ export function installTravelControls(
         event.stopImmediatePropagation();
         context.navigate(
           `/${context.locale}/travel-insurance${
-            parseQuery(context.route).toString() ? `?${parseQuery(context.route).toString()}` : ""
+            parseQuery(context.route).toString()
+              ? `?${parseQuery(context.route).toString()}`
+              : ""
           }`
         );
         return;
@@ -931,7 +1065,9 @@ export function installTravelControls(
     if (tab) {
       event.preventDefault();
       event.stopImmediatePropagation();
-      const type: TravelTripType = tab.classList.contains("offer-travel__tab--multi")
+      const type: TravelTripType = tab.classList.contains(
+        "offer-travel__tab--multi"
+      )
         ? "multi"
         : tab.classList.contains("offer-travel__tab--last")
           ? "visit"
@@ -941,7 +1077,7 @@ export function installTravelControls(
       return;
     }
     const destinationTarget = target.closest<HTMLElement>(
-      ".travel-form__destination, input[data-local-field=\"destination\"]"
+      '.travel-form__destination, input[data-local-field="destination"]'
     );
     if (destinationTarget) {
       const option = target.closest<HTMLElement>(".travel-form__option");
@@ -988,7 +1124,9 @@ export function installTravelControls(
       chooseDate(day.dataset.localTravelDate ?? "");
       return;
     }
-    const travelers = target.closest<HTMLElement>(".travellers-widget, input[data-local-field=\"travelers\"]");
+    const travelers = target.closest<HTMLElement>(
+      '.travellers-widget, input[data-local-field="travelers"]'
+    );
     if (travelers) {
       event.preventDefault();
       event.stopImmediatePropagation();
@@ -997,7 +1135,11 @@ export function installTravelControls(
     const quote = target.closest<HTMLElement>(
       '[data-local-action="demo"], .offer-travel__form button'
     );
-    if (quote && (quote.dataset.localAction === "demo" || quote.textContent?.includes(COPY[context.locale].quote))) {
+    if (
+      quote &&
+      (quote.dataset.localAction === "demo" ||
+        quote.textContent?.includes(COPY[context.locale].quote))
+    ) {
       event.preventDefault();
       event.stopImmediatePropagation();
       if (!validateLanding()) return;
@@ -1019,7 +1161,21 @@ export function installTravelControls(
       return;
     }
     if (!(target instanceof Element) || !scope.contains(target)) return;
-    if (event.key === "Enter" && target.matches("input[data-local-field=\"destination\"]")) {
+    if (
+      isTravelContactsRoute(context.route) &&
+      (event.key === "Enter" || event.key === " ") &&
+      promoToggle &&
+      (target === promoToggle || promoToggle.contains(target))
+    ) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      setPromoOpen(!promoOpen);
+      return;
+    }
+    if (
+      event.key === "Enter" &&
+      target.matches('input[data-local-field="destination"]')
+    ) {
       event.preventDefault();
       event.stopImmediatePropagation();
       showDestination();
@@ -1037,7 +1193,9 @@ export function installTravelControls(
   root.addEventListener("keydown", handleKeydown, true);
   root.addEventListener("submit", handleSubmit, true);
   listeners.push(() => root.removeEventListener("click", handleClick, true));
-  listeners.push(() => root.removeEventListener("keydown", handleKeydown, true));
+  listeners.push(() =>
+    root.removeEventListener("keydown", handleKeydown, true)
+  );
   listeners.push(() => root.removeEventListener("submit", handleSubmit, true));
 
   const cleanup = () => {
@@ -1045,7 +1203,8 @@ export function installTravelControls(
     cleaned = true;
     closeCalendar();
     listeners.forEach(remove => remove());
-    for (let index = actions.length - 1; index >= 0; index -= 1) actions[index]();
+    for (let index = actions.length - 1; index >= 0; index -= 1)
+      actions[index]();
     installedRoots.delete(root);
   };
   installedRoots.set(root, cleanup);

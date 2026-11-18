@@ -11,6 +11,11 @@ export interface OriginalFlowCapture {
   sourceUrl: string;
   blocker: string;
   entry: boolean;
+  provenance?: "observed" | "public-template";
+  sourceUrls?: string[];
+  previousRoute?: string;
+  nextRoute?: string;
+  missingRuntime?: string[];
 }
 
 type OriginalFlowRegistry = {
@@ -54,10 +59,27 @@ export function flowEntryPath(
   return capture ? `/${locale}/${capture.entryRoute}` : null;
 }
 
+function linkedCapturedPath(
+  capture: OriginalFlowCapture,
+  route: string | undefined
+): string | null {
+  if (!route || /^[\/]|[\s?#:]|(?:^|\/)\.\.(?:\/|$)/.test(route)) return null;
+  const path = `/${capture.locale}/${route}`;
+  const linked = captureForPath(path);
+  return linked?.productId === capture.productId ? path : null;
+}
+
+/** Only source-defined links to registered local screens can advance the UI. */
+export function nextCapturedPath(capture: OriginalFlowCapture): string | null {
+  return linkedCapturedPath(capture, capture.nextRoute);
+}
+
 export function previousCapturedPath(
   capture: OriginalFlowCapture,
   productRoute: string
 ): string {
+  const sourcePrevious = linkedCapturedPath(capture, capture.previousRoute);
+  if (sourcePrevious) return sourcePrevious;
   if (
     capture.productId === "car" &&
     capture.route === "car-insurance/flow/more-details"

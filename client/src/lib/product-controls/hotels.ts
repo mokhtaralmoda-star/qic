@@ -7,6 +7,50 @@ export type HotelsControlsContext = {
   onNotice: (text: string) => void;
 };
 
+/** قوائم ثابتة مستردة من لقطات الفندق العامة؛ لا تمثل كتالوجاً حياً. */
+export const HOTEL_SORT_OPTIONS = [
+  { value: "best_asc", labelKey: "hotels.listing.sorting.star_rating" },
+  { value: "price_asc", labelKey: "hotels.listing.sorting.lowest_price" },
+  { value: "price_desc", labelKey: "hotels.listing.sorting.highest_price" },
+] as const;
+export const HOTEL_STAR_FILTER_OPTIONS = [
+  "5 نجوم",
+  "4 نجوم",
+  "3 نجوم",
+  "نجمتين",
+  "نجمة واحدة",
+] as const;
+export const HOTEL_DISTANCE_FILTER_OPTIONS = [
+  "2 كم",
+  "8 كم",
+  "16 كم",
+  "32 كم",
+  "50 كم",
+] as const;
+export const HOTEL_BOARD_OPTIONS = [
+  "Room only",
+  "Breakfast buffet",
+  "Free breakfast",
+  "Half board (buffet dinner)",
+  "Full board",
+] as const;
+export const HOTEL_BED_OPTIONS = [
+  "1 Queen Bed",
+  "1 King Bed",
+  "2 Twin Beds",
+] as const;
+export const HOTEL_GUEST_TITLE_OPTIONS = ["mr", "mrs", "miss"] as const;
+export const HOTEL_GUEST_NAME_PATTERN = /^[A-Za-z '-]+$/;
+export const HOTEL_GUEST_NAME_MAX_LENGTH = 60;
+
+/** تطبيق التحويل المنشور محلياً فقط؛ لا يجمع القيمة ولا يحفظها ولا يرسلها. */
+export function sanitizeHotelGuestName(value: string): string {
+  return value
+    .replace(/[^A-Za-z '-]/g, "")
+    .trim()
+    .slice(0, HOTEL_GUEST_NAME_MAX_LENGTH);
+}
+
 const HOTEL_QUERY_KEYS = [
   "checkin_date",
   "checkout_date",
@@ -53,11 +97,7 @@ function isHotelRoute(value: string): boolean {
 
 function sourceQuery(route: string): URLSearchParams {
   const routeQuery = route.match(/[?#]([^#]*)/)?.[1] ?? "";
-  const windowQuery =
-    typeof window !== "undefined" && window.location.search
-      ? window.location.search.slice(1)
-      : "";
-  const params = new URLSearchParams(routeQuery || windowQuery);
+  const params = new URLSearchParams(routeQuery);
   const filtered = new URLSearchParams();
   HOTEL_QUERY_KEYS.forEach(key => {
     const value = params.get(key);
@@ -85,8 +125,7 @@ export function carryHotelQuery(
   path: string,
   current: URLSearchParams | string
 ): string {
-  const params =
-    typeof current === "string" ? sourceQuery(current) : current;
+  const params = typeof current === "string" ? sourceQuery(current) : current;
   let url: URL;
   try {
     url = new URL(path, "https://qic.local");
@@ -129,9 +168,7 @@ function rememberProperty<T>(
 }
 
 function eventBoundary(root: HTMLElement): HTMLElement {
-  return (
-    root.closest<HTMLElement>(".qic-original-flow-capture-root") ?? root
-  );
+  return root.closest<HTMLElement>(".qic-original-flow-capture-root") ?? root;
 }
 
 function findScope(root: HTMLElement): HTMLElement {
@@ -164,7 +201,10 @@ function destinationPath(
   if (!isHotelRoute(url.pathname)) return null;
   const route = routeWithoutLocale(url.pathname);
   const targetLocale = url.pathname.match(/^\/(ar|en)(?:\/|$)/)?.[1] ?? locale;
-  return carryHotelQuery(`/${targetLocale}/${route}${url.search}${url.hash}`, current);
+  return carryHotelQuery(
+    `/${targetLocale}/${route}${url.search}${url.hash}`,
+    current
+  );
 }
 
 function normalizeHotelAnchors(
@@ -221,7 +261,10 @@ function roomSelectionButton(target: Element): HTMLButtonElement | null {
   const button = target.closest<HTMLButtonElement>("button");
   if (!button || !button.closest(".hotel-room-card")) return null;
   if (button.matches("[data-original-flow-gate]")) return button;
-  const label = button.textContent?.replace(/\s+/g, " ").trim().toLocaleLowerCase();
+  const label = button.textContent
+    ?.replace(/\s+/g, " ")
+    .trim()
+    .toLocaleLowerCase();
   return label === "اختر" || label === "select" || label === "choose"
     ? button
     : null;
@@ -276,7 +319,10 @@ export function installHotelsControls(
   if (previous) previous();
 
   const scope = findScope(root);
-  if (!isHotelRoute(context.route) && !scope.querySelector(".hotels-layout, .hotel-page, .hotels-search-layout"))
+  if (
+    !isHotelRoute(context.route) &&
+    !scope.querySelector(".hotels-layout, .hotel-page, .hotels-search-layout")
+  )
     return () => {};
 
   const restores: Cleanup[] = [];

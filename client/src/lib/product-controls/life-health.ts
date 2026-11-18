@@ -455,3 +455,135 @@ export function installLifeHealthControls(
   installedRoots.set(root, cleanup);
   return cleanup;
 }
+
+export type LifeClassicRecoveredPlanId = "plus" | "classic";
+
+const RECOVERED_PLANS_COPY = {
+  ar: {
+    selected:
+      "تم اختيار الخطة في معاينة محلية فقط؛ لم يبدأ عرض سعر ولم تُرسل بيانات.",
+  },
+  en: {
+    selected:
+      "Plan selected in local preview only; no quote started and no data was sent.",
+  },
+} as const;
+
+const installedRecoveredPlanRoots = new WeakMap<HTMLElement, CleanupAction>();
+
+export function isLifeHealthRecoveredPlansRoute(route: string): boolean {
+  const logical = route
+    .split(/[?#]/, 1)[0]
+    .replace(/^\/+|\/+$/g, "")
+    .replace(/^(ar|en)\//, "");
+  return logical === "life-classic/coverage";
+}
+
+/**
+ * Install only the recovered public plan-comparison controls. The source page
+ * proves the two plan options and their order, but does not prove a safe local
+ * quote transition; selection therefore stays a local visual state.
+ */
+export function installLifeHealthRecoveredPlansControls(
+  root: HTMLElement,
+  context: LifeHealthControlsContext
+): () => void {
+  const previous = installedRecoveredPlanRoots.get(root);
+  if (previous) previous();
+
+  if (!isLifeHealthRecoveredPlansRoute(context.route)) return () => {};
+
+  const scope =
+    root.querySelector<HTMLElement>(
+      'main[data-original-flow-product="life-health"][data-source-template-recovered="true"]'
+    ) ?? root;
+  const planButtons = Array.from(
+    scope.querySelectorAll<HTMLButtonElement>(
+      'button[data-local-action="preview-plan"][data-plan-id]'
+    )
+  );
+  const planColumns = Array.from(
+    scope.querySelectorAll<HTMLElement>(".recovered-plan-column[data-plan-id]")
+  );
+  if (planButtons.length === 0 || planColumns.length === 0) return () => {};
+
+  const seen = new WeakMap<Element, Set<string>>();
+  const restoreActions: CleanupAction[] = [];
+  const listenerRemovals: CleanupAction[] = [];
+
+  const setSelected = (selected: LifeClassicRecoveredPlanId) => {
+    planColumns.forEach(column => {
+      const isSelected = column.getAttribute("data-plan-id") === selected;
+      rememberAttribute(column, "data-selected", seen, restoreActions);
+      column.setAttribute("data-selected", String(isSelected));
+    });
+    planButtons.forEach(button => {
+      const isSelected = button.dataset.planId === selected;
+      rememberAttribute(button, "aria-pressed", seen, restoreActions);
+      button.setAttribute("aria-pressed", String(isSelected));
+    });
+  };
+
+  const handleClick = (event: MouseEvent) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+
+    const planButton = target.closest<HTMLButtonElement>(
+      'button[data-local-action="preview-plan"][data-plan-id]'
+    );
+    if (planButton && scope.contains(planButton)) {
+      const planId = planButton.dataset.planId;
+      if (planId !== "plus" && planId !== "classic") return;
+      event.preventDefault();
+      event.stopPropagation();
+      event.stopImmediatePropagation();
+      setSelected(planId);
+      context.onNotice(RECOVERED_PLANS_COPY[context.locale].selected);
+      return;
+    }
+
+    const back = target.closest<HTMLElement>(
+      '[data-local-action="back-preview"][data-local-back-route]'
+    );
+    if (back && scope.contains(back)) {
+      const route = back.dataset.localBackRoute;
+      if (!route) return;
+      event.preventDefault();
+      event.stopPropagation();
+      event.stopImmediatePropagation();
+      context.navigate(route);
+      return;
+    }
+
+    const language = target.closest<HTMLAnchorElement>(
+      "a[data-original-flow-language][data-local-target-route]"
+    );
+    if (language && scope.contains(language)) {
+      const locale = language.dataset.originalFlowLanguage;
+      const targetRoute = language.dataset.localTargetRoute;
+      if ((locale !== "ar" && locale !== "en") || !targetRoute) return;
+      event.preventDefault();
+      event.stopPropagation();
+      event.stopImmediatePropagation();
+      context.navigate(`/${locale}/${targetRoute}`);
+    }
+  };
+
+  root.addEventListener("click", handleClick, true);
+  listenerRemovals.push(() =>
+    root.removeEventListener("click", handleClick, true)
+  );
+
+  let cleaned = false;
+  const cleanup = () => {
+    if (cleaned) return;
+    cleaned = true;
+    listenerRemovals.forEach(remove => remove());
+    for (let index = restoreActions.length - 1; index >= 0; index -= 1)
+      restoreActions[index]();
+    installedRecoveredPlanRoots.delete(root);
+  };
+
+  installedRecoveredPlanRoots.set(root, cleanup);
+  return cleanup;
+}

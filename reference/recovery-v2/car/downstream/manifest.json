@@ -1,0 +1,216 @@
+{
+  "productId": "car",
+  "controls": "client/src/lib/car-downstream-controls.ts",
+  "translationKeys": "reference/recovery-v2/car/downstream-translation-keys.json",
+  "shellProvenance": "observed-more-details-shell",
+  "screens": [
+    {
+      "locale": "ar",
+      "route": "car-insurance/flow/plans",
+      "title": "إختر نوع التأمين",
+      "htmlPath": "client/src/lib/original-flows/car/recovered-ar-plans.html",
+      "cssPath": "client/public/qic-pages/recovered-car-ar-plans.css",
+      "sourceUrls": [
+        "https://qic.online/ar/car-insurance/flow/plans",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/TariffsPage-DYJzr5oW.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/TariffsPage-CCGHo4Jg.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-X2LgJmRT.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/BadgeFree-CZrGT2jc.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/Quote.utils-CBcMNpGF.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/numbers-YV84sXQR.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/price-DAQDXRG4.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/TooltipQC-7K5Tp-tt.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/CarLoader-CGab9czl.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PhoneInput.vue_vue_type_script_setup_true_lang-BCaE1WBx.js"
+      ],
+      "provenance": "public-template",
+      "previousRoute": "car-insurance/flow/more-details",
+      "nextRoute": "car-insurance/flow/select-insurance-plan",
+      "missingRuntime": [
+        "Quote/offer retrieval is runtime-only; offers, annual/monthly prices, product bonuses, vehicle value, included covers, add-ons, quote number, and tariff-selection service state are absent.",
+        "The visible core-plan and comparison structures preserve source classes but omit all runtime price rows and cover marks.",
+        "Contact callback, checkout, payment, customer, policy, auth, and network actions are disabled.",
+        "The exact source flow progress/skip state is runtime-dependent; the copied shell progress is hidden rather than showing an incorrect percentage."
+      ]
+    },
+    {
+      "locale": "ar",
+      "route": "car-insurance/flow/select-insurance-plan",
+      "title": "إختر نوع التأمين",
+      "htmlPath": "client/src/lib/original-flows/car/recovered-ar-select-insurance-plan.html",
+      "cssPath": "client/public/qic-pages/recovered-car-ar-select-insurance-plan.css",
+      "sourceUrls": [
+        "https://qic.online/ar/car-insurance/flow/select-insurance-plan",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/SelectDeductiblePage-BadJT76G.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/SelectDeductiblePage-Cohfol00.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-X2LgJmRT.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/BadgeFree-CZrGT2jc.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/not-included-hCH2EFMy.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/numbers-YV84sXQR.js"
+      ],
+      "provenance": "public-template",
+      "previousRoute": "car-insurance/flow/plans",
+      "nextRoute": "car-insurance/flow/plate-number",
+      "missingRuntime": [
+        "Comprehensive tariffs, deductible tabs, selected deductible amount, discounts, and included covers are runtime-only and omitted.",
+        "The original quote lookup, analytics, submit, and next-step service calls are not enabled.",
+        "The exact source flow progress/skip state is runtime-dependent; the copied shell progress is hidden rather than showing an incorrect percentage."
+      ]
+    },
+    {
+      "locale": "ar",
+      "route": "car-insurance/flow/policy-date",
+      "title": "حدد تاريخ بدء التأمين",
+      "htmlPath": "client/src/lib/original-flows/car/recovered-ar-policy-date.html",
+      "cssPath": "client/public/qic-pages/recovered-car-ar-policy-date.css",
+      "sourceUrls": [
+        "https://qic.online/ar/car-insurance/flow/policy-date",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PolicyDatePage-BTK5BgTr.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PolicyDatePage-BtMaF2ic.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-X2LgJmRT.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/CalendarQC-BaGBRAOx-Cb2bcZ0r.js"
+      ],
+      "provenance": "public-template",
+      "previousRoute": "car-insurance/flow/insured-info",
+      "nextRoute": "car-insurance/flow/quote",
+      "missingRuntime": [
+        "Existing/active-policy dates and source policy/quote service are absent; only the public new-policy default is computed locally (today through today+30 days).",
+        "The CalendarQC-compatible day grid and end-date text use local DOM state only; no service request or policy creation occurs.",
+        "The exact source flow progress/skip state is runtime-dependent; the copied shell progress is hidden rather than showing an incorrect percentage."
+      ]
+    },
+    {
+      "locale": "ar",
+      "route": "car-insurance/flow/insured-info",
+      "title": "أدخل البيانات",
+      "htmlPath": "client/src/lib/original-flows/car/recovered-ar-insured-info.html",
+      "cssPath": "client/public/qic-pages/recovered-car-ar-insured-info.css",
+      "sourceUrls": [
+        "https://qic.online/ar/car-insurance/flow/insured-info",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/InsuredInfoPage-DWsxVlVn.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/InsuredInfoPage-DfSGAOiO.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-X2LgJmRT.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/InputDateQC.vue_vue_type_style_index_0_lang-CUG0X1EM-OY4Zr9Aa.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/EmailInput.vue_vue_type_script_setup_true_lang-DYZ3K0Kb.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PhoneInput.vue_vue_type_script_setup_true_lang-BCaE1WBx.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/CalendarQC-BaGBRAOx-Cb2bcZ0r.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/QuestionButton-BzIyIUPL.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/Car.constants-vUOK8DLZ.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/vinMaskConfig-CeF896ZW.js"
+      ],
+      "provenance": "public-template",
+      "previousRoute": "car-insurance/flow/plate-number",
+      "nextRoute": "car-insurance/flow/policy-date",
+      "missingRuntime": [
+        "Customer type, prefilled identity, expiry lookup, source customer/VIN/phone conditions and insured-info submission are unavailable.",
+        "The public GenderInput list was recovered in source order (male code 1, female code 2); customer-specific visibility and values remain unavailable.",
+        "Identifiers and lookup remain disabled; ordinary blank fields stay local-only, never stored or sent.",
+        "The exact source flow progress/skip state is runtime-dependent; the copied shell progress is hidden rather than showing an incorrect percentage."
+      ]
+    },
+    {
+      "locale": "en",
+      "route": "car-insurance/flow/plans",
+      "title": "Select plan",
+      "htmlPath": "client/src/lib/original-flows/car/recovered-en-plans.html",
+      "cssPath": "client/public/qic-pages/recovered-car-en-plans.css",
+      "sourceUrls": [
+        "https://qic.online/en/car-insurance/flow/plans",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/TariffsPage-DYJzr5oW.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/TariffsPage-CCGHo4Jg.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-X2LgJmRT.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/BadgeFree-CZrGT2jc.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/Quote.utils-CBcMNpGF.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/numbers-YV84sXQR.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/price-DAQDXRG4.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/TooltipQC-7K5Tp-tt.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/CarLoader-CGab9czl.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PhoneInput.vue_vue_type_script_setup_true_lang-BCaE1WBx.js"
+      ],
+      "provenance": "public-template",
+      "previousRoute": "car-insurance/flow/more-details",
+      "nextRoute": "car-insurance/flow/select-insurance-plan",
+      "missingRuntime": [
+        "Quote/offer retrieval is runtime-only; offers, annual/monthly prices, product bonuses, vehicle value, included covers, add-ons, quote number, and tariff-selection service state are absent.",
+        "The visible core-plan and comparison structures preserve source classes but omit all runtime price rows and cover marks.",
+        "Contact callback, checkout, payment, customer, policy, auth, and network actions are disabled.",
+        "The exact source flow progress/skip state is runtime-dependent; the copied shell progress is hidden rather than showing an incorrect percentage."
+      ]
+    },
+    {
+      "locale": "en",
+      "route": "car-insurance/flow/select-insurance-plan",
+      "title": "Select plan",
+      "htmlPath": "client/src/lib/original-flows/car/recovered-en-select-insurance-plan.html",
+      "cssPath": "client/public/qic-pages/recovered-car-en-select-insurance-plan.css",
+      "sourceUrls": [
+        "https://qic.online/en/car-insurance/flow/select-insurance-plan",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/SelectDeductiblePage-BadJT76G.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/SelectDeductiblePage-Cohfol00.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-X2LgJmRT.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/BadgeFree-CZrGT2jc.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/not-included-hCH2EFMy.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/numbers-YV84sXQR.js"
+      ],
+      "provenance": "public-template",
+      "previousRoute": "car-insurance/flow/plans",
+      "nextRoute": "car-insurance/flow/plate-number",
+      "missingRuntime": [
+        "Comprehensive tariffs, deductible tabs, selected deductible amount, discounts, and included covers are runtime-only and omitted.",
+        "The original quote lookup, analytics, submit, and next-step service calls are not enabled.",
+        "The exact source flow progress/skip state is runtime-dependent; the copied shell progress is hidden rather than showing an incorrect percentage."
+      ]
+    },
+    {
+      "locale": "en",
+      "route": "car-insurance/flow/policy-date",
+      "title": "Select policy start date",
+      "htmlPath": "client/src/lib/original-flows/car/recovered-en-policy-date.html",
+      "cssPath": "client/public/qic-pages/recovered-car-en-policy-date.css",
+      "sourceUrls": [
+        "https://qic.online/en/car-insurance/flow/policy-date",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PolicyDatePage-BTK5BgTr.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PolicyDatePage-BtMaF2ic.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-X2LgJmRT.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/CalendarQC-BaGBRAOx-Cb2bcZ0r.js"
+      ],
+      "provenance": "public-template",
+      "previousRoute": "car-insurance/flow/insured-info",
+      "nextRoute": "car-insurance/flow/quote",
+      "missingRuntime": [
+        "Existing/active-policy dates and source policy/quote service are absent; only the public new-policy default is computed locally (today through today+30 days).",
+        "The CalendarQC-compatible day grid and end-date text use local DOM state only; no service request or policy creation occurs.",
+        "The exact source flow progress/skip state is runtime-dependent; the copied shell progress is hidden rather than showing an incorrect percentage."
+      ]
+    },
+    {
+      "locale": "en",
+      "route": "car-insurance/flow/insured-info",
+      "title": "Fill in the information",
+      "htmlPath": "client/src/lib/original-flows/car/recovered-en-insured-info.html",
+      "cssPath": "client/public/qic-pages/recovered-car-en-insured-info.css",
+      "sourceUrls": [
+        "https://qic.online/en/car-insurance/flow/insured-info",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/InsuredInfoPage-DWsxVlVn.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/InsuredInfoPage-DfSGAOiO.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-X2LgJmRT.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/InputDateQC.vue_vue_type_style_index_0_lang-CUG0X1EM-OY4Zr9Aa.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/EmailInput.vue_vue_type_script_setup_true_lang-DYZ3K0Kb.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PhoneInput.vue_vue_type_script_setup_true_lang-BCaE1WBx.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/CalendarQC-BaGBRAOx-Cb2bcZ0r.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/QuestionButton-BzIyIUPL.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/Car.constants-vUOK8DLZ.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/vinMaskConfig-CeF896ZW.js"
+      ],
+      "provenance": "public-template",
+      "previousRoute": "car-insurance/flow/plate-number",
+      "nextRoute": "car-insurance/flow/policy-date",
+      "missingRuntime": [
+        "Customer type, prefilled identity, expiry lookup, source customer/VIN/phone conditions and insured-info submission are unavailable.",
+        "The public GenderInput list was recovered in source order (male code 1, female code 2); customer-specific visibility and values remain unavailable.",
+        "Identifiers and lookup remain disabled; ordinary blank fields stay local-only, never stored or sent.",
+        "The exact source flow progress/skip state is runtime-dependent; the copied shell progress is hidden rather than showing an incorrect percentage."
+      ]
+    }
+  ]
+}

@@ -28,6 +28,350 @@ export const visitorFlowQueryKeys = [
 
 const visitorFlowQueryKeySet = new Set<string>(visitorFlowQueryKeys);
 const installedRoots = new WeakMap<HTMLElement, () => void>();
+const installedCoverageRoots = new WeakMap<HTMLElement, () => void>();
+
+export type VisitorCoverageModal = "health" | "belongings";
+
+export interface VisitorCoverageItem {
+  title: string;
+  payout: string | null;
+  description: string;
+  bullets?: readonly string[];
+}
+
+export interface VisitorCoverageSection {
+  title: string;
+  payoutLabel: string | null;
+  items: readonly VisitorCoverageItem[];
+}
+
+export interface VisitorCoverageModalCopy {
+  title: string;
+  subtitle: string;
+  sections: readonly VisitorCoverageSection[];
+  footerLinks: readonly { label: string; href: string }[];
+}
+
+/**
+ * Public, source-captured modal copy in the original DOM order. These are
+ * informational states only; they contain no quote, customer, or policy state.
+ */
+export const visitorCoverageModalData: Record<
+  VisitorLocale,
+  Record<VisitorCoverageModal, VisitorCoverageModalCopy>
+> = {
+  ar: {
+    health: {
+      title: "التأمين الصحي",
+      subtitle: "تغطية إلزامية تصل إلى 150,000 ر.ق",
+      sections: [
+        {
+          title: "تفاصيل التغطية",
+          payoutLabel: "حد التعويضات",
+          items: [
+            {
+              title: "المساعدة الطبية الطارئة",
+              payout: "35,000 ر.ق",
+              description:
+                "تغطية تكلفة النقل بسيارة الإسعاف في حالات الطوارئ داخل قطر والإخلاء الطبي إلى بلد الإقامة إذا كانت حالتك الصحية تتطلب ذلك",
+            },
+            {
+              title: "كوفيد-19",
+              payout: "50,000 ر.ق",
+              description:
+                "تغطية تكلفة العلاج بما في ذلك نفقات الإقامة في المستشفى، وما يصل إلى 10 أيام من الحجر الصحي واختبار واحد للكشف عن العدوى والأدوية",
+            },
+            {
+              title: "الإعادة إلى الوطن",
+              payout: "10,000 ر.ق",
+              description:
+                "تغطية الإخلاء في حالات الطوارئ إلى بلد الإقامة إذا كانت حالتك الصحية تتطلب ذلك",
+            },
+            {
+              title: "التفاقم المفاجئ للأمراض المزمنة",
+              payout: null,
+              description:
+                "يغطي فقط التفاقم المفاجئ للأمراض المزمنة التي تتطلب رعاية طبية طارئة. يرجى العلم أنه لا يغطي أي حالات مرضية موجودة مسبقاً. هذه التغطية مشمولة ضمن الحد الإجمالي للتأمين",
+            },
+            {
+              title: "لا توجد فترة انتظار",
+              payout: null,
+              description: "ستحصل على تغطية كاملة في لحظة شراء التأمين",
+            },
+          ],
+        },
+        {
+          title: "ما لا يتم تغطيته",
+          payoutLabel: null,
+          items: [
+            {
+              title: "الحالات المرضية المسبقة",
+              payout: null,
+              description:
+                "لا يغطي التأمين النفقات التي تتعلق مباشرة بأي مرض مسبق يعاني منه الشخص المؤمن قبل تاريخ شراء التأمين، باستثناء التفاقم المفاجئ للأمراض المزمنة",
+            },
+            {
+              title: "تغطيات كوفيد-19 الإضافية",
+              payout: null,
+              description: "",
+              bullets: [
+                "مستلزمات الوقاية بما في ذلك الكمامات والقفازات والمطهرات",
+                "اختبارات تفاعل البوليميراز المتسلسل (PCR) أو اختبارات المستضد السريع للأفراد الذين لا تظهر عليهم أعراض أو المخالطين المقربين أو لأغراض السفر",
+                "كشوفات العيادات الخارجية بخلاف تلك المحددة في جدول مزايا التأمين",
+                "تكلفة الحجر الصحي للأشخاص المخالطين",
+                "الحجر الصحي الإلزامي عند الوصول بسبب حالة التطعيم أو سياسات بلد المغادرة",
+              ],
+            },
+          ],
+        },
+      ],
+      footerLinks: [
+        { label: "نص الوثيقة", href: "/pdf/visitors/policy-wording.pdf" },
+        { label: "قائمة المزايا", href: "/pdf/visitors/visitors-tob.pdf" },
+      ],
+    },
+    belongings: {
+      title: "الممتلكات والرحلات",
+      subtitle: "تغطية اختيارية للحماية الشاملة",
+      sections: [
+        {
+          title: "الممتلكات",
+          payoutLabel: "حد التعويضات",
+          items: [
+            {
+              title: "فقدان الأمتعة أو تلفها",
+              payout: "10,000 ر.ق",
+              description:
+                "سرقة الأمتعة أو تلفها أثناء السفر نتيجة لجريمة أو حريق أو حادث",
+            },
+            {
+              title: "تأخر وصول الأمتعة",
+              payout: "1,000 ر.ق",
+              description:
+                "أموال لتغطية الاحتياجات الأساسية أثناء انتظار وصول الأمتعة المتأخرة",
+            },
+            {
+              title: "فقدان جواز السفر",
+              payout: "1,500 ر.ق",
+              description:
+                "تغطية تكاليف الاستبدال والنفقات المتعلقة بالسفر والفنادق في حال فقدان أو سرقة جواز السفر",
+            },
+            {
+              title: "فقدان الأجهزة الإلكترونية والنقود",
+              payout: "1,000 ر.ق",
+              description:
+                "فقدان أو تلف الأجهزة الإلكترونية الشخصية، بالإضافة إلى فقدان أو سرقة النقود",
+            },
+          ],
+        },
+        {
+          title: "الرحلات",
+          payoutLabel: "حد التعويضات",
+          items: [
+            {
+              title: "إلغاء الرحلات",
+              payout: "1,500 ر.ق",
+              description:
+                "تغطية تكاليف الرحلة غير القابلة للاسترداد عند الإلغاء نتيجة المرض أو الوفاة أو فقدان الوظيفة أو الحمل، وما إلى ذلك.",
+            },
+            {
+              title: "تأخير الرحلات",
+              payout: "1,500 ر.ق",
+              description:
+                "تغطية الإقامة والوجبات إذا تأخرت رحلتك لأكثر من ساعتين بسبب ظروف غير متوقعة",
+            },
+            {
+              title: "العودة غير المخطط لها",
+              payout: "5,000 ر.ق",
+              description:
+                "تغطية تكاليف العودة إلى الوطن مبكراً بسبب حالة طارئة مثل المرض الخطير أو وفاة أحد الأقارب أو تضرر الممتلكات.",
+            },
+          ],
+        },
+        {
+          title: "تغطية صحية إضافية",
+          payoutLabel: "حد التعويضات",
+          items: [
+            {
+              title: "البحث والإنقاذ",
+              payout: "15,000 ر.ق",
+              description: "تغطية نفقات البحث والإنقاذ بعد وقوع الحادث",
+            },
+            {
+              title: "الأدوات الطبية",
+              payout: "1,000 ر.ق لكل مطالبة",
+              description: "على سبيل المثال، العكازات أو الكراسي المتحركة",
+            },
+            {
+              title: "تكاليف المكالمات",
+              payout: "100 ر.ق",
+              description: "تكاليف المكالمات المتعلقة بالمساعدة الطبية",
+            },
+          ],
+        },
+      ],
+      footerLinks: [
+        { label: "نص الوثيقة", href: "/pdf/visitors/policy-wording.pdf" },
+      ],
+    },
+  },
+  en: {
+    health: {
+      title: "Health",
+      subtitle: "Mandatory coverage up to QAR 150,000",
+      sections: [
+        {
+          title: "What’s covered",
+          payoutLabel: "Payout limit",
+          items: [
+            {
+              title: "Emergency medical assistance",
+              payout: "QAR 35,000",
+              description:
+                "Covers emergency ambulance transport within Qatar and medical evacuation to a country where you live, if your health condition requires it",
+            },
+            {
+              title: "COVID-19",
+              payout: "QAR 50,000",
+              description:
+                "Cost of your treatment, including hospitalization, up to 10 days of quarantine, 1 rapid antigen test, and medications",
+            },
+            {
+              title: "Body repatriation",
+              payout: "QAR 10,000",
+              description:
+                "Covers emergency evacuation to your home country if your health condition requires it",
+            },
+            {
+              title: "Sudden worsening of chronic disease",
+              payout: null,
+              description:
+                "Covers only sudden worsening of chronic illnesses that require emergency medical care. Please note that it doesn’t cover any other pre-existing conditions. Included in the total limit",
+            },
+            {
+              title: "No waiting period",
+              payout: null,
+              description: "You get full coverage the moment you buy insurance",
+            },
+          ],
+        },
+        {
+          title: "What isn’t covered",
+          payoutLabel: null,
+          items: [
+            {
+              title: "Pre-existing conditions",
+              payout: null,
+              description:
+                "Your plan won’t cover costs that directly relate to any illness you had in your medical history before you bought an insurance policy. Except sudden worsening of chronic illnesses",
+            },
+            {
+              title: "COVID-19 additional services",
+              payout: null,
+              description: "",
+              bullets: [
+                "Prophylactics, including masks, gloves, sanitiser",
+                "PCR or rapid antigen tests for asymptomatic individuals, close contacts, or travel purposes",
+                "Outpatient diagnostics other than those defined in the Schedule of benefits",
+                "Quarantine costs for close contacts",
+                "Compulsory quarantine on arrival due to vaccination status or country of departure",
+              ],
+            },
+          ],
+        },
+      ],
+      footerLinks: [
+        { label: "Policy wordings", href: "/pdf/visitors/policy-wording.pdf" },
+        { label: "Table of benefits", href: "/pdf/visitors/visitors-tob.pdf" },
+      ],
+    },
+    belongings: {
+      title: "Belongings and trip",
+      subtitle: "Optional coverage for full protection",
+      sections: [
+        {
+          title: "Belongings",
+          payoutLabel: "Payout limit",
+          items: [
+            {
+              title: "Baggage loss or damage",
+              payout: "QAR 10,000",
+              description:
+                "Theft or damage to baggage during travel, due to crime, fire, or accidents",
+            },
+            {
+              title: "Delayed baggage",
+              payout: "QAR 1,000",
+              description:
+                "Funds for essential items needed while waiting for delayed baggage",
+            },
+            {
+              title: "Passport loss",
+              payout: "QAR 1,500",
+              description:
+                "Replacement costs and related travel and hotel expenses if passport is lost or stolen",
+            },
+            {
+              title: "Electronics and cash loss",
+              payout: "QAR 1,000",
+              description:
+                "Loss or damage to personal electronic devices, as well as the loss or theft of cash",
+            },
+          ],
+        },
+        {
+          title: "Trip",
+          payoutLabel: "Payout limit",
+          items: [
+            {
+              title: "Trip cancellation",
+              payout: "QAR 1,500",
+              description:
+                "Non-refundable trip costs if cancelled due to illness, death, job loss, pregnancy, etc.",
+            },
+            {
+              title: "Trip delay",
+              payout: "QAR 1,500",
+              description:
+                "Meals and accommodation if your trip is delayed by more than 2 hours due to uncontrollable circumstances",
+            },
+            {
+              title: "Unscheduled return",
+              payout: "QAR 5,000",
+              description:
+                "Extra costs to return home early due to emergency, such as serious illness, death of a relative, or property damage.",
+            },
+          ],
+        },
+        {
+          title: "Extra health cover",
+          payoutLabel: "Payout limit",
+          items: [
+            {
+              title: "Search and rescue",
+              payout: "QAR 15,000",
+              description:
+                "Expenses for search or rescue operations after an accident",
+            },
+            {
+              title: "Medical aids",
+              payout: "QAR 1,000 per claim",
+              description: "For example, crutches or wheelchairs",
+            },
+            {
+              title: "Telephone expenses",
+              payout: "QAR 100",
+              description: "Costs for calls related to medical assistance",
+            },
+          ],
+        },
+      ],
+      footerLinks: [
+        { label: "Policy wordings", href: "/pdf/visitors/policy-wording.pdf" },
+      ],
+    },
+  },
+};
 
 function mainFor(root: HTMLElement): HTMLElement | null {
   return root.matches('main[data-product-id="visitors"]')
@@ -133,6 +477,239 @@ function localNotice(locale: VisitorLocale): string {
     : "Local preview only; the phone number and quote request were not sent.";
 }
 
+function visitorLocaleForMain(main: HTMLElement): VisitorLocale {
+  return main.getAttribute("lang") === "en" ? "en" : "ar";
+}
+
+function coverageElement<K extends keyof HTMLElementTagNameMap>(
+  tag: K,
+  className?: string,
+  text?: string
+): HTMLElementTagNameMap[K] {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+
+function buildVisitorCoverageModal(
+  locale: VisitorLocale,
+  kind: VisitorCoverageModal
+): HTMLDivElement {
+  const copy = visitorCoverageModalData[locale][kind];
+  const modal = coverageElement(
+    "div",
+    `ds-modal ds-modal--side${locale === "ar" ? " ds-modal--rtl rtl" : ""}`
+  );
+  modal.dataset.test = "ModalQC";
+  modal.dataset.localModal = kind;
+  modal.setAttribute("role", "dialog");
+  modal.setAttribute("aria-modal", "true");
+
+  const backdrop = coverageElement("div", "ds-modal__backdrop");
+  backdrop.dataset.localModalClose = "true";
+  const inner = coverageElement("div", "ds-modal__inner");
+  const root = coverageElement("div", "ds-modal__root");
+  const content = coverageElement("div", "ds-modal__content");
+  const modalContent = coverageElement("div", "modal-content");
+  const header = coverageElement("div", "modal-content__header");
+  header.append(
+    coverageElement("h3", "modal-content__title", copy.title),
+    coverageElement("p", "modal-content__subtitle text-regular", copy.subtitle)
+  );
+  const wrapper = coverageElement("div", "modal-content__wrapper");
+
+  for (const section of copy.sections) {
+    const card = coverageElement("div", "info-card-popup");
+    const cardHeader = coverageElement("div", "info-card-popup__header");
+    const headerCell = coverageElement(
+      "div",
+      "ds-cell info-card-popup__header-cell"
+    );
+    const cellInner = coverageElement("div", "ds-cell__inner");
+    const cellTitle = coverageElement("div", "ds-cell__title text-medium");
+    cellTitle.append(
+      coverageElement("h5", "info-card-popup__title", section.title)
+    );
+    if (section.payoutLabel)
+      cellTitle.append(
+        coverageElement(
+          "div",
+          "text-small-medium info-card-popup__payout",
+          section.payoutLabel
+        )
+      );
+    cellInner.append(cellTitle);
+    headerCell.append(cellInner);
+    cardHeader.append(headerCell);
+    const cardContent = coverageElement("div", "info-card-popup__content");
+
+    for (const item of section.items) {
+      const itemCell = coverageElement(
+        "div",
+        "ds-cell ds-cell--border info-card-popup__item"
+      );
+      const itemInner = coverageElement("div", "ds-cell__inner");
+      const itemTitle = coverageElement("div", "ds-cell__title text-medium");
+      const itemWrapper = coverageElement(
+        "div",
+        "info-card-popup__item-wrapper"
+      );
+      itemWrapper.append(
+        coverageElement(
+          "p",
+          "info-card-popup__item-title text-medium",
+          item.title
+        )
+      );
+      if (item.payout)
+        itemWrapper.append(
+          coverageElement(
+            "div",
+            "info-card-popup__content-value text-small-medium",
+            item.payout
+          )
+        );
+      if (item.description)
+        itemWrapper.append(
+          coverageElement("div", "info-card-popup__item-desc", item.description)
+        );
+      if (item.bullets?.length) {
+        const list = coverageElement("ul", "info-card-popup__item-desc-list");
+        for (const bullet of item.bullets)
+          list.append(coverageElement("li", undefined, bullet));
+        itemWrapper.append(list);
+      }
+      itemTitle.append(itemWrapper);
+      itemInner.append(itemTitle);
+      itemCell.append(itemInner);
+      cardContent.append(itemCell);
+    }
+    card.append(cardHeader, cardContent);
+    wrapper.append(card);
+  }
+
+  const footer = coverageElement("div", "modal-content__footer");
+  for (const link of copy.footerLinks) {
+    const anchor = coverageElement(
+      "a",
+      "ds-base-button ds-base-button--large ds-base-button--secondary text-medium modal-content__footer-button",
+      link.label
+    );
+    anchor.href = link.href;
+    anchor.target = "_blank";
+    anchor.rel = "noopener noreferrer";
+    anchor.dataset.test = "policy-wording-link";
+    footer.append(anchor);
+  }
+
+  modalContent.append(header, wrapper, footer);
+  content.append(modalContent);
+  root.append(content);
+  inner.append(root);
+  const close = coverageElement("button", "ds-modal__close-btn", "");
+  close.type = "button";
+  close.dataset.test = "ModalQC-close";
+  close.dataset.localModalClose = "true";
+  close.setAttribute("aria-label", locale === "ar" ? "إغلاق" : "Close");
+  inner.append(close);
+  modal.append(backdrop, inner);
+  return modal;
+}
+
+/** Bind only the captured public coverage-card modal states; no route or service call is made. */
+export function installVisitorCoverageControls(
+  root: HTMLElement,
+  context: VisitorControlContext
+): () => void {
+  installedCoverageRoots.get(root)?.();
+  const main = mainFor(root);
+  if (!main) return () => {};
+  void context;
+
+  const triggers = Array.from(
+    main.querySelectorAll<HTMLButtonElement>("button[data-local-modal-trigger]")
+  );
+  const existingCloseButtons = Array.from(
+    main.querySelectorAll<HTMLElement>("[data-local-modal-close]")
+  );
+  if (!triggers.length && !existingCloseButtons.length) return () => {};
+
+  let activeModal: HTMLDivElement | null = null;
+  let activeClose: (() => void) | null = null;
+  let cleaned = false;
+
+  const closeModal = () => {
+    activeClose?.();
+    activeClose = null;
+    activeModal?.remove();
+    activeModal = null;
+    main.removeAttribute("data-local-modal-open");
+  };
+
+  const openModal = (kind: VisitorCoverageModal) => {
+    closeModal();
+    const modal = buildVisitorCoverageModal(visitorLocaleForMain(main), kind);
+    const closeButtons = Array.from(
+      modal.querySelectorAll<HTMLElement>("[data-local-modal-close]")
+    );
+    const onKeydown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeModal();
+    };
+    closeButtons.forEach(button =>
+      button.addEventListener("click", closeModal)
+    );
+    document.addEventListener("keydown", onKeydown);
+    activeClose = () => {
+      closeButtons.forEach(button =>
+        button.removeEventListener("click", closeModal)
+      );
+      document.removeEventListener("keydown", onKeydown);
+    };
+    activeModal = modal;
+    main.append(modal);
+    main.setAttribute("data-local-modal-open", kind);
+    modal.querySelector<HTMLElement>('[data-test="ModalQC-close"]')?.focus();
+  };
+
+  const existingCloseHandlers = existingCloseButtons.map(button => {
+    const onClick = (event: Event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      button.closest<HTMLElement>(".ds-modal")?.setAttribute("hidden", "");
+      main.setAttribute("data-local-modal-closed", "true");
+    };
+    button.addEventListener("click", onClick, true);
+    return { button, onClick };
+  });
+
+  const handlers = triggers.map(trigger => {
+    const onClick = (event: Event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      const kind = trigger.dataset.localModalTrigger;
+      if (kind === "health" || kind === "belongings") openModal(kind);
+    };
+    trigger.addEventListener("click", onClick, true);
+    return { trigger, onClick };
+  });
+
+  const cleanup = () => {
+    if (cleaned) return;
+    cleaned = true;
+    handlers.forEach(({ trigger, onClick }) =>
+      trigger.removeEventListener("click", onClick, true)
+    );
+    existingCloseHandlers.forEach(({ button, onClick }) =>
+      button.removeEventListener("click", onClick, true)
+    );
+    closeModal();
+    installedCoverageRoots.delete(root);
+  };
+  installedCoverageRoots.set(root, cleanup);
+  return cleanup;
+}
+
 /**
  * Preserve only source-observed, non-private visitor flow parameters.
  * `path` may be absolute or relative; the returned value is always relative.
@@ -162,9 +739,10 @@ export function installVisitorControls(
   context: VisitorControlContext
 ): () => void {
   installedRoots.get(root)?.();
+  const coverageCleanup = installVisitorCoverageControls(root, context);
 
   const main = mainFor(root);
-  if (!main) return () => {};
+  if (!main) return coverageCleanup;
 
   const form = main.querySelector<HTMLElement>(".offer-visitors-prefill__form");
   const field = main.querySelector<HTMLElement>(
@@ -174,7 +752,7 @@ export function installVisitorControls(
   const submit = form?.querySelector<HTMLButtonElement>(
     '[data-local-field="submit-preview"], .offer-visitors-prefill__button'
   );
-  if (!form || !field || !input || !submit) return () => {};
+  if (!form || !field || !input || !submit) return coverageCleanup;
 
   const attributeSnapshot = new Map<string, string | null>();
   for (const name of [
@@ -287,10 +865,12 @@ export function installVisitorControls(
     );
     generated.forEach(node => node.remove());
     if (initialValue) input.value = initialValue;
-    if (initialAction === undefined) submit.removeAttribute("data-local-action");
+    if (initialAction === undefined)
+      submit.removeAttribute("data-local-action");
     else submit.dataset.localAction = initialAction;
     if (initialPrivate === null) submit.removeAttribute("data-private");
     else submit.setAttribute("data-private", initialPrivate);
+    coverageCleanup();
     installedRoots.delete(root);
   };
 

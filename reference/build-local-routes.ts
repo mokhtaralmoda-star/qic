@@ -36,26 +36,28 @@ for (const locale of ["ar", "en"] as const) {
   for (const [route, title] of [
     [
       "insurance-renewal",
-      ar ? "تجديد التأمين — عرض تجريبي" : "Renew policy — demo",
+      ar
+        ? "تجديد التأمين — خدمة غير مرتبطة"
+        : "Renew policy — service not connected",
     ],
-    ["claims", ar ? "المطالبات — عرض تجريبي" : "Claims — demo"],
+    [
+      "claims",
+      ar ? "المطالبات — خدمة غير مرتبطة" : "Claims — service not connected",
+    ],
     [
       "insurance-claim/travel",
-      ar ? "مطالبات السفر — عرض تجريبي" : "Travel claims — demo",
+      ar
+        ? "مطالبات السفر — خدمة غير مرتبطة"
+        : "Travel claims — service not connected",
     ],
-    [
-      "claims/demo/review",
-      ar ? "مراجعة المطالبة التجريبية" : "Demo claim review",
-    ],
-    ["claims/demo/complete", ar ? "إنهاء عرض المطالبة" : "Claim demo complete"],
     ["account/login", ar ? "توضيح تسجيل الدخول" : "Sign-in information"],
     ["contacts", ar ? "تواصل معنا" : "Contact us"],
   ])
     routes.push({ path: `/${locale}/${route}`, title });
 }
 routes.push(
-  { path: "/ar/claims/:type", title: "مطالبة تجريبية" },
-  { path: "/en/claims/:type", title: "Demo claim type" }
+  { path: "/ar/claims/:type", title: "المطالبة — خدمة غير مرتبطة" },
+  { path: "/en/claims/:type", title: "Claim — service not connected" }
 );
 fs.writeFileSync(
   path.join(root, "client/public/manus-routes.json"),

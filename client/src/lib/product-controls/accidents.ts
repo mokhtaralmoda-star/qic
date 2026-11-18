@@ -68,7 +68,10 @@ function sourceQuerySuffix(route: string): string {
         : Math.min(queryStart, hashStart);
   if (start < 0) return "";
 
-  const rawQuery = route.slice(start + 1, hashStart >= 0 ? hashStart : undefined);
+  const rawQuery = route.slice(
+    start + 1,
+    hashStart >= 0 ? hashStart : undefined
+  );
   const sourceQuery = new URLSearchParams();
   const input = new URLSearchParams(rawQuery);
   SOURCE_QUERY_KEYS.forEach(key => {
@@ -96,24 +99,30 @@ function landingMarkup(locale: AccidentsLocale): string {
 }
 
 function sourceAttributeSnapshot(element: Element, name: string) {
-  return { present: element.hasAttribute(name), value: element.getAttribute(name) };
+  return {
+    present: element.hasAttribute(name),
+    value: element.getAttribute(name),
+  };
 }
 
 function restoreAttribute(
   element: Element,
   name: string,
-  snapshot: { present: boolean; value: string | null },
+  snapshot: { present: boolean; value: string | null }
 ): void {
   if (snapshot.present) element.setAttribute(name, snapshot.value ?? "");
   else element.removeAttribute(name);
 }
 
-function landingForm(root: HTMLElement, locale: AccidentsLocale): {
+function landingForm(
+  root: HTMLElement,
+  locale: AccidentsLocale
+): {
   form: HTMLElement;
   created: HTMLElement | null;
 } | null {
   const existing = root.querySelector<HTMLElement>(
-    '.offer-pab__form[data-local-template="landing"], .offer-pab__form',
+    '.offer-pab__form[data-local-template="landing"], .offer-pab__form'
   );
   if (existing) return { form: existing, created: null };
 
@@ -131,7 +140,7 @@ function landingForm(root: HTMLElement, locale: AccidentsLocale): {
       child instanceof HTMLElement &&
       child.tagName.toLowerCase() === "div" &&
       child.className.trim() === "" &&
-      child.childElementCount === 0,
+      child.childElementCount === 0
   );
   (emptySlot instanceof HTMLElement ? emptySlot : wrapper).appendChild(form);
   return { form, created: form };
@@ -168,13 +177,13 @@ function insertArabicAlert(form: HTMLElement): {
 
 function installLanding(
   root: HTMLElement,
-  context: AccidentsControlContext,
+  context: AccidentsControlContext
 ): () => void {
   const materialized = landingForm(root, context.locale);
   if (!materialized) return () => {};
   const { form, created } = materialized;
   const radios = Array.from(
-    form.querySelectorAll<HTMLInputElement>('input[name="pab-form"]'),
+    form.querySelectorAll<HTMLInputElement>('input[name="pab-form"]')
   );
   const button = form.querySelector<HTMLButtonElement>("button.form-pab__btn");
   if (!button || radios.length === 0) {
@@ -220,7 +229,11 @@ function installLanding(
       return;
     }
 
-    const next = accidentsContinuationPath(context.locale, choice, context.route);
+    const next = accidentsContinuationPath(
+      context.locale,
+      choice,
+      context.route
+    );
     if (next) {
       context.navigate(next);
       return;
@@ -240,25 +253,25 @@ function installLanding(
 function nameGateScope(root: HTMLElement): HTMLElement | null {
   return (
     root.querySelector<HTMLElement>(
-      '[data-original-flow-form], .boxForm_step3',
+      "[data-original-flow-form], .boxForm_step3"
     ) ?? null
   );
 }
 
 function installNameGate(
   root: HTMLElement,
-  context: AccidentsControlContext,
+  context: AccidentsControlContext
 ): () => void {
   const scope = nameGateScope(root);
   if (!scope) return () => {};
 
   const fields = Array.from(
     scope.querySelectorAll<HTMLInputElement>(
-      'input[data-local-field="sensitive-name"], input.mainInp.bigMainInp',
-    ),
+      'input[data-local-field="sensitive-name"], input.mainInp.bigMainInp'
+    )
   ).slice(0, 2);
   const gate = scope.querySelector<HTMLButtonElement>(
-    '[data-original-flow-gate], button.mainBtn',
+    "[data-original-flow-gate], button.mainBtn"
   );
   if (fields.length === 0 && !gate) return () => {};
 
@@ -269,8 +282,8 @@ function installNameGate(
     value: field.value,
     attributes: new Map(
       ["aria-disabled", "autocomplete", "data-private", "data-hj-suppress"].map(
-        name => [name, sourceAttributeSnapshot(field, name)] as const,
-      ),
+        name => [name, sourceAttributeSnapshot(field, name)] as const
+      )
     ),
   }));
   fieldStates.forEach(({ field }) => {
@@ -289,8 +302,8 @@ function installNameGate(
   const gateAttributes = gate
     ? new Map(
         ["aria-disabled", "data-local-action"].map(
-          name => [name, sourceAttributeSnapshot(gate, name)] as const,
-        ),
+          name => [name, sourceAttributeSnapshot(gate, name)] as const
+        )
       )
     : null;
   if (gate) {
@@ -303,7 +316,7 @@ function installNameGate(
     const target = event.target;
     if (!(target instanceof Element)) return;
     const trigger = target.closest<HTMLButtonElement>(
-      '[data-original-flow-gate], button.mainBtn',
+      "[data-original-flow-gate], button.mainBtn"
     );
     if (!trigger || !scope.contains(trigger)) return;
     event.preventDefault();
@@ -329,13 +342,13 @@ function installNameGate(
       // Never restore a captured or typed personal name into the DOM.
       field.value = "";
       attributes.forEach((snapshot, name) =>
-        restoreAttribute(field, name, snapshot),
+        restoreAttribute(field, name, snapshot)
       );
     });
     if (gate && gateAttributes) {
       gate.disabled = gateDisabled;
       gateAttributes.forEach((snapshot, name) =>
-        restoreAttribute(gate, name, snapshot),
+        restoreAttribute(gate, name, snapshot)
       );
     }
   };
@@ -348,7 +361,7 @@ function installNameGate(
  */
 export function installAccidentsControls(
   root: HTMLElement,
-  context: AccidentsControlContext,
+  context: AccidentsControlContext
 ): () => void {
   const previous = installedRoots.get(root);
   if (previous) previous();
@@ -356,10 +369,13 @@ export function installAccidentsControls(
   const kind = accidentsRouteKind(context.route);
   const isNameGate =
     kind === "name-gate" ||
-    root.querySelector(".pab-user-name, [data-product-id='accidents-flow-user-name']") !== null;
+    root.querySelector(
+      ".pab-user-name, [data-product-id='accidents-flow-user-name']"
+    ) !== null;
   const isLanding =
     !isNameGate &&
-    (kind === "landing" || root.querySelector(".offer-pab__form, .offer-pab") !== null);
+    (kind === "landing" ||
+      root.querySelector(".offer-pab__form, .offer-pab") !== null);
 
   const cleanup = isNameGate
     ? installNameGate(root, context)
@@ -374,3 +390,12 @@ export function installAccidentsControls(
     installedRoots.delete(root);
   };
 }
+
+// Static public-template contract for the recovered landing screens. The
+// contract is data-only and keeps the parent integration on the same local
+// adapter without adding network, storage, or runtime source dependencies.
+export {
+  RECOVERED_ACCIDENTS_LANDING_CONTROLS,
+  RECOVERED_ACCIDENTS_SCREEN_FILES,
+  recoveredAccidentsScreenFiles,
+} from "./accidents/recovered-landing";
