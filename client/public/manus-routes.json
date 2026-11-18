@@ -1,0 +1,6 @@
+{
+  "routes": [
+    { "path": "/", "title": "QIC — Insurance in Qatar" },
+    { "path": "/en", "title": "QIC — Insurance in Qatar" }
+  ]
+}
