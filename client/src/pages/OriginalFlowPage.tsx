@@ -14,6 +14,7 @@ import { installCarDownstreamControls } from "@/lib/car-downstream-controls";
 import { installCarCalendarControls } from "@/lib/car-calendar-controls";
 import { clearCarPublicVehicleSelection } from "@/lib/car-vehicle-state";
 import { installRegisteredProductControls } from "@/lib/product-controls";
+import { loadStyledPage } from "@/lib/styled-page-loader";
 import {
   installSchoolQuoteControls,
   installSchoolSummaryContext,
@@ -144,7 +145,6 @@ export default function OriginalFlowPage({
 
   useEffect(() => {
     let canceled = false;
-    let stylesheet: HTMLLinkElement | null = null;
 
     if (!capture) {
       setLoadedFlow(null);
@@ -153,31 +153,26 @@ export default function OriginalFlowPage({
       };
     }
 
-    if (capture.styleHref) {
-      stylesheet = document.createElement("link");
-      stylesheet.rel = "stylesheet";
-      stylesheet.href = capture.styleHref;
-      stylesheet.dataset.originalFlowStyle = product.id;
-      document.head.appendChild(stylesheet);
-    }
-
     const load = originalFlowHtml[htmlKeyForCapture(capture)];
     if (!load) {
       setLoadedFlow({ key: captureKey, html: "", error: true });
-    } else {
-      load()
-        .then(html => {
-          if (!canceled) setLoadedFlow({ key: captureKey, html, error: false });
-        })
-        .catch(() => {
-          if (!canceled)
-            setLoadedFlow({ key: captureKey, html: "", error: true });
-        });
+      return;
     }
+    const assets = loadStyledPage(load, capture.styleHref, {
+      "data-original-flow-style": product.id,
+    });
+    assets.ready
+      .then(html => {
+        if (!canceled) setLoadedFlow({ key: captureKey, html, error: false });
+      })
+      .catch(() => {
+        if (!canceled)
+          setLoadedFlow({ key: captureKey, html: "", error: true });
+      });
 
     return () => {
       canceled = true;
-      stylesheet?.remove();
+      assets.release();
     };
   }, [capture, captureKey, product.id]);
 
@@ -222,7 +217,7 @@ export default function OriginalFlowPage({
     };
   }, [capture, locale, product.title]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const ready = loadedFlow?.key === captureKey;
     if (!capture || !ready) return;
 

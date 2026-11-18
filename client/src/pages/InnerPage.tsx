@@ -3,6 +3,7 @@ import { Redirect, useLocation } from "wouter";
 import Home from "./Home";
 import ServicePage from "./ServicePage";
 import OriginalFlowPage from "./OriginalFlowPage";
+import { loadStyledPage } from "@/lib/styled-page-loader";
 import {
   localeOf,
   productForPath,
@@ -32,24 +33,26 @@ function ProductLanding({
   const [page, setPage] = useState<LoadedPage | null>(null);
   useEffect(() => {
     let canceled = false;
-    const stylesheet = document.createElement("link");
-    stylesheet.rel = "stylesheet";
-    stylesheet.href = `/qic-pages/${product.id}-${locale}.css`;
-    stylesheet.dataset.localProductStyle = product.id;
-    document.head.appendChild(stylesheet);
     const load = productHtml[`../lib/products/${product.id}/${locale}.html`];
-    if (load) {
-      load()
-        .then(html => {
-          if (!canceled) setPage({ key, html, error: false });
-        })
-        .catch(() => {
-          if (!canceled) setPage({ key, html: "", error: true });
-        });
-    } else setPage({ key, html: "", error: true });
+    if (!load) {
+      setPage({ key, html: "", error: true });
+      return;
+    }
+    const assets = loadStyledPage(
+      load,
+      `/qic-pages/${product.id}-${locale}.css`,
+      { "data-local-product-style": product.id }
+    );
+    assets.ready
+      .then(html => {
+        if (!canceled) setPage({ key, html, error: false });
+      })
+      .catch(() => {
+        if (!canceled) setPage({ key, html: "", error: true });
+      });
     return () => {
       canceled = true;
-      stylesheet.remove();
+      assets.release();
     };
   }, [key, locale, product.id]);
 

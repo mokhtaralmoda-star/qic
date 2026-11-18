@@ -179,7 +179,7 @@ export default function Home({
     };
   }, [panel, locale, text.language, viewKey, menuMarkup]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const element = root.current;
     if (!element) return;
     if (product)
