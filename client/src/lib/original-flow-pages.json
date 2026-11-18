@@ -232,9 +232,22 @@
       "title": "فنادق في الدوحة | قطر للتأمين",
       "htmlKey": "hotels/ar-results.html",
       "styleHref": "/qic-pages/hotels-flow-results-ar.css",
-      "sourceUrl": "https://qic.online/ar/travel/hotels/qatar/doha?checkin_date=2026-11-20&checkout_date=2026-11-22&qty_adults=2&qty_children=0",
-      "blocker": "الشاشات التالية غير مكتملة دون مرجع إضافي؛ لا إرسال بيانات.",
+      "sourceUrl": "https://qic.online/ar/travel/hotels/qatar/doha?checkin_date=2026-12-02&checkout_date=2026-12-04&qty_adults=2&qty_children=0",
+      "blocker": "هذه لقطة عامة مؤرخة بتاريخ 18 نوفمبر 2026 لإقامة 2–4 ديسمبر 2026؛ الأسعار والتوفر والحجز الحالي غير مربوطين، ولا تُرسل هذه النسخة بيانات.",
       "entry": true,
+      "sourceFailures": []
+    },
+    {
+      "productId": "hotels",
+      "locale": "ar",
+      "route": "travel/hotels/qatar/doha/saraya-corniche-hotel-XNxTtFChG1TJ",
+      "entryRoute": "travel/hotels/flow",
+      "title": "فندق سرايا الكورنيش — فندق 5 نجوم في الدوحة | قطر للتأمين",
+      "htmlKey": "hotels/ar-saraya-details.html",
+      "styleHref": "/qic-pages/hotels-flow-saraya-details-ar.css",
+      "sourceUrl": "https://qic.online/ar/travel/hotels/qatar/doha/saraya-corniche-hotel-XNxTtFChG1TJ?checkin_date=2026-12-02&checkout_date=2026-12-04&qty_adults=2&qty_children=0",
+      "blocker": "هذه لقطة عامة مؤرخة بتاريخ 18 نوفمبر 2026 لإقامة 2–4 ديسمبر 2026؛ الأسعار والتوفر والحجز الحالي غير مربوطين، ولا تُرسل هذه النسخة بيانات.",
+      "entry": false,
       "sourceFailures": []
     },
     {

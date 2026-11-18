@@ -1,11 +1,17 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { useLocation } from "wouter";
+import { useLocation, useSearch } from "wouter";
 import Home from "./Home";
+import { qatarPhoneDigits } from "@/lib/local-phone";
 import {
-  formatQatarPhone,
-  isCompleteQatarPhone,
-  qatarPhoneDigits,
-} from "@/lib/local-phone";
+  formatProductPhone,
+  isCompleteProductPhone,
+  sourcePhoneError,
+} from "@/lib/source-phone-rules";
+import { enableLocalPreviewControls } from "@/lib/local-form-controls";
+import {
+  installSchoolQuoteControls,
+  installSchoolSummaryContext,
+} from "@/lib/school-quote-controls";
 import {
   captureForPath,
   previousCapturedPath,
@@ -37,11 +43,6 @@ type LoadedFlow = {
 const statusCopy = {
   ar: "هذه المرحلة تتطلب تحقق خدمة التأمين الأصلية. النسخة المحلية لا ترسل رسائل أو بيانات؛ يلزم مرجع مرئي للخطوات التالية.",
   en: "This stage requires verification by the original insurance service. This local version sends no messages or data; a visible reference is required for the next steps.",
-};
-
-const invalidPhoneCopy = {
-  ar: "يرجى إدخال رقم هاتف قطري من 8 أرقام.",
-  en: "Please enter a complete 8-digit Qatar phone number.",
 };
 
 const uncapturedCopy = {
@@ -108,6 +109,12 @@ export default function OriginalFlowPage({
   path,
 }: OriginalFlowPageProps) {
   const [location, navigate] = useLocation();
+  const search = useSearch();
+  const searchSuffix = search
+    ? search.startsWith("?")
+      ? search
+      : `?${search}`
+    : "";
   const pathCapture = captureForPath(path);
   const capture =
     pathCapture &&
@@ -216,6 +223,16 @@ export default function OriginalFlowPage({
     main
       .querySelectorAll<HTMLTextAreaElement>("textarea")
       .forEach(textarea => (textarea.disabled = true));
+    const cleanupControls = enableLocalPreviewControls(main);
+    const cleanupSchool =
+      product.id === "school" && capture.route === "school-fees/about"
+        ? installSchoolQuoteControls(main, search)
+        : () => {};
+    const cleanupSummary =
+      product.id === "school" &&
+      capture.route === "school-fees/personal-details"
+        ? installSchoolSummaryContext(main, search)
+        : () => {};
 
     main.querySelectorAll<HTMLAnchorElement>("a[href]").forEach(anchor => {
       const local = localHref(anchor.getAttribute("href") ?? "", locale);
@@ -240,7 +257,7 @@ export default function OriginalFlowPage({
       .forEach(control => {
         const targetLocale = otherLocale(locale);
         control.dataset.originalFlowLanguage = targetLocale;
-        control.href = `/${targetLocale}/${routeWithoutLocale(path)}`;
+        control.href = `/${targetLocale}/${routeWithoutLocale(path)}${searchSuffix}`;
         control.removeAttribute("target");
         control.removeAttribute("rel");
       });
@@ -264,17 +281,20 @@ export default function OriginalFlowPage({
       phone.inputMode = "tel";
       phone.dataset.private = "true";
       phone.dataset.mask = "qatar-phone";
-      phone.value = formatQatarPhone(digits);
+      phone.value = formatProductPhone(product.id, digits);
 
       const handleInput = () => {
         const nextDigits = qatarPhoneDigits(phone.value);
         localPhones.current.set(key, nextDigits);
-        phone.value = formatQatarPhone(nextDigits);
+        phone.value = formatProductPhone(product.id, nextDigits);
         phone.setCustomValidity("");
         phone.removeAttribute("aria-invalid");
       };
       const handleBlur = () => {
-        phone.value = formatQatarPhone(localPhones.current.get(key) ?? "");
+        phone.value = formatProductPhone(
+          product.id,
+          localPhones.current.get(key) ?? ""
+        );
       };
       phone.addEventListener("input", handleInput);
       phone.addEventListener("blur", handleBlur);
@@ -290,8 +310,10 @@ export default function OriginalFlowPage({
     const validatePhone = (trigger: Element) => {
       const phone = phoneForTrigger(trigger);
       if (!phone) return true;
-      if (!isCompleteQatarPhone(phone.value)) {
-        phone.setCustomValidity(invalidPhoneCopy[locale]);
+      if (!isCompleteProductPhone(product.id, phone.value)) {
+        phone.setCustomValidity(
+          sourcePhoneError(product.id, locale, phone.value)
+        );
         phone.reportValidity();
         return false;
       }
@@ -325,7 +347,12 @@ export default function OriginalFlowPage({
       if (back && main.contains(back)) {
         event.preventDefault();
         event.stopPropagation();
-        navigate(previousCapturedPath(capture, product.route));
+        navigate(
+          previousCapturedPath(capture, product.route) +
+            (product.id === "school" || product.id === "hotels"
+              ? searchSuffix
+              : "")
+        );
         return;
       }
       const languageButton = target.closest<HTMLElement>(
@@ -339,7 +366,7 @@ export default function OriginalFlowPage({
           requested === "ar" || requested === "en"
             ? requested
             : otherLocale(locale);
-        const targetPath = `/${targetLocale}/${routeWithoutLocale(path)}`;
+        const targetPath = `/${targetLocale}/${routeWithoutLocale(path)}${searchSuffix}`;
         const equivalent = captureForPath(targetPath);
         if (
           equivalent?.productId === product.id &&
@@ -347,6 +374,31 @@ export default function OriginalFlowPage({
         )
           navigate(targetPath);
         else setStatusNote(capture.blocker || statusCopy[locale]);
+        return;
+      }
+
+      const schoolContinue = target.closest<HTMLAnchorElement>(
+        'a[data-sf-role="continue-button"]'
+      );
+      if (
+        schoolContinue &&
+        product.id === "school" &&
+        capture.route === "school-fees/about"
+      ) {
+        event.preventDefault();
+        event.stopPropagation();
+        const href = schoolContinue.getAttribute("href");
+        if (
+          schoolContinue.getAttribute("aria-disabled") !== "true" &&
+          href?.startsWith("/")
+        )
+          navigate(href);
+        else
+          main
+            .querySelector<HTMLElement>(
+              '[aria-invalid="true"], .sf-form-input.is-error'
+            )
+            ?.focus();
         return;
       }
 
@@ -394,6 +446,9 @@ export default function OriginalFlowPage({
     root.addEventListener("submit", handleSubmit, true);
 
     return () => {
+      cleanupSchool();
+      cleanupSummary();
+      cleanupControls();
       phoneListeners.forEach(({ handleBlur, handleInput, key, phone }) => {
         phone.removeEventListener("input", handleInput);
         phone.removeEventListener("blur", handleBlur);
@@ -409,6 +464,8 @@ export default function OriginalFlowPage({
     locale,
     navigate,
     path,
+    search,
+    searchSuffix,
     product.id,
     product.route,
   ]);

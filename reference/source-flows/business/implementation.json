@@ -1,0 +1,344 @@
+{
+  "id": "business",
+  "route": "business-shield",
+  "source_urls": [
+    "https://qic.online/ar/business-shield",
+    "https://qic.online/en/business-shield",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/eWqm0cO1.js",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/business-shield.C52yEVP3.css"
+  ],
+  "actual_flow_kind": "single-page callback / protected quote gate with an in-place coverage popup; not a true multi-step checkout",
+  "phone_rule": {
+    "country_iso": "QA",
+    "country_code": "+974",
+    "country_locked": true,
+    "visible_format_ar": "+974 0000 0000",
+    "visible_format_en": "+974 0000 0000",
+    "inputmode": "numeric",
+    "digit_count": "unknown exact validator; the public mask visibly contains eight local zero placeholders",
+    "pattern": "unknown; route imports phoneValidator but its exact rule is not published in this chunk",
+    "maxLength": "unknown",
+    "normalization": "public handler strips non-digits before the protected navigation (replace(/\\D/g,``)); no value was entered or sent here",
+    "empty_error_ar": "أدخل رقم جوالك",
+    "empty_error_en": "Enter your mobile number",
+    "evidence": [
+      "reference/flow-captures/observations.json:1178-1204, exact Arabic mask and empty error, sourceURL https://qic.online/ar/business-shield",
+      "reference/flow-captures/observations.json:1234-1260, exact English mask and empty error, sourceURL https://qic.online/en/business-shield",
+      "reference/source-flows/business/assets/eWqm0cO1.js: OfferBusinessShield contains country-iso QA, country-lock, input component and phone:h.value.replace(/\\D/g,``); sourceURL https://portal.static.qic.online/13eb2dba/_qatarnuxt/eWqm0cO1.js"
+    ]
+  },
+  "native_fields": [
+    {
+      "id": "callback.company_name",
+      "type": "text",
+      "label_ar": "اسم الشركة",
+      "label_en": "Company name",
+      "required": true,
+      "pattern": "unknown",
+      "maxLength": "unknown",
+      "options": [],
+      "inputmode": "text",
+      "preview_disabled": true,
+      "evidence": [
+        "reference/flow-captures/observations.json:1177-1204, exact label and error أدخل اسم شركتك, sourceURL https://qic.online/ar/business-shield",
+        "reference/source-flows/business/assets/eWqm0cO1.js: requiredCompanyName validator and callback_popup.company_name.placeholder"
+      ]
+    },
+    {
+      "id": "callback.phone",
+      "type": "tel",
+      "label_ar": "الهاتف",
+      "label_en": "Phone",
+      "required": true,
+      "pattern": "unknown exact phoneValidator rule",
+      "maxLength": "unknown",
+      "options": [],
+      "inputmode": "numeric",
+      "preview_disabled": true,
+      "evidence": [
+        "reference/flow-captures/observations.json:1178-1204 and 1234-1260",
+        "reference/source-flows/business/assets/eWqm0cO1.js: PhoneQC country-iso QA, country-lock, phoneValidator"
+      ]
+    },
+    {
+      "id": "callback.business_type",
+      "type": "select",
+      "label_ar": "نوع نشاطك التجاري",
+      "label_en": "Business type",
+      "required": true,
+      "pattern": "unknown",
+      "maxLength": "unknown",
+      "options": [
+        {
+          "label_ar": "المتاجر",
+          "label_en": "Shops"
+        },
+        {
+          "label_ar": "المطاعم",
+          "label_en": "Restaurants"
+        },
+        {
+          "label_ar": "المكاتب",
+          "label_en": "Offices"
+        },
+        {
+          "label_ar": "المقاولات",
+          "label_en": "Contractors"
+        },
+        {
+          "label_ar": "المدارس",
+          "label_en": "Schools"
+        },
+        {
+          "label_ar": "الكراجات",
+          "label_en": "Garages"
+        },
+        {
+          "label_ar": "الصالونات",
+          "label_en": "Saloons"
+        },
+        {
+          "label_ar": "الصالات الرياضية",
+          "label_en": "Gyms"
+        },
+        {
+          "label_ar": "العيادات",
+          "label_en": "Clinics"
+        }
+      ],
+      "evidence": [
+        "reference/source-flows/business/assets/eWqm0cO1.js: Z=[{name:a(pandc.business_type.shops.text)}, ... clinics] and requiredBusinessType",
+        "reference/flow-captures/observations.json:1197 and 1253, exact empty errors"
+      ]
+    },
+    {
+      "id": "callback.company_address",
+      "type": "text",
+      "label_ar": "عنوان الشركة",
+      "label_en": "Company address",
+      "required": false,
+      "pattern": "unknown",
+      "maxLength": 120,
+      "options": [],
+      "inputmode": "text",
+      "preview_disabled": true,
+      "evidence": [
+        "reference/source-flows/business/assets/eWqm0cO1.js: address onChange trims leading/trailing spaces and slices to J=120; no address validator is included in V",
+        "reference/flow-captures/observations.json:1198-1204 and 1254-1260, no empty-field error observed"
+      ]
+    },
+    {
+      "id": "callback.email",
+      "type": "email",
+      "label_ar": "البريد الإلكتروني",
+      "label_en": "Email",
+      "required": false,
+      "pattern": "emailValidator (exact regex unknown)",
+      "maxLength": "unknown",
+      "options": [],
+      "inputmode": "email",
+      "preview_disabled": true,
+      "evidence": [
+        "reference/source-flows/business/assets/eWqm0cO1.js: emailValidator is wired in V; no requiredEmail validator appears",
+        "reference/flow-captures/observations.json:1199-1204 and 1255-1260, no empty-field error observed"
+      ]
+    },
+    {
+      "id": "modal.company_name",
+      "type": "text",
+      "label_ar": "اسم الشركة",
+      "label_en": "Company name",
+      "required": true,
+      "pattern": "unknown",
+      "maxLength": "unknown",
+      "options": [],
+      "inputmode": "text",
+      "preview_disabled": true,
+      "evidence": [
+        "reference/flow-captures/observations.json:1219-1225 and 1275-1281, embedded fields in order and modal CTA boundary",
+        "reference/source-flows/business/assets/eWqm0cO1.js: ContactsForm uses requiredCompanyName"
+      ]
+    },
+    {
+      "id": "modal.phone",
+      "type": "tel",
+      "label_ar": "الهاتف",
+      "label_en": "Phone",
+      "required": true,
+      "pattern": "unknown exact phoneValidator rule",
+      "maxLength": "unknown",
+      "options": [],
+      "inputmode": "numeric",
+      "preview_disabled": true,
+      "evidence": [
+        "reference/flow-captures/observations.json:1220 and 1276, embedded +974 / 0000 0000 field",
+        "reference/source-flows/business/assets/eWqm0cO1.js: ContactsForm uses phoneValidator and country-iso QA"
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "from": "business landing callback form",
+      "action": "press متابعة / Continue with empty fields",
+      "to": "same business-shield URL, inline validation",
+      "condition": "no company name, phone, or business type",
+      "evidence": "reference/flow-captures/observations.json:1191-1205 and 1247-1261; exact errors are Arabic أدخل اسم شركتك / أدخل رقم جوالك / حدد نوع نشاطك and English Enter your company name / Enter your mobile number / Select your business type"
+    },
+    {
+      "from": "business landing callback form",
+      "action": "pass local validation and press متابعة / Continue",
+      "to": "unknown protected quote/callback stage",
+      "condition": "required company name, QA phone, and business type valid; address/email are passed to handler but no public next URL was observed",
+      "evidence": "reference/source-flows/business/assets/eWqm0cO1.js: OfferBusinessShield handler calls assignUrl after U.$invalid check; reference/flow-captures/observations.json:1160-1168"
+    },
+    {
+      "from": "coverage cards",
+      "action": "press first card عرض كل التغطيات / Explore all coverages (Shops)",
+      "to": "in-place centered Shops coverage modal, same URL",
+      "condition": "none; ordinary public card action",
+      "evidence": "reference/flow-captures/observations.json:1208-1226 and 1265-1282; selectors .ds-modal.ds-modal--center.property-covers__popup and .property-covers__popup .contacts-form__btn"
+    },
+    {
+      "from": "Shops coverage modal",
+      "action": "press X / close",
+      "to": "business landing page, same URL",
+      "condition": "modal open",
+      "evidence": "reference/flow-captures/observations.json:1212-1215 and 1268-1271; selector .ds-modal__close-btn"
+    },
+    {
+      "from": "Shops coverage modal embedded form",
+      "action": "press متابعة / Continue with empty fields",
+      "to": "same in-place modal, inline callback validation",
+      "condition": "company name and QA phone missing",
+      "evidence": "reference/source-flows/business/assets/eWqm0cO1.js: ContactsForm validator setup; reference/flow-captures/observations.json:1219-1225 and 1275-1281 establishes the two fields and callback boundary; exact modal empty error copy was not separately captured"
+    },
+    {
+      "from": "FAQ section",
+      "action": "press question",
+      "to": "same page with matching answer panel toggled",
+      "condition": "data-local-action=accordion / aria-controls points to business-{locale}-faq-N",
+      "evidence": "reference/products/business/result.json:34,55-139; current source fragments retain faq__item-title, data-local-panel and data-local-answer"
+    }
+  ],
+  "templates": [
+    {
+      "id": "business-callback-landing",
+      "kind": "callback_landing",
+      "source_component": "OfferBusinessShield / LandingOffersOfferBusinessShield",
+      "html_ar": "/home/ubuntu/qichome/reference/source-flows/business/templates/callback-landing-ar.html",
+      "html_en": "/home/ubuntu/qichome/reference/source-flows/business/templates/callback-landing-en.html",
+      "css_urls": [
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppHeader.dVPc0dV0.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/OfferRenewLegacy.DXcNtmhG.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BasePopup.DqUKY5p4.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/ErrorText.C0Pv4zTL.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/ContactsPopup.nCLg6v0w.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/PrivPolicyLink.BZJMXrpE.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppFaqSection.DoY4rz6i.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/ButtonWhatsapp.C0ejYhrF.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CustomerCare.DKFpR4Ik.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/business-shield.C52yEVP3.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LanguageSwitcher.Bje9iroA.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/entry.DmM_Dwyu.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppFooter.h32c5tUX.css"
+      ],
+      "field_bindings": {
+        "ar": {
+          "company-name": "[data-local-field=\"company-name\"]",
+          "phone": "[data-local-field=\"phone\"]",
+          "business-type": "[data-local-field=\"business-type\"]",
+          "company-address": "[data-local-field=\"company-address\"]",
+          "email": "[data-local-field=\"email\"]"
+        },
+        "en": {
+          "company-name": "[data-local-field=\"company-name\"]",
+          "phone": "[data-local-field=\"phone\"]",
+          "business-type": "[data-local-field=\"business-type\"]",
+          "company-address": "[data-local-field=\"company-address\"]",
+          "email": "[data-local-field=\"email\"]"
+        }
+      },
+      "known_copy": [
+        "طلب معاودة الاتصال / Request a callback",
+        "متابعة / Continue",
+        "اسم الشركة / Company name",
+        "الهاتف +974 0000 0000 / Phone +974 0000 0000",
+        "نوع نشاطك التجاري / Business type",
+        "عنوان الشركة / Company address",
+        "البريد الإلكتروني / Email",
+        "بمتابعتك فإنك توافق على سياسة الخصوصية / By continuing, you agree to our Privacy Notice",
+        "FAQ and customer-care sections are retained from the sanitized public main fragments"
+      ],
+      "unknown_copy": [
+        "No valid-submission confirmation, callback success popup, quote amount, policy ID, OTP, or later step copy was publicly observed"
+      ]
+    },
+    {
+      "id": "business-shops-coverage-modal",
+      "kind": "coverage_modal",
+      "source_component": "LandingPropertyCovers + ContactsForm + BasePopup",
+      "html_ar": "/home/ubuntu/qichome/reference/source-flows/business/templates/shops-modal-ar.html",
+      "html_en": "/home/ubuntu/qichome/reference/source-flows/business/templates/shops-modal-en.html",
+      "css_urls": [
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppHeader.dVPc0dV0.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/OfferRenewLegacy.DXcNtmhG.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BasePopup.DqUKY5p4.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/ErrorText.C0Pv4zTL.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/ContactsPopup.nCLg6v0w.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/PrivPolicyLink.BZJMXrpE.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppFaqSection.DoY4rz6i.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/ButtonWhatsapp.C0ejYhrF.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CustomerCare.DKFpR4Ik.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/business-shield.C52yEVP3.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LanguageSwitcher.Bje9iroA.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/entry.DmM_Dwyu.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppFooter.h32c5tUX.css"
+      ],
+      "field_bindings": {
+        "ar": {
+          "modal-company-name": "[data-local-field=\"modal-company-name\"]",
+          "modal-phone": "[data-local-field=\"modal-phone\"]"
+        },
+        "en": {
+          "modal-company-name": "[data-local-field=\"modal-company-name\"]",
+          "modal-phone": "[data-local-field=\"modal-phone\"]"
+        }
+      },
+      "known_copy": [
+        "المتاجر / Shops",
+        "exact observed Shops description",
+        "التغطيات / Coverages in observed order",
+        "التغطيات الإضافية / Add-ons",
+        "احصل على عرض سعر لمشروعك / Get a quote for your business",
+        "متابعة / Continue",
+        "سياسة الخصوصية / Privacy Notice",
+        "Close/X control"
+      ],
+      "unknown_copy": [
+        "No separately captured empty-submit modal error state; no successful callback response or protected next URL"
+      ]
+    }
+  ],
+  "source_backed_local_improvements": [
+    "Use the original single-page callback gate rather than a generic multi-step wizard; keep all sensitive inputs disabled and mark them with data-local-field for local preview only.",
+    "Implement a no-network empty-submit preview that shows only the observed exact errors: أدخل اسم شركتك / أدخل رقم جوالك / حدد نوع نشاطك and Enter your company name / Enter your mobile number / Select your business type; do not invent address/email errors.",
+    "Implement the nine-option Business type select in the exact source order: Shops, Restaurants, Offices, Contractors, Schools, Garages, Saloons, Gyms, Clinics and their published Arabic labels.",
+    "Implement the first Shops card as an in-place modal with exact observed coverage order, Optional badges, two add-ons, embedded company/phone fields, privacy link, and close control; do not navigate or submit.",
+    "Enforce only published local constraints in preview: QA +974 locked phone mask, numeric inputmode, address trimming and 120-character cap; leave phone regex/digit rule and email regex marked unknown.",
+    "Retain source classes/data-v attrs and original CSS URLs so the local renderer can reuse the public design-system layout without third-party scripts."
+  ],
+  "blockers": [
+    "Actual callback/quote continuation is protected behind real company/phone/business data; no phone, OTP, customer data, login, submission, API request, or record creation was attempted.",
+    "No public next URL, stepper, quote result, callback success popup, or confirmation copy was observed; do not fabricate one.",
+    "Exact phoneValidator regex/digit constraints and emailValidator regex are not exposed in the fetched route chunk; leave them unknown.",
+    "Address and email have no required validator in the public component setup and showed no empty-field error; their backend acceptance/requiredness remains unknown despite being passed by the handler.",
+    "Modal nested design-system markup was not independently captured; the modal fragment preserves the observed selectors/classes/data-v component scopes and exact visible copy but remains a local sanitized preview."
+  ],
+  "evidence_index": {
+    "observation": "/home/ubuntu/qichome/reference/flow-captures/observations.json lines 1160-1286",
+    "route_chunk": "/home/ubuntu/qichome/reference/source-flows/business/assets/eWqm0cO1.js",
+    "stylesheet": "/home/ubuntu/qichome/reference/source-flows/business/assets/business-shield.C52yEVP3.css",
+    "sanitized_main_ar": "/home/ubuntu/qichome/reference/products/business/ar-source.html",
+    "sanitized_main_en": "/home/ubuntu/qichome/reference/products/business/en-source.html"
+  }
+}

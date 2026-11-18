@@ -1,0 +1,81 @@
+{
+  "source_url": "https://school.qic.online/en/about",
+  "bands": {
+    "A": {
+      "max_fee": 30000
+    },
+    "B": {
+      "max_fee": 50000
+    },
+    "C": {
+      "max_fee": 75000
+    }
+  },
+  "fee_min": 1,
+  "fee_max": 75000,
+  "rounding": "Math.round(fee * rate)",
+  "provenance": "Published inline calculator source, corroborated by12 original UI cases on2026-11-18",
+  "observed_at": "2026-11-18T12:30:52.831Z",
+  "ui_cases": [
+    {
+      "level": "kindergarten",
+      "tuition": 30000,
+      "price": 87
+    },
+    {
+      "level": "kindergarten",
+      "tuition": 45000,
+      "price": 234
+    },
+    {
+      "level": "kindergarten",
+      "tuition": 60000,
+      "price": 468
+    },
+    {
+      "level": "kindergarten",
+      "tuition": 75000,
+      "price": 585
+    },
+    {
+      "level": "school",
+      "tuition": 30000,
+      "price": 300
+    },
+    {
+      "level": "school",
+      "tuition": 45000,
+      "price": 450
+    },
+    {
+      "level": "school",
+      "tuition": 60000,
+      "price": 666
+    },
+    {
+      "level": "school",
+      "tuition": 75000,
+      "price": 833
+    },
+    {
+      "level": "university",
+      "tuition": 30000,
+      "price": 108
+    },
+    {
+      "level": "university",
+      "tuition": 45000,
+      "price": 288
+    },
+    {
+      "level": "university",
+      "tuition": 60000,
+      "price": 576
+    },
+    {
+      "level": "university",
+      "tuition": 75000,
+      "price": 720
+    }
+  ]
+}

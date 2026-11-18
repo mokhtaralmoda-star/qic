@@ -1,0 +1,199 @@
+{
+  "id": "retirement",
+  "source_urls": {
+    "ar": "https://qic.online/ar/retirement-insurance",
+    "en": "https://qic.online/en/retirement-insurance"
+  },
+  "actual_flow_kind": "single-stage inline personalized-offer/quote lead form with same-page validation; not a verified multi-step checkout and not a callback success flow",
+  "phone_rule": {
+    "country": "Qatar",
+    "country_code": "+974",
+    "country_selector": "Qatar flag is rendered and the public SSR control is disabled; no alternate country choices were published in the captured form",
+    "display_format": "+974 0000 0000",
+    "visible_local_digits": 8,
+    "inputmode": "numeric",
+    "accepted_digit_rule": "The public markup declares numeric input and visibly formats eight local placeholder digits; exact accepted length, normalization, and regex are unknown",
+    "pattern": null,
+    "minLength": null,
+    "maxLength": null,
+    "required": true,
+    "empty_validation_ar": "أدخل رقم جوالك",
+    "empty_validation_en": null,
+    "evidence": [
+      "reference/flow-captures/retirement/retirement/manifest.json states[ar_landing] fields_in_order: +974 0000 0000 — numeric phone field with Qatar flag",
+      "reference/flow-captures/retirement/retirement/manifest.json states[ar_empty_cta_validation] exact_labels_in_order: 0000 0000; fields_in_order: empty numeric phone; validation: أدخل رقم جوالك",
+      "reference/products/retirement/ar-source.html near data-test=PhoneQC-input and inputmode=\"numeric\"; sourceURL=https://qic.online/ar/retirement-insurance",
+      "reference/products/retirement/en-source.html near data-test=PhoneQC-input and the serialized +974 placeholder; sourceURL=https://qic.online/en/retirement-insurance"
+    ]
+  },
+  "native_fields": [
+    {
+      "type": "text",
+      "label_ar": "الإسم الكامل *",
+      "label_en": "Full name *",
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": null,
+      "inputmode": "text",
+      "evidence": "reference/flow-captures/retirement/retirement/manifest.json states[ar_landing] fields_in_order and states[ar_empty_cta_validation] exact error املأ الحقل; public source near data-test=InputQC with required attribute; sourceURL=https://qic.online/ar/retirement-insurance"
+    },
+    {
+      "type": "text",
+      "label_ar": "+974 0000 0000",
+      "label_en": "+974 0000 0000",
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": null,
+      "inputmode": "numeric",
+      "country_code": "+974",
+      "evidence": "reference/flow-captures/retirement/retirement/manifest.json states[ar_landing] and states[ar_empty_cta_validation] phone entries; source snapshots near data-test=PhoneQC-input show numeric inputmode and +974 placeholder; sourceURL=https://qic.online/ar/retirement-insurance and https://qic.online/en/retirement-insurance"
+    },
+    {
+      "type": "text",
+      "label_ar": "البريد الإلكتروني",
+      "label_en": "Email",
+      "required": false,
+      "pattern": null,
+      "maxLength": null,
+      "options": null,
+      "inputmode": "email",
+      "evidence": "reference/flow-captures/retirement/retirement/manifest.json states[ar_landing] fields_in_order: البريد الإلكتروني — email and states[ar_empty_cta_validation] explicitly says no separate visible error was observed; source snapshots near data-test=InputEmailQC-input show inputmode=email but no required/pattern/maxLength attribute; sourceURL=https://qic.online/ar/retirement-insurance and https://qic.online/en/retirement-insurance"
+    },
+    {
+      "type": "checkbox",
+      "label_ar": "أقر بأن شركة كيو إل إم لتأمينات الحياة والتأمين الصحي ش.م.ع.ق (كيو إل إم) هي المزود لوثيقة التأمين/المنتج المشار إليه، وأوافق على قيام شركة قطر للتأمين بمشاركة بياناتي الشخصية مع شركة كيو إل إم لأغراض الاشتراك.",
+      "label_en": "I acknowledge that QLM Life & Medical Insurance Company Q.P.S.C. (QLM) is the provider of this insurance policy/product and consent to QIC sharing my personal data with QLM for subscription purposes",
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": null,
+      "name": "privacyPolicyAgreed",
+      "evidence": "reference/flow-captures/retirement/retirement/manifest.json states[ar_landing] fields_in_order: checkbox (privacyPolicyAgreed), states[ar_empty_cta_validation] exact error يرجى الموافقة على الشروط للمتابعة, and exact AR/EN consent copy; source snapshots near data-test=CheckboxQC and id=privacyPolicyAgreedId-*; sourceURL=https://qic.online/ar/retirement-insurance and https://qic.online/en/retirement-insurance"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "landing.inline-offer-form",
+      "action": "Click primary اطلب عرض السعر / Request quote with all fields empty",
+      "to": "landing.inline-offer-form.validation",
+      "condition": "Full name empty, Qatar phone empty, and privacy consent unchecked; email also empty in the observed Arabic click",
+      "evidence": "reference/flow-captures/retirement/retirement/manifest.json state ar_empty_cta_validation: same URL, inline errors املأ الحقل, أدخل رقم جوالك, يرجى الموافقة على الشروط للمتابعة; sourceURL=https://qic.online/ar/retirement-insurance"
+    }
+  ],
+  "templates": [
+    {
+      "id": "retirement-inline-offer-form",
+      "kind": "landing-inline-personalized-offer-form",
+      "source_component": "section.offer-retirement > .offer-retirement__form > .form-wrapper (SSR public component; primary button .offer-retirement__form button.ds-base-button--primary)",
+      "html_ar": "/home/ubuntu/qichome/reference/source-flows/retirement/templates/retirement-offer-ar.html",
+      "html_en": "/home/ubuntu/qichome/reference/source-flows/retirement/templates/retirement-offer-en.html",
+      "css_urls": [
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppHeader.dVPc0dV0.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/ButtonWhatsapp.C0ejYhrF.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/ContactsPopup.nCLg6v0w.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/ErrorText.C0Pv4zTL.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppFaqSection.DoY4rz6i.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/PrivPolicyLink.BZJMXrpE.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CustomerCare.DKFpR4Ik.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingExample.ComD4Hqg.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/retirement-insurance.Cmv4XyP6.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LanguageSwitcher.Bje9iroA.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/QlmBadge.vuo51U7n.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/entry.DmM_Dwyu.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BasePopup.DqUKY5p4.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppFooter.h32c5tUX.css"
+      ],
+      "field_bindings": {
+        "full_name": "[data-local-field=full-name] / [data-test=InputQC]",
+        "phone": "[data-local-field=phone] / [data-test=PhoneQC-input]",
+        "email": "[data-local-field=email] / [data-test=InputEmailQC-input]",
+        "privacy_consent": "[data-local-field=privacy-consent] / [data-test=CheckboxQC]",
+        "primary_action": "button[data-local-action=quote]"
+      },
+      "known_copy": {
+        "ar": [
+          "احصل على عرض مخصص لك بكل سهولة",
+          "الإسم الكامل *",
+          "+974 0000 0000",
+          "البريد الإلكتروني",
+          "أقر بأن شركة كيو إل إم لتأمينات الحياة والتأمين الصحي ش.م.ع.ق (كيو إل إم) هي المزود لوثيقة التأمين/المنتج المشار إليه، وأوافق على قيام شركة قطر للتأمين بمشاركة بياناتي الشخصية مع شركة كيو إل إم لأغراض الاشتراك.",
+          "اطلب عرض السعر",
+          "بمتابعتك فإنك توافق على سياسة الخصوصية",
+          "سياسة الخصوصية"
+        ],
+        "en": [
+          "Your personalized offer in a few clicks",
+          "Full name *",
+          "+974 0000 0000",
+          "Email",
+          "I acknowledge that QLM Life & Medical Insurance Company Q.P.S.C. (QLM) is the provider of this insurance policy/product and consent to QIC sharing my personal data with QLM for subscription purposes",
+          "Request quote",
+          "By continuing, you agree to our Privacy Notice",
+          "Privacy Notice"
+        ]
+      },
+      "unknown_copy": [
+        "No public success, thank-you, plan-selection, quotation, payment, OTP, or next-route copy was observed.",
+        "No public callback popup/success copy was observed; the footer only exposes the label طلب معاودة الاتصال / Request a callback."
+      ],
+      "evidence": [
+        "reference/flow-captures/retirement/retirement/manifest.json states ar_landing and en_landing exact_labels_in_order, fields_in_order, main_selector, modal_observed=false",
+        "reference/flow-captures/retirement/retirement/ar-landing.html near .offer-retirement__form and data-test=InputQC/PhoneQC/InputEmailQC/CheckboxQC",
+        "reference/flow-captures/retirement/retirement/en-landing.html near .offer-retirement__form and Request quote",
+        "reference/products/retirement/ar-metadata.json lines 21-34 maps the source page to local assets and current renderer CSS; sourceURL=https://qic.online/ar/retirement-insurance",
+        "reference/products/retirement/en-metadata.json lines 21-34 maps the English source page to local assets and current renderer CSS; sourceURL=https://qic.online/en/retirement-insurance"
+      ]
+    }
+  ],
+  "source_backed_local_improvements": [
+    {
+      "id": "preserve-single-stage-boundary",
+      "change": "Keep both quote buttons as same-page local-preview controls with data-local-action=quote; do not add a plan modal, vehicle-information stage, route advance, quote amount, policy ID, OTP, or success claim.",
+      "evidence": "reference/flow-captures/retirement/retirement/manifest.json states ar_landing/en_landing: no separate route or modal; result.json flow.boundary says no source stepper or public CTA destination exists"
+    },
+    {
+      "id": "preserve-native-form-shell",
+      "change": "Render the exact source component classes/data-v attributes and the QLM consent/privacy copy; keep sensitive controls disabled and annotate only with data-local-field for local preview binding.",
+      "evidence": "reference/products/retirement/ar-source.html and en-source.html near .offer-retirement__form; generated templates under reference/source-flows/retirement/templates/"
+    },
+    {
+      "id": "preserve-phone-display",
+      "change": "Use the Qatar flag, +974 prefix, 0000 0000 visible local format, and numeric inputmode. Do not enforce an invented regex or maxLength until public source evidence appears.",
+      "evidence": "reference/flow-captures/retirement/retirement/manifest.json states ar_landing/ar_empty_cta_validation; source snapshots near data-test=PhoneQC-input"
+    },
+    {
+      "id": "reproduce-safe-empty-validation",
+      "change": "A local UI-only empty-click preview may show the exact observed Arabic errors on name, phone, and consent; email has no separately observed error and must not receive fabricated error copy.",
+      "evidence": "reference/flow-captures/retirement/retirement/manifest.json state ar_empty_cta_validation and observations.json lines 1482-1491"
+    },
+    {
+      "id": "keep-localized-published-copy",
+      "change": "Use only the published Arabic/English labels in the captured SSR/static sources; retain the exact privacy PDF href and do not invent translations for downstream stages.",
+      "evidence": "reference/flow-captures/retirement/retirement/ar-landing.md and en-landing.md; source snapshots near QIC_Data_Privacy_Notice.pdf"
+    }
+  ],
+  "blockers": [
+    {
+      "id": "protected-personal-data-gate",
+      "detail": "The observed primary CTA requires a full name, Qatar phone, and privacy consent. Proceeding would require real/customer data and potentially quote/contact processing; no name, phone, email, OTP, login, submission, or record creation was attempted.",
+      "evidence": "reference/flow-captures/observations.json lines 1446-1492; reference/flow-captures/retirement/retirement/manifest.json state ar_empty_cta_validation"
+    },
+    {
+      "id": "downstream-unknown",
+      "detail": "No public route, stepper, plan-choice cards, quotation window, success screen, or handler-visible next edge was available in the bounded static/anonymous evidence. The original downstream flow is unknown.",
+      "evidence": "reference/flow-captures/retirement/retirement/manifest.json notes and result.json flow.steps=[] / observed=false"
+    },
+    {
+      "id": "phone-constraints-unknown",
+      "detail": "The public SSR/static markup exposes numeric input and the +974 0000 0000 display, but no pattern, minLength, maxLength, normalization, or accepted-digit rule. These remain null/unknown rather than fabricated.",
+      "evidence": "reference/products/retirement/ar-source.html and en-source.html contain no maxlength, maxLength, minlength, minLength, or pattern markers near the retirement form"
+    },
+    {
+      "id": "callback-template-unobserved",
+      "detail": "The page exposes footer text طلب معاودة الاتصال / Request a callback, but no public callback modal, field schema, success popup, or callback submission was observed; it is not represented as an executable flow.",
+      "evidence": "reference/flow-captures/retirement/retirement/ar-landing.md and en-landing.md footer text; manifest modal_observed=false"
+    }
+  ]
+}

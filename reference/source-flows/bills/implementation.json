@@ -1,0 +1,223 @@
+{
+  "id": "qic-bills-callback-static-implementation-2026-11-18",
+  "product": "bills",
+  "source_urls": [
+    "https://qic.online/ar/product/bill-protect",
+    "https://qic.online/en/product/bill-protect"
+  ],
+  "actual_flow_kind": "single_callback_consultation_gate",
+  "flow_summary": "Bill Protect exposes one inline callback/consultation form in the hero. Anonymous empty-click testing stays on the same product URL and produces inline phone validation; no anonymous multi-step checkout, quote, plan-choice, booking, payment, OTP, or success screen was observed.",
+  "phone_rule": {
+    "country_code": "+974",
+    "country_selector": {
+      "visible": true,
+      "disabled": true,
+      "asset_url": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=qa.svg",
+      "evidence": "reference/flow-captures/bills/ar-landing.html and en-landing.html; selector [data-test=PhoneQC-country-select]"
+    },
+    "input_type": "text",
+    "inputmode": "numeric",
+    "autocomplete": "off",
+    "placeholder_attribute": " ",
+    "visual_mask_ar": "+974 0000 0000",
+    "visual_mask_en": "+974 0000 0000",
+    "required": true,
+    "digits_required": 11,
+    "pattern": null,
+    "maxLength": null,
+    "rule_scope": "The public validation copy states an exact 11-digit requirement. The snapshots do not publish a regex or maxLength, and do not prove whether the fixed +974 prefix is included in the validator count; do not invent either.",
+    "error_ar": "يجب أن يتكون من 11 رقم",
+    "error_en": null,
+    "evidence": [
+      {
+        "capture": "reference/flow-captures/bills/ar-validation.html",
+        "selector": "div.ds-base-phone-input.ds-base-phone-input--error ul.ds-errors-list li.ds-errors-list__item",
+        "exact": "يجب أن يتكون من 11 رقم",
+        "source_url": "https://qic.online/ar/product/bill-protect"
+      },
+      {
+        "capture": "reference/flow-captures/bills/manifest.json",
+        "exact": "Phone input: type=text, placeholder=\" \", autocomplete=off, country prefix +974; visible empty mask displays 0000 0000",
+        "source_url": "https://qic.online/ar/product/bill-protect"
+      }
+    ]
+  },
+  "native_fields": [
+    {
+      "type": "phone",
+      "label_ar": "",
+      "label_en": "",
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": [],
+      "inputmode": "numeric",
+      "country_code": "+974",
+      "placeholder_ar": "+974 0000 0000 (visual mask only)",
+      "placeholder_en": "+974 0000 0000 (visual mask only)",
+      "control_selector": "div.form-car.row-group.position_scroll.is_bill div.form-car__input[data-test=PhoneQC] input[data-test=PhoneQC-input]",
+      "field_note": "No visible text label was rendered; only the fixed Qatar flag/prefix and 0000 0000 mask are visible. Local templates mark this sensitive field data-local-field=phone and disabled.",
+      "evidence": "reference/flow-captures/bills/ar-landing.html and en-landing.html; input data-test=PhoneQC-input"
+    },
+    {
+      "type": "privacy_notice_acknowledgment",
+      "label_ar": "المتابعة تعني موافقتك على سياسة الخصوصية",
+      "label_en": "By continuing, you agree to our Privacy Policy",
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": [],
+      "control": "inline link; no checkbox",
+      "field_note": "The copy makes agreement a condition of continuing; there is no separate consent control or observed consent error.",
+      "evidence": "reference/flow-captures/bills/ar-landing.html .form-car__privacy and en-landing.html .form-car__privacy"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "Arabic public landing / entry form",
+      "action": "click طلب معاودة الاتصال with phone empty",
+      "to": "same URL, Arabic inline phone validation",
+      "condition": "phone is empty or does not satisfy the exact 11-digit rule",
+      "observed": true,
+      "evidence": {
+        "capture": "reference/flow-captures/bills/ar-validation.html",
+        "exact": "<div class=\"ds-base-phone-input ds-base-phone-input--error\"> … <li class=\"ds-errors-list__item\">يجب أن يتكون من 11 رقم</li>",
+        "source_url": "https://qic.online/ar/product/bill-protect"
+      }
+    },
+    {
+      "from": "English public landing / entry form",
+      "action": "click Call me back",
+      "to": "callback processing / next state (unobserved)",
+      "condition": "valid phone required; no valid phone was entered",
+      "observed": false,
+      "evidence": {
+        "capture": "reference/flow-captures/bills/manifest.json",
+        "exact": "Same public callback gate as Arabic; no public plan-choice, quotation, or alternate product route was exposed",
+        "source_url": "https://qic.online/en/product/bill-protect"
+      }
+    },
+    {
+      "from": "Arabic inline phone validation",
+      "action": "no valid phone supplied",
+      "to": "same URL / blocked at callback gate",
+      "condition": "only safe anonymous state after the empty click; no route change",
+      "observed": true,
+      "evidence": {
+        "capture": "reference/flow-captures/bills/manifest.json",
+        "exact": "No route change; inline error appears under the phone input. This is the only safe anonymous next state observed.",
+        "source_url": "https://qic.online/ar/product/bill-protect"
+      }
+    }
+  ],
+  "templates": [
+    {
+      "id": "bills-callback-entry",
+      "kind": "single_callback_form",
+      "source_component": "public runtime hero #hero-form > .main__form-wrapper > .form-car.is_bill; component name is not exposed in the cached HTML",
+      "html_ar": "/home/ubuntu/qichome/reference/source-flows/bills/templates/callback-form-ar.html",
+      "html_en": "/home/ubuntu/qichome/reference/source-flows/bills/templates/callback-form-en.html",
+      "css_urls": [
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/_slug_.Rdj7hknB.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/entry.1Y_nwnqS.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/HeroPhone.afMGwOmr.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/IncludesBlock.BX6MdsQE.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/MasonryGrid.8AZzapdz.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/StepsToClaim.MIzFXZt-.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/ReviewsBlock.DMcEO7Jl.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/AchievementsBlock.CozGvbmN.css"
+      ],
+      "field_bindings": {
+        "phone": "[data-test=PhoneQC-input] (local data-local-field=phone; disabled)",
+        "country": "[data-test=PhoneQC-country-select] (fixed disabled Qatar selector)",
+        "cta_ar": "button.ds-base-button--primary (local data-local-preview=callback)",
+        "cta_en": "button.ds-base-button--primary (local data-local-preview=callback)",
+        "privacy": ".form-car__privacy a"
+      },
+      "known_copy": {
+        "title_ar": "احصل على عرض شخصي الآن",
+        "title_en": "Request a consultation",
+        "cta_ar": "طلب معاودة الاتصال",
+        "cta_en": "Call me back",
+        "privacy_ar": "المتابعة تعني موافقتك على سياسة الخصوصية",
+        "privacy_en": "By continuing, you agree to our Privacy Policy",
+        "phone_mask": "+974 0000 0000"
+      },
+      "unknown_copy": [
+        "No callback-processing confirmation, OTP wording, completion message, success popup, or later route is present in the anonymous public evidence.",
+        "The English validation translation was not observed in the bills evidence and is not invented."
+      ]
+    },
+    {
+      "id": "bills-callback-empty-validation",
+      "kind": "single_callback_inline_validation",
+      "source_component": "same public runtime .form-car.is_bill callback component, observed after an empty Arabic CTA click",
+      "html_ar": "/home/ubuntu/qichome/reference/source-flows/bills/templates/callback-validation-ar.html",
+      "html_en": null,
+      "css_urls": [
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/_slug_.Rdj7hknB.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/entry.1Y_nwnqS.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/HeroPhone.afMGwOmr.css"
+      ],
+      "field_bindings": {
+        "phone": "[data-test=PhoneQC-input] (local data-local-field=phone; disabled)",
+        "error": "ul.ds-errors-list li.ds-errors-list__item"
+      },
+      "known_copy": {
+        "title_ar": "احصل على عرض شخصي الآن",
+        "cta_ar": "طلب معاودة الاتصال",
+        "error_ar": "يجب أن يتكون من 11 رقم",
+        "privacy_ar": "المتابعة تعني موافقتك على سياسة الخصوصية"
+      },
+      "unknown_copy": [
+        "No English validation state was collected for bills in this bounded pass.",
+        "No successful callback state or popup was observed."
+      ]
+    }
+  ],
+  "source_backed_local_improvements": [
+    {
+      "improvement": "Populate the currently empty hero #hero-form in the local bills page with the supplied callback-entry template for Arabic and English.",
+      "basis": "reference/products/bills/ar-metadata.json and en-metadata.json state: The rendered hero form container (#hero-form) is empty in public SSR; no follow-up form was collected or recreated.",
+      "safety": "Keep the phone disabled and CTA inert/local-preview-only; do not send callback requests or persist phone data."
+    },
+    {
+      "improvement": "Use the exact fixed Qatar selector, numeric input semantics, visual mask, titles, CTAs, privacy links, and source classes/data-v attributes from the captured runtime DOM.",
+      "basis": "reference/flow-captures/bills/manifest.json and ar-landing.html/en-landing.html",
+      "safety": "Do not add a plan-choice wizard, quote amount, policy ID, OTP, customer value, or fabricated success state."
+    },
+    {
+      "improvement": "Provide an optional local-only validation preview using callback-validation-ar.html when the disabled preview CTA is demonstrated.",
+      "basis": "reference/flow-captures/bills/ar-validation.html exact error: يجب أن يتكون من 11 رقم",
+      "safety": "This is a visual evidence state only and must not claim that a callback was requested."
+    }
+  ],
+  "blockers": [
+    {
+      "type": "phone_gate",
+      "detail": "The real callback path requires a valid phone; no phone, SMS/OTP, customer data, or callback request was entered.",
+      "evidence": "reference/flow-captures/bills/manifest.json protected_or_unobserved"
+    },
+    {
+      "type": "unobserved_next_state",
+      "detail": "The post-valid-phone handler, callback confirmation, success popup, and any later route are unknown from allowed anonymous evidence.",
+      "evidence": "reference/products/bills/ar-metadata.json and en-metadata.json flow_boundary"
+    },
+    {
+      "type": "public_static_limit",
+      "detail": "Cached public-app JavaScript did not contain bills-specific callback strings or a success template; no private/service API, bundle execution, endpoint guessing, or auth bypass was used."
+    }
+  ],
+  "provenance": {
+    "capture_manifest": "/home/ubuntu/qichome/reference/flow-captures/bills/manifest.json",
+    "observation_row": "/home/ubuntu/qichome/reference/flow-captures/observations.json (product_id=bills)",
+    "static_sources": [
+      "/home/ubuntu/qichome/reference/flow-captures/bills/ar-landing.html",
+      "/home/ubuntu/qichome/reference/flow-captures/bills/ar-validation.html",
+      "/home/ubuntu/qichome/reference/flow-captures/bills/en-landing.html",
+      "/home/ubuntu/qichome/reference/products/bills/ar-source.html",
+      "/home/ubuntu/qichome/reference/products/bills/en-source.html"
+    ],
+    "collection_boundary": "Public anonymous static/runtime evidence only; no form submission, personal data, credentials, phone/OTP, private API, or customer record was used."
+  }
+}

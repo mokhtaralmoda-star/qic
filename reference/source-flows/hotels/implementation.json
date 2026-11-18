@@ -1,0 +1,372 @@
+{
+  "id": "qic-hotels-public-flow-2026-11-18",
+  "product": "الفنادق / QIC Hotels",
+  "source_urls": [
+    "https://qic.online/ar/travel/hotels",
+    "https://qic.online/en/travel/hotels",
+    "https://qic.online/ar/travel/hotels/qatar/doha?checkin_date=2026-11-20&checkout_date=2026-11-22&qty_adults=2&qty_children=0",
+    "https://static.qic.online/apps/city-app/026a3c2b/_nuxt/D3Q8H_eq.js",
+    "https://static.qic.online/apps/city-app/026a3c2b/_nuxt/BztiiaAo.js",
+    "https://static.qic.online/apps/city-app/026a3c2b/_nuxt/zE27u2ek.js"
+  ],
+  "actual_flow_kind": "true multi-step checkout: landing/search -> results -> hotel details -> availability/room choice -> protected /[locale]/travel/hotels/checkout -> guest validation/auth/phone-or-email eligibility -> booking/payment redirect -> /[locale]/travel/hotels/booking-status. Anonymous capture stopped before room selection; checkout shape is recovered from public lazy component/router source only.",
+  "phone_rule": {
+    "required": true,
+    "component": "guest-details-phone",
+    "default_countryIso": "QA",
+    "default_dialCode": "974",
+    "country_selection": true,
+    "normal_rule": "Country-aware phone validation is applied through the public phone component; incomplete error key is common.mobile_number.error.incomplete.",
+    "qatar_rule": "When countryIso === QA, the public form adds common.mobile_number_wrong_first_digit_error_qatar through the Qatar validator; exact digit length/allowed-first-digit table is not published in the fetched hotel chunk and remains unknown.",
+    "submission": "Disabled in local templates; no phone value is collected or persisted.",
+    "evidence": [
+      "reference/source-flows/hotels/assets/BztiiaAo.js near GuestDetailsForm: countryIso QA branch, de(phone,countryIso,dialCode,completed), common.mobile_number.error.incomplete, common.mobile_number_wrong_first_digit_error_qatar.",
+      "reference/source-flows/hotels/assets/BztiiaAo.js near HotelCheckout Ee(): phone eligibility is checked before Se()/startPayment; no request is reproduced here."
+    ]
+  },
+  "native_fields": [
+    {
+      "type": "radio",
+      "label_ar": "unknown (key hotels.checkout.guest.name_title.${n})",
+      "label_en": "unknown (key hotels.checkout.guest.name_title.${n})",
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": [
+        "mr",
+        "mrs",
+        "miss"
+      ],
+      "evidence": "reference/source-flows/hotels/assets/BztiiaAo.js near GuestDetailsForm: Ge=[mr,mrs,miss]; title required validator; label key hotels.checkout.guest.name_title.${n}. Published locale values unavailable."
+    },
+    {
+      "type": "text",
+      "label_ar": "unknown (key hotels.checkout.guest.first_name)",
+      "label_en": "unknown (key hotels.checkout.guest.first_name)",
+      "required": true,
+      "pattern": "^[A-Za-z '-]+$ (source qe); invalid chars stripped by Je; trim by Ye",
+      "maxLength": 60,
+      "options": null,
+      "evidence": "reference/source-flows/hotels/assets/BztiiaAo.js near GuestDetailsForm: Ke=/[^A-Za-z '-]/g, qe=/^[A-Za-z '-]+$/, Je(...).slice(0,60), firstName required with max-length 60 and autocomplete given-name."
+    },
+    {
+      "type": "text",
+      "label_ar": "unknown (key hotels.checkout.guest.family_name)",
+      "label_en": "unknown (key hotels.checkout.guest.family_name)",
+      "required": true,
+      "pattern": "^[A-Za-z '-]+$ (source qe); invalid chars stripped by Je; trim by Ye",
+      "maxLength": 60,
+      "options": null,
+      "evidence": "reference/source-flows/hotels/assets/BztiiaAo.js near GuestDetailsForm: same rule for lastName, autocomplete family-name, data-test guest-details-last-name."
+    },
+    {
+      "type": "email",
+      "label_ar": "unknown (key hotels.checkout.guest.email.label)",
+      "label_en": "unknown (key hotels.checkout.guest.email.label)",
+      "required": true,
+      "pattern": "published email validator ye(required-error, invalid-error); exact regex not exposed in fetched chunk",
+      "maxLength": null,
+      "options": null,
+      "evidence": "reference/source-flows/hotels/assets/BztiiaAo.js near GuestDetailsForm: email:ye(u,i(hotels.checkout.guest.email.error.invalid)); data-test guest-details-email."
+    },
+    {
+      "type": "tel",
+      "label_ar": "unknown (key common.mobile_number.label)",
+      "label_en": "unknown (key common.mobile_number.label)",
+      "required": true,
+      "pattern": "country-aware phone validator; exact digit pattern unknown; Qatar adds wrong-first-digit branch",
+      "maxLength": null,
+      "options": "public country selector; countryIso and dialCode updated by phone component",
+      "evidence": "reference/source-flows/hotels/assets/BztiiaAo.js near GuestDetailsForm: phone required; country-iso, onChange dialCode, onCompleted; default checkout model QA/974."
+    },
+    {
+      "type": "hidden-route-state",
+      "label_ar": "not user-visible; route state only",
+      "label_en": "not user-visible; route state only",
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": [
+        "property_id",
+        "availability_token",
+        "quoteId"
+      ],
+      "evidence": "reference/source-flows/hotels/assets/BztiiaAo.js near vt/HotelCheckout: checkout view reads property_id and availability_token from route/query state; quoteId is used only by startPayment. Values intentionally omitted."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "landing",
+      "action": "بحث with destination/dates/guests",
+      "to": "results /[locale]/travel/hotels/qatar/doha",
+      "condition": "destination and date range selected; captured query has checkin_date, checkout_date, qty_adults, qty_children",
+      "evidence": "reference/flow-captures/hotels/hotels/manifest.json lines 59-80; html/01-ar-landing.html and html/03-ar-results.html."
+    },
+    {
+      "from": "results",
+      "action": "open hotel card",
+      "to": "hotel details /[locale]/travel/hotels/:country/:city/:slug",
+      "condition": "public card href; same date/guest query parameters",
+      "evidence": "reference/flow-captures/hotels/hotels/manifest.json lines 83-106; html/03-ar-results.html exact hotel-card href/text."
+    },
+    {
+      "from": "details",
+      "action": "تحقق من التوفر",
+      "to": "same hotel details URL with room section expanded",
+      "condition": "availability UI state; no guest/auth input",
+      "evidence": "manifest.json lines 109-130; html/04-ar-details.html and html/05-ar-availability.html."
+    },
+    {
+      "from": "availability",
+      "action": "اختر on room card",
+      "to": "/[locale]/travel/hotels/checkout",
+      "condition": "source route is public; checkout component needs propertyId and availabilityToken route/query state",
+      "evidence": "reference/source-flows/hotels/assets/D3Q8H_eq.js near travel-hotels-checkout___ar/en and reference/source-flows/hotels/assets/BztiiaAo.js near vt HotelCheckout; html/05-ar-availability.html has the exact next visible اختر boundary."
+    },
+    {
+      "from": "checkout",
+      "action": "guest details validate then proceed",
+      "to": "phone/email eligibility gate or authenticated startPayment",
+      "condition": "GuestDetailsForm.validate() passes; ensureAuthenticated() may branch; otherwise Ee() checks phone then email",
+      "evidence": "reference/source-flows/hotels/assets/BztiiaAo.js near HotelCheckout De/Oe/ke and GuestDetailsForm validate; no calls executed."
+    },
+    {
+      "from": "checkout",
+      "action": "startPayment",
+      "to": "external payment link then /[locale]/travel/hotels/booking-status",
+      "condition": "requires quoteId + guest + room count; creates booking/payment IDs and obtains a payment link; blocked in local renderer",
+      "evidence": "reference/source-flows/hotels/assets/BztiiaAo.js near _t.startPayment and HotelCheckout Se; source-only, no values or network calls."
+    },
+    {
+      "from": "booking-status",
+      "action": "status render",
+      "to": "loading/error/failed/success card",
+      "condition": "booking status state",
+      "evidence": "reference/source-flows/hotels/assets/BztiiaAo.js near HotelBookingStatus: data-test hotel-booking-status-loading/error/failed/success; exact customer outcome not claimed."
+    }
+  ],
+  "templates": [
+    {
+      "id": "landing-ar",
+      "kind": "captured-public-search-form",
+      "source_component": "SSR public hotel landing; form.hotels-search-form / hotels-hero",
+      "html_ar": "templates/landing-ar.html",
+      "html_en": null,
+      "css_urls": [
+        "https://static.qic.online/apps/city-app/026a3c2b/_nuxt/hotels.DYxyTruF.css",
+        "https://static.qic.online/apps/city-app/026a3c2b/_nuxt/search-form.CGEYSSH3.css",
+        "https://static.qic.online/apps/city-app/026a3c2b/_nuxt/ui.BO-nPBuC.css"
+      ],
+      "field_bindings": [
+        "destination -> disabled data-local-field=destination",
+        "check-in -> disabled data-local-field=check-in",
+        "check-out -> disabled data-local-field=check-out",
+        "guests -> disabled data-local-field=guests",
+        "بحث converted to inert preview button"
+      ],
+      "known_copy": [
+        "إلى أين تريد السفر؟",
+        "الوصول",
+        "المغادرة",
+        "الضيوف",
+        "بحث",
+        "الدوحة",
+        "لندن",
+        "دبي",
+        "المدينة، أو المعلم السياحي، أو الفندق"
+      ],
+      "unknown_copy": [
+        "runtime empty-destination validation toast is captured in observations but absent from SSR snapshot; no unstable toast selector is invented"
+      ]
+    },
+    {
+      "id": "landing-en",
+      "kind": "captured-public-search-form",
+      "source_component": "SSR public English hotel landing; form.hotels-search-form / hotels-hero",
+      "html_ar": null,
+      "html_en": "templates/landing-en.html",
+      "css_urls": [
+        "https://static.qic.online/apps/city-app/026a3c2b/_nuxt/hotels.DYxyTruF.css",
+        "https://static.qic.online/apps/city-app/026a3c2b/_nuxt/search-form.CGEYSSH3.css",
+        "https://static.qic.online/apps/city-app/026a3c2b/_nuxt/ui.BO-nPBuC.css"
+      ],
+      "field_bindings": [
+        "destination/date/guest controls disabled with data-local-field; Search inert"
+      ],
+      "known_copy": [
+        "Where do you want to go?",
+        "Check-in",
+        "Check-out",
+        "Guests",
+        "Search",
+        "Doha",
+        "London",
+        "Dubai"
+      ],
+      "unknown_copy": [
+        "locale values not otherwise present in fetched translation modules"
+      ]
+    },
+    {
+      "id": "results-ar",
+      "kind": "captured-public-results",
+      "source_component": "SSR public hotel results; hotels-search-layout and a.hotel-card",
+      "html_ar": "templates/results-ar.html",
+      "html_en": null,
+      "css_urls": [
+        "https://static.qic.online/apps/city-app/026a3c2b/_nuxt/hotel-search.CouqlFb2.css",
+        "https://static.qic.online/apps/city-app/026a3c2b/_nuxt/search-layout.DsR__Erh.css",
+        "https://static.qic.online/apps/city-app/026a3c2b/_nuxt/hotels.TvcHytkF.css"
+      ],
+      "field_bindings": [
+        "search/filter controls disabled; hotel anchors inert preview-only"
+      ],
+      "known_copy": [
+        "126 فندق في الدوحة",
+        "خيارات البحث",
+        "ميزانيتك: أقل سعر، ر.ق / أعلى سعر، ر.ق",
+        "تصنيف النجوم",
+        "5 نجوم",
+        "4 نجوم",
+        "3 نجوم",
+        "نجمتين",
+        "نجمة واحدة",
+        "المسافة",
+        "2 كم",
+        "8 كم",
+        "16 كم",
+        "32 كم",
+        "50 كم",
+        "ترتيب حسب: تصنيف النجوم",
+        "فندق ذا أفينيو",
+        "4.2 جيد · 186 تقييم",
+        "637 ر.ق. لليلتين"
+      ],
+      "unknown_copy": [
+        "remaining card copy not needed for the source-backed first-card renderer"
+      ]
+    },
+    {
+      "id": "details-gallery-ar",
+      "kind": "captured-public-hotel-details-gallery",
+      "source_component": "SSR public hotel details; HotelDetailsHeader + ImageMosaic + overview body",
+      "html_ar": "templates/details-gallery-ar.html",
+      "html_en": null,
+      "css_urls": [
+        "https://static.qic.online/apps/city-app/026a3c2b/_nuxt/hotel.CjWA9X3w.css",
+        "https://static.qic.online/apps/city-app/026a3c2b/_nuxt/hotels.TvcHytkF.css",
+        "https://static.qic.online/apps/city-app/026a3c2b/_nuxt/ui.BO-nPBuC.css"
+      ],
+      "field_bindings": [
+        "تحقق من التوفر inert data-local-action; gallery controls inert preview-only"
+      ],
+      "known_copy": [
+        "فندق ذا أفينيو",
+        "فندق 5 نجوم",
+        "شارع الجوعان, الدوحة, QA",
+        "4.2 جيد · 186 تقييم",
+        "تحقق من التوفر",
+        "عرض 58 صورة",
+        "نظرة عامة",
+        "الغرف",
+        "الموقع",
+        "تسجيل الوصول والمغادرة",
+        "سياسات الفندق",
+        "التقييمات"
+      ],
+      "unknown_copy": [
+        "dynamic image URLs beyond the captured SSR set are not generated"
+      ]
+    },
+    {
+      "id": "availability-ar",
+      "kind": "captured-public-room-availability",
+      "source_component": "SSR public availability; #hotel-rooms + hotel-room-card + hotel-stay-form",
+      "html_ar": "templates/availability-ar.html",
+      "html_en": null,
+      "css_urls": [
+        "https://static.qic.online/apps/city-app/026a3c2b/_nuxt/hotel.CjWA9X3w.css",
+        "https://static.qic.online/apps/city-app/026a3c2b/_nuxt/hotels.TvcHytkF.css",
+        "https://static.qic.online/apps/city-app/026a3c2b/_nuxt/checkout.CPOeZTvi.css"
+      ],
+      "field_bindings": [
+        "room اختر buttons inert preview-only",
+        "date/guest side form disabled data-local-field",
+        "gallery zones inert"
+      ],
+      "known_copy": [
+        "3 غرف",
+        "20 – 22 نوفمبر · ضيفين",
+        "Superior Double Room",
+        "Deluxe Double Room, 1 Bedroom",
+        "8 غرف متبقية",
+        "Room only",
+        "Breakfast buffet",
+        "Half board (buffet dinner)",
+        "Full board",
+        "1 Queen Bed",
+        "1 King Bed",
+        "تفاصيل السعر",
+        "اختر",
+        "بدءاً من 637 ر.ق",
+        "ليلتين",
+        "شامل الرسوم والضرائب",
+        "318 ر.ق لكل ليلة",
+        "تحقق من التوفر"
+      ],
+      "unknown_copy": [
+        "selection payload/property token and all next-page values intentionally omitted"
+      ]
+    },
+    {
+      "id": "checkout-static",
+      "kind": "source-derived-next-page-inert",
+      "source_component": "BztiiaAo.js: GuestDetailsForm, CheckoutBookingDetails, CheckoutPriceSummary, HotelCheckout; route registry D3Q8H_eq.js",
+      "html_ar": "templates/checkout-ar.html",
+      "html_en": "templates/checkout-en.html",
+      "css_urls": [
+        "https://static.qic.online/apps/city-app/026a3c2b/_nuxt/checkout.CPOeZTvi.css",
+        "https://static.qic.online/apps/city-app/026a3c2b/_nuxt/hotel.CjWA9X3w.css",
+        "https://static.qic.online/apps/city-app/026a3c2b/_nuxt/ui.BO-nPBuC.css"
+      ],
+      "field_bindings": [
+        "title radio mr/mrs/miss",
+        "firstName maxlength=60 source character rule",
+        "lastName maxlength=60 source character rule",
+        "email required published validator",
+        "phone required country-aware QA/974 default",
+        "price/room/property/quote placeholders never populated",
+        "submit disabled blocked-payment-boundary"
+      ],
+      "known_copy": [
+        "translation keys are preserved as data-copy-key attributes; exact visible checkout locale values were not present in fetched public chunks"
+      ],
+      "unknown_copy": [
+        "all checkout translated labels, dates, room values, cancellation values, price amounts, privacy/payment copy, and success/failure customer values remain unknown unless a published locale module is separately available"
+      ]
+    }
+  ],
+  "source_backed_local_improvements": [
+    "Keep the original route sequence and room-card boundary; do not collapse hotels into a generic quote wizard: landing -> results -> details/gallery -> availability -> checkout is source-confirmed.",
+    "Use exact captured Arabic/English search, filter, hotel, room, board, date, guest, and gallery copy in the inert templates; preserve source classes and data-test hooks for renderer CSS.",
+    "Render checkout as a disabled local preview with data-copy-key and data-local-field bindings. This permits UI inspection without executing payment/auth/phone/OTP or persisting customer values.",
+    "Implement the published guest validators locally only: title options mr/mrs/miss; first/last name ASCII letters plus space/apostrophe/hyphen; strip invalid characters, trim, max 60; email required + invalid state; phone required with country-aware validation and explicit QA wrong-first-digit error key.",
+    "Show price/cancellation/taxes blocks only as empty bindings until a safe static fixture is provided; never fabricate amounts, quote IDs, policy IDs, booking IDs, OTPs, payment links, or customer data.",
+    "Treat ordinary gallery/filter/back/terms controls as preview-only and remove forms/actions from the local renderer; actual room selection and payment remain blocked."
+  ],
+  "blockers": [
+    "Anonymous capture stopped before اختر because the next step is protected; no live checkout, login, phone, OTP, identity, quote, reservation, payment, or success callback was executed.",
+    "The public route/chunk exposes translation keys and component structure, but fetched static chunks did not publish the locale value table for checkout labels/errors/terms; checkout HTML intentionally marks those values unknown.",
+    "The exact country-specific phone digit/first-digit table is inside the imported phone validator and is not exposed by the bounded hotel chunk; only QA branch/error key and country-aware validation are source-confirmed.",
+    "No true successful booking/success popup can be claimed. booking-status success/failed templates are source-declared with dynamic booking data, but are not materialized with invented customer values."
+  ],
+  "evidence": {
+    "observations": "reference/flow-captures/observations.json hotel row: anonymous flow through availability; phone/personal gate boundary already recorded.",
+    "capture_manifest": "reference/flow-captures/hotels/hotels/manifest.json lines 1-203; exact source URLs, labels, route transitions, stylesheet URLs.",
+    "capture_readme": "reference/flow-captures/hotels/hotels/README.md lines 1-8; sanitization and stop boundary.",
+    "html": "reference/flow-captures/hotels/hotels/html/01-ar-landing.html, 03-ar-results.html, 04-ar-details.html, 05-ar-availability.html, 06-en-landing.html; exact DOM/classes and visible labels.",
+    "router": "reference/source-flows/hotels/assets/D3Q8H_eq.js near travel-hotels-checkout___ar/en and travel-hotels-booking-status___ar/en; explicit public paths and lazy chunks.",
+    "checkout": "reference/source-flows/hotels/assets/BztiiaAo.js near GuestDetailsForm, CheckoutBookingDetails, CheckoutPriceSummary, HotelCheckout, HotelBookingStatus; source-component classes, data-test hooks, validation constants and transitions.",
+    "availability": "reference/source-flows/hotels/assets/zE27u2ek.js near hotel-available-rooms, HotelPriceBreakdown and RoomOptionList; source component classes/options."
+  }
+}

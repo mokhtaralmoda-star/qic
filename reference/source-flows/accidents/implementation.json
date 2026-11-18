@@ -1,0 +1,255 @@
+{
+  "id": "qic-personal-accidents-public-flow-capture",
+  "source_urls": [
+    "https://qic.online/ar/personal-accident-insurance",
+    "https://qic.online/en/personal-accident-insurance",
+    "https://qic.online/ar/personal-accident-insurance/user-name",
+    "https://qic.online/en/personal-accident-insurance/user-name"
+  ],
+  "actual_flow_kind": "true multi-step quote/checkout flow: public protection-choice landing followed by a protected full-name gate; observation ends before customer-data submission. It is not a callback/consultation flow and exposes no offer modal at the observed boundary.",
+  "phone_rule": {
+    "applies_at_observed_boundary": false,
+    "required": "unknown",
+    "country_code": "not observed; no phone field appears on the captured landing or full-name gate",
+    "digits": "unknown",
+    "pattern": "unknown",
+    "maxLength": "unknown",
+    "evidence": "reference/flow-captures/accidents/accidents/manifest.json says the capture stopped at /user-name; ar_entry.html and en_entry.html boxForm_step3 contain only two text inputs. No phone or OTP was entered or requested."
+  },
+  "native_fields": [
+    {
+      "type": "radio",
+      "label_ar": "نفسي",
+      "label_en": "Myself",
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": ["individual"],
+      "evidence": "reference/flow-captures/accidents/accidents/ar_landing_initial.html near input id=radio-0 name=pab-form value=individual and label نفسي; en_landing.html near value=individual and Myself."
+    },
+    {
+      "type": "radio",
+      "label_ar": "أفراد الأسرة",
+      "label_en": "Family members",
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": ["family"],
+      "evidence": "ar_landing_initial.html near input id=radio-1 value=family; en_landing.html near value=family and Family members."
+    },
+    {
+      "type": "radio",
+      "label_ar": "العمال المنزليين",
+      "label_en": "Domestic staff",
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": ["worker"],
+      "evidence": "ar_landing_initial.html near input value=worker and العمال المنزليين; en_landing.html near value=worker and Domestic staff."
+    },
+    {
+      "type": "radio",
+      "label_ar": "العمال المنزليين وعائلاتهم",
+      "label_en": "Domestic staff & family",
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": ["family-worker"],
+      "evidence": "ar_landing_initial.html near input value=family-worker; en_landing.html near value=family-worker and Domestic staff & family."
+    },
+    {
+      "type": "text",
+      "label_ar": "الإسم الشخصي",
+      "label_en": "First Name",
+      "required": true,
+      "pattern": "unknown",
+      "maxLength": "unknown; captured maxlength attribute is empty (maxlength=\"\")",
+      "options": [],
+      "evidence": "ar_entry.html/en_entry.html inside form.boxForm_step3, .placeholder-container.bigInp_centered, input.mainInp.bigMainInp with inputmode=text and maxlength=\"\"; exact labels are present. Required is flow-level gate evidence, not a captured HTML required attribute."
+    },
+    {
+      "type": "text",
+      "label_ar": "الإسم العائلي",
+      "label_en": "Family Name",
+      "required": true,
+      "pattern": "unknown",
+      "maxLength": "unknown; captured maxlength attribute is empty (maxlength=\"\")",
+      "options": [],
+      "evidence": "ar_entry.html/en_entry.html second .placeholder-container.bigInp_centered in form.boxForm_step3, inputmode=text and maxlength=\"\"; exact labels are present. Required is flow-level gate evidence, not a captured HTML required attribute."
+    },
+    {
+      "type": "consent",
+      "label_ar": "بمتابعتك فإنك توافق على سياسة الخصوصية",
+      "label_en": "By continuing, you agree to our Privacy Policy",
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": [],
+      "evidence": "ar_entry.html/en_entry.html .privacy-policy and .privacy-policy-link exact copy."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "/ar/personal-accident-insurance",
+      "action": "عرض السعر with no card selected",
+      "to": "same URL",
+      "condition": "no radio selected",
+      "evidence": "ar_landing_validation.html .form-pab__alert exact text اختر تأمينك للمتابعة; manifest step 2."
+    },
+    {
+      "from": "/ar/personal-accident-insurance",
+      "action": "select نفسي, then عرض السعر",
+      "to": "/ar/personal-accident-insurance/user-name",
+      "condition": "radio value individual selected",
+      "evidence": "observations.json accidents row branch and manifest step 3."
+    },
+    {
+      "from": "/ar/personal-accident-insurance",
+      "action": "select أفراد الأسرة, then عرض السعر",
+      "to": "/ar/personal-accident-insurance/user-name",
+      "condition": "radio value family selected",
+      "evidence": "observations.json accidents row branch and manifest step 5."
+    },
+    {
+      "from": "/ar/personal-accident-insurance",
+      "action": "select العمال المنزليين or العمال المنزليين وعائلاتهم",
+      "to": "unknown beyond landing",
+      "condition": "bounded capture did not follow these branches",
+      "evidence": "observations.json accidents row records exact labels and explicitly does not claim a route."
+    },
+    {
+      "from": "/en/personal-accident-insurance",
+      "action": "select Myself, then Check your price",
+      "to": "/en/personal-accident-insurance/user-name",
+      "condition": "radio value individual selected",
+      "evidence": "observations.json accidents row and en_landing.html exact CTA."
+    },
+    {
+      "from": "/ar/personal-accident-insurance/user-name",
+      "action": "متابعة",
+      "to": "unknown protected next stage",
+      "condition": "requires first and family name; stopped before data entry and submission",
+      "evidence": "ar_entry.html form.boxForm_step3 and manifest step 4."
+    },
+    {
+      "from": "/en/personal-accident-insurance/user-name",
+      "action": "Proceed",
+      "to": "unknown protected next stage",
+      "condition": "requires First Name and Family Name; stopped before data entry and submission",
+      "evidence": "en_entry.html form.boxForm_step3 and manifest step 8."
+    }
+  ],
+  "templates": [
+    {
+      "id": "landing-ar",
+      "kind": "public-protection-choice",
+      "source_component": "Nuxt public route component MvgqyVdU.js; .offer-pab__form",
+      "html_ar": "/home/ubuntu/qichome/reference/source-flows/accidents/templates/landing-ar.html",
+      "html_en": null,
+      "css_urls": [
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppHeader.dVPc0dV0.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppFaqSection.DoY4rz6i.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingBenefits.BfMNHKuS.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingFeedbackNew.ULTA5Yuf.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingClaimOnline.BtyZ1RDe.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingCauses.DEU7dBnN.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/personal-accident-insurance.BUL4hTft.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LanguageSwitcher.Bje9iroA.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/QlmBadge.vuo51U7n.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/entry.DmM_Dwyu.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingIncludesV2.DZg81Ryk.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BasePopup.DqUKY5p4.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppFooter.h32c5tUX.css"
+      ],
+      "field_bindings": {
+        "radio_name": "pab-form",
+        "values": ["individual", "family", "worker", "family-worker"],
+        "cta_selector": ".offer-pab__form button.form-pab__btn"
+      },
+      "known_copy": ["من الذي تريد حمايته؟", "نفسي", "أفراد الأسرة", "العمال المنزليين", "العمال المنزليين وعائلاتهم", "عرض السعر"],
+      "unknown_copy": []
+    },
+    {
+      "id": "landing-validation-ar",
+      "kind": "public-validation-state",
+      "source_component": "Nuxt public route component MvgqyVdU.js; .form-pab__alert",
+      "html_ar": "/home/ubuntu/qichome/reference/source-flows/accidents/templates/landing-validation-ar.html",
+      "html_en": null,
+      "css_urls": ["https://portal.static.qic.online/13eb2dba/_qatarnuxt/personal-accident-insurance.BUL4hTft.css", "https://portal.static.qic.online/13eb2dba/_qatarnuxt/entry.DmM_Dwyu.css"],
+      "field_bindings": {"alert_selector": ".form-pab__alert", "cta_selector": ".offer-pab__form button.form-pab__btn"},
+      "known_copy": ["اختر تأمينك للمتابعة"],
+      "unknown_copy": ["English empty-selection validation copy"]
+    },
+    {
+      "id": "landing-en",
+      "kind": "public-protection-choice",
+      "source_component": "Nuxt public route component MvgqyVdU.js; .offer-pab__form",
+      "html_ar": null,
+      "html_en": "/home/ubuntu/qichome/reference/source-flows/accidents/templates/landing-en.html",
+      "css_urls": ["https://portal.static.qic.online/13eb2dba/_qatarnuxt/personal-accident-insurance.BUL4hTft.css", "https://portal.static.qic.online/13eb2dba/_qatarnuxt/entry.DmM_Dwyu.css"],
+      "field_bindings": {"radio_name": "pab-form", "values": ["individual", "family", "worker", "family-worker"], "cta_selector": ".offer-pab__form button.form-pab__btn"},
+      "known_copy": ["Whom would you like to protect?", "Myself", "Family members", "Domestic staff", "Domestic staff & family", "Check your price"],
+      "unknown_copy": []
+    },
+    {
+      "id": "name-gate-ar",
+      "kind": "protected-full-name-gate",
+      "source_component": "public PAB app static.qic.online/apps/pabfront/efc64e06; .boxForm_step3",
+      "html_ar": "/home/ubuntu/qichome/reference/source-flows/accidents/templates/name-gate-ar.html",
+      "html_en": null,
+      "css_urls": [
+        "https://static.qic.online/apps/pabfront/efc64e06/css/chunk-vendors-c0d76f48.8dca9eec.css",
+        "https://static.qic.online/apps/pabfront/efc64e06/css/chunk-vendors-eb885095.30ba6bda.css",
+        "https://static.qic.online/apps/pabfront/efc64e06/css/app-5661d975.243664bb.css",
+        "https://static.qic.online/apps/pabfront/efc64e06/css/5517.787703e6.css"
+      ],
+      "field_bindings": {"form_selector": "form.boxForm_step3", "inputs": ["[data-local-field=\"sensitive-name\"]:first", "[data-local-field=\"sensitive-name\"]:last"], "submit": "button.mainBtn[type=\"submit\"]", "consent": ".privacy-policy"},
+      "known_copy": ["أدخل اسمك الكامل", "الإسم الشخصي", "الإسم العائلي", "متابعة", "بمتابعتك فإنك توافق على سياسة الخصوصية"],
+      "unknown_copy": ["empty-name validation copy", "name pattern/maxlength enforcement", "next route after submit"]
+    },
+    {
+      "id": "name-gate-en",
+      "kind": "protected-full-name-gate",
+      "source_component": "public PAB app static.qic.online/apps/pabfront/efc64e06; .boxForm_step3",
+      "html_ar": null,
+      "html_en": "/home/ubuntu/qichome/reference/source-flows/accidents/templates/name-gate-en.html",
+      "css_urls": [
+        "https://static.qic.online/apps/pabfront/efc64e06/css/chunk-vendors-c0d76f48.8dca9eec.css",
+        "https://static.qic.online/apps/pabfront/efc64e06/css/chunk-vendors-eb885095.30ba6bda.css",
+        "https://static.qic.online/apps/pabfront/efc64e06/css/app-5661d975.243664bb.css",
+        "https://static.qic.online/apps/pabfront/efc64e06/css/5517.787703e6.css"
+      ],
+      "field_bindings": {"form_selector": "form.boxForm_step3", "inputs": ["[data-local-field=\"sensitive-name\"]:first", "[data-local-field=\"sensitive-name\"]:last"], "submit": "button.mainBtn[type=\"submit\"]", "consent": ".privacy-policy"},
+      "known_copy": ["Enter Your Full Name", "First Name", "Family Name", "Proceed", "By continuing, you agree to our Privacy Policy"],
+      "unknown_copy": ["empty-name validation copy", "name pattern/maxlength enforcement", "next route after submit"]
+    }
+  ],
+  "source_backed_local_improvements": [
+    {
+      "id": "preserve-protection-branch",
+      "change": "Use the four original radio values and labels in original order; do not replace them with a generic plan modal. Local preview may select cards and show the source CTA but must not call a quote endpoint.",
+      "evidence": "ar_landing_initial.html/en_landing.html .form-pab__radio and input[name=pab-form] values."
+    },
+    {
+      "id": "preserve-empty-choice-error",
+      "change": "Render the exact Arabic inline warning اختر تأمينك للمتابعة in .ds-alert.ds-alert--horizontal.ds-alert--warning.form-pab__alert when CTA is activated with no choice; English empty-choice copy remains unknown.",
+      "evidence": "ar_landing_validation.html .form-pab__alert and manifest step 2."
+    },
+    {
+      "id": "local-protected-boundary",
+      "change": "Materialize observed /user-name layout with exact .boxForm_step3 classes and copy, but keep both sensitive name inputs disabled and submit inert in local preview. Do not claim later quote, upload, payment, OTP, success, policy ID, or customer values.",
+      "evidence": "ar_entry.html/en_entry.html .boxForm, .boxForm_step3, .mainInp.bigMainInp, .privacy-policy."
+    },
+    {
+      "id": "no-phone-fabrication",
+      "change": "Do not add a phone field or digit/country rule: no phone input was present at the observed accidents boundary and no phone stage was reached.",
+      "evidence": "manifest.json steps 4/8 and captured name-gate forms contain only two text inputs."
+    }
+  ],
+  "blockers": [
+    "Anonymous GETs to both /user-name URLs were WAF-rejected with Request Rejected; existing capture remains the source of truth.",
+    "No public frontend code/static import for old PAB name-gate validation was available in shared cache. Captured inputs have inputmode=text and maxlength=\"\" with no pattern/required attributes; exact empty-name errors and max lengths are unknown.",
+    "Flow was intentionally stopped before entering names or submitting. Downstream route, phone/OTP, cover choices, quote amount, upload, payment, and success/popup templates are unobserved and must not be fabricated.",
+    "English empty-selection validation was not captured; only Arabic exact copy is known."
+  ]
+}

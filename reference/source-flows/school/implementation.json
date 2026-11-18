@@ -1,0 +1,477 @@
+{
+  "id": "qic-school-fees-public-flow-2026-11-18",
+  "product": "الرسوم الدراسية / School fees protection",
+  "source_urls": {
+    "requested_ar": "https://qic.online/ar/product/school-fees",
+    "requested_en": "https://qic.online/en/product/school-fees",
+    "observed_landing": "https://school.qic.online/en",
+    "observed_about": "https://school.qic.online/en/about",
+    "observed_personal_details": "https://qic.online/en/school-fees/personal-details?typeOfSchooling=02&instituteName=&sumInsured=45000&policyFromDate=2026-11-18T00%3A00%3A00.000Z",
+    "landing_css": "https://cdn.prod.website-files.com/6a744ac75c4bb10ec0ce66a8/css/school-fees.shared.c101f70be.min.css",
+    "personal_details_css": "https://static.qic.online/apps/school-fees-flow/8f5d993e/assets/main-CeH6VHYc.css"
+  },
+  "actual_flow_kind": "true_multi_step_quote_flow_with_public_quote_then_personal_data_gate",
+  "phone_rule": {
+    "country": "QA",
+    "country_code": "+974",
+    "country_selector": "disabled public control; Qatar flag is fixed",
+    "inputmode": "numeric",
+    "observed_display_shape": "+974 0000 0000",
+    "observed_digit_count_after_prefix": 8,
+    "prefix_is_fixed": true,
+    "pattern": null,
+    "maxLength": null,
+    "empty_control_value_in_capture": "+974 ",
+    "empty_validation": "Invalid format",
+    "safe_preview_rule": "Render the fixed prefix and eight-digit visual placeholder only; keep the control disabled and never collect or persist a number.",
+    "evidence": [
+      "reference/flow-captures/school/school/03-personal-details-empty-en.html near data-test=\"personal-details-phone-input-input\"; inputmode=\"numeric\" and value=\"+974 \"; nearby ds-base-phone-input__input-placeholder-letter spans render eight 0 digits; sourceURL=https://qic.online/en/school-fees/personal-details",
+      "reference/flow-captures/school/school/04-personal-details-validation-benefit-en.html near data-test=\"personal-details-phone-input\"; exact public error \"Invalid format\"; sourceURL=https://qic.online/en/school-fees/personal-details",
+      "reference/flow-captures/observations.json:1289,1368-1374; empty Continue produces Invalid format on the empty phone control without entering data."
+    ]
+  },
+  "native_fields": [
+    {
+      "type": "radio",
+      "label_ar": null,
+      "label_en": "What does the child attend?",
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": [
+        {
+          "label_en": "Kindergarten",
+          "value": "kindergarten",
+          "typeOfSchooling": "01"
+        },
+        {
+          "label_en": "School",
+          "value": "school",
+          "typeOfSchooling": "02"
+        },
+        {
+          "label_en": "University",
+          "value": "university",
+          "typeOfSchooling": "03"
+        }
+      ],
+      "evidence": "reference/flow-captures/school/school/02-about-school-en.html near form#sf-form-school and data-sf-role=\"level-radio\"; exact labels Kindergarten / School / University and default School; sourceURL=https://school.qic.online/en/about"
+    },
+    {
+      "type": "numeric-text",
+      "label_ar": null,
+      "label_en": "Annual tuition fee - up to QAR 75,000",
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": [
+        {
+          "label_en": "30,000",
+          "value": 30000
+        },
+        {
+          "label_en": "45,000",
+          "value": 45000
+        },
+        {
+          "label_en": "60,000",
+          "value": 60000
+        },
+        {
+          "label_en": "75,000",
+          "value": 75000
+        }
+      ],
+      "constraints": {
+        "inputmode": "numeric",
+        "min": 1,
+        "step": 1000,
+        "placeholder": "QAR 45,000",
+        "visible_upper_bound": "QAR 75,000"
+      },
+      "evidence": "reference/flow-captures/school/school/02-about-school-en.html near data-sf-role=\"fee-input\" and data-sf-role=\"fee-preset\"; exact input attributes min=\"1\", step=\"1000\", placeholder=\"QAR 45,000\" and four preset values; sourceURL=https://school.qic.online/en/about"
+    },
+    {
+      "type": "date-text",
+      "label_ar": null,
+      "label_en": "Policy start date",
+      "required": true,
+      "pattern": "DD/MM/YYYY display format (exact validation regex not published)",
+      "maxLength": 10,
+      "options": [],
+      "constraints": {
+        "inputmode": "numeric",
+        "placeholder": "DD/MM/YYYY",
+        "max": "2030-12-31",
+        "default_observed": "18/11/2026"
+      },
+      "evidence": "reference/flow-captures/school/school/02-about-school-en.html near data-sf-role=\"start-date\"; exact attributes inputmode=\"numeric\", maxlength=\"10\", max=\"2030-12-31\", placeholder=\"DD/MM/YYYY\"; reference/flow-captures/observations.json:1330-1333; sourceURL=https://school.qic.online/en/about"
+    },
+    {
+      "type": "text",
+      "label_ar": null,
+      "label_en": "Parent’s full name",
+      "required": true,
+      "pattern": null,
+      "maxLength": 60,
+      "options": [],
+      "evidence": "reference/flow-captures/school/school/03-personal-details-empty-en.html near data-test=\"personal-details-parent-full-name-input\"; inputmode=\"text\", maxlength=\"60\"; reference/flow-captures/school/school/04-personal-details-validation-benefit-en.html near same control shows exact \"Fill in the field\"; sourceURL=https://qic.online/en/school-fees/personal-details"
+    },
+    {
+      "type": "date-picker-text",
+      "label_ar": null,
+      "label_en": "Parent’s date of birth",
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": [],
+      "evidence": "reference/flow-captures/school/school/03-personal-details-empty-en.html near data-test=\"personal-details-parent-date-of-birth-input\" and nested data-test=\"InputQC\"; inputmode=\"numeric\"; validation capture shows exact \"Fill in the field\"; sourceURL=https://qic.online/en/school-fees/personal-details"
+    },
+    {
+      "type": "text",
+      "label_ar": null,
+      "label_en": "QID number",
+      "required": true,
+      "pattern": null,
+      "maxLength": 11,
+      "options": [],
+      "evidence": "reference/flow-captures/school/school/03-personal-details-empty-en.html near data-test=\"personal-details-qatar-id-input\"; inputmode=\"text\", maxlength=\"11\"; validation capture shows exact \"Fill in the field\"; sourceURL=https://qic.online/en/school-fees/personal-details"
+    },
+    {
+      "type": "date-picker-text",
+      "label_ar": null,
+      "label_en": "QID expiry date",
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": [],
+      "evidence": "reference/flow-captures/school/school/03-personal-details-empty-en.html near data-test=\"personal-details-qatar-id-expiry-date-input\" and nested data-test=\"InputQC\"; inputmode=\"numeric\"; validation capture shows exact \"Fill in the field\"; sourceURL=https://qic.online/en/school-fees/personal-details"
+    },
+    {
+      "type": "text",
+      "label_ar": null,
+      "label_en": "Child’s full name",
+      "required": true,
+      "pattern": null,
+      "maxLength": 60,
+      "options": [],
+      "evidence": "reference/flow-captures/school/school/03-personal-details-empty-en.html near data-test=\"personal-details-child-full-name-input\"; inputmode=\"text\", maxlength=\"60\"; validation capture shows exact \"Fill in the field\"; sourceURL=https://qic.online/en/school-fees/personal-details"
+    },
+    {
+      "type": "date-picker-text",
+      "label_ar": null,
+      "label_en": "Child’s date of birth",
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": [],
+      "evidence": "reference/flow-captures/school/school/03-personal-details-empty-en.html near data-test=\"personal-details-child-date-of-birth-input\" and nested data-test=\"InputQC\"; inputmode=\"numeric\"; validation capture shows exact \"Fill in the field\"; sourceURL=https://qic.online/en/school-fees/personal-details"
+    },
+    {
+      "type": "text",
+      "label_ar": null,
+      "label_en": "School name",
+      "required": true,
+      "pattern": null,
+      "maxLength": 60,
+      "options": [],
+      "evidence": "reference/flow-captures/school/school/03-personal-details-empty-en.html near data-test=\"personal-details-institute-name-input\"; inputmode=\"text\", maxlength=\"60\"; validation capture shows exact \"Fill in the field\"; sourceURL=https://qic.online/en/school-fees/personal-details"
+    },
+    {
+      "type": "phone",
+      "label_ar": null,
+      "label_en": "Contact details",
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": [],
+      "constraints": {
+        "country_code": "+974",
+        "inputmode": "numeric",
+        "placeholder_shape": "0000 0000"
+      },
+      "evidence": "reference/flow-captures/school/school/03-personal-details-empty-en.html near data-test=\"personal-details-phone-input\" and data-test=\"personal-details-phone-input-input\"; exact Contact details section and Qatar fixed prefix; validation capture exact \"Invalid format\"; sourceURL=https://qic.online/en/school-fees/personal-details"
+    },
+    {
+      "type": "email-text",
+      "label_ar": null,
+      "label_en": "Email",
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": [],
+      "constraints": {
+        "inputmode": "email"
+      },
+      "evidence": "reference/flow-captures/school/school/03-personal-details-empty-en.html near data-test=\"personal-details-email-input-input\"; inputmode=\"email\"; validation capture shows exact \"Fill in the field\"; sourceURL=https://qic.online/en/school-fees/personal-details"
+    },
+    {
+      "type": "checkbox",
+      "label_ar": null,
+      "label_en": "I agree to receive information and updates about new products, services, promotions, benefits, and rewards",
+      "required": false,
+      "pattern": null,
+      "maxLength": null,
+      "options": [],
+      "evidence": "reference/flow-captures/school/school/03-personal-details-empty-en.html near data-test=\"personal-details-agreement-checkbox\"; exact marketing-consent copy; no consent error appears in validation capture, so local preview must not mark it required; sourceURL=https://qic.online/en/school-fees/personal-details"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "requested Arabic or English product URL",
+      "action": "anonymous GET / route resolution",
+      "to": "https://school.qic.online/en",
+      "condition": "Both requested product URLs resolve to the English school app; Arabic rendered copy not available",
+      "evidence": "reference/flow-captures/observations.json:1292-1293,1304; sourceURL=https://qic.online/ar/product/school-fees"
+    },
+    {
+      "from": "landing",
+      "action": "Check your price",
+      "to": "https://school.qic.online/en/about",
+      "condition": "public CTA href /en/about; no personal data",
+      "evidence": "reference/flow-captures/school/school/01-landing-en.html near exact text \"Check your price\"; manifest.json state 1; sourceURL=https://school.qic.online/en"
+    },
+    {
+      "from": "about quote, School selected",
+      "action": "Continue QAR 450",
+      "to": "https://qic.online/en/school-fees/personal-details?typeOfSchooling=02&instituteName=&sumInsured=45000&policyFromDate=2026-11-18T00%3A00%3A00.000Z",
+      "condition": "School (02), QAR 45,000, observed start date 18/11/2026",
+      "evidence": "reference/flow-captures/school/school/02-about-school-en.html near data-sf-role=\"continue-button\"; exact href contains typeOfSchooling=02, sumInsured=45000 and policyFromDate; reference/flow-captures/observations.json:1337-1339"
+    },
+    {
+      "from": "about quote, Kindergarten branch",
+      "action": "select Kindergarten then continue",
+      "to": "same personal-details route with typeOfSchooling=01",
+      "condition": "QAR 45,000 × 0.52% = observed QAR 234; UI-only branch, no data entry",
+      "evidence": "reference/flow-captures/school/school/06-kindergarten-quote-en.html near data-sf-role=\"continue-button\" href containing typeOfSchooling=01; reference/flow-captures/observations.json:1404-1419"
+    },
+    {
+      "from": "about quote, University branch",
+      "action": "select University then continue",
+      "to": "same personal-details route with typeOfSchooling=03",
+      "condition": "QAR 45,000 × 0.64% = observed QAR 288; UI-only branch, no data entry",
+      "evidence": "reference/flow-captures/school/school/07-university-quote-en.html near data-sf-role=\"continue-button\" href containing typeOfSchooling=03; reference/flow-captures/observations.json:1423-1438"
+    },
+    {
+      "from": "about quote",
+      "action": "See rates",
+      "to": "rate-table modal in same URL",
+      "condition": "public modal; no protected action",
+      "evidence": "reference/flow-captures/school/school/05-rate-table-modal-en.html near .qic-modal-wrapper and exact title \"Rate table\"; manifest state 5; sourceURL=https://school.qic.online/en/about"
+    },
+    {
+      "from": "rate-table modal",
+      "action": "Close",
+      "to": "about quote",
+      "condition": "modal closes locally",
+      "evidence": "reference/flow-captures/school/school/05-rate-table-modal-en.html near button.qic-modal-close and text \"Close\"; manifest state 5"
+    },
+    {
+      "from": "personal details",
+      "action": "Continue with all fields empty",
+      "to": "same personal-details route",
+      "condition": "client-side validation only; no request/record; required fields show \"Fill in the field\" and empty +974 control shows \"Invalid format\"",
+      "evidence": "reference/flow-captures/school/school/04-personal-details-validation-benefit-en.html near data-test=\"ErrorsListItem\"; reference/flow-captures/observations.json:1367-1380; sourceURL=https://qic.online/en/school-fees/personal-details"
+    },
+    {
+      "from": "personal details sidebar",
+      "action": "Missed exams due to hospitalization accordion",
+      "to": "same personal-details route with expanded local copy",
+      "condition": "safe informational branch; no user data",
+      "evidence": "reference/flow-captures/school/school/04-personal-details-validation-benefit-en.html near data-test=\"coverage-sidebar-what-covered-Missed exams due to hospitalization-button\"; exact copy \"We’ll pay exam fees if a child stays in hospital for more than 48 hours within 15 days before or during exams\""
+    },
+    {
+      "from": "personal details",
+      "action": "valid Continue",
+      "to": "Quote stage",
+      "condition": "BLOCKED: would require real parent/child/QID/school/phone/email data; no success/quote screen observed",
+      "evidence": "reference/flow-captures/observations.json:1289,1363-1380; manifest notes final Quote not observable"
+    }
+  ],
+  "templates": [
+    {
+      "id": "school-landing-en",
+      "kind": "landing_entry",
+      "source_component": "school.qic.online Webflow landing main/header/footer; capture 01-landing-en.html",
+      "html_ar": null,
+      "html_en": "/home/ubuntu/qichome/reference/source-flows/school/templates/school-landing-en.html",
+      "css_urls": [
+        "https://cdn.prod.website-files.com/6a744ac75c4bb10ec0ce66a8/css/school-fees.shared.c101f70be.min.css"
+      ],
+      "field_bindings": {
+        "education_cards": "data-sf-role=\"level-radio\" (preview disabled)",
+        "cta": "data-sf-role=\"hero-continue-button\"; original href retained as data-source-href"
+      },
+      "known_copy": [
+        "Academic year 2026-27",
+        "Cover up to QAR 75,000",
+        "Secure your child’s education",
+        "Kindergarten",
+        "School",
+        "University or college",
+        "Check your price"
+      ],
+      "unknown_copy": [
+        "All Arabic copy: requested Arabic URL redirects to English; no Arabic-rendered source"
+      ]
+    },
+    {
+      "id": "school-about-en",
+      "kind": "public_quote_step",
+      "source_component": "school.qic.online /en/about Webflow sf-flow form and rate panel; capture 02-about-school-en.html",
+      "html_ar": null,
+      "html_en": "/home/ubuntu/qichome/reference/source-flows/school/templates/school-about-en.html",
+      "css_urls": [
+        "https://cdn.prod.website-files.com/6a744ac75c4bb10ec0ce66a8/css/school-fees.shared.c101f70be.min.css"
+      ],
+      "field_bindings": {
+        "education_level": "form#sf-form-school [data-sf-role=\"level-radio\"]",
+        "tuition": "[data-sf-role=\"fee-input\"] + [data-sf-role=\"fee-preset\"]",
+        "start_date": "[data-sf-role=\"start-date\"]",
+        "rate_modal": "[data-sf-action=\"open-rate-table\"]",
+        "continue": "[data-sf-role=\"continue-button\"]"
+      },
+      "known_copy": [
+        "Step 1 of 3: About",
+        "What does the child attend?",
+        "Kindergarten",
+        "School",
+        "University",
+        "Annual tuition fee - up to QAR 75,000",
+        "30,000",
+        "45,000",
+        "60,000",
+        "75,000",
+        "Policy start date",
+        "Approximate price",
+        "See rates",
+        "QAR 450",
+        "Continue QAR 450",
+        "Need help? Call us"
+      ],
+      "unknown_copy": [
+        "Arabic labels and date-localized Arabic calendar copy"
+      ]
+    },
+    {
+      "id": "school-rate-table-en",
+      "kind": "rate_table_modal",
+      "source_component": "school.qic.online /en/about .qic-modal rate table; capture 05-rate-table-modal-en.html",
+      "html_ar": null,
+      "html_en": "/home/ubuntu/qichome/reference/source-flows/school/templates/school-rate-table-en.html",
+      "css_urls": [
+        "https://cdn.prod.website-files.com/6a744ac75c4bb10ec0ce66a8/css/school-fees.shared.c101f70be.min.css"
+      ],
+      "field_bindings": {
+        "rate_cells": "[data-sf-role=\"rate-cell\"]",
+        "close": "button.qic-modal-close, [data-sf-action=\"close-modal\"]"
+      },
+      "known_copy": [
+        "Rate table",
+        "Your current rate",
+        "A",
+        "B",
+        "C",
+        "Kindergarten 0.29% / 0.52% / 0.78%",
+        "School 1.00% / 1.00% / 1.11%",
+        "University 0.36% / 0.64% / 0.96%",
+        "QAR 45,000 fees × 1.00% rate",
+        "Close"
+      ],
+      "unknown_copy": [
+        "Arabic rate-table labels"
+      ]
+    },
+    {
+      "id": "school-personal-details-en",
+      "kind": "personal_details_gate",
+      "source_component": "QIC school-fees-flow Vue app personal-details view; capture 03-personal-details-empty-en.html",
+      "html_ar": null,
+      "html_en": "/home/ubuntu/qichome/reference/source-flows/school/templates/school-personal-details-en.html",
+      "css_urls": [
+        "https://static.qic.online/apps/school-fees-flow/8f5d993e/assets/main-CeH6VHYc.css"
+      ],
+      "field_bindings": {
+        "progress": "ds-progress-bar-named",
+        "form": "form.personal-details",
+        "banner": "data-test=\"personal-details-banner\"",
+        "fields": "data-test=\"personal-details-*-input\"",
+        "phone": "data-test=\"personal-details-phone-input-input\"",
+        "consent": "data-test=\"personal-details-agreement-checkbox\"",
+        "continue": "ds-base-button--primary"
+      },
+      "known_copy": [
+        "School details",
+        "Personal details",
+        "Quote",
+        "Back",
+        "Primary or secondary school",
+        "Annual tuition fee: QAR 45,000",
+        "Policy dates: 18 Nov 2026 – 17 Nov 2027",
+        "What’s covered?",
+        "Parent’s full name",
+        "Parent’s date of birth",
+        "QID number",
+        "QID expiry date",
+        "Child’s full name",
+        "Child’s date of birth",
+        "School name",
+        "Contact details",
+        "Email",
+        "I agree to receive information and updates about new products, services, promotions, benefits, and rewards",
+        "Continue",
+        "Need help? Contact us"
+      ],
+      "unknown_copy": [
+        "Arabic labels; final Quote screen and any success/popup copy"
+      ]
+    },
+    {
+      "id": "school-personal-details-validation-en",
+      "kind": "personal_details_validation_state",
+      "source_component": "QIC school-fees-flow Vue app personal-details validation and coverage accordion; capture 04-personal-details-validation-benefit-en.html",
+      "html_ar": null,
+      "html_en": "/home/ubuntu/qichome/reference/source-flows/school/templates/school-personal-details-validation-en.html",
+      "css_urls": [
+        "https://static.qic.online/apps/school-fees-flow/8f5d993e/assets/main-CeH6VHYc.css"
+      ],
+      "field_bindings": {
+        "error_items": "li.ds-errors-list__item",
+        "error_labels": ".ds-base-input__label--error",
+        "phone_error": ".ds-base-phone-input--error",
+        "accordion": "button.what-covered-accordion__button"
+      },
+      "known_copy": [
+        "Fill in the field",
+        "Invalid format",
+        "Missed exams due to hospitalization",
+        "We’ll pay exam fees if a child stays in hospital for more than 48 hours within 15 days before or during exams",
+        "Missed exams due to loss of a relative",
+        "Study break for medical reasons",
+        "Parent’s work incapacity",
+        "Parent’s unemployment",
+        "Parent’s permanent disability",
+        "Parent’s accidental death"
+      ],
+      "unknown_copy": [
+        "Arabic validation and coverage copy; any later Quote/success state"
+      ]
+    }
+  ],
+  "source_backed_local_improvements": [
+    "Replace any generic school wizard with the observed sequence and original DOM classes: landing → About quote → Personal details → Quote (last stage blocked). Keep the three-step progress header labels exactly as published.",
+    "Use the captured public About form as the local preview: default School, QAR 45,000, 18/11/2026, rate 1.00%, QAR 450; expose only the observed Kindergarten (QAR 234 / 0.52%) and University (QAR 288 / 0.64%) branches, with no invented amounts.",
+    "Preserve the exact original continuation query semantics in data-source-href while making local preview links inert; never navigate to the live personal-data route or submit a quote.",
+    "Render the exact rate-table modal and current-rate highlight, including A/B/C rows and close controls, using the cached public CSS rather than a generic pricing table.",
+    "Render the personal-details gate with exact labels, public constraints (name/school maxlength 60, QID maxlength 11, numeric date controls, fixed +974 visual shape, email inputmode), disabled sensitive inputs, and exact public empty-state errors. Do not persist values.",
+    "Treat the marketing updates checkbox as optional in the preview: the observed empty validation state has no consent error and its copy is informational/marketing, not a required policy acceptance.",
+    "For Arabic, keep the original redirect/fallback boundary explicit; do not claim official Arabic copy or invent Arabic labels. Use the English source template only until an Arabic-rendered public template is available."
+  ],
+  "blockers": [
+    "Arabic requested URL and English requested URL both resolve to https://school.qic.online/en; no Arabic-rendered source copy or Arabic form/error strings were available.",
+    "The actual flow is not a callback-only product: it is a true multi-step quote flow. The final Quote stage is blocked behind real parent/child identity, QID, school, phone, and email data; no quote success, policy ID, payment, OTP, or callback popup was observed.",
+    "The public HTML exposes phone inputmode, fixed +974, eight-digit visual placeholder, and exact Invalid format error, but no published phone regex or maxLength. Keep pattern/maxLength unknown rather than inferring a validator.",
+    "Personal date-picker bounds/formats beyond numeric inputmode are not exposed in the captured DOM; do not fabricate age or date constraints.",
+    "The local templates intentionally disable sensitive fields and make forward/telephone actions inert. They are renderer-ready evidence previews, not a live insurance purchase or quote submission."
+  ]
+}

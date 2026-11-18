@@ -1,0 +1,235 @@
+{
+  "id": "qic-home-public-static-implementation-2026-11-18",
+  "product": "home",
+  "source_urls": {
+    "ar": "https://qic.online/ar/home-insurance",
+    "en": "https://qic.online/en/home-insurance"
+  },
+  "actual_flow_kind": "true_multi_step_quote_flow_with_public_phone_gate",
+  "scope": "Anonymous public static HTML/JS/CSS evidence only; no phone, OTP, customer data, auth, quote submission, payment, or record creation.",
+  "phone_rule": {
+    "country_iso": "QA",
+    "dial_code": "+974",
+    "country_selector": "locked/disabled (country-lock=\"\")",
+    "input_type": "text",
+    "inputmode": "numeric",
+    "mask": "+974 #### ####",
+    "visual_placeholder": "+974 0000 0000",
+    "normalization": "Validator strips non-digits; if normalized value starts with 974, removes that prefix for local checks.",
+    "required": "After removing the 974 prefix, local digits must be non-empty.",
+    "min_local_digits": 8,
+    "max_local_digits": 8,
+    "maxLength_visual": 14,
+    "allowed_first_local_digits": [
+      "3",
+      "5",
+      "6",
+      "7"
+    ],
+    "evidence": [
+      "reference/source-flows/home/assets/CSovlqSE.js near I.QA: mask `+974 #### ####`, placeholder `+974 0000 0000`.",
+      "reference/source-flows/home/assets/C--RRUjO.js near phoneValidator: phoneRequired, phoneMinLength (>=8 local digits), phoneValidStart (3/5/6/7).",
+      "reference/flow-captures/home/home/ar_cta_empty_validation.html near `.ds-base-phone-input--error`: visible `أدخل رقم جوالك`.",
+      "reference/flow-captures/home/home/en_cta_empty_validation.html near `.ds-base-phone-input--error`: visible `Enter your mobile number`."
+    ]
+  },
+  "native_fields": [
+    {
+      "type": "phone",
+      "label_ar": "أدخل رقم جوالك لتبدأ",
+      "label_en": "Enter your mobile number to get started",
+      "required": true,
+      "pattern": "Normalized Qatar number: +974 plus 8 local digits; local first digit must be 3, 5, 6, or 7.",
+      "maxLength": 14,
+      "options": [],
+      "evidence": "reference/flow-captures/home/home/ar_landing.html and en_cta_empty_validation.html near `.offer-home__form`; `data-test=\"PhoneQC-input\"`, numeric input, +974 mask."
+    },
+    {
+      "type": "coverage-tab",
+      "label_ar": "نوع التغطية",
+      "label_en": "Coverage type",
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": [
+        {
+          "value": "tenant",
+          "label_ar": "المستأجر",
+          "label_en": "Tenant"
+        },
+        {
+          "value": "owner",
+          "label_ar": "المالك",
+          "label_en": "Owner"
+        }
+      ],
+      "evidence": "reference/flow-captures/home/home/ar_owner_tab.html and ar_tenant_tab.html near `.landing-includes__tabs`, `data-test=\"includes-tabs-0/1\"`."
+    },
+    {
+      "type": "consent-text",
+      "label_ar": "بمتابعتك فإنك توافق على سياسة الخصوصية",
+      "label_en": "By continuing, you agree to our Privacy Notice",
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": [],
+      "evidence": "reference/flow-captures/home/home/ar_landing.html and en_cta_empty_validation.html near `.privpolicy`; privacy is link text, not a checkbox."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "/{locale}/home-insurance hero form",
+      "action": "عرض السعر الخاص بك / Check your price with blank phone",
+      "to": "same URL, inline validation state",
+      "condition": "phone is blank",
+      "evidence": "reference/flow-captures/home/home/ar_cta_empty_validation.html exact `.ds-errors-list__item` `أدخل رقم جوالك`; en counterpart exact `Enter your mobile number`; reference/flow-captures/home/home/manifest.json states URL remains unchanged."
+    },
+    {
+      "from": "/{locale}/home-insurance",
+      "action": "click owner/tenant coverage tab",
+      "to": "same URL with in-place coverage panel switch",
+      "condition": "UI-only public tab selection",
+      "evidence": "reference/flow-captures/home/home/ar_owner_tab.html and ar_tenant_tab.html; exact tabs `المستأجر`/`المالك`, owner card `تأمين المباني للمالكين`, tenant card `تغطية الأغراض المستأجرة`."
+    },
+    {
+      "from": "/{locale}/home-insurance",
+      "action": "valid phone CTA",
+      "to": "/{locale}/home-insurance/about-property",
+      "condition": "HomeForm Vuelidate phoneValidator passes; requires normalized Qatar rules above",
+      "evidence": "reference/source-flows/home/assets/BrSApe1_.js near `let e=\\`/${r.value}/${K}\\`; n(e,{},!0)`; reference/public-app/assets/js/BSqQ3eTW.js near `l=\\`home-insurance/about-property\\``."
+    },
+    {
+      "from": "/{locale}/home-insurance/about-property",
+      "action": "next stages",
+      "to": "unknown",
+      "condition": "not observed and no safe public static component evidence in bounded cache",
+      "evidence": "reference/products/home/result.json blockers and reference/public-app/discovery.json route registry (only public landing component mapped)."
+    }
+  ],
+  "templates": [
+    {
+      "id": "home-entry-validation",
+      "kind": "hero-form-and-coverage-static-fragment",
+      "source_component": "LandingFormsHomeForm / LandingOffersOfferHome / landing-includes from BrSApe1_.js",
+      "html_ar": "reference/source-flows/home/templates/home-entry-validation-ar.html",
+      "html_en": "reference/source-flows/home/templates/home-entry-validation-en.html",
+      "css_urls": [
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppHeader.dVPc0dV0.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/PrivPolicyLink.BZJMXrpE.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LanguageSwitcher.Bje9iroA.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingCauses.DEU7dBnN.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingQdApp.B3gJfNWL.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingRss.Cxygq4cW.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppFaqSection.DoY4rz6i.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingBenefits.BfMNHKuS.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingIncludesV2.DZg81Ryk.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingFeedbackNew.ULTA5Yuf.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/home-insurance.CiVFDxzZ.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/entry.DmM_Dwyu.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BasePopup.DqUKY5p4.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppFooter.h32c5tUX.css"
+      ],
+      "field_bindings": {
+        "phone": "[data-local-field=\"phone\"] (source selector `.offer-home__form input[data-test=\"PhoneQC-input\"]`)",
+        "cta": "button.ds-base-button.ds-base-button--large.ds-base-button--primary[data-local-action=\"demo\"]",
+        "privacy": "p.privpolicy a",
+        "coverage_tabs": ".landing-includes .ds-tab"
+      },
+      "known_copy": [
+        "AR: أمّن منزلك ضد الحوادث غير المتوقعة; أدخل رقم جوالك لتبدأ; عرض السعر الخاص بك; بمتابعتك فإنك توافق على سياسة الخصوصية; أدخل رقم جوالك.",
+        "EN: Home insurance for what matters most; Enter your mobile number to get started; Check your price; By continuing, you agree to our Privacy Notice; Enter your mobile number."
+      ],
+      "unknown_copy": [
+        "Any non-empty-phone validation wording for short/invalid prefix; downstream about-property labels and quote/success copy."
+      ]
+    },
+    {
+      "id": "home-coverage-owner",
+      "kind": "public_coverage_tab_branch",
+      "source_component": "landing-includes coverage tabs in BrSApe1_.js; AR owner branch captured, EN owner panel preserved from public SSR source",
+      "html_ar": "reference/source-flows/home/templates/home-coverage-owner-ar.html",
+      "html_en": "reference/source-flows/home/templates/home-coverage-owner-en.html",
+      "css_urls": [
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppHeader.dVPc0dV0.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/PrivPolicyLink.BZJMXrpE.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LanguageSwitcher.Bje9iroA.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingCauses.DEU7dBnN.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingQdApp.B3gJfNWL.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingRss.Cxygq4cW.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppFaqSection.DoY4rz6i.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingBenefits.BfMNHKuS.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingIncludesV2.DZg81Ryk.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingFeedbackNew.ULTA5Yuf.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/home-insurance.CiVFDxzZ.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/entry.DmM_Dwyu.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BasePopup.DqUKY5p4.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppFooter.h32c5tUX.css"
+      ],
+      "field_bindings": {
+        "owner_tab": "[data-test=\"includes-tabs-1\"]",
+        "owner_panel": "[id$=\"-tab-1\"]"
+      },
+      "known_copy": [
+        "AR owner: تأمين المباني للمالكين; EN owner: Building cover for owners; shared cards remain source-backed.",
+        "Owner branch is an in-place panel switch; no form submission."
+      ],
+      "unknown_copy": [
+        "No separate English click capture was performed; EN owner text is from the public SSR renderer source."
+      ]
+    },
+    {
+      "id": "home-coverage-tenant",
+      "kind": "public_coverage_tab_branch",
+      "source_component": "landing-includes coverage tabs in BrSApe1_.js",
+      "html_ar": "reference/source-flows/home/templates/home-coverage-tenant-ar.html",
+      "html_en": "reference/source-flows/home/templates/home-coverage-tenant-en.html",
+      "css_urls": [
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppHeader.dVPc0dV0.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/PrivPolicyLink.BZJMXrpE.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LanguageSwitcher.Bje9iroA.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingCauses.DEU7dBnN.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingQdApp.B3gJfNWL.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingRss.Cxygq4cW.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppFaqSection.DoY4rz6i.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingBenefits.BfMNHKuS.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingIncludesV2.DZg81Ryk.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingFeedbackNew.ULTA5Yuf.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/home-insurance.CiVFDxzZ.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/entry.DmM_Dwyu.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BasePopup.DqUKY5p4.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppFooter.h32c5tUX.css"
+      ],
+      "field_bindings": {
+        "tenant_tab": "[data-test=\"includes-tabs-0\"]",
+        "tenant_panel": "[id$=\"-tab-0\"]"
+      },
+      "known_copy": [
+        "AR tenant: تغطية الأغراض المستأجرة; EN tenant: Damage to rented items; tabs use original `.ds-tab` classes and `data-local-panel` ids."
+      ],
+      "unknown_copy": [
+        "No downstream quote plan/amount or success copy is source-confirmed."
+      ]
+    }
+  ],
+  "source_backed_local_improvements": [
+    "Keep the exact original hero form layout/classes and public CSS, but mark the phone as data-local-field=\"phone\", disabled, and blank so preview controls cannot send phone/OTP requests.",
+    "Implement the observed empty-submit state locally with the exact locale copy: أدخل رقم جوالك / Enter your mobile number and `.ds-base-phone-input--error` / `.ds-base-input__wrapper--error` classes.",
+    "Preserve the locked +974 country prefix and +974 0000 0000 mask; do not show a generic country selector or invented phone formats.",
+    "Keep Tenant/Owner tabs and source card copy as the only public branch; do not invent plans, prices, policy IDs, quote success, or downstream fields.",
+    "Retain the original Privacy Notice link and consent sentence; source has no checkbox, so do not add one."
+  ],
+  "blockers": [
+    "The actual CTA continues only with a real phone. Entering one would store phone state under qic-home.user and navigate toward the protected quote flow; no phone/OTP/SMS was attempted.",
+    "The public component statically identifies the next route as /{locale}/home-insurance/about-property, but the downstream component and its field schema/optional branches were not publicly observed within the bounded static cache.",
+    "No successful callback or success popup exists in the fetched home landing component; no quote amount or policy/payment success may be fabricated.",
+    "Only the blank-phone error was observed; exact translated errors for short numbers or invalid starting digits remain unknown."
+  ],
+  "evidence_pointers": [
+    "reference/flow-captures/home/home/manifest.json near lines 9-20, 42-60, 118-150: gate, selectors, exact CSS URLs, and no observed modal.",
+    "reference/source-flows/home/assets/BrSApe1_.js near HomeForm: Vuelidate, HOME_USER local state, CTA transition, and exact component names.",
+    "reference/source-flows/home/assets/C--RRUjO.js near phoneValidator: required/min-length/start-digit validators and translation keys.",
+    "reference/source-flows/home/assets/CSovlqSE.js near I.QA and PhoneInputQC: QA mask/placeholder, country-lock, numeric input.",
+    "reference/public-app/assets/js/BSqQ3eTW.js near `HOME_USER` and `home-insurance/about-property`: local key and next route constant.",
+    "reference/flow-captures/home/home/ar_owner_tab.html, ar_tenant_tab.html: source-backed owner/tenant coverage branches."
+  ]
+}

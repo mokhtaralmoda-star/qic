@@ -1,0 +1,442 @@
+{
+  "id": "car",
+  "product": "car",
+  "source_urls": {
+    "landing_ar": "https://qic.online/ar/car-insurance",
+    "landing_en": "https://qic.online/en/car-insurance",
+    "phone_ar": "https://qic.online/ar/car-insurance/flow/phone",
+    "phone_en": "https://qic.online/en/car-insurance/flow/phone",
+    "motor_static_root": "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/"
+  },
+  "actual_flow_kind": "true_multi_step_quote_checkout_with_public_phone_gate",
+  "full_sequence_observable": false,
+  "phone_rule": {
+    "country": "QA",
+    "country_code": "+974",
+    "normalized_rule": "required; minimum 11 characters; matches ^974[3567]",
+    "minLength": 11,
+    "maxLength": null,
+    "startsWithPattern": "^974[3567]",
+    "inputmode": "numeric",
+    "country_selector": "locked/disabled",
+    "visual_placeholder_ar": "0000 0000",
+    "visual_placeholder_en": "+974 0000 0000",
+    "local_preview_policy": "disabled; no phone value is collected or persisted",
+    "evidence": [
+      "reference/motor-public/assets/usePhoneValidation-DSsXAGr9.js:1 — min(11), matches(/^974[3567]/), required",
+      "reference/motor-public/assets/PhonePage-CbQP5mpN.js:1 — country-code QA and phone validation hook",
+      "reference/flow-captures/car/car/02-ar-phone-gate.html:27 — country-code=QA, numeric input, +974 prefix, 0000 0000 visual digits",
+      "reference/flow-captures/car/car/04-en-phone-gate.html:27 — country-code=QA, numeric input, +974 prefix, 0000 0000 visual digits"
+    ]
+  },
+  "native_fields": [
+    {
+      "type": "phone",
+      "label_ar": "رقم الجوال",
+      "label_en": "Mobile number",
+      "required": true,
+      "pattern": "normalized value: minLength(11) and ^974[3567]",
+      "maxLength": null,
+      "options": ["QA / +974"],
+      "evidence": "reference/motor-public/assets/usePhoneValidation-DSsXAGr9.js:1; reference/flow-captures/car/car/02-ar-phone-gate.html:27; reference/flow-captures/car/car/04-en-phone-gate.html:27"
+    },
+    {
+      "type": "plateNumber",
+      "label_ar": null,
+      "label_en": null,
+      "required": true,
+      "pattern": "public validator required().max(8)",
+      "maxLength": 8,
+      "options": null,
+      "translation_key": "car.plate.platenumber",
+      "evidence": "reference/source-flows/car/assets/usePlateNumberValidation-B6QYPpyl.js:1 — max(a) where Car.constants P=8; reference/motor-public/assets/PlateNumberPage-DIGGcyvr.js:1 — data-test=plate-number"
+    },
+    {
+      "type": "plateType",
+      "label_ar": null,
+      "label_en": null,
+      "required": false,
+      "pattern": null,
+      "maxLength": null,
+      "options": "runtime-loaded plate-type options",
+      "translation_key": "car.plate.platetype",
+      "evidence": "reference/motor-public/assets/PlateNumberPage-DIGGcyvr.js:1 — data-test=plate-type and qic.search; options are runtime"
+    },
+    {
+      "type": "qid_or_company_id",
+      "label_ar": null,
+      "label_en": null,
+      "required": true,
+      "pattern": "8 or 11 digits; for 11 digits starts 2/3 and final five digits are not 00000",
+      "maxLength": 11,
+      "options": ["8-digit company identifier", "11-digit Qatar ID"],
+      "translation_key": "car.manual.owner.qid_company",
+      "evidence": "reference/source-flows/car/assets/useQatarIdValidation-DcM1hCKR.js:1 — 8/11 length, ^[23] for 11, last-five != 00000; reference/motor-public/assets/PlateQidPage-TY6Q3doD.js:1 — 11-character mask and owner QID/company binding"
+    },
+    {
+      "type": "vin_or_chassis",
+      "label_ar": null,
+      "label_en": null,
+      "required": true,
+      "pattern": "exactly 17 characters; A-Z/0-9 only; at least one letter and one digit; excludes I, O, Q",
+      "maxLength": 17,
+      "options": null,
+      "translation_key": "car.chassis.placeholder_number",
+      "evidence": "reference/source-flows/car/assets/vinMaskConfig-CeF896ZW.js:1 — exact length, character, letter/digit, and I/O/Q rules; reference/motor-public/assets/VinPage-CejOeLfA.js:1 — data-test=vin-input and qic.continue"
+    },
+    {
+      "type": "make",
+      "label_ar": null,
+      "label_en": null,
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": "runtime-loaded makes, grouped popular/other and filterable",
+      "translation_key": "car.cardetails.make",
+      "evidence": "reference/motor-public/assets/CarDetailsForm-fPF8sU_s.js:1 — make-input, popular/allmakes grouping, runtime getMakes()"
+    },
+    {
+      "type": "model",
+      "label_ar": null,
+      "label_en": null,
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": "runtime-loaded models after make selection, grouped/filterable",
+      "translation_key": "car.cardetails.model",
+      "evidence": "reference/motor-public/assets/CarDetailsForm-fPF8sU_s.js:1 — model-input, runtime getModels(makeId)"
+    },
+    {
+      "type": "modelYear",
+      "label_ar": null,
+      "label_en": null,
+      "required": false,
+      "pattern": "numeric runtime option",
+      "maxLength": null,
+      "options": "runtime model-year options",
+      "translation_key": "car.cardetails.modelyear",
+      "evidence": "reference/motor-public/assets/CarDetailsForm-fPF8sU_s.js:1 — modelYear nullable schema and model-year-input; options fetched by model"
+    },
+    {
+      "type": "seats",
+      "label_ar": null,
+      "label_en": null,
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": "runtime model/year seats options",
+      "translation_key": "car.cardetails.seats",
+      "evidence": "reference/motor-public/assets/CarDetailsForm-fPF8sU_s.js:1 — seats-input and getSeats(modelId, modelYear)"
+    },
+    {
+      "type": "cylinders",
+      "label_ar": null,
+      "label_en": null,
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": "runtime model/year/seats cylinder options",
+      "translation_key": "car.cardetails.cylinders",
+      "evidence": "reference/motor-public/assets/CarDetailsForm-fPF8sU_s.js:1 — cylinders-input and getCylinders(modelId, modelYear, seatsId)"
+    },
+    {
+      "type": "vehicleType",
+      "label_ar": null,
+      "label_en": null,
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": "runtime vehicle types; non-online types branch to contact",
+      "translation_key": "car.car-add.vehtype",
+      "evidence": "reference/motor-public/assets/MoreDetailsPage-xQhV-N1c.js:1 — vehicle-type-select and isOnline/contact-branch condition"
+    },
+    {
+      "type": "vehicleShape",
+      "label_ar": null,
+      "label_en": null,
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": "runtime shapes after vehicle type",
+      "translation_key": "car.car-add.vehshape",
+      "evidence": "reference/motor-public/assets/MoreDetailsPage-xQhV-N1c.js:1 — vehicle-shape-select, hidden when only one/runtime unavailable"
+    },
+    {
+      "type": "vehicleUsage",
+      "label_ar": null,
+      "label_en": null,
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": "runtime usages after vehicle type",
+      "translation_key": "car.car-add.vehusage",
+      "evidence": "reference/motor-public/assets/MoreDetailsPage-xQhV-N1c.js:1 — vehicle-usage-select"
+    },
+    {
+      "type": "registrationYear",
+      "label_ar": null,
+      "label_en": null,
+      "required": true,
+      "pattern": "numeric runtime registration-year option",
+      "maxLength": null,
+      "options": "runtime registration years based on model year",
+      "translation_key": "car.car-add.firstyear",
+      "evidence": "reference/motor-public/assets/MoreDetailsPage-xQhV-N1c.js:1 — first-reg-date-select and required registrationYear schema"
+    },
+    {
+      "type": "dateOfBirth",
+      "label_ar": null,
+      "label_en": null,
+      "required": "required only for 11-digit individual QID",
+      "pattern": "date; 18–100 years and must match QID birth-year prefix",
+      "maxLength": null,
+      "options": null,
+      "translation_key": "qic.dob or qic.dob_QID_only",
+      "evidence": "reference/motor-public/assets/MoreDetailsPage-xQhV-N1c.js:1 — dobLimit, dobQid, date-of-birth input disabled unless 11-digit QID"
+    },
+    {
+      "type": "promoCode",
+      "label_ar": null,
+      "label_en": null,
+      "required": false,
+      "pattern": null,
+      "maxLength": 12,
+      "options": null,
+      "translation_key": "qic.promocode.title / qic.promocode.placeholder",
+      "evidence": "reference/motor-public/assets/MoreDetailsPage-xQhV-N1c.js:1 — promo-code input max-length=12 and optional online branch"
+    },
+    {
+      "type": "companyName_or_fullName",
+      "label_ar": null,
+      "label_en": null,
+      "required": "company branch or individual branch in insured-info",
+      "pattern": "full name mask is letters/hyphen/space; company name maxLength 60",
+      "maxLength": 60,
+      "options": ["individual", "company"],
+      "translation_key": "car.quote.ph.name / car.personal.company",
+      "evidence": "reference/motor-public/assets/InsuredInfoPage-DWsxVlVn.js:1 — personal-information-name and company-inforamtion-name; max-length=60 on company field"
+    },
+    {
+      "type": "email",
+      "label_ar": null,
+      "label_en": null,
+      "required": true,
+      "pattern": "public schema applies email format test when present",
+      "maxLength": null,
+      "options": null,
+      "translation_key": "renew.common.personal_info.email",
+      "evidence": "reference/motor-public/assets/InsuredInfoPage-DWsxVlVn.js:1 — email schema required and invalidFormat test; contact-information-email"
+    },
+    {
+      "type": "insured_phone",
+      "label_ar": null,
+      "label_en": null,
+      "required": true,
+      "pattern": "phone component; exact later-stage validation message/value not observable",
+      "maxLength": null,
+      "options": ["runtime country code"],
+      "translation_key": "contact-information-phone",
+      "evidence": "reference/motor-public/assets/InsuredInfoPage-DWsxVlVn.js:1 — contact-information-phone data-test; no anonymous later-stage submission was made"
+    },
+    {
+      "type": "policyStartDate",
+      "label_ar": null,
+      "label_en": null,
+      "required": true,
+      "pattern": "date within runtime min/max policy window",
+      "maxLength": null,
+      "options": "calendar",
+      "translation_key": "car.startdate.title",
+      "evidence": "reference/motor-public/assets/PolicyDatePage-BTK5BgTr.js:1 — date required schema, calendar-datepicker, runtime min/max"
+    },
+    {
+      "type": "carValue",
+      "label_ar": null,
+      "label_en": null,
+      "required": true,
+      "pattern": "digits/commas; max 10 characters; runtime min/max when supplied",
+      "maxLength": 10,
+      "options": "runtime range when quote data supplies min/max",
+      "translation_key": "car.carvalue.placeholder",
+      "evidence": "reference/motor-public/assets/TariffsPage-DYJzr5oW.js:1 — car value validator max-length test and range input; runtime quote values unavailable"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "landing",
+      "action": "click empty عرض السعر الخاص بك / Check your price",
+      "to": "landing",
+      "condition": "phone empty",
+      "evidence": "reference/flow-captures/car/car/05-ar-empty-cta.html:1; reference/flow-captures/car/car/manifest.json:38-57 — URL unchanged and no visible inline error"
+    },
+    {
+      "from": "landing",
+      "action": "open visible plan selector اختر / Select",
+      "to": "phone",
+      "condition": "anonymous public navigation observed",
+      "evidence": "reference/flow-captures/car/car/manifest.json:26-35 and 59-84 — visible options التأمين الشامل / التأمين ضد الغير, actual route /flow/phone; no plan modal claimed"
+    },
+    {
+      "from": "phone",
+      "action": "back arrow or logo",
+      "to": "landing",
+      "condition": "preview/public captured navigation",
+      "evidence": "reference/flow-captures/car/car/02-ar-phone-gate.html:27 and manifest.json:75-84 — logo href and captured back link return to landing"
+    },
+    {
+      "from": "phone",
+      "action": "Continue / متابعة",
+      "to": "plate-qid",
+      "condition": "valid phone; real submission would invoke phone service/OTP boundary",
+      "evidence": "reference/motor-public/assets/PhonePage-CbQP5mpN.js:1 — k.phone({phone:e.phone}) then router next(); reference/motor-public/discovery.json:55-80 — plate-qid is router child order 2; not observed anonymously"
+    },
+    {
+      "from": "plate-qid",
+      "action": "Continue after plate + QID/company ID",
+      "to": "car-confirmation-popup or chassis-number",
+      "condition": "valid fields; lookup may return VIN/car details",
+      "evidence": "reference/motor-public/assets/PlateQidPage-TY6Q3doD.js:1 — getVin(), CarConfirmationPopup, qic.yes/qic.no; no customer lookup was executed"
+    },
+    {
+      "from": "plate-qid",
+      "action": "choose no plate number",
+      "to": "chassis-number",
+      "condition": "user selects car.plate.donthave",
+      "evidence": "reference/motor-public/assets/PlateQidPage-TY6Q3doD.js:1 — function P() calls router next() after no_plate_number"
+    },
+    {
+      "from": "car-confirmation-popup",
+      "action": "Yes / No",
+      "to": "chassis-number",
+      "condition": "Yes marks isCarDataPrefilled and isCarDetailsFulfilled; No continues without accepted prefill",
+      "evidence": "reference/motor-public/assets/PlateQidPage-TY6Q3doD.js:1 — ee() next({isCarDataPrefilled:true,isCarDetailsFulfilled:true}), D() decline path"
+    },
+    {
+      "from": "chassis-number",
+      "action": "quick VIN submit or manual car-details submit",
+      "to": "car-details or more-details",
+      "condition": "quick VIN can skip car-details when all car details are fulfilled; manual branch sets fulfilled",
+      "evidence": "reference/motor-public/assets/VinPage-CejOeLfA.js:1 — quick/manual tabs and next({isCarDetailsFulfilled:g}); reference/motor-public/discovery.json:83-123"
+    },
+    {
+      "from": "car-details",
+      "action": "Continue",
+      "to": "more-details",
+      "condition": "make/model/seats/cylinders valid; model year nullable",
+      "evidence": "reference/motor-public/assets/CarDetailsPage-CYU9eYiF.js:1 — CarDetailsForm submit calls next(); reference/motor-public/assets/CarDetailsForm-fPF8sU_s.js:1 — required schema and data-test bindings"
+    },
+    {
+      "from": "more-details",
+      "action": "Continue",
+      "to": "plans or contact-branch",
+      "condition": "online vehicle type with required fields -> plans; non-online type -> contact branch CTA; active policy check can divert to policy-found routes",
+      "evidence": "reference/motor-public/assets/MoreDetailsPage-xQhV-N1c.js:1 — isOnline branch, contact-branch popup, p() submit and active-policy check; reference/motor-public/discovery.json:125-151"
+    },
+    {
+      "from": "plans",
+      "action": "Select a plan",
+      "to": "select-insurance-plan or quote",
+      "condition": "plan data exists; deductible step may be skipped when shouldSkipDeductible is true",
+      "evidence": "reference/motor-public/assets/TariffsPage-DYJzr5oW.js:1 — comprehensive/tplPlus/tpl kinds and select handlers; reference/motor-public/discovery.json:141-163"
+    },
+    {
+      "from": "select-insurance-plan",
+      "action": "Continue",
+      "to": "plate-number",
+      "condition": "deductible selection required; runtime branch can skip this route",
+      "evidence": "reference/motor-public/discovery.json:154-174 — SelectDeductiblePage and shouldSkipDeductible condition"
+    },
+    {
+      "from": "plate-number",
+      "action": "Continue or no-plate branch",
+      "to": "insured-info",
+      "condition": "plateNumber required/max 8; plate type is optional/runtime",
+      "evidence": "reference/motor-public/assets/PlateNumberPage-DIGGcyvr.js:1; reference/source-flows/car/assets/usePlateNumberValidation-B6QYPpyl.js:1"
+    },
+    {
+      "from": "insured-info",
+      "action": "Continue",
+      "to": "policy-date",
+      "condition": "personal/company, email, phone and identifier fields valid; exact values protected/runtime",
+      "evidence": "reference/motor-public/assets/InsuredInfoPage-DWsxVlVn.js:1 — personal information and contact-information data-test bindings; discovery.json:177-189"
+    },
+    {
+      "from": "policy-date",
+      "action": "Continue",
+      "to": "quote",
+      "condition": "date required and inside runtime calendar window",
+      "evidence": "reference/motor-public/assets/PolicyDatePage-BTK5BgTr.js:1; reference/motor-public/discovery.json:191-201"
+    },
+    {
+      "from": "quote",
+      "action": "Buy/pay",
+      "to": "insurance-result or active/upcoming-policy-found",
+      "condition": "runtime quote/payment/policy state; never attempted",
+      "evidence": "reference/motor-public/assets/QuotePage-SUhVHAWe.js:1; reference/motor-public/discovery.json:203-264 — quote and result/policy exception routes"
+    }
+  ],
+  "templates": [
+    {
+      "id": "car-landing-public",
+      "kind": "landing",
+      "source_component": "Nuxt car-insurance landing SSR / CarInputGroup",
+      "html_ar": "/home/ubuntu/qichome/reference/source-flows/car/templates/car-landing-ar.html",
+      "html_en": "/home/ubuntu/qichome/reference/source-flows/car/templates/car-landing-en.html",
+      "css_urls": [
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CarInputGroup.CsHX7ot9.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/car-insurance.DdQqSCGE.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/car-shield.CRiQVI_l.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/entry.DmM_Dwyu.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BasePopup.DqUKY5p4.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/PopupCompare.Ddc2TIEk.css"
+      ],
+      "field_bindings": ["button.car-input-group-qc__button", "div.comprehensive-and-tpl__plan--details-wrapper > button.ds-base-button.ds-base-button--large.ds-base-button--primary.text-medium", "data-test=car-form-phone-input", "data-test=car-form-phone-input-input-root"],
+      "known_copy": {
+        "ar": ["تأمين السيارة في دقيقتين", "احصل على تأمينك رقميا. خدمات فورية وبدون معاملات ورقية", "أدخل رقم جوالك لتبدأ", "عرض السعر الخاص بك", "اختر", "التأمين الشامل", "التأمين ضد الغير", "بمتابعتك فإنك توافق على", "سياسة الخصوصية"],
+        "en": ["Car insurance in 2 minutes", "Get insured online. Instant coverage, zero paperwork", "Enter your mobile number to get started", "Check your price", "Select", "Comprehensive", "Third party liability (TPL)", "By continuing, you agree to our", "Privacy Notice"]
+      },
+      "unknown_copy": ["Exact localized plan-modal title/content beyond the captured landing selector; no modal is claimed."],
+      "evidence": "reference/flow-captures/car/car/01-ar-landing.html:1; reference/flow-captures/car/car/manifest.json:10-35 and 88-110; reference/products/car/ar-metadata.json:7-64; reference/products/car/en-metadata.json:7-65"
+    },
+    {
+      "id": "car-phone-gate-public",
+      "kind": "protected_entry_gate",
+      "source_component": "PhonePage / shared FlowCard + PhoneInput",
+      "html_ar": "/home/ubuntu/qichome/reference/source-flows/car/templates/car-phone-gate-ar.html",
+      "html_en": "/home/ubuntu/qichome/reference/source-flows/car/templates/car-phone-gate-en.html",
+      "css_urls": [
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PhonePage-TKfC1KvK.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-CZMg_Ye4.css"
+      ],
+      "field_bindings": ["data-test=phone", "data-test=mane-phone-input-v2", "data-test=mane-phone-input-v2-input-root", "data-testid=input-qc", "div.flow-card__controls.flow-card-section > button.ds-base-button.ds-base-button--large.ds-base-button--primary.text-medium"],
+      "known_copy": {
+        "ar": ["رقم الجوال", "متابعة", "جميع البيانات التي نجمعها محمية وتستعمل فقط لتحسين تجربتك", "هل تحتاج مساعدة؟ اتصل بنا", "هذا الموقع محمي بواسطة reCAPTCHA"],
+        "en": ["Mobile number", "Continue", "All data we collect is protected. We only use it to improve your user experience", "Need help? Contact us", "This site is protected by reCAPTCHA"]
+      },
+      "unknown_copy": ["No later localized route text, OTP screen, quote, offer, payment, policy, or success values are claimed."],
+      "evidence": "reference/flow-captures/car/car/02-ar-phone-gate.html:21-27; reference/flow-captures/car/car/04-en-phone-gate.html:21-27; reference/motor-public/assets/PhonePage-CbQP5mpN.js:1"
+    }
+  ],
+  "source_backed_local_improvements": [
+    "Use the supplied landing fragments and the observed PhonePage fragments as the renderer baseline; preserve the original car-input-group-qc, flow-widget, flow-card, data-test, and data-v classes rather than replacing them with a generic wizard.",
+    "Keep Arabic RTL and English LTR shells, the exact 9% initial progress state, QA country lock, numeric phone input, and exact reminder/help copy. In the local preview, disable phone and submit controls with data-local-field/data-local-action markers so no phone or OTP is collected.",
+    "Implement empty landing CTA as a same-URL no-op because the capture showed no visible inline error; do not add an invented required-phone message to that landing state.",
+    "Expose later pages as source-backed optional branches only: quick VIN/manual entry, plate lookup confirmation, non-online vehicle contact branch, runtime-loaded vehicle option lists, deductible-skip branch, and active/upcoming-policy exception branches.",
+    "Use exact public masks/validators where available (phone, plate max 8, VIN 17 with I/O/Q exclusion, QID/company 8-or-11 digits, promo max 12, company name max 60); leave runtime option values and untranslated labels unknown instead of inventing them.",
+    "Never render fabricated quote amounts, discounts, policy IDs, receipts, QR payloads, OTPs, payment results, customer values, or callback success claims."
+  ],
+  "blockers": [
+    "Anonymous observation safely stops at /ar/car-insurance/flow/phone and /en/car-insurance/flow/phone; Continue with a real phone would cross the OTP/SMS boundary.",
+    "The live motor HTML contains an empty #app and later screens require JavaScript/runtime state; no bundle was executed and no service/API request was made.",
+    "Most Arabic/English translation values are not embedded in the inspected route chunks; only captured copy and translation keys are source-backed. Labels marked null must remain unknown until a public translation source is available.",
+    "Vehicle make/model/year/seats/cylinders/shape/usage options, car value ranges, offers, add-ons, prices, policy state, payment methods, and result payloads are runtime/service data and are not materialized.",
+    "No callback-only product flow applies here. Tariffs contains a contact/offline branch and contact popup code, but no callback request or successful callback popup was observed or executed for car."
+  ],
+  "evidence_scope": {
+    "browser_exploration_repeated": false,
+    "http_method": "anonymous GET only for explicitly imported public static modules",
+    "bundles_executed": false,
+    "private_or_service_data_used": false,
+    "local_cache_root": "/home/ubuntu/qichome/reference/source-flows/car/assets"
+  }
+}

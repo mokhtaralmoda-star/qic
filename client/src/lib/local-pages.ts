@@ -123,8 +123,10 @@ export function productForPath(path: string) {
     );
 }
 export function changeLocalePath(path: string, locale: Locale) {
-  const route = routeWithoutLocale(path === "/" ? "" : path);
-  return `/${locale}${route ? `/${route}` : ""}`;
+  const clean = path.split(/[?#]/, 1)[0];
+  const suffix = path.match(/[?#].*$/)?.[0] ?? "";
+  const route = routeWithoutLocale(clean === "/" ? "" : clean);
+  return `/${locale}${route ? `/${route}` : ""}${suffix}`;
 }
 
 const serviceRoots = [
@@ -171,7 +173,7 @@ export function localHref(href: string, currentLocale: Locale): string | null {
     ) ||
     serviceRoots.some(root => route === root || route.startsWith(root + "/"))
   ) {
-    return `/${locale}${route ? `/${route}` : ""}${url.hash}`;
+    return `/${locale}${route ? `/${route}` : ""}${url.search}${url.hash}`;
   }
   return null;
 }

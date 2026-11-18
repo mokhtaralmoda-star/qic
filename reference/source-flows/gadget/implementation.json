@@ -1,0 +1,349 @@
+{
+  "id": "qic-gadget-public-flow-implementation-2026-11-18",
+  "product": "gadget",
+  "source_urls": [
+    "https://qic.online/ar/product/gadget-insurance",
+    "https://qic.online/en/product/gadget-insurance"
+  ],
+  "actual_flow_kind": "single_callback_request",
+  "phone_rule": {
+    "country": "QA",
+    "locked_country_code": "+974",
+    "mask": "+974 #### ####",
+    "input_type": "text",
+    "inputmode": "numeric",
+    "required": true,
+    "normalized_digit_count": 11,
+    "formatted_min_length": 14,
+    "local_number_digits": 8,
+    "local_first_digit": [
+      "3",
+      "5",
+      "6",
+      "7"
+    ],
+    "normalized_prefix_pattern": "^974[3567]\\d{7}$",
+    "normalization": "public handler removes whitespace and leading plus before send; country-lock prepopulates +974",
+    "maxLength": null,
+    "evidence": [
+      "reference/source-flows/gadget/assets/js/DY60Qcem.js near QA mask +974 #### #### and placeholder +974 0000 0000",
+      "reference/source-flows/gadget/assets/js/DY60Qcem.js near phoneMinLengthRebranding and phoneStartsWith3567",
+      "reference/source-flows/gadget/assets/js/BJ7Xbble.js near HeroForm H phone rules",
+      "reference/flow-captures/gadget/gadget/02-arabic-empty-validation.html exact يجب أن يتكون من 11 رقم",
+      "reference/flow-captures/gadget/gadget/04-english-empty-validation.html exact It has to consist of 11 digits"
+    ]
+  },
+  "native_fields": [
+    {
+      "type": "phone",
+      "label_ar": "",
+      "label_en": "",
+      "required": true,
+      "pattern": "normalized ^974[3567]\\d{7}$; separate prefix and length rules",
+      "maxLength": null,
+      "options": [],
+      "evidence": "reference/flow-captures/gadget/gadget/01-arabic-landing.html inputmode=numeric and Country=qa.svg; DY60Qcem.js QA mask/rules"
+    },
+    {
+      "type": "consent-inline",
+      "label_ar": "بمتابعتك فإنك توافق على سياسة الخصوصية",
+      "label_en": "By continuing, you agree to our Privacy Policy",
+      "required": false,
+      "pattern": null,
+      "maxLength": null,
+      "options": [],
+      "evidence": "public snapshots .form-wrapper__privacy; no checkbox/separate consent validator in BJ7Xbble.js"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "landing_form",
+      "action": "Get an offer / احصل على العرض with empty/incomplete phone",
+      "to": "landing_form_inline_validation",
+      "condition": "same public URL; no request on client validation failure",
+      "evidence": "captured exact Arabic/English errors"
+    },
+    {
+      "from": "landing_form",
+      "action": "valid phone + CTA (not executed)",
+      "to": "callback_inline_success",
+      "condition": "static validation passes and callback request resolves",
+      "evidence": "BJ7Xbble.js HeroForm K and L.SUCCESS branch"
+    },
+    {
+      "from": "landing_form",
+      "action": "valid phone + CTA (not executed)",
+      "to": "callback_inline_failure",
+      "condition": "static callback request throws",
+      "evidence": "BJ7Xbble.js catch and L.FAIL branch"
+    },
+    {
+      "from": "callback_inline_success",
+      "action": "Great / حسناً",
+      "to": "landing_form",
+      "condition": "static reset X()",
+      "evidence": "BJ7Xbble.js function X()"
+    },
+    {
+      "from": "callback_inline_failure",
+      "action": "Try again / إعادة المحاولة",
+      "to": "landing_form",
+      "condition": "static reset Z()",
+      "evidence": "BJ7Xbble.js function Z()"
+    }
+  ],
+  "templates": [
+    {
+      "id": "callback-form-ar",
+      "kind": "callback_form",
+      "source_component": "HeroGadget > HeroForm (BJ7Xbble.js)",
+      "html_ar": "reference/source-flows/gadget/templates/callback-form-ar.html",
+      "html_en": null,
+      "css_urls": [
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/_slug_.Rdj7hknB.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/entry.1Y_nwnqS.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/HeroGadget.BHIxwV6x.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/IncludesBlock.BX6MdsQE.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/QuoteCalculator.BPqzm1N2.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/SimpleContentBlock.CVMM-Hk1.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/ReviewsBlock.DMcEO7Jl.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/AchievementsBlock.CozGvbmN.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/AppFaq.DT7Hxdtk.css"
+      ],
+      "field_bindings": {
+        "phone": "input.ds-base-input__field[data-local-field=\"phone\"]",
+        "cta": "button[data-local-action=\"callback-preview\"]",
+        "consent": "div.form-wrapper__privacy a"
+      },
+      "known_copy": [
+        "تأمين الأجهزة المحمولة للاستخدام اليومي",
+        "حماية متكاملة للهاتف، والحاسوب المحمول، والجهاز اللوحي",
+        "احصل على عرض شخصي من خلال مكالمة سريعة",
+        "+974",
+        "احصل على العرض",
+        "بمتابعتك فإنك توافق على سياسة الخصوصية"
+      ],
+      "unknown_copy": []
+    },
+    {
+      "id": "callback-validation-ar",
+      "kind": "callback_form_validation",
+      "source_component": "HeroGadget > HeroForm (BJ7Xbble.js)",
+      "html_ar": "reference/source-flows/gadget/templates/callback-validation-ar.html",
+      "html_en": null,
+      "css_urls": [
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/_slug_.Rdj7hknB.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/entry.1Y_nwnqS.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/HeroGadget.BHIxwV6x.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/IncludesBlock.BX6MdsQE.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/QuoteCalculator.BPqzm1N2.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/SimpleContentBlock.CVMM-Hk1.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/ReviewsBlock.DMcEO7Jl.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/AchievementsBlock.CozGvbmN.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/AppFaq.DT7Hxdtk.css"
+      ],
+      "field_bindings": {
+        "phone": "input.ds-base-input__field[data-local-field=\"phone\"]",
+        "error": "ul.ds-errors-list li"
+      },
+      "known_copy": [
+        "يجب أن يتكون من 11 رقم"
+      ],
+      "unknown_copy": []
+    },
+    {
+      "id": "callback-success-ar",
+      "kind": "callback_inline_success",
+      "source_component": "HeroForm result SUCCESS (BJ7Xbble.js)",
+      "html_ar": "reference/source-flows/gadget/templates/callback-success-ar.html",
+      "html_en": null,
+      "css_urls": [
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/_slug_.Rdj7hknB.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/entry.1Y_nwnqS.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/HeroGadget.BHIxwV6x.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/IncludesBlock.BX6MdsQE.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/QuoteCalculator.BPqzm1N2.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/SimpleContentBlock.CVMM-Hk1.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/ReviewsBlock.DMcEO7Jl.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/AchievementsBlock.CozGvbmN.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/AppFaq.DT7Hxdtk.css"
+      ],
+      "field_bindings": {
+        "result": "div.result",
+        "action": "button[data-local-action=\"callback-preview\"]"
+      },
+      "known_copy": [
+        "لقد استلمنا معلوماتك!",
+        "سيتواصل معك مسؤول الخدمة قريباً",
+        "حسناً"
+      ],
+      "unknown_copy": [
+        "actual runtime callback result not observed"
+      ]
+    },
+    {
+      "id": "callback-failure-ar",
+      "kind": "callback_inline_failure",
+      "source_component": "HeroForm result FAILURE (BJ7Xbble.js)",
+      "html_ar": "reference/source-flows/gadget/templates/callback-failure-ar.html",
+      "html_en": null,
+      "css_urls": [
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/_slug_.Rdj7hknB.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/entry.1Y_nwnqS.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/HeroGadget.BHIxwV6x.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/IncludesBlock.BX6MdsQE.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/QuoteCalculator.BPqzm1N2.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/SimpleContentBlock.CVMM-Hk1.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/ReviewsBlock.DMcEO7Jl.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/AchievementsBlock.CozGvbmN.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/AppFaq.DT7Hxdtk.css"
+      ],
+      "field_bindings": {
+        "result": "div.result",
+        "action": "button[data-local-action=\"callback-preview\"]"
+      },
+      "known_copy": [
+        "لم نتمكن من إرسال الطلب",
+        "الرجاء إعادة المحاولة الآن أو في وقت لاحق",
+        "إعادة المحاولة"
+      ],
+      "unknown_copy": []
+    },
+    {
+      "id": "callback-form-en",
+      "kind": "callback_form",
+      "source_component": "HeroGadget > HeroForm (BJ7Xbble.js)",
+      "html_ar": null,
+      "html_en": "reference/source-flows/gadget/templates/callback-form-en.html",
+      "css_urls": [
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/_slug_.Rdj7hknB.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/entry.1Y_nwnqS.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/HeroGadget.BHIxwV6x.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/IncludesBlock.BX6MdsQE.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/QuoteCalculator.BPqzm1N2.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/StepsToClaim.MIzFXZt-.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/ReviewsBlock.DMcEO7Jl.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/AchievementsBlock.CozGvbmN.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/AppFaq.DT7Hxdtk.css"
+      ],
+      "field_bindings": {
+        "phone": "input.ds-base-input__field[data-local-field=\"phone\"]",
+        "cta": "button[data-local-action=\"callback-preview\"]",
+        "consent": "div.form-wrapper__privacy a"
+      },
+      "known_copy": [
+        "Gadget insurance for everyday tech",
+        "Hassle-free protection for your phone, laptop, and tablet",
+        "Enter your mobile number to get started",
+        "+974 0000 0000",
+        "Get an offer",
+        "By continuing, you agree to our Privacy Policy"
+      ],
+      "unknown_copy": []
+    },
+    {
+      "id": "callback-validation-en",
+      "kind": "callback_form_validation",
+      "source_component": "HeroGadget > HeroForm (BJ7Xbble.js)",
+      "html_ar": null,
+      "html_en": "reference/source-flows/gadget/templates/callback-validation-en.html",
+      "css_urls": [
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/_slug_.Rdj7hknB.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/entry.1Y_nwnqS.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/HeroGadget.BHIxwV6x.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/IncludesBlock.BX6MdsQE.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/QuoteCalculator.BPqzm1N2.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/StepsToClaim.MIzFXZt-.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/ReviewsBlock.DMcEO7Jl.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/AchievementsBlock.CozGvbmN.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/AppFaq.DT7Hxdtk.css"
+      ],
+      "field_bindings": {
+        "phone": "input.ds-base-input__field[data-local-field=\"phone\"]",
+        "error": "ul.ds-errors-list li"
+      },
+      "known_copy": [
+        "It has to consist of 11 digits"
+      ],
+      "unknown_copy": []
+    },
+    {
+      "id": "callback-success-en",
+      "kind": "callback_inline_success",
+      "source_component": "HeroForm result SUCCESS (BJ7Xbble.js)",
+      "html_ar": null,
+      "html_en": "reference/source-flows/gadget/templates/callback-success-en.html",
+      "css_urls": [
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/_slug_.Rdj7hknB.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/entry.1Y_nwnqS.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/HeroGadget.BHIxwV6x.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/IncludesBlock.BX6MdsQE.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/QuoteCalculator.BPqzm1N2.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/StepsToClaim.MIzFXZt-.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/ReviewsBlock.DMcEO7Jl.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/AchievementsBlock.CozGvbmN.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/AppFaq.DT7Hxdtk.css"
+      ],
+      "field_bindings": {
+        "result": "div.result",
+        "action": "button[data-local-action=\"callback-preview\"]"
+      },
+      "known_copy": [
+        "We got your info!",
+        "Our agent will contact you back",
+        "Great"
+      ],
+      "unknown_copy": [
+        "actual runtime callback result not observed"
+      ]
+    },
+    {
+      "id": "callback-failure-en",
+      "kind": "callback_inline_failure",
+      "source_component": "HeroForm result FAILURE (BJ7Xbble.js)",
+      "html_ar": null,
+      "html_en": "reference/source-flows/gadget/templates/callback-failure-en.html",
+      "css_urls": [
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/_slug_.Rdj7hknB.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/entry.1Y_nwnqS.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/HeroGadget.BHIxwV6x.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/IncludesBlock.BX6MdsQE.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/QuoteCalculator.BPqzm1N2.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/StepsToClaim.MIzFXZt-.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/ReviewsBlock.DMcEO7Jl.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/AchievementsBlock.CozGvbmN.css",
+        "https://static.qic.online/apps/pp-front/10a8f58c/_apps/pp-front/AppFaq.DT7Hxdtk.css"
+      ],
+      "field_bindings": {
+        "result": "div.result",
+        "action": "button[data-local-action=\"callback-preview\"]"
+      },
+      "known_copy": [
+        "Couldn’t send request",
+        "Try again or come back later",
+        "Try again"
+      ],
+      "unknown_copy": []
+    }
+  ],
+  "source_backed_local_improvements": [
+    "Use exact HeroGadget/HeroForm classes, static hero image, QA flag, arrow, and locale copy; do not use a generic wizard.",
+    "Render form/validation and result states locally with disabled controls; do not collect or persist phone.",
+    "Implement only inline validation and callback-result edges; do not invent quote, plan, serial, OTP, payment, policy-ID, or customer stages.",
+    "Keep privacy notice as inline linked disclosure; no separate checkbox or independent consent validator."
+  ],
+  "blockers": [
+    "Valid Qatar phone is the protected gate; no real/random phone entered and no request, SMS/OTP, record, or backend response triggered.",
+    "Success/failure markup and copy are static public component evidence; actual runtime success was not observed.",
+    "No multi-step checkout, plan selection, serial, quote amount, payment, policy ID, or popup observed before phone gate.",
+    "maxLength attribute was not supplied; constraints are mask +974 #### ####, 11 normalized digits, and start digit 3/5/6/7."
+  ],
+  "evidence_index": {
+    "observation": "reference/flow-captures/observations.json:1648-1737 gadget row",
+    "manifest": "reference/flow-captures/gadget/gadget/manifest.json:1-310",
+    "component": "reference/source-flows/gadget/assets/js/BJ7Xbble.js near HeroForm H/K/X/Z and SUCCESS/FAIL branches",
+    "phone_rules": "reference/source-flows/gadget/assets/js/DY60Qcem.js near QA mask, PhoneInputQC, phone rules",
+    "localized_ar": "reference/products/gadget/ar-source.html near serialized success_title at char 362576",
+    "localized_en": "reference/products/gadget/en-source.html near serialized success_title at char 364266"
+  }
+}

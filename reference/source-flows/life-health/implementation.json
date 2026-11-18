@@ -1,0 +1,197 @@
+{
+  "id": "qic-life-health-public-observation-2026-11-18",
+  "source_urls": [
+    "https://qic.online/ar/life-health-protection",
+    "https://qic.online/en/life-health-protection",
+    "https://qic.online/ar/life-classic",
+    "https://qic.online/en/life-classic",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LifeClassicForm.DB6uhVPw.css",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BHSXM_ON.js",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/C--RRUjO.js"
+  ],
+  "actual_flow_kind": "multi_step_quotation_flow_blocked_at_protected_entry",
+  "phone_rule": {
+    "country_iso": "QA",
+    "country_prefix": "+974",
+    "input_component": "PhoneQC / ds-base-phone-input",
+    "inputmode": "numeric",
+    "normalization": "The public validator strips non-digits, removes a leading 974 for local checks, and the LifeClassicForm submit code removes a leading +974 and spaces before the protected lead-save call.",
+    "required": true,
+    "local_min_digits": 8,
+    "local_start_digits": [
+      "3",
+      "5",
+      "6",
+      "7"
+    ],
+    "full_digits_semantics": "Full entered digits must begin with 974 for the start-digit validator; after that prefix the local number must start 3, 5, 6, or 7 and be at least 8 digits.",
+    "maxLength": null,
+    "pattern": "Validator semantics only: full digits /^974[3567]/ plus local portion length >= 8; no public HTML maxlength was present.",
+    "evidence": [
+      "reference/source-flows/life-health/assets/js/C--RRUjO.js near phoneMinLength, phoneValidStart, and qatarMobile: exact 974 stripping, >=8 local digits, and [3,5,6,7] start rule.",
+      "reference/source-flows/life-health/assets/js/BHSXM_ON.js near Z=c(()=>K.value.replace(/^\\+974\\s*/,``).replace(/\\s+/g,``)): submit normalization.",
+      "reference/flow-captures/life-health/life-health/05-arabic-life-classic-validation.html near data-test=\"PhoneQC\" and the +974/0000 0000 placeholder."
+    ]
+  },
+  "native_fields": [
+    {
+      "type": "date-text-calendar",
+      "label_ar": "تاريخ الميلاد",
+      "label_en": "Date of birth",
+      "required": true,
+      "pattern": "dd/MM/yyyy",
+      "maxLength": null,
+      "options": [],
+      "constraints": "Numeric text input with calendar icon; source validator requires an adult (18+) and rejects age above the configured maximum. The fetched component default is maxInsuredAge=69 and the route code does not override it, while the public Classic plan card separately displayed 18-65; the product-specific effective upper bound is therefore unresolved and must remain source-unknown.",
+      "evidence": [
+        "reference/flow-captures/life-health/life-health/05-arabic-life-classic-validation.html near data-test=\"InputDateQC\", label تاريخ الميلاد, inputmode=\"numeric\", and exact error املأ الحقل.",
+        "reference/source-flows/life-health/assets/js/BHSXM_ON.js near B=69,V=18,U=`dd/MM/yyyy`, and birthday validators.",
+        "reference/source-flows/life-health/assets/js/C--RRUjO.js near required validator import (the date-specific age messages are component-local)."
+      ]
+    },
+    {
+      "type": "phone",
+      "label_ar": "رقم جوال قطري",
+      "label_en": "Qatar mobile number",
+      "required": true,
+      "pattern": "974[3567] followed by at least 7 additional local digits (validator semantics; the UI displays +974 0000 0000).",
+      "maxLength": null,
+      "options": [],
+      "constraints": "Qatar country is locked (country-iso QA); local input is numeric and the public component showed a +974 country prefix plus 0000 0000 visual placeholder.",
+      "evidence": [
+        "reference/flow-captures/life-health/life-health/05-arabic-life-classic-validation.html near data-test=\"PhoneQC\", Country=qa.svg, +974 placeholder spans, and exact error أدخل رقم جوالك.",
+        "reference/source-flows/life-health/assets/js/C--RRUjO.js near phoneValidator: phoneRequired, phoneMinLength, and phoneValidStart.",
+        "reference/source-flows/life-health/assets/js/BHSXM_ON.js near component binding country-lock and country-iso=`QA`."
+      ]
+    },
+    {
+      "type": "consent-link",
+      "label_ar": "بمتابعتك فإنك توافق على سياسة الخصوصية",
+      "label_en": "By continuing, you agree to the Privacy Notice",
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": [],
+      "constraints": "Inline consent sentence with a public link to /pdf/QIC_Data_Privacy_Notice.pdf; no checkbox was rendered in the captured gate.",
+      "evidence": [
+        "reference/flow-captures/life-health/life-health/05-arabic-life-classic-validation.html near class=\"privpolicy\" and href=\"/pdf/QIC_Data_Privacy_Notice.pdf\".",
+        "reference/flow-captures/life-health/life-health/manifest.json states exact controls include Privacy Notice / سياسة الخصوصية."
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "from": "life-health-protection-landing",
+      "action": "استكشاف المنتجات / Explore products",
+      "to": "protection-offer-section",
+      "condition": "Public in-page CTA; no quote submission.",
+      "evidence": "reference/flow-captures/life-health/life-health/manifest.json state 01-02: CTA scrolls to الحماية التي نقدمها / Protection we offer."
+    },
+    {
+      "from": "protection-offer-section",
+      "action": "Classic اعرف أكثر / Learn more",
+      "to": "life-classic-quote-gate",
+      "condition": "Public anchor to the Classic product page.",
+      "evidence": "reference/products/life-health/ar-source.html and en-source.html near medical-products__top-item--classic anchors; source URLs https://qic.online/ar/life-classic and /en/life-classic."
+    },
+    {
+      "from": "life-classic-quote-gate",
+      "action": "عرض السعر الخاص بك / Check your price with valid DOB and Qatar phone",
+      "to": "life-classic/plans",
+      "condition": "Code-backed branch when computed age is <=64 and protected saveLifeLead succeeds; not executed or observed.",
+      "evidence": "reference/source-flows/life-health/assets/js/BHSXM_ON.js near De=()=>... if ((ge.value??0)>H) ... `/plus` : `/plans`; H=64 and we=async()=>...saveLifeLead."
+    },
+    {
+      "from": "life-classic-quote-gate",
+      "action": "عرض السعر الخاص بك / Check your price with valid DOB and Qatar phone",
+      "to": "life-classic/plus",
+      "condition": "Code-backed optional branch when computed age is >64 and protected saveLifeLead succeeds; not executed or observed.",
+      "evidence": "reference/source-flows/life-health/assets/js/BHSXM_ON.js near H=64 and De branch; route component passes add-flow-path-suffix=true and product-code=qatarLifeClassic in D3KWQXgO.js."
+    },
+    {
+      "from": "life-classic-quote-gate",
+      "action": "Empty quote CTA",
+      "to": "life-classic-quote-gate-validation",
+      "condition": "Observed safe local validation without entering a phone.",
+      "evidence": "reference/flow-captures/life-health/life-health/05-arabic-life-classic-validation.html near errors املأ الحقل and أدخل رقم جوالك; observations.json lines 666-709 records Arabic and English validation boundary."
+    }
+  ],
+  "templates": [
+    {
+      "id": "life-classic-quote-gate",
+      "kind": "protected-entry-form-preview",
+      "source_component": "LifeClassicForm (BHSXM_ON.js) with ds date/calendar and PhoneQC components; sanitized from the hydrated public Arabic validation DOM.",
+      "html_ar": "/home/ubuntu/qichome/reference/source-flows/life-health/templates/life-classic-quote-gate-ar.html",
+      "html_en": "/home/ubuntu/qichome/reference/source-flows/life-health/templates/life-classic-quote-gate-en.html",
+      "css_urls": [
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LifeClassicForm.DB6uhVPw.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/ErrorText.C0Pv4zTL.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/PrivPolicyLink.BZJMXrpE.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/ContactsPopup.nCLg6v0w.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/life-classic.C2rU4c_9.css"
+      ],
+      "field_bindings": [
+        {
+          "selector": "[data-test=\"InputDateQC\"] input[data-local-field=\"date-of-birth\"]",
+          "field": "dateOfBirth",
+          "mode": "disabled-preview"
+        },
+        {
+          "selector": "[data-test=\"PhoneQC\"] input[data-local-field=\"phone\"]",
+          "field": "phone",
+          "mode": "disabled-preview",
+          "countryPrefix": "+974"
+        },
+        {
+          "selector": ".form-wrapper__footer .privpolicy a",
+          "field": "privacyNotice",
+          "mode": "source-link-only"
+        },
+        {
+          "selector": ".form-wrapper__buttons button[data-local-action=\"preview\"]",
+          "field": "quoteCta",
+          "mode": "non-submitting-preview"
+        }
+      ],
+      "known_copy": {
+        "ar": [
+          "أدخل بياناتك للاطلاع على خطط التأمين",
+          "تاريخ الميلاد",
+          "املأ الحقل",
+          "أدخل رقم جوالك",
+          "عرض السعر الخاص بك",
+          "بمتابعتك فإنك توافق على",
+          "سياسة الخصوصية"
+        ],
+        "en": [
+          "Fill in your details to get plans",
+          "Date of birth",
+          "Fill in the field",
+          "Enter your mobile number",
+          "Check your price",
+          "By continuing, you agree to",
+          "Privacy Notice"
+        ]
+      },
+      "unknown_copy": [
+        "No public successful quote/plan/popup state was reached; do not create a success message, policy ID, price, OTP, or customer value.",
+        "Age-specific validation strings are referenced by public translation keys but were not captured verbatim in the allowed evidence; keep those strings marked unknown rather than inventing translations. The general English phone copy Enter your mobile number is confirmed by the observation row.",
+        "No explicit HTML maxlength was published for either input in the captured DOM or fetched component bundle."
+      ]
+    }
+  ],
+  "source_backed_local_improvements": [
+    "Preserve the existing six-card life-health landing and exact Classic navigation; the local gate preview should sit after the Classic anchor, not replace the public protection-card sequence.",
+    "Render the exact LifeClassicForm structure/classes/data-v attributes from the sanitized fragments; keep DOB and phone disabled and annotate only with data-local-field/data-local-prefix so no personal data is collected or persisted.",
+    "Provide a local-only empty-submit preview that reproduces the observed Arabic errors (املأ الحقل, أدخل رقم جوالك) and the observed English DOB error (Fill in the field) without calling saveLifeLead, OTP, quote, or payment code.",
+    "Represent the source-backed age branch as a clearly labeled preview edge (/plans for age <=64, /plus for age >64) without fabricating plan prices or downstream success states.",
+    "Load the original public CSS URLs above (or the cached copies under reference/source-flows/life-health/assets/css) and keep the inline Privacy Notice link source-faithful."
+  ],
+  "blockers": [
+    "The actual anonymous flow stops at the public Life Classic gate because continuing requires a real Qatar mobile number and DOB; no phone, OTP, lead save, quote request, identity data, or customer record was submitted.",
+    "Plans/plus pages and any later health questionnaire, quote, payment, or success state were not observed. The /plans and /plus edges come from static router/handler code only.",
+    "This is a multi-step quotation flow, not a callback/consultation flow; no callback success popup/template exists in the evidence.",
+    "Age-specific error strings are referenced by public translation keys but not published in the fetched component bundle; mark them unknown. The public Classic card displayed 18-65 while the LifeClassicForm default is maxInsuredAge=69, so the effective Classic upper age remains unresolved.",
+    "No explicit maxLength is present in the public form markup/component code; do not invent one."
+  ]
+}

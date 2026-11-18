@@ -1,0 +1,353 @@
+{
+  "id": "qic-golf-public-flow-implementation",
+  "product": "golf",
+  "source_urls": [
+    "https://qic.online/ar/golf-insurance",
+    "https://qic.online/en/golf-insurance",
+    "https://www.qic-insured.com/Online/GolfInsurance.do",
+    "https://www.qic-insured.com/Online/CreateGolfQuote.do",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/aato9qqo.js",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/golf-insurance.D72_tD4k.css",
+    "https://www.qic-insured.com/Online/assets/css/font-awesome.css",
+    "https://www.qic-insured.com/Online/assets/css/bootstrap.min.css",
+    "https://www.qic-insured.com/Online/assets/css/bootstrap-select.css",
+    "https://www.qic-insured.com/Online/assets/css/bootstrap-datetimepicker.min.css",
+    "https://www.qic-insured.com/Online/assets/css/custom.css",
+    "https://www.qic-insured.com/Online/assets/css/style.css",
+    "https://www.qic-insured.com/Online/assets/css/qic-style.css",
+    "https://www.qic-insured.com/Online/assets/css/responsive.css"
+  ],
+  "actual_flow_kind": "single_page_external_quote_form_with_protected_submission_gate",
+  "phone_rule": {
+    "applies_to": "external GolfInsurance form mobileNo",
+    "country_default": "Qatar selected in external shell (prof-country value 001); no +974 prefix rendered inside the observed GolfInsurance mobile field",
+    "input_type": "text",
+    "class_signal": "number",
+    "maxLength": 8,
+    "pattern": null,
+    "minLength": null,
+    "exact_digit_rule": null,
+    "required": true,
+    "validation_error": null,
+    "evidence": [
+      "reference/flow-captures/golf/golf/quote_form_snapshot.html near exact string `id=\"GolfInsurance_mobileNo\" maxlength=\"8\" name=\"mobileNo\"` (public GET snapshot; no pattern/minlength attribute)",
+      "reference/flow-captures/golf/golf/manifest.json near exact string `input#GolfInsurance_mobileNo[name=\"mobileNo\"] (Mobile Number*)`",
+      "reference/flow-captures/golf/golf/quote_form_snapshot.html near exact strings `select name=\"prof-country\"` and selected value `001` (Qatar shell)"
+    ],
+    "boundary": "No valid or invalid phone was entered; exact server/client digit validation and any country-code transformation remain unknown.",
+    "country_selector": {
+      "name": "prof-country",
+      "default_value": "001",
+      "observed_options": [
+        {
+          "value": "001",
+          "label": "Qatar"
+        },
+        {
+          "value": "002",
+          "label": "United Arab Emirates"
+        },
+        {
+          "value": "005",
+          "label": "Kuwait"
+        },
+        {
+          "value": "006",
+          "label": "Oman"
+        }
+      ],
+      "evidence": "reference/flow-captures/golf/golf/quote_form_snapshot.html near `select class=\"selectpicker new-drop-down ...\" name=\"prof-country\"`, selected value 001, and visible Qatar/UAE/Kuwait/Oman option labels."
+    }
+  },
+  "native_fields": [
+    {
+      "type": "select",
+      "label_ar": "Total Adult",
+      "label_en": "Total Adult",
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30"
+      ],
+      "evidence": "reference/flow-captures/golf/golf/quote_form_snapshot.html near `label ... Total Adult ... (Age 18 - 70)` and `select#adultCountId`; reference/flow-captures/golf/golf/manifest.json near `options 0–30`."
+    },
+    {
+      "type": "select",
+      "label_ar": "Total Child",
+      "label_en": "Total Child",
+      "required": false,
+      "pattern": null,
+      "maxLength": null,
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30"
+      ],
+      "evidence": "reference/flow-captures/golf/golf/quote_form_snapshot.html near `label ... Total Child ... (Age 5 - 17)` and `select#GolfInsurance_totalChild`; reference/flow-captures/golf/golf/manifest.json near `options 0–30`."
+    },
+    {
+      "type": "text",
+      "label_ar": "Email Address*",
+      "label_en": "Email Address*",
+      "required": true,
+      "pattern": null,
+      "maxLength": 150,
+      "options": null,
+      "evidence": "reference/flow-captures/golf/golf/quote_form_snapshot.html near `label ... Email Address ... *` and `input#emailId maxlength=\"150\"`; no type=email/pattern attribute."
+    },
+    {
+      "type": "text",
+      "label_ar": "Mobile Number*",
+      "label_en": "Mobile Number*",
+      "required": true,
+      "pattern": null,
+      "maxLength": 8,
+      "options": null,
+      "evidence": "reference/flow-captures/golf/golf/quote_form_snapshot.html near `label ... Mobile Number ... *` and `input#GolfInsurance_mobileNo maxlength=\"8\" class=\"... number\"`; no pattern/minlength attribute."
+    },
+    {
+      "type": "text",
+      "label_ar": "Promo Code",
+      "label_en": "Promo Code",
+      "required": false,
+      "pattern": null,
+      "maxLength": 12,
+      "options": null,
+      "evidence": "reference/flow-captures/golf/golf/quote_form_snapshot.html near `label ... Promo Code` and info title `Promotional code`, plus `input#GolfInsurance_promoCode maxlength=\"12\"`."
+    },
+    {
+      "type": "text",
+      "label_ar": "TYPE THE CAPTCHA",
+      "label_en": "TYPE THE CAPTCHA",
+      "required": true,
+      "pattern": null,
+      "maxLength": 4,
+      "options": null,
+      "evidence": "reference/flow-captures/golf/golf/quote_form_snapshot.html near `input#captcha maxlength=\"4\" name=\"jcaptcha\" placeholder=\"TYPE THE CAPTCHA\"`; manifest says CAPTCHA is before protected Get Your Quote action; no validation text observed."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "https://qic.online/ar/golf-insurance",
+      "action": "click `عرض السعر الخاص بك`",
+      "to": "https://www.qic-insured.com/Online/GolfInsurance.do",
+      "condition": "public landing CTA only; no data entered",
+      "evidence": "reference/flow-captures/golf/golf/manifest.json states[0] near `CTA selector ... GolfInsurance.do` and transition."
+    },
+    {
+      "from": "https://qic.online/en/golf-insurance",
+      "action": "click `Check your price`",
+      "to": "https://www.qic-insured.com/Online/GolfInsurance.do",
+      "condition": "public landing CTA only; no data entered",
+      "evidence": "reference/flow-captures/golf/golf/manifest.json states[5] near `same external qic-insured GolfInsurance.do route`."
+    },
+    {
+      "from": "form#GolfInsurance",
+      "action": "change adult selector",
+      "to": "form#GolfInsurance (same page)",
+      "condition": "UI-only selection; Total Adult options 0–30, observed one-adult branch",
+      "evidence": "reference/flow-captures/golf/golf/manifest.json states[2-3] near `Select UI-only option 1` and same-form transition."
+    },
+    {
+      "from": "form#GolfInsurance",
+      "action": "click external `العربية` language button",
+      "to": "form#GolfInsurance in RTL presentation (same page)",
+      "condition": "labels remained English in observed Arabic-locale rendering",
+      "evidence": "reference/flow-captures/golf/golf/manifest.json state[4] near `Page switches to RTL layout but observed quote labels remain English`."
+    },
+    {
+      "from": "form#GolfInsurance",
+      "action": "Get Your Quote submit (not executed)",
+      "to": "protected quote processing at POST /Online/CreateGolfQuote.do (unobserved)",
+      "condition": "contact fields and CAPTCHA accepted; no public result observed",
+      "evidence": "reference/flow-captures/golf/golf/quote_form_snapshot.html near `<form action=\"https://www.qic-insured.com/Online/CreateGolfQuote.do\" method=\"post\" id=\"GolfInsurance\">` and button `Get Your Quote`; reference/flow-captures/golf/golf/manifest.json notes near `form POST action ... no submission`."
+    }
+  ],
+  "templates": [
+    {
+      "id": "golf-landing",
+      "kind": "landing",
+      "source_component": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/aato9qqo.js (exported `GolfOffer` / `golf-insurance` route component)",
+      "html_ar": "/home/ubuntu/qichome/client/src/lib/products/golf/ar.html",
+      "html_en": "/home/ubuntu/qichome/client/src/lib/products/golf/en.html",
+      "css_urls": [
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppHeader.dVPc0dV0.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppFaqSection.DoY4rz6i.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingFeedbackNew.ULTA5Yuf.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingBenefits.BfMNHKuS.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingIncludesV2.DZg81Ryk.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/golf-insurance.D72_tD4k.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LanguageSwitcher.Bje9iroA.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/entry.DmM_Dwyu.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BasePopup.DqUKY5p4.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppFooter.h32c5tUX.css"
+      ],
+      "field_bindings": {
+        "quote_cta": "a[data-local-action=\"quote\"] -> https://www.qic-insured.com/Online/GolfInsurance.do (local demo-only action)",
+        "faq_titles": "h3.faq__item-title[data-local-action=\"accordion\"] -> matching hidden descriptions"
+      },
+      "known_copy": {
+        "ar": [
+          "تأمين الغولف في دقيقتين",
+          "ابقَ محمياً أثناء اللعب",
+          "عرض السعر الخاص بك",
+          "تأمين الغولف يشمل",
+          "لماذا قطر للتأمين؟",
+          "الأسئلة المتكررة"
+        ],
+        "en": [
+          "Golf insurance in 2 minutes",
+          "Stay protected on the course",
+          "Check your price",
+          "Golf insurance includes",
+          "Why QIC",
+          "FAQs"
+        ]
+      },
+      "unknown_copy": [
+        "No downstream quote/price/success copy was publicly observed."
+      ],
+      "evidence": [
+        "reference/flow-captures/golf/golf/manifest.json states[0] and states[5] visible_order; https://portal.static.qic.online/13eb2dba/_qatarnuxt/aato9qqo.js near `GolfOffer` and external `G` href; https://portal.static.qic.online/13eb2dba/_qatarnuxt/golf-insurance.D72_tD4k.css near `.golf-offer` selectors."
+      ]
+    },
+    {
+      "id": "golf-external-quote-form",
+      "kind": "external_quote_form_preview",
+      "source_component": "form#GolfInsurance from public GET reference/flow-captures/golf/golf/quote_form_snapshot.html",
+      "html_ar": "/home/ubuntu/qichome/reference/source-flows/golf/templates/quote-form-ar.html",
+      "html_en": "/home/ubuntu/qichome/reference/source-flows/golf/templates/quote-form-en.html",
+      "css_urls": [
+        "https://www.qic-insured.com/Online/assets/css/font-awesome.css",
+        "https://www.qic-insured.com/Online/assets/css/bootstrap.min.css",
+        "https://www.qic-insured.com/Online/assets/css/bootstrap-select.css",
+        "https://www.qic-insured.com/Online/assets/css/bootstrap-datetimepicker.min.css",
+        "https://www.qic-insured.com/Online/assets/css/custom.css",
+        "https://www.qic-insured.com/Online/assets/css/style.css",
+        "https://www.qic-insured.com/Online/assets/css/qic-style.css",
+        "https://www.qic-insured.com/Online/assets/css/responsive.css"
+      ],
+      "field_bindings": {
+        "adultCountId": "select#adultCountId[name=\"totalAdult\"] -> participant-count (0..30)",
+        "GolfInsurance_totalChild": "select#GolfInsurance_totalChild[name=\"totalChild\"] -> participant-count (0..30)",
+        "emailId": "input#emailId[name=\"emailId\"] -> sensitive-disabled; maxlength 150",
+        "GolfInsurance_mobileNo": "input#GolfInsurance_mobileNo[name=\"mobileNo\"] -> sensitive-disabled phone; maxlength 8",
+        "GolfInsurance_promoCode": "input#GolfInsurance_promoCode[name=\"promoCode\"] -> preview-disabled; maxlength 12",
+        "captcha": "input#captcha[name=\"jcaptcha\"] -> sensitive-disabled captcha; maxlength 4",
+        "submit": "button `Get Your Quote` -> disabled local demo action"
+      },
+      "known_copy": [
+        "Golf Insurance",
+        "Total Adult* (Age 18 - 70)",
+        "Total Child (Age 5 - 17)",
+        "Tell us about you",
+        "Email Address*",
+        "Mobile Number*",
+        "Promo Code",
+        "TYPE THE CAPTCHA",
+        "Get Your Quote",
+        "Arabic RTL presentation was observed, but labels remained English."
+      ],
+      "unknown_copy": [
+        "No exact phone country-code/digit validation text was observed.",
+        "No empty-submit error text was collected.",
+        "No successful quote popup, price, policy ID, payment, booking, or record copy was observed."
+      ],
+      "evidence": [
+        "reference/flow-captures/golf/golf/quote_form_snapshot.html lines 145-279 contain title, form action, field IDs/maxlengths, options, and CTA; reference/flow-captures/golf/golf/manifest.json states[1-5] records visible order, branches, and gate."
+      ]
+    }
+  ],
+  "source_backed_local_improvements": [
+    "Keep the landing copy and external CTA href exactly source-backed, but route the local renderer to a non-submitting demo notice instead of opening or POSTing the third-party service.",
+    "Use the new quote-form-en/ar fragments as a local preview: preserve form#GolfInsurance, original classes, IDs, labels, option ranges, maxlengths, and eight original external CSS URLs; keep Email, Mobile, Promo Code, and CAPTCHA disabled and store no values.",
+    "Preserve the observed participant-count branch (adult 0–30, child 0–30) as a UI-only local control; do not calculate or display a fabricated quote.",
+    "For the Arabic external-form preview, preserve RTL layout while leaving the visible field labels in English because that is what the public Arabic-locale rendering showed; do not invent Arabic translations.",
+    "Keep the landing page’s existing source-backed FAQ accordion and policy-wording links, and explicitly label all downstream quote outcomes as unobserved."
+  ],
+  "blockers": [
+    "The first protected action is the external POST https://www.qic-insured.com/Online/CreateGolfQuote.do; no submission was made.",
+    "The flow is not a callback flow and no successful callback/popup exists in the bounded public evidence.",
+    "The public form exposes maxlength/class constraints but no exact phone country-code transformation, min digit rule, validation message, or empty-submit error was safely observed.",
+    "No downstream quote amount, plan/policy identifier, payment, booking, OTP, customer record, or success screen is claimed."
+  ],
+  "evidence_index": {
+    "observation_row": "reference/flow-captures/observations.json row product_id=golf (id qic-golf-public-flow-observation)",
+    "capture_manifest": "reference/flow-captures/golf/golf/manifest.json",
+    "quote_snapshot": "reference/flow-captures/golf/golf/quote_form_snapshot.html",
+    "route_component": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/aato9qqo.js",
+    "route_stylesheet": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/golf-insurance.D72_tD4k.css",
+    "cached_assets_dir": "/home/ubuntu/qichome/reference/source-flows/golf/assets",
+    "cached_asset_files": [
+      "/home/ubuntu/qichome/reference/source-flows/golf/assets/aato9qqo.js",
+      "/home/ubuntu/qichome/reference/source-flows/golf/assets/golf-insurance.D72_tD4k.css",
+      "/home/ubuntu/qichome/reference/source-flows/golf/assets/quote-css/bootstrap-datetimepicker.min.css",
+      "/home/ubuntu/qichome/reference/source-flows/golf/assets/quote-css/bootstrap-select.css",
+      "/home/ubuntu/qichome/reference/source-flows/golf/assets/quote-css/bootstrap.min.css",
+      "/home/ubuntu/qichome/reference/source-flows/golf/assets/quote-css/custom.css",
+      "/home/ubuntu/qichome/reference/source-flows/golf/assets/quote-css/font-awesome.css",
+      "/home/ubuntu/qichome/reference/source-flows/golf/assets/quote-css/qic-style.css",
+      "/home/ubuntu/qichome/reference/source-flows/golf/assets/quote-css/responsive.css",
+      "/home/ubuntu/qichome/reference/source-flows/golf/assets/quote-css/style.css"
+    ]
+  }
+}

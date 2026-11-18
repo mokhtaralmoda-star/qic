@@ -15,11 +15,15 @@ import arMenu from "@/lib/reference/ar-menu.html?raw";
 import actionData from "@/lib/reference/snapshot-actions.json";
 import CarPlanDialog from "@/components/CarPlanDialog";
 import { flowEntryPath } from "@/lib/original-flow-pages";
+import { qatarPhoneDigits } from "@/lib/local-phone";
 import {
-  formatQatarPhone,
-  isCompleteQatarPhone,
-  qatarPhoneDigits,
-} from "@/lib/local-phone";
+  formatProductPhone,
+  isCompleteProductPhone,
+  sourcePhoneError,
+} from "@/lib/source-phone-rules";
+import { enableLocalPreviewControls } from "@/lib/local-form-controls";
+import { installVisitorCoverageControls } from "@/lib/visitor-coverage-controls";
+import { installSourceProductDialogs } from "@/lib/source-product-dialogs";
 import {
   changeLocalePath,
   homepageShell,
@@ -212,6 +216,10 @@ export default function Home({
     const cleanups: (() => void)[] = [];
 
     if (product) {
+      cleanups.push(enableLocalPreviewControls(element));
+      if (product.id === "visitors")
+        cleanups.push(installVisitorCoverageControls(element, locale));
+      cleanups.push(installSourceProductDialogs(element, product.id, locale));
       element
         .querySelectorAll<HTMLInputElement>(
           'input[data-test*="phone"], .ds-base-phone-input input, .offer-visitors-prefill__field input, input[type="tel"]'
@@ -222,11 +230,11 @@ export default function Home({
           phone.readOnly = false;
           phone.removeAttribute("aria-disabled");
           phone.type = "tel";
+          if (!phone.placeholder.trim()) phone.placeholder = "0000 0000";
           phone.autocomplete = "off";
           phone.inputMode = "tel";
           phone.maxLength = 20;
           phone.dir = "ltr";
-          phone.placeholder = "+974 0000 0000";
           phone.setAttribute(
             "aria-label",
             locale === "ar"
@@ -242,7 +250,7 @@ export default function Home({
           phone
             .closest(".ds-base-input__wrapper")
             ?.classList.remove("ds-base-input__wrapper--loading-overlay");
-          phone.value = formatQatarPhone(localValue);
+          phone.value = formatProductPhone(product.id, localValue);
           const input = () => {
             localValue = qatarPhoneDigits(phone.value);
             if (product.id === "car") localPhone.current = localValue;
@@ -250,7 +258,7 @@ export default function Home({
             phone.removeAttribute("aria-invalid");
           };
           const blur = () => {
-            phone.value = formatQatarPhone(localValue);
+            phone.value = formatProductPhone(product.id, localValue);
           };
           phone.addEventListener("input", input);
           phone.addEventListener("blur", blur);
@@ -536,12 +544,10 @@ export default function Home({
             if (
               phone &&
               phoneForm?.contains(localAction) &&
-              !isCompleteQatarPhone(phone.value)
+              !isCompleteProductPhone(product.id, phone.value)
             ) {
               phone.setCustomValidity(
-                locale === "ar"
-                  ? "أدخل رقم الهاتف المكوّن من 8 أرقام."
-                  : "Enter an eight-digit phone number."
+                sourcePhoneError(product.id, locale, phone.value)
               );
               phone.setAttribute("aria-invalid", "true");
               phone.focus();
@@ -555,11 +561,12 @@ export default function Home({
                 "[data-local-demo-form], .form-wrapper__fields, .offer-visitors-prefill"
               )
               ?.querySelector<HTMLInputElement>('input[type="tel"]');
-            if (inlinePhone && !isCompleteQatarPhone(inlinePhone.value)) {
+            if (
+              inlinePhone &&
+              !isCompleteProductPhone(product.id, inlinePhone.value)
+            ) {
               inlinePhone.setCustomValidity(
-                locale === "ar"
-                  ? "أدخل رقم جوالك."
-                  : "Enter your mobile number."
+                sourcePhoneError(product.id, locale, inlinePhone.value)
               );
               inlinePhone.focus();
               inlinePhone.reportValidity();

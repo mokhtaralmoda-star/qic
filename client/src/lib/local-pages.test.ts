@@ -88,6 +88,16 @@ describe("local product routing", () => {
     expect(localHref("ftp://qic.online/en/car-insurance", "en")).toBeNull();
     expect(localHref("https://qic.online/en/blog", "en")).toBeNull();
   });
+  it("preserves quote and hotel query context on declared local links", () => {
+    const school =
+      "/en/school-fees/personal-details?typeOfSchooling=01&sumInsured=30000&policyFromDate=02%2F12%2F2026#summary";
+    expect(localHref(`https://qic.online${school}`, "en")).toBe(school);
+    const hotel = captures.find(
+      c => c.productId === "hotels" && c.route.includes("XN7C5ZuzpO0l")
+    )!;
+    const path = `/${hotel.locale}/${hotel.route}?checkin_date=2026-12-02&checkout_date=2026-12-04&qty_adults=2`;
+    expect(localHref(`https://qic.online${path}`, hotel.locale)).toBe(path);
+  });
   it("recognizes only captured original flow routes and their real product", () => {
     expect(captures.length).toBeGreaterThan(0);
     for (const capture of captures) {

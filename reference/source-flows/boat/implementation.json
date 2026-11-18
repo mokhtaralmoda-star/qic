@@ -1,0 +1,248 @@
+{
+  "id": "qic-boat-yacht-public-flow-2026-11-18",
+  "product": "boat",
+  "source_urls": [
+    "https://qic.online/ar/boat-yacht-insurance",
+    "https://qic.online/en/boat-yacht-insurance",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/C1tPBOd7.js",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/B5KY6tT6.js",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BSqQ3eTW.js",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/C--RRUjO.js",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CSovlqSE.js",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BjIIzsXX.js",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppHeader.dVPc0dV0.css",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingIncludes.D6g68rW4.css",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppFaqSection.DoY4rz6i.css",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingBenefits.BfMNHKuS.css",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/PrivPolicyLink.BZJMXrpE.css",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/boat-yacht-insurance.DP29W6ow.css",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LanguageSwitcher.Bje9iroA.css",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/entry.DmM_Dwyu.css",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingFeedback.B5N_q1Qv.css",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BasePopup.DqUKY5p4.css",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppFooter.h32c5tUX.css",
+    "https://qic.online/pdf/QIC_Data_Privacy_Notice.pdf",
+    "https://qic.online/pdf/PleasureOwn_Wordings.pdf",
+    "https://qic.online/pdf/PleasureTP_Wordings.pdf"
+  ],
+  "actual_flow_kind": "single-page phone-gated quote entry with an in-page Comprehensive/Third party liability coverage-tab branch; not a publicly observable multi-step checkout or callback-success flow",
+  "phone_rule": {
+    "country_iso": "QA",
+    "country_code": "+974",
+    "country_select": "locked/disabled",
+    "input_type": "text",
+    "inputmode": "numeric",
+    "required": true,
+    "visible_mask": "+974 #### ####",
+    "visible_placeholder": "+974 0000 0000",
+    "normalization": "handler strips all non-digits before storing/routing",
+    "normalized_digits": "11 maximum: 974 + 8 subscriber digits",
+    "validator": "required; at least 8 subscriber digits after 974; subscriber first digit must be 3, 5, 6, or 7",
+    "pattern": "^974[3567][0-9]{7}$ canonical normalized mask",
+    "empty_error_ar": "أدخل رقم جوالك",
+    "empty_error_en": "Enter your mobile number",
+    "privacy_required": true,
+    "privacy_behavior": "inline consent copy; Privacy Notice link opens QIC PDF in new tab",
+    "evidence": [
+      "reference/source-flows/boat/assets/CSovlqSE.js exact QA mask +974 #### ####",
+      "reference/source-flows/boat/assets/C--RRUjO.js exact phoneValidator min local length 8 and starts 3/5/6/7",
+      "reference/source-flows/boat/assets/B5KY6tT6.js exact country-iso QA and non-digit stripping",
+      "reference/flow-captures/boat/boat/manifest.json exact empty errors"
+    ]
+  },
+  "native_fields": [
+    {
+      "type": "phone",
+      "label_ar": "أدخل رقم جوالك لتبدأ",
+      "label_en": "Enter your mobile number to get started",
+      "required": true,
+      "pattern": "^974[3567][0-9]{7}$ after normalization; QA mask +974 #### ####",
+      "maxLength": 11,
+      "options": [
+        "QA (+974), fixed/locked"
+      ],
+      "evidence": "C--RRUjO.js + CSovlqSE.js + boat manifest"
+    },
+    {
+      "type": "plan_tab",
+      "label_ar": "خطة",
+      "label_en": "Plan",
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": [
+        {
+          "value": "comprehensive",
+          "label_ar": "التأمين الشامل",
+          "label_en": "Comprehensive"
+        },
+        {
+          "value": "third_party_liability",
+          "label_ar": "التأمين ضد الغير",
+          "label_en": "Third party liability"
+        }
+      ],
+      "evidence": "boat manifest TabQC-0/TabQC-1 and ar_tpl_branch"
+    },
+    {
+      "type": "consent",
+      "label_ar": "بمتابعتك فإنك توافق على سياسة الخصوصية",
+      "label_en": "By continuing, you agree to our Privacy Notice",
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": [],
+      "evidence": "boat ar/en browser-view text and .privpolicy in local fragments"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "landing",
+      "action": "empty عرض السعر الخاص بك / Check your price",
+      "to": "same URL; inline validation",
+      "condition": "phone empty",
+      "evidence": "boat manifest exact أدخل رقم جوالك / Enter your mobile number"
+    },
+    {
+      "from": "landing",
+      "action": "select Comprehensive / التأمين الشامل",
+      "to": "same URL; comprehensive panel",
+      "condition": "TabQC-0",
+      "evidence": "boat manifest ar_landing_comprehensive and TabQC-0"
+    },
+    {
+      "from": "landing",
+      "action": "select Third party liability / التأمين ضد الغير",
+      "to": "same URL; reduced TPL panel",
+      "condition": "TabQC-1",
+      "evidence": "boat manifest ar_tpl_branch, exact cards, /pdf/PleasureTP_Wordings.pdf"
+    },
+    {
+      "from": "phone gate",
+      "action": "valid phone submit (static handler only; not executed)",
+      "to": "/{locale}/boat-yacht-insurance/boat-marina",
+      "condition": "phoneValidator passes; protected continuation",
+      "evidence": "B5KY6tT6.js handler + BSqQ3eTW.js m=boat-yacht-insurance/boat-marina; no request made"
+    },
+    {
+      "from": "privacy copy",
+      "action": "click سياسة الخصوصية / Privacy Notice",
+      "to": "https://qic.online/pdf/QIC_Data_Privacy_Notice.pdf",
+      "condition": "public link",
+      "evidence": "local .privpolicy href"
+    },
+    {
+      "from": "coverage panel",
+      "action": "click نص الوثيقة / Policy wordings",
+      "to": "/pdf/PleasureOwn_Wordings.pdf or /pdf/PleasureTP_Wordings.pdf",
+      "condition": "Comprehensive or TPL selected",
+      "evidence": "local comprehensive href + boat manifest TPL href"
+    }
+  ],
+  "templates": [
+    {
+      "id": "boat-landing-phone-gate",
+      "kind": "public SSR landing + phone gate + in-page coverage tabs (static-only sanitized pair)",
+      "source_component": "B5KY6tT6.js OfferBoat/BoatForm; BjIIzsXX.js landing includes; shared LandingIncludes/AppFaqSection/LandingBenefits/PrivPolicyLink",
+      "html_ar": "/home/ubuntu/qichome/reference/source-flows/boat/templates/boat-landing-phone-gate-ar.html",
+      "html_en": "/home/ubuntu/qichome/reference/source-flows/boat/templates/boat-landing-phone-gate-en.html",
+      "css_urls": [
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppHeader.dVPc0dV0.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingIncludes.D6g68rW4.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppFaqSection.DoY4rz6i.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingBenefits.BfMNHKuS.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/PrivPolicyLink.BZJMXrpE.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/boat-yacht-insurance.DP29W6ow.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LanguageSwitcher.Bje9iroA.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/entry.DmM_Dwyu.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingFeedback.B5N_q1Qv.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BasePopup.DqUKY5p4.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppFooter.h32c5tUX.css"
+      ],
+      "field_bindings": {
+        "phone": "input[data-test=\"PhoneQC-input\"][data-testid=\"input-qc\"][data-local-field=\"phone\"]",
+        "quote": "button[data-local-action=\"quote\"]",
+        "plan_tabs": "button[data-test=\"TabQC-0\"], button[data-test=\"TabQC-1\"]",
+        "privacy": "p.privpolicy a",
+        "policy_wordings": "a.landing-includes__downloads-btn"
+      },
+      "known_copy": [
+        "تأمين القوارب واليخوت",
+        "تغطية تمنحك راحة البال أثناء مغامراتك المائية",
+        "ما الذي يغطيه؟",
+        "التأمين الشامل",
+        "التأمين ضد الغير",
+        "فقدان أو تلف القارب",
+        "تغطية التزلج على الماء",
+        "أدخل رقم جوالك لتبدأ",
+        "أدخل رقم جوالك",
+        "عرض السعر الخاص بك",
+        "بمتابعتك فإنك توافق على سياسة الخصوصية",
+        "Boat & yacht insurance in 2 minutes",
+        "Coverage that keeps your adventures on the water worry-free",
+        "What’s covered",
+        "Comprehensive",
+        "Third party liability",
+        "Loss or damage to the boat",
+        "Water skiers liability",
+        "Enter your mobile number to get started",
+        "Enter your mobile number",
+        "Check your price",
+        "By continuing, you agree to our Privacy Notice"
+      ],
+      "unknown_copy": [
+        "Later boat-information fields, quote prices, policy IDs, OTP/SMS, payment, booking, callback/success popup, and post-submit customer screens are unknown; no success template was present in captured public static evidence."
+      ]
+    }
+  ],
+  "source_backed_local_improvements": [
+    "Keep Comprehensive/TPL as in-page tabs, not invented routes or a generic wizard.",
+    "Keep the QA-locked +974 0000 0000 numeric phone preview disabled and do not persist/collect a value.",
+    "Implement only captured empty-submit errors أدخل رقم جوالك / Enter your mobile number; never fabricate OTP or quote success.",
+    "Preserve exact public labels, privacy consent, policy links, source classes, and data-v attrs in the sanitized fragments.",
+    "Stop before the static handler’s boat-marina protected boundary."
+  ],
+  "blockers": [
+    "No real phone, SMS/OTP, identity, quote, payment, booking, or record was requested.",
+    "Static handler reveals /{locale}/boat-yacht-insurance/boat-marina, but the next screen/schema was not accessed and remains unknown.",
+    "No callback/success popup template exists in public boat evidence; this is a protected quote handoff, not a callback flow.",
+    "Only explicitly referenced static modules were read; no bundle was executed."
+  ],
+  "evidence_index": [
+    {
+      "file": "reference/flow-captures/observations.json",
+      "nearby_exact_string": "The actual Arabic CTA عرض السعر الخاص بك cannot advance with an empty field and shows the exact validation أدخل رقم جوالك",
+      "source_url": "https://qic.online/ar/boat-yacht-insurance"
+    },
+    {
+      "file": "reference/flow-captures/boat/boat/manifest.json",
+      "nearby_exact_string": "selectors main_cta_ar_and_en, phone_input, comprehensive_tab, tpl_tab; modal:null",
+      "source_url": "https://qic.online/ar/boat-yacht-insurance and https://qic.online/en/boat-yacht-insurance"
+    },
+    {
+      "file": "reference/source-flows/boat/assets/B5KY6tT6.js",
+      "nearby_exact_string": "BoatForm; country-iso QA; click_to_check_price; phone_number; OfferBoat",
+      "source_url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/B5KY6tT6.js"
+    },
+    {
+      "file": "reference/source-flows/boat/assets/C--RRUjO.js",
+      "nearby_exact_string": "phoneRequired, phoneMinLength, phoneValidStart; local length 8; starts 3/5/6/7",
+      "source_url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/C--RRUjO.js"
+    },
+    {
+      "file": "reference/source-flows/boat/assets/CSovlqSE.js",
+      "nearby_exact_string": "QA mask +974 #### #### and placeholder +974 0000 0000",
+      "source_url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CSovlqSE.js"
+    },
+    {
+      "file": "reference/source-flows/boat/assets/BSqQ3eTW.js",
+      "nearby_exact_string": "BOAT boat_user; boat-yacht-insurance/boat-marina",
+      "source_url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BSqQ3eTW.js"
+    },
+    {
+      "file": "reference/source-flows/boat/assets/boat-yacht-insurance.DP29W6ow.css",
+      "nearby_exact_string": ".offer-boat, .offer-boat__form, .offer-boat__wrapper",
+      "source_url": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/boat-yacht-insurance.DP29W6ow.css"
+    }
+  ]
+}

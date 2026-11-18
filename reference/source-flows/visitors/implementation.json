@@ -1,0 +1,311 @@
+{
+  "id": "visitors",
+  "source_urls": [
+    "https://qic.online/ar/visitors",
+    "https://qic.online/en/visitors",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CZJPxXLD.js",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/C--RRUjO.js",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DrmS4leG.js",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/visitors.BBzY7rt7.css"
+  ],
+  "actual_flow_kind": "true_multi_step_purchase_checkout_with_phone_prefill_gate",
+  "phone_rule": {
+    "country_iso_default": "QA",
+    "country_prefix": "+974",
+    "full_numeric_prefix": "974",
+    "normalization": "The public validator strips non-digits; when the numeric value starts with 974 it removes that prefix before local-number checks.",
+    "required": true,
+    "local_min_digits": 8,
+    "local_first_digit": ["3", "5", "6", "7"],
+    "accepted_rule_expression": "numeric value starts with 974, local remainder is non-empty, local remainder has at least 8 digits, and local remainder starts with 3/5/6/7",
+    "max_length": null,
+    "max_length_status": "not exposed by the cached visitors component/validator; do not invent a maximum",
+    "visual_placeholder_ar": "0000 0000",
+    "visual_placeholder_en": "+974 0000 0000",
+    "error_copy": {
+      "ar_empty_observed": "أدخل رقم جوالك",
+      "en_empty_observed": null,
+      "incomplete_i18n_key": "qic.error.phone.less_digits"
+    },
+    "evidence": [
+      "reference/flow-captures/visitors/visitors/ar_entry.html:4 near inputmode=\"numeric\", +974 placeholder spans, and offer-visitors-prefill__form-title\">أدخل رقم جوالك لتبدأ",
+      "reference/flow-captures/visitors/visitors/en_entry.html:5 near inputmode=\"numeric\", +974 placeholder spans, and Enter your mobile number to get started",
+      "reference/flow-captures/visitors/visitors/ar_validation.html:4 near offer-visitors-prefill__field--error and offer-visitors-prefill__error\">أدخل رقم جوالك",
+      "reference/source-flows/visitors/assets/C--RRUjO.js:1 near phoneMinLength and phoneValidStart: strip 974, require local length >=8, first local digit in ['3','5','6','7']",
+      "reference/source-flows/visitors/assets/CZJPxXLD.js:1 near OfferVisitorsPrefill: country-iso=QA, phoneValidator, phoneRequired, phoneCompleted, and data-test=visitors-prefill-submit"
+    ]
+  },
+  "native_fields": [
+    {
+      "stage": "visitors-prefill-entry",
+      "type": "phone",
+      "label_ar": "أدخل رقم جوالك لتبدأ",
+      "label_en": "Enter your mobile number to get started",
+      "required": true,
+      "pattern": {
+        "country_iso": "QA",
+        "prefix": "+974",
+        "local_min_digits": 8,
+        "local_first_digit": ["3", "5", "6", "7"],
+        "max_length": "unknown"
+      },
+      "maxLength": null,
+      "options": ["QA / +974 (observed default; no country option list was published in this component)"],
+      "evidence": "reference/source-flows/visitors/assets/C--RRUjO.js:1 and reference/flow-captures/visitors/visitors/ar_entry.html:4"
+    },
+    {
+      "stage": "visitors-prefill-entry",
+      "type": "privacy_notice",
+      "label_ar": "بمتابعتك فإنك توافق على سياسة الخصوصية",
+      "label_en": "By continuing, you agree to our Privacy Notice",
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": [],
+      "control": "implicit acceptance text/link; no checkbox was rendered",
+      "evidence": "reference/flow-captures/visitors/visitors/ar_entry.html:4 and en_entry.html:5 near offer-visitors-prefill__policy; public privacy href is /pdf/QIC_Data_Privacy_Notice.pdf"
+    },
+    {
+      "stage": "travel-date-normal-branch",
+      "type": "date",
+      "label_ar": null,
+      "label_en": null,
+      "required": true,
+      "pattern": {
+        "kind": "date",
+        "min": "today at render time (source initializes Date and passes min-date)",
+        "source_i18n_key": "landing.visitors.main_form.start_date.title"
+      },
+      "maxLength": null,
+      "options": [],
+      "evidence": "reference/source-flows/visitors/assets/CZJPxXLD.js:1 near VisitorsForm, start-date-input, startDate:{required:ie}, min-date, and label=t.$t(landing.visitors.main_form.start_date.title)"
+    },
+    {
+      "stage": "travel-date-normal-branch",
+      "type": "select",
+      "label_ar": null,
+      "label_en": null,
+      "required": true,
+      "pattern": {
+        "source_i18n_key": "landing.visitors.main_form.duration.title",
+        "runtime_options": true,
+        "recognized_feature_codes": ["V30", "V60", "V90"]
+      },
+      "maxLength": null,
+      "options": null,
+      "evidence": "reference/source-flows/visitors/assets/CZJPxXLD.js:1 near duration-input, durationsModel:{required:ie}, options=z.value, and getVisitorsEntryType; exact runtime option labels were not published in static HTML"
+    },
+    {
+      "stage": "travel-date-normal-branch",
+      "type": "select",
+      "label_ar": null,
+      "label_en": null,
+      "required": false,
+      "required_condition": "required only when isOcrVisible=true",
+      "pattern": {
+        "filterable": true,
+        "source_i18n_key": "landing.visitors.nationality.placeholder"
+      },
+      "maxLength": null,
+      "options": null,
+      "evidence": "reference/source-flows/visitors/assets/CZJPxXLD.js:1 near isOcrVisible conditional nationality-select and visitorsCountries; country labels/options are runtime-loaded and not statically published"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "visitors landing",
+      "action": "render public landing",
+      "to": "visitors-prefill-entry",
+      "condition": "current visitors A/B/feature branch selects main--prefill (the captured public state)",
+      "evidence": "reference/source-flows/visitors/assets/CZJPxXLD.js:1 near visitors setup: main renders OfferVisitorsPrefill when X.value is true and adds main--prefill"
+    },
+    {
+      "from": "visitors landing",
+      "action": "render public landing",
+      "to": "travel-date-normal-branch",
+      "condition": "prefill branch is not selected; normal OfferVisitors + VisitorsForm is rendered",
+      "evidence": "reference/source-flows/visitors/assets/CZJPxXLD.js:1 near main conditional and VisitorsForm"
+    },
+    {
+      "from": "visitors-prefill-entry",
+      "action": "click عرض السعر / Check your price with empty phone",
+      "to": "visitors-prefill-validation",
+      "condition": "phone validator fails required check",
+      "evidence": "reference/flow-captures/visitors/visitors/ar_validation.html:4 near offer-visitors-prefill__field--error and exact error أدخل رقم جوالك; observations.json lines 121-170"
+    },
+    {
+      "from": "visitors-prefill-entry",
+      "action": "submit a valid phone through the public Check your price handler",
+      "to": "travel-date",
+      "condition": "handler result has no existing policy or is not a single-person policy: !hasPolicies || !singlePerson",
+      "evidence": "reference/source-flows/visitors/assets/CZJPxXLD.js:1 near checkPrice D and !o||!s?b(travel-date)"
+    },
+    {
+      "from": "visitors-prefill-entry",
+      "action": "submit a valid Qatar phone",
+      "to": "otp",
+      "condition": "hasPolicies && singlePerson && countryCode===QA && sendOtpCode result isAuth is false",
+      "evidence": "reference/source-flows/visitors/assets/CZJPxXLD.js:1 near checkVisitorsByPhone D, sendOtpCode E, and b(otp)"
+    },
+    {
+      "from": "visitors-prefill-entry",
+      "action": "submit a valid Qatar phone",
+      "to": "renew",
+      "condition": "hasPolicies && singlePerson && countryCode===QA && sendOtpCode result isAuth is true",
+      "evidence": "reference/source-flows/visitors/assets/CZJPxXLD.js:1 near sendOtpCode E and i.value.isAuth?b(renew)"
+    },
+    {
+      "from": "visitors-prefill-entry",
+      "action": "submit a valid non-Qatar country phone",
+      "to": "passportcheck",
+      "condition": "hasPolicies && singlePerson && countryCode!==QA",
+      "evidence": "reference/source-flows/visitors/assets/CZJPxXLD.js:1 near countryCode===QA?await E(e):b(passportcheck)"
+    },
+    {
+      "from": "travel-date-normal-branch",
+      "action": "click Buy policy after required date/duration (and OCR nationality when enabled) are valid",
+      "to": "holder-info",
+      "condition": "VisitorsForm validation passes",
+      "evidence": "reference/source-flows/visitors/assets/CZJPxXLD.js:1 near buy-policy-button and /${_.value}/${ve}; reference/public-app/assets/js/BSqQ3eTW.js:1 near s=visitors/holder-info"
+    },
+    {
+      "from": "visitors landing",
+      "action": "click first or second public cover-details control",
+      "to": "health-coverage-modal or belongings-trips-modal",
+      "condition": "same public landing URL; no user fields or submission",
+      "evidence": "reference/flow-captures/visitors/visitors/manifest.json:214-347 and ar_health_modal.html/ar_belongings_modal.html near .ds-modal__root .modal-content"
+    }
+  ],
+  "templates": [
+    {
+      "id": "visitors-prefill-entry-ar",
+      "kind": "public-prefill-entry-form",
+      "source_component": "CZJPxXLD.js:1, OfferVisitorsPrefill",
+      "html_ar": "/home/ubuntu/qichome/reference/source-flows/visitors/templates/visitors-prefill-entry-ar.html",
+      "html_en": null,
+      "css_urls": [
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppHeader.dVPc0dV0.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/PrivPolicyLink.BZJMXrpE.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingIncludes.D6g68rW4.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/OoredooBanner.CXSrU4jw.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppFaqSection.DoY4rz6i.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingBenefits.BfMNHKuS.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingFeedbackNew.ULTA5Yuf.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/visitors.BBzY7rt7.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LanguageSwitcher.Bje9iroA.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/entry.DmM_Dwyu.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingDownload.BrIWoNOj.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BasePopup.DqUKY5p4.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppFooter.h32c5tUX.css"
+      ],
+      "field_bindings": {
+        "phone": "input[data-local-field=phone] (original ds-base phone-input classes retained; disabled in local preview)",
+        "submit": "button[data-local-field=submit-preview] (original offer-visitors-prefill__button class retained; preview-only)",
+        "privacy": ".offer-visitors-prefill__policy a"
+      },
+      "known_copy": [
+        "مع شريحة إلكترونية مجانية للبيانات والمكالمات",
+        "التأمين الصحي الإلزامي للزوار في قطر",
+        "احصل على تأمين بدون فترة انتظار",
+        "أدخل رقم جوالك لتبدأ",
+        "+974",
+        "0000 0000",
+        "عرض السعر",
+        "هل تحتاج إلى تأمين للشركات أو المجموعات؟",
+        "بمتابعتك فإنك توافق على سياسة الخصوصية"
+      ],
+      "unknown_copy": ["No successful quote, OTP, payment, or policy-success copy was observed."]
+    },
+    {
+      "id": "visitors-prefill-entry-en",
+      "kind": "public-prefill-entry-form",
+      "source_component": "CZJPxXLD.js:1, OfferVisitorsPrefill",
+      "html_ar": null,
+      "html_en": "/home/ubuntu/qichome/reference/source-flows/visitors/templates/visitors-prefill-entry-en.html",
+      "css_urls": [
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppHeader.dVPc0dV0.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/PrivPolicyLink.BZJMXrpE.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/visitors.BBzY7rt7.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/entry.DmM_Dwyu.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BasePopup.DqUKY5p4.css"
+      ],
+      "field_bindings": {
+        "phone": "input[data-local-field=phone] (original ds-base phone-input classes retained; disabled in local preview)",
+        "submit": "button[data-local-field=submit-preview] (original offer-visitors-prefill__button class retained; preview-only)",
+        "privacy": ".offer-visitors-prefill__policy a"
+      },
+      "known_copy": [
+        "With free eSIM for data and calls",
+        "Mandatory visitors' health insurance for Qatar",
+        "Get policy with zero waiting period",
+        "Enter your mobile number to get started",
+        "+974",
+        "+974 0000 0000",
+        "Check your price",
+        "Need corporate or group insurance?",
+        "By continuing, you agree to our Privacy Notice"
+      ],
+      "unknown_copy": ["English empty/incomplete phone error was not independently captured; do not translate the Arabic error without source locale data."]
+    },
+    {
+      "id": "visitors-prefill-validation-ar",
+      "kind": "public-prefill-inline-validation",
+      "source_component": "CZJPxXLD.js:1, OfferVisitorsPrefill plus captured runtime state",
+      "html_ar": "/home/ubuntu/qichome/reference/source-flows/visitors/templates/visitors-prefill-validation-ar.html",
+      "html_en": null,
+      "css_urls": [
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/visitors.BBzY7rt7.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/entry.DmM_Dwyu.css"
+      ],
+      "field_bindings": {
+        "phone_error_field": ".offer-visitors-prefill__field.offer-visitors-prefill__field--error",
+        "error_mobile": ".offer-visitors-prefill__error.offer-visitors-prefill__error--mobile",
+        "error_desktop": ".offer-visitors-prefill__error"
+      },
+      "known_copy": ["أدخل رقم جوالك", "عرض السعر", "+974", "0000 0000"],
+      "unknown_copy": ["No visible route, modal, or later-stage error was observed from the empty submit state."]
+    },
+    {
+      "id": "visitors-health-modal-ar",
+      "kind": "public-coverage-modal",
+      "source_component": "captured public DOM; .ds-modal__root .modal-content",
+      "html_ar": "/home/ubuntu/qichome/reference/source-flows/visitors/templates/visitors-health-modal-ar.html",
+      "html_en": null,
+      "css_urls": [
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/visitors.BBzY7rt7.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BasePopup.DqUKY5p4.css"
+      ],
+      "field_bindings": {},
+      "known_copy": ["التأمين الصحي", "تغطية إلزامية تصل إلى 150,000 ر.ق", "تفاصيل التغطية", "حد التعويضات", "المساعدة الطبية الطارئة — 35,000 ر.ق", "كوفيد-19 — 50,000 ر.ق", "الإعادة إلى الوطن — 10,000 ر.ق", "التفاقم المفاجئ للأمراض المزمنة", "لا توجد فترة انتظار", "ما لا يتم تغطيته", "الحالات المرضية المسبقة", "نص الوثيقة", "قائمة المزايا"],
+      "unknown_copy": ["English modal copy was not captured in the bounded pass."]
+    },
+    {
+      "id": "visitors-belongings-modal-ar",
+      "kind": "public-coverage-modal",
+      "source_component": "captured public DOM; .ds-modal__root .modal-content",
+      "html_ar": "/home/ubuntu/qichome/reference/source-flows/visitors/templates/visitors-belongings-modal-ar.html",
+      "html_en": null,
+      "css_urls": [
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/visitors.BBzY7rt7.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BasePopup.DqUKY5p4.css"
+      ],
+      "field_bindings": {},
+      "known_copy": ["الممتلكات والرحلات", "تغطية اختيارية للحماية الشاملة", "الممتلكات", "فقدان الأمتعة أو تلفها — 10,000 ر.ق", "تأخر وصول الأمتعة — 1,000 ر.ق", "فقدان جواز السفر — 1,500 ر.ق", "فقدان الأجهزة الإلكترونية والنقود — 1,000 ر.ق", "الرحلات", "إلغاء الرحلات — 1,500 ر.ق", "تأخير الرحلات — 1,500 ر.ق", "نص الوثيقة"],
+      "unknown_copy": ["English modal copy was not captured in the bounded pass."]
+    }
+  ],
+  "source_backed_local_improvements": [
+    "Use the original OfferVisitorsPrefill fragment and visitors.BBzY7rt7.css instead of a generic wizard; keep original class names, data-v attributes, badge/title/subtitle, country-prefix presentation, inline error classes, B2B link, and implicit privacy notice.",
+    "For a safe local preview, keep the phone input disabled and annotate it data-local-field=phone; annotate the CTA data-local-action=preview-only so no phone is collected, persisted, or submitted.",
+    "Implement only the observed empty validation state locally: preserve offer-visitors-prefill__field--error, offer-visitors-prefill__error, offer-visitors-prefill__error--mobile, and the exact Arabic copy أدخل رقم جوالك. Keep the English error unknown until a public locale source is available.",
+    "Represent the source-confirmed branch map (travel-date, otp, renew, passportcheck, holder-info) as inert local transitions/notices; do not invoke checkVisitorsByPhone, sendOtpCode, reCAPTCHA, or any service request.",
+    "Keep public coverage modals as separate source-faithful overlays with no user fields; do not turn them into checkout steps or invent policy values beyond the captured labels."
+  ],
+  "blockers": [
+    "The first real visitors CTA is a protected phone gate. No phone was entered, no OTP/SMS was requested, and no private/service call was made.",
+    "The cached public handler exposes later branch names and conditions, but the actual post-phone screens and success/payment states were not safely observable; /travel-date returned an HTTP 200 JavaScript shell without a rendered main in the prior public pass.",
+    "No callback flow or successful-callback popup exists in the inspected visitors component. This product is a multi-step purchase/checkout flow, not a single callback form.",
+    "Exact later passport/contact field labels, date-duration runtime option labels, country selector options beyond observed QA/+974, English empty-phone error, and any policy/OTP/payment success copy remain unknown and must not be fabricated.",
+    "The two public coverage modals are Arabic captures only; their English localized copy was not captured."
+  ]
+}

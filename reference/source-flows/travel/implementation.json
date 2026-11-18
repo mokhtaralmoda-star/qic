@@ -1,0 +1,319 @@
+{
+  "id": "travel",
+  "source_urls": {
+    "ar_landing": "https://qic.online/ar/travel-insurance",
+    "en_landing": "https://qic.online/en/travel-insurance",
+    "ar_contacts": "https://qic.online/ar/travel-insurance/outbound/contacts",
+    "en_contacts": "https://qic.online/en/travel-insurance/outbound/contacts"
+  },
+  "actual_flow_kind": "true_multi_step_quote_checkout_with_anonymous_landing_and_contacts_gate",
+  "phone_rule": {
+    "country_code": "+974",
+    "country": "Qatar",
+    "subscriber_digits": 8,
+    "inputmode": "numeric",
+    "preview_value": "+974 ",
+    "visible_pattern": "0000 0000",
+    "separator": "space after four digits",
+    "required": true,
+    "regex": "unknown_not_published_in_cached_static_code",
+    "validation": {
+      "empty_or_invalid": "Invalid format"
+    },
+    "evidence": [
+      "reference/flow-captures/compiled/travel-contacts-ar-input.html: input data-test=\"flow-contacts-phone-input\" value=\"+974 \"; 8 placeholder spans 0000 0000",
+      "reference/flow-captures/travel/travel/08-arabic-contacts-validation.html: .ds-base-phone-input--error and exact <li>Invalid format</li>",
+      "reference/flow-captures/travel/travel/manifest.json: contacts_phone_input selector"
+    ]
+  },
+  "native_fields": [
+    {
+      "type": "travel_type",
+      "label_ar": "رحلة واحدة",
+      "label_en": "Single trip",
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": [
+        "رحلة واحدة / تصل إلى 90 يوما",
+        "رحلات متعددة / خلال عام واحد",
+        "زيارة قطر"
+      ],
+      "evidence": "reference/flow-captures/travel/travel/01-arabic-landing.html and 09-english-landing.html: .offer-travel__tab--single, --multi, --last; exact labels."
+    },
+    {
+      "type": "destination_select",
+      "label_ar": "الوجهة",
+      "label_en": "Destination country",
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": [
+        "دول الخليج / GCC",
+        "جميع أنحاء العالم / Worldwide",
+        "دول شنغن / Schengen",
+        "جورجيا / Georgia",
+        "جميع دول العالم",
+        "دول مجلس التعاون الخليجي",
+        "الولايات المتحدة الأمريكية",
+        "المملكة المتحدة"
+      ],
+      "evidence": "reference/flow-captures/travel/travel/manifest.json states 3 dropdown exact_fields; reference/flow-captures/travel/travel/02-arabic-empty-validation.html exact \"اختر دولة\"."
+    },
+    {
+      "type": "date",
+      "label_ar": "الانطلاق",
+      "label_en": "Departure",
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": [
+        "نوفمبر 2026",
+        "ديسمبر 2026",
+        "20 نوفمبر 2026 (observed selection)",
+        "1 ديسمبر 2026 (observed selection)"
+      ],
+      "evidence": "reference/flow-captures/travel/travel/manifest.json steps 4-6; exact date-picker labels and selections."
+    },
+    {
+      "type": "date",
+      "label_ar": "العودة",
+      "label_en": "Return",
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": [
+        "نوفمبر 2026",
+        "ديسمبر 2026"
+      ],
+      "evidence": "reference/flow-captures/travel/travel/manifest.json step 2 exact empty validation and steps 4-6."
+    },
+    {
+      "type": "traveler_count",
+      "label_ar": "المسافرون",
+      "label_en": "Travelers",
+      "required": null,
+      "pattern": null,
+      "maxLength": null,
+      "options": [
+        "شخص واحد / 1 person"
+      ],
+      "evidence": "reference/flow-captures/travel/travel/manifest.json steps 1 and 9; default shown, no min/max public attribute observed."
+    },
+    {
+      "type": "email",
+      "label_ar": "البريد الإلكتروني",
+      "label_en": "Email",
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": [],
+      "evidence": "reference/flow-captures/compiled/travel-contacts-ar-input.html: data-test=\"flow-contacts-email-input\" inputmode=\"email\"; reference/flow-captures/travel/travel/08-arabic-contacts-validation.html exact \"املأ الحقل\"."
+    },
+    {
+      "type": "phone",
+      "label_ar": "الهاتف",
+      "label_en": "Phone",
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": [],
+      "evidence": "reference/flow-captures/compiled/travel-contacts-ar-input.html and travel-contacts-en-input.html: data-test=\"flow-contacts-phone-input\", inputmode=\"numeric\", +974 preview, 0000 0000 spans."
+    },
+    {
+      "type": "marketing_consent",
+      "label_ar": "أوافق على تلقي المعلومات والتحديثات حول المنتجات والخدمات، والعروض الترويجية، والمزايا والمكافآت الجديدة",
+      "label_en": "I agree to receive information and updates about new products, services, promotions, benefits, and rewards",
+      "required": false,
+      "pattern": null,
+      "maxLength": null,
+      "options": [],
+      "evidence": "reference/flow-captures/compiled/travel-contacts-ar-input.html and en-input.html: unchecked input id=\"agreed\" with no required attribute; no checkbox error in validation snapshot."
+    },
+    {
+      "type": "privacy_notice",
+      "label_ar": "بمتابعتك فإنك توافق على سياسة الخصوصية",
+      "label_en": "By continuing, you agree to our Privacy Policy",
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": [
+        "/pdf/QIC_Data_Privacy_Notice.pdf"
+      ],
+      "evidence": "reference/flow-captures/compiled/travel-contacts-ar-input.html and en-input.html: .ds-privacy-policy-reminder and exact link."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "landing",
+      "action": "عرض السعر الخاص بك / Check your price with missing destination or dates",
+      "to": "landing_validation",
+      "condition": "destination, departure, and return are required",
+      "evidence": "reference/flow-captures/travel/travel/manifest.json steps 1-2; exact AR errors \"اختر دولة\", \"املأ الحقل\"; same URL."
+    },
+    {
+      "from": "landing",
+      "action": "select travel type tab",
+      "to": "same landing form branch",
+      "condition": "single, multi-trip, or visiting Qatar tab selected",
+      "evidence": "reference/flow-captures/travel/travel/01-arabic-landing.html and 09-english-landing.html: exact .offer-travel__tab classes/labels."
+    },
+    {
+      "from": "landing",
+      "action": "select destination and departure/return dates then quote CTA",
+      "to": "/ar/travel-insurance/outbound/contacts or /en/travel-insurance/outbound/contacts",
+      "condition": "public destination and both dates selected; observed with Worldwide, 20 Nov 2026, 1 Dec 2026",
+      "evidence": "reference/flow-captures/travel/travel/manifest.json step 6 transition and observations.json lines 375-404."
+    },
+    {
+      "from": "contacts",
+      "action": "Continue / متابعة",
+      "to": "unknown downstream protected step",
+      "condition": "valid email and Qatar phone plus inline privacy agreement; no safe anonymous continuation",
+      "evidence": "reference/flow-captures/travel/travel/manifest.json steps 7-8; contacts progress bar exact labels; observation stopped before submit."
+    },
+    {
+      "from": "contacts",
+      "action": "Continue / متابعة with empty fields",
+      "to": "contacts_validation",
+      "condition": "email empty and phone prefix only",
+      "evidence": "reference/flow-captures/travel/travel/08-arabic-contacts-validation.html exact errors and same contacts URL."
+    },
+    {
+      "from": "contacts",
+      "action": "Use promo code",
+      "to": "optional promo-code accordion",
+      "condition": "user opens .contacts-promocode",
+      "evidence": "reference/flow-captures/compiled/travel-contacts-ar-input.html and en-input.html: .contacts-promocode header exact copy; content closed in capture."
+    }
+  ],
+  "templates": [
+    {
+      "id": "travel-landing",
+      "kind": "landing_form",
+      "source_component": "Nuxt .offer-travel / .travel-form (route component DucEvNVR.js from common discovery)",
+      "html_ar": "reference/source-flows/travel/templates/travel-landing-ar.html",
+      "html_en": "reference/source-flows/travel/templates/travel-landing-en.html",
+      "css_urls": [
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/travel-insurance.BJ81nIXi.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppHeader.dVPc0dV0.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingIncludes.D6g68rW4.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/TravelCoinsSection.DywxUUN5.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/NeedHelpPopup.lI3eJVjW.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/ButtonWhatsapp.C0ejYhrF.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/PrivPolicyLink.BZJMXrpE.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/OoredooBanner.CXSrU4jw.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppFooter.h32c5tUX.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BasePopup.DqUKY5p4.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/renew-layout.CcaPLeDj.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/error-404.4V8EQ57f.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/error-500.BMk-6AFt.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LanguageSwitcher.Bje9iroA.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppFaqSection.DoY4rz6i.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingFeedbackNew.ULTA5Yuf.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingBenefits.BfMNHKuS.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/entry.DmM_Dwyu.css"
+      ],
+      "field_bindings": {
+        "destination": "[data-local-field=\"destination\"]",
+        "departure": "[data-local-field=\"departure\"]",
+        "return": "[data-local-field=\"return\"]",
+        "travelers": "[data-local-field=\"travelers\"]",
+        "cta": "[data-local-action=\"demo\"]"
+      },
+      "known_copy": [
+        "أحصل على تأمين السفر في دقيقتين",
+        "Travel insurance in 2 minutes",
+        "رحلة واحدة",
+        "رحلات متعددة",
+        "زيارة قطر",
+        "الوجهة / Destination country",
+        "الانطلاق / Departure",
+        "العودة / Return",
+        "المسافرون / Travelers",
+        "عرض السعر الخاص بك / Check your price"
+      ],
+      "unknown_copy": [
+        "Exact runtime destination/date validation implementation beyond captured states; destination-dependent day cap for every branch."
+      ]
+    },
+    {
+      "id": "travel-contacts",
+      "kind": "protected_contacts_gate",
+      "source_component": "travel-qatar-flow FlowCardQC + flow-contacts (public SSR .flow-card.ds-flow-card.flow-contacts)",
+      "html_ar": "reference/source-flows/travel/templates/travel-contacts-ar.html",
+      "html_en": "reference/source-flows/travel/templates/travel-contacts-en.html",
+      "css_urls": [
+        "https://static.qic.online/apps/travel-qatar-flow/3351411c/assets/loyalty-vendor-DAWN9Gfb.css",
+        "https://static.qic.online/apps/travel-qatar-flow/3351411c/assets/ui-vendor-CC-TcLxo.css",
+        "https://static.qic.online/apps/travel-qatar-flow/3351411c/assets/FlowCardQC-BYvMQe7_.css",
+        "https://static.qic.online/apps/travel-qatar-flow/3351411c/assets/FlowSelectPlanWidget-g5v1ScfI.css",
+        "https://static.qic.online/apps/travel-qatar-flow/3351411c/assets/HotlineButtonQC-Kl5x_7b-.css",
+        "https://static.qic.online/apps/travel-qatar-flow/3351411c/assets/NeedHelpModalQC-XgoCaVn-.css",
+        "https://static.qic.online/apps/travel-qatar-flow/3351411c/assets/FlowDataProtectReminderQC-DU5h8tpY.css",
+        "https://static.qic.online/apps/travel-qatar-flow/3351411c/assets/FlowNetworkErrorWidgetQC-niqh0kHw.css",
+        "https://static.qic.online/apps/travel-qatar-flow/3351411c/assets/index-Dw2MLmFx.css"
+      ],
+      "field_bindings": {
+        "email": "[data-local-field=\"email\"]",
+        "phone": "[data-local-field=\"phone\"]",
+        "marketing_consent": "[data-local-field=\"marketing-consent\"]",
+        "continue": "[data-local-action=\"preview-no-submit\"]",
+        "privacy": "[data-local-action=\"privacy-preview\"]"
+      },
+      "known_copy": [
+        "بيانات التواصل / Contacts",
+        "البريد الإلكتروني / Email",
+        "استخدم رمز ترويجي / Use promo code",
+        "متابعة / Continue",
+        "بمتابعتك فإنك توافق على سياسة الخصوصية / By continuing, you agree to our Privacy Policy",
+        "أوافق على تلقي المعلومات والتحديثات حول المنتجات والخدمات، والعروض الترويجية، والمزايا والمكافآت الجديدة / I agree to receive information and updates about new products, services, promotions, benefits, and rewards",
+        "تفاصيل السفر → معلومات الاتصال → التغطية → المعلومات الشخصية → عرض السعر / Travel details → Contacts → Coverage → Personal details → Quote"
+      ],
+      "unknown_copy": [
+        "Next screen after valid Continue; coverage/personal/quote field schemas and success/payment copy are not public-anonymously observable without protected customer data."
+      ]
+    },
+    {
+      "id": "travel-contacts-validation-ar",
+      "kind": "validation_state",
+      "source_component": "travel-qatar-flow flow-contacts validation SSR snapshot",
+      "html_ar": "reference/source-flows/travel/templates/travel-contacts-validation-ar.html",
+      "html_en": null,
+      "css_urls": [
+        "https://static.qic.online/apps/travel-qatar-flow/3351411c/assets/loyalty-vendor-DAWN9Gfb.css",
+        "https://static.qic.online/apps/travel-qatar-flow/3351411c/assets/ui-vendor-CC-TcLxo.css",
+        "https://static.qic.online/apps/travel-qatar-flow/3351411c/assets/FlowCardQC-BYvMQe7_.css",
+        "https://static.qic.online/apps/travel-qatar-flow/3351411c/assets/FlowSelectPlanWidget-g5v1ScfI.css",
+        "https://static.qic.online/apps/travel-qatar-flow/3351411c/assets/HotlineButtonQC-Kl5x_7b-.css",
+        "https://static.qic.online/apps/travel-qatar-flow/3351411c/assets/NeedHelpModalQC-XgoCaVn-.css",
+        "https://static.qic.online/apps/travel-qatar-flow/3351411c/assets/FlowDataProtectReminderQC-DU5h8tpY.css",
+        "https://static.qic.online/apps/travel-qatar-flow/3351411c/assets/FlowNetworkErrorWidgetQC-niqh0kHw.css",
+        "https://static.qic.online/apps/travel-qatar-flow/3351411c/assets/index-Dw2MLmFx.css"
+      ],
+      "field_bindings": {
+        "email_error": ".ds-errors-list__item",
+        "phone_error": ".ds-base-phone-input--error .ds-errors-list__item"
+      },
+      "known_copy": [
+        "املأ الحقل",
+        "Invalid format"
+      ],
+      "unknown_copy": [
+        "English runtime validation copy was not independently captured; do not translate the Arabic error beyond the known English field error in the bilingual flow evidence."
+      ]
+    }
+  ],
+  "source_backed_local_improvements": [
+    "Replace any generic travel wizard with the exact .offer-travel/.travel-form landing structure and three original tabs; preserve destination options, two-field date picker, default one traveler, and CTA wording per locale.",
+    "Add the original contacts gate as a local preview-only route/state with exact progress labels, card classes, email + Qatar phone fields, promo accordion, optional marketing checkbox, privacy reminder/link, back/help controls, and disabled Continue; never submit or persist data.",
+    "Implement only source-backed client-side preview validation: landing missing destination shows اختر دولة (AR) and missing dates show املأ الحقل; contacts empty email shows املأ الحقل and phone prefix-only/invalid input shows Invalid format. Leave regex and downstream steps unknown.",
+    "Represent the destination-dependent single-trip copy faithfully: initial landing says 90 days in the cached SSR, while the observed Worldwide branch says the trip may reach 60 days; do not collapse these into one generic limit."
+  ],
+  "blockers": [
+    "No safe public success popup/callback exists: this is not a callback flow; it is a true multi-step quote/checkout flow.",
+    "The contacts gate requires an actual email and Qatar phone to continue; no phone, OTP/SMS, identity, record, quote, booking, payment, or downstream customer data was entered.",
+    "Direct public GETs for /outbound/calendar returned HTTP 200 Request Rejected with no main (reference/products/travel/ar-calendar-source.html and en-calendar-source.html); the observed browser path via the landing form reached contacts, so calendar/coverage/personal/quote templates remain unknown.",
+    "Phone regex and exact min/max validation are not published in the two explicitly referenced component modules cached here; only the public +974 prefix, numeric input mode, eight-digit 0000 0000 display pattern, and Invalid format state are source-backed."
+  ]
+}

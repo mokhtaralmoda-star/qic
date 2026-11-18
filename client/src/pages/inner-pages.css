@@ -1,11 +1,18 @@
 .qic-local-notice {
-  padding: 10px 24px;
-  text-align: center;
-  font-size: 13px;
-  line-height: 20px;
-  background: #f0efff;
+  position: fixed;
+  inset-inline-start: 12px;
+  bottom: 12px;
+  z-index: 60;
+  max-width: min(300px, calc(100vw - 24px));
+  padding: 7px 10px;
+  text-align: start;
+  font-size: 11px;
+  line-height: 16px;
+  border-radius: 10px;
+  background: rgba(250, 249, 255, 0.97);
   color: #504ca8;
-  border-block: 1px solid #e5e3ff;
+  border: 1px solid #e5e3ff;
+  box-shadow: 0 3px 14px #35316014;
 }
 .qic-shell-header,
 .qic-shell-footer {
@@ -294,9 +301,10 @@
 }
 @media (max-width: 767px) {
   .qic-local-notice {
-    font-size: 11px;
-    padding: 8px 16px;
-    line-height: 18px;
+    font-size: 10px;
+    padding: 6px 8px;
+    max-width: 220px;
+    line-height: 14px;
   }
   .qic-service-page {
     padding: 20px 16px 48px;
@@ -397,7 +405,6 @@
   }
 }
 
-.qic-local-notice,
 .qic-local-journey-link {
   position: relative;
   z-index: 5;

@@ -1,0 +1,219 @@
+{
+  "id": "qic-education-insurance-public-flow",
+  "source_urls": {
+    "ar": "https://qic.online/ar/education-insurance",
+    "en": "https://qic.online/en/education-insurance",
+    "route_component": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/DXaeqCc2.js",
+    "education_css": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/education-insurance.Bm3a9ngu.css",
+    "validator_module": "https://portal.static.qic.online/13eb2dba/_qatarnuxt/C--RRUjO.js"
+  },
+  "actual_flow_kind": "single-stage quote-entry lead form with a reusable customer-care callback variant; not a true multi-step checkout",
+  "phone_rule": {
+    "country_iso": "QA",
+    "country_selector": "locked/disabled to Qatar",
+    "displayed_prefix": "+974",
+    "displayed_examples": {
+      "ar": "0000 0000",
+      "en": "+974 0000 0000"
+    },
+    "input_mode": "numeric",
+    "normalization": "validator strips non-digits and strips leading 974 for local checks; lead handler removes spaces before sendLead",
+    "required": true,
+    "local_digits_min": 8,
+    "local_digits_max": null,
+    "local_first_digit": ["3", "5", "6", "7"],
+    "max_length": null,
+    "evidence": [
+      "reference/source-flows/education/assets/C--RRUjO.js: exact phoneValidator expression `phoneRequired`, `phoneMinLength`, and `phoneValidStart`; `phoneMinLength` checks normalized local length >= 8 and `phoneValidStart` requires local first digit 3/5/6/7",
+      "reference/source-flows/education/assets/DXaeqCc2.js: exact component props `country-lock`, `country-iso: QA`, `inputmode: numeric`, and send payload `mobileNo:P.value.replace(/\\s/g,``)`",
+      "reference/flow-captures/education/education/manifest.json: fields_in_order item `رقم الجوال / Qatar phone with +974 country prefix and visible 0000 0000 example`"
+    ]
+  },
+  "native_fields": [
+    {
+      "type": "text",
+      "label_ar": "الإسم الكامل *",
+      "label_en": "Full name *",
+      "required": true,
+      "pattern": "^[\\p{Script=Latin}\\p{Script=Arabic}\\s-]+$",
+      "maxLength": null,
+      "options": [],
+      "scope": "main quote form and callback form",
+      "evidence": "reference/source-flows/education/assets/C--RRUjO.js: `fullNameRules` defines `S=/^[\\p{Script=Latin}\\p{Script=Arabic}\\s-]+$/u` and returns `allowedCharacters`; reference/flow-captures/education/education/manifest.json: fields_in_order exact Arabic/English labels"
+    },
+    {
+      "type": "tel",
+      "label_ar": "رقم الجوال",
+      "label_en": "Qatar phone",
+      "required": true,
+      "pattern": "Qatar +974 followed by a local number whose first digit is 3, 5, 6, or 7; at least 8 local digits after normalization",
+      "maxLength": null,
+      "options": ["country locked: QA / +974"],
+      "scope": "main quote form and callback form",
+      "evidence": "reference/source-flows/education/assets/DXaeqCc2.js: `country-lock`, `country-iso: QA`; reference/source-flows/education/assets/C--RRUjO.js: `phoneValidator` rules; reference/flow-captures/education/education/manifest.json: exact visible +974/0000 0000 field evidence"
+    },
+    {
+      "type": "email",
+      "label_ar": "البريد الإلكتروني",
+      "label_en": "Email",
+      "required": false,
+      "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?@[A-Za-z0-9-]+\\.[A-Za-z]{2,4}$ when non-empty",
+      "maxLength": null,
+      "options": [],
+      "scope": "main quote form only; callback popup variant omits email",
+      "evidence": "reference/source-flows/education/assets/C--RRUjO.js: `expandedEmailCheck` exact regex and `!e` optional guard; reference/source-flows/education/assets/DXaeqCc2.js: email component is rendered only under `e.isMainForm`"
+    },
+    {
+      "type": "checkbox",
+      "label_ar": "أقر بأن شركة كيو إل إم لتأمينات الحياة والتأمين الصحي ش.م.ع.ق (كيو إل إم) هي المزود لوثيقة التأمين/المنتج المشار إليه، وأوافق على قيام شركة قطر للتأمين بمشاركة بياناتي الشخصية مع شركة كيو إل إم لأغراض الاشتراك.",
+      "label_en": "I acknowledge that QLM Life & Medical Insurance Company Q.P.S.C. (QLM) is the provider of this insurance policy/product and consent to QIC sharing my personal data with QLM for subscription purposes",
+      "required": true,
+      "pattern": null,
+      "maxLength": null,
+      "options": [],
+      "scope": "main quote form and callback form",
+      "evidence": "reference/flow-captures/education/education/manifest.json: exact AR/EN consent strings; reference/source-flows/education/assets/DXaeqCc2.js: `isPrivacyPolicyAgreed` required validator and component checkbox"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "landing-entry",
+      "action": "اطلب عرض السعر / Request quote",
+      "to": "inline-validation",
+      "condition": "CTA clicked with empty or invalid values",
+      "evidence": "reference/flow-captures/education/education/manifest.json: ar-empty-validation transition says same URL and exact errors; reference/flow-captures/observations.json education row: empty CTA branch"
+    },
+    {
+      "from": "inline-validation",
+      "action": "correct local preview fields",
+      "to": "lead-submit boundary",
+      "condition": "Vuelidate state valid; real submission intentionally not executed",
+      "evidence": "reference/source-flows/education/assets/DXaeqCc2.js: `We=()=>...!X.value.$invalid` then `life.sendLead` payload with `productType: lifeinvesteducation`"
+    },
+    {
+      "from": "landing-entry",
+      "action": "customer-care `Request a callback` / `طلب معاودة الاتصال`",
+      "to": "callback-form",
+      "condition": "public customer-care popup opens on the same product page",
+      "evidence": "reference/products/education/ar-source.html: exact `data-auto-test=\"request-callback-body\"` and `طلب معاودة الاتصال`; reference/source-flows/education/assets/DXaeqCc2.js: `CustomerCare` popup renders `EducationForm` with `title: callback_popup.heading` and `submit-button-text: qic.common.send.button`"
+    },
+    {
+      "from": "lead-submit-boundary or callback-form",
+      "action": "valid send action",
+      "to": "success-popup",
+      "condition": "lead service returns no error; not observed by browser and not invoked in preview",
+      "evidence": "reference/source-flows/education/assets/DXaeqCc2.js: `if(!t.value) U.value=!1,K.value=!0` and success branch classes `education-form__state-icon--success`, `education-form__header`, `education-form__subheader`"
+    },
+    {
+      "from": "lead-submit-boundary",
+      "action": "service response with `lead_already_exist`",
+      "to": "duplicate-lead confirmation",
+      "condition": "errorCode equals `lead_already_exist`",
+      "evidence": "reference/source-flows/education/assets/DXaeqCc2.js: `W.value=...errorCode===lead_already_exist` and copy key `landing.medical.lead_exist_confirmation`"
+    },
+    {
+      "from": "lead-submit-boundary",
+      "action": "other service error",
+      "to": "server-error state",
+      "condition": "error other than duplicate lead or rate limit",
+      "evidence": "reference/source-flows/education/assets/DXaeqCc2.js: error branch classes `education-form__state-icon--error`, copy keys `qic.server_error.heading`/`qic.server_error.subheading`, and actions `qic.try_again.button`/`qic.close.button`"
+    },
+    {
+      "from": "success-popup or duplicate-lead confirmation or server-error state",
+      "action": "Close / qic.close.button",
+      "to": "landing-entry or reset form",
+      "condition": "close action invokes Q reset handler",
+      "evidence": "reference/source-flows/education/assets/DXaeqCc2.js: exact `Q=()=>{...X.value.$reset(),$()}` and success/duplicate/error buttons use `qic.close.button`"
+    },
+    {
+      "from": "lead-submit-boundary",
+      "action": "rate-limited response",
+      "to": "locale-specific error-429 route",
+      "condition": "HTTP status 429",
+      "evidence": "reference/source-flows/education/assets/DXaeqCc2.js: exact route push expression for `/${p.value}/error-429`"
+    }
+  ],
+  "templates": [
+    {
+      "id": "education-quote-form",
+      "kind": "public landing quote-entry form",
+      "source_component": "DXaeqCc2.js: OfferEducation -> EducationForm (isMainForm=true)",
+      "html_ar": "/home/ubuntu/qichome/reference/source-flows/education/templates/quote-form-ar.html",
+      "html_en": "/home/ubuntu/qichome/reference/source-flows/education/templates/quote-form-en.html",
+      "css_urls": [
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/education-insurance.Bm3a9ngu.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/entry.DmM_Dwyu.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppHeader.dVPc0dV0.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/ButtonWhatsapp.C0ejYhrF.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/ContactsPopup.nCLg6v0w.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/ErrorText.C0Pv4zTL.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppFaqSection.DoY4rz6i.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/PrivPolicyLink.BZJMXrpE.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/CustomerCare.DKFpR4Ik.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LandingExample.ComD4Hqg.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/LanguageSwitcher.Bje9iroA.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/QlmBadge.vuo51U7n.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/BasePopup.DqUKY5p4.css",
+        "https://portal.static.qic.online/13eb2dba/_qatarnuxt/AppFooter.h32c5tUX.css"
+      ],
+      "field_bindings": {
+        "full_name": "data-local-field=full-name; InputQC; required",
+        "phone": "data-local-field=phone; PhoneQC; QA country-lock; +974",
+        "email": "data-local-field=email; InputEmailQC; optional format validation",
+        "consent": "data-local-field=consent; CheckboxQC; required",
+        "cta": "data-local-action=quote; inert button type=button",
+        "privacy": "/pdf/QIC_Data_Privacy_Notice.pdf"
+      },
+      "known_copy": {
+        "ar": ["احصل على عرض مخصص لك بكل سهولة", "الإسم الكامل", "رقم الجوال", "البريد الإلكتروني", "اطلب عرض السعر", "بمتابعتك فإنك توافق على", "سياسة الخصوصية", "أدخِل رقم الجوال example +974 0000 0000 from public phone placeholder"],
+        "en": ["Your personalized offer in a few clicks", "Full name", "Qatar phone", "Email", "Request quote", "By continuing, you agree to our", "Privacy Notice", "visible +974 0000 0000 phone placeholder"],
+        "ar_empty_validation": ["املأ الحقل", "أدخل رقم جوالك", "يرجى الموافقة على الشروط للمتابعة"],
+        "success_structure": ["callback_sent_popup.heading", "callback_sent_popup.subheading", "qic.close.button"]
+      },
+      "unknown_copy": ["English empty-submit validation text was not separately observed.", "Localized success heading/subheading/Close visible values are represented only by public i18n keys in the static component; no translation JSON/module containing the values was publicly available in the bounded imports."]
+    },
+    {
+      "id": "education-callback-success",
+      "kind": "successful callback/lead popup structure",
+      "source_component": "DXaeqCc2.js: EducationForm success branch used by CustomerCare popup",
+      "html_ar": "/home/ubuntu/qichome/reference/source-flows/education/templates/callback-success-ar.html",
+      "html_en": "/home/ubuntu/qichome/reference/source-flows/education/templates/callback-success-en.html",
+      "css_urls": ["https://portal.static.qic.online/13eb2dba/_qatarnuxt/education-insurance.Bm3a9ngu.css"],
+      "field_bindings": {
+        "state_icon": "education-form__state-icon education-form__state-icon--success",
+        "heading": "data-copy-key=callback_sent_popup.heading",
+        "subheading": "data-copy-key=callback_sent_popup.subheading",
+        "close": "data-copy-key=qic.close.button; data-local-action=close; inert button"
+      },
+      "known_copy": {
+        "ar": ["public component proves a green success popup with heading, subheading, and outline close button; exact localized values unresolved"],
+        "en": ["public component proves a green success popup with heading, subheading, and outline close button; exact localized values unresolved"]
+      },
+      "unknown_copy": ["callback_sent_popup.heading localized text", "callback_sent_popup.subheading localized text", "qic.close.button localized text"]
+    }
+  ],
+  "source_backed_local_improvements": [
+    "Use the original one-stage form and keep all quote buttons inert in preview; do not invent a route, plan modal, quote amount, policy ID, OTP, or checkout step.",
+    "Preserve the source field order: full name, Qatar phone, email, consent. Treat email as optional but format-validate only when non-empty, as the public validator does.",
+    "Implement the Qatar phone preview rule exactly: locked QA/+974, normalized digits, at least 8 local digits, local first digit 3/5/6/7; show the source placeholder and keep the field disabled in local preview.",
+    "Keep the observed Arabic empty-submit errors exact. Do not invent English error wording until a published translation source is available.",
+    "Support the customer-care callback variant as a separate visual state using the same EducationForm component, omitting email as the source does; render the success structure from the public component without claiming a real callback occurred.",
+    "Preserve the original privacy notice URL and QLM consent copy, and keep all sensitive preview controls disabled/non-persistent."
+  ],
+  "blockers": [
+    "The browser capture stopped before real lead submission because full name, phone, email, and consent are sensitive and a phone could initiate OTP/SMS; no successful callback was actually observed.",
+    "The public static route component proves the success popup structure and exact i18n keys but not the localized success strings. The bounded public imports contained no published translation values for callback_sent_popup.heading, callback_sent_popup.subheading, or qic.close.button; these remain marked unknown rather than translated or fabricated.",
+    "No maxLength was published for full name, phone, or email in the fetched component/validator code; maxLength is therefore null.",
+    "No later quote, plan, pricing, customer-record, payment, or checkout stage is publicly observable within the allowed boundary."
+  ],
+  "evidence_index": {
+    "capture_manifest": "/home/ubuntu/qichome/reference/flow-captures/education/education/manifest.json",
+    "observation_row": "/home/ubuntu/qichome/reference/flow-captures/observations.json (item id qic-education-insurance-public-flow)",
+    "ar_ssr_source": "/home/ubuntu/qichome/reference/products/education/ar-source.html",
+    "en_ssr_source": "/home/ubuntu/qichome/reference/products/education/en-source.html",
+    "route_component_cache": "/home/ubuntu/qichome/reference/source-flows/education/assets/DXaeqCc2.js",
+    "validator_cache": "/home/ubuntu/qichome/reference/source-flows/education/assets/C--RRUjO.js",
+    "component_css_cache": "/home/ubuntu/qichome/reference/source-flows/education/assets/education-insurance.Bm3a9ngu.css",
+    "route_discovery": "/home/ubuntu/qichome/reference/public-app/discovery.json (education-insurance___ar/en -> DXaeqCc2.js)"
+  }
+}
