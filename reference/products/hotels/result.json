@@ -1,0 +1,148 @@
+{
+  "id": "hotels",
+  "route": "travel/hotels",
+  "locales": {
+    "en": {
+      "title": "Book Hotels Worldwide from Qatar | QIC Hotels",
+      "source_url": "https://qic.online/en/travel/hotels",
+      "html_path": "/home/ubuntu/qichome/client/src/lib/products/hotels/en.html",
+      "css_path": "/home/ubuntu/qichome/client/public/qic-pages/hotels-en.css",
+      "status": "ok",
+      "ssr": {
+        "main_populated": true,
+        "text_length": 889,
+        "headings": [
+          "Book hotels worldwide",
+          "Weekend escapes around Doha",
+          "Sealine Camp",
+          "Banana Island",
+          "Lusail & Pearl",
+          "Simaisma",
+          "Travel the world safely",
+          "Top destinations",
+          "Rome",
+          "Venice",
+          "Santorini",
+          "London",
+          "Events and experiences in Qatar",
+          "Hotels in QIC App"
+        ]
+      }
+    },
+    "ar": {
+      "title": "احجز فنادق في قطر وحول العالم | قطر للتأمين",
+      "source_url": "https://qic.online/ar/travel/hotels",
+      "html_path": "/home/ubuntu/qichome/client/src/lib/products/hotels/ar.html",
+      "css_path": "/home/ubuntu/qichome/client/public/qic-pages/hotels-ar.css",
+      "status": "ok",
+      "ssr": {
+        "main_populated": true,
+        "text_length": 924,
+        "headings": [
+          "احجز فنادق في قطر وخارجها",
+          "وجهات لعطلة نهاية الأسبوع حول الدوحة",
+          "مخيم سيلاين",
+          "جزيرة الموز",
+          "لوسيل وجزيرة اللؤلؤ",
+          "سميسمة",
+          "سافر حول العالم بأمان",
+          "أفضل الوجهات السياحية",
+          "روما",
+          "البندقية",
+          "سانتوريني",
+          "لندن",
+          "الفعاليات والنشاطات في قطر",
+          "الفنادق في تطبيق قطر للتأمين"
+        ]
+      }
+    }
+  },
+  "paths": {
+    "html": {
+      "en": "/home/ubuntu/qichome/client/src/lib/products/hotels/en.html",
+      "ar": "/home/ubuntu/qichome/client/src/lib/products/hotels/ar.html"
+    },
+    "css": {
+      "en": "/home/ubuntu/qichome/client/public/qic-pages/hotels-en.css",
+      "ar": "/home/ubuntu/qichome/client/public/qic-pages/hotels-ar.css"
+    },
+    "source_metadata": {
+      "en": "/home/ubuntu/qichome/reference/products/hotels/en-metadata.json",
+      "ar": "/home/ubuntu/qichome/reference/products/hotels/ar-metadata.json"
+    }
+  },
+  "section_titles": {
+    "en": [
+      "Book hotels worldwide",
+      "Weekend escapes around Doha",
+      "Travel the world safely",
+      "Top destinations",
+      "Events and experiences in Qatar",
+      "Hotels in QIC App"
+    ],
+    "ar": [
+      "احجز فنادق في قطر وخارجها",
+      "وجهات لعطلة نهاية الأسبوع حول الدوحة",
+      "سافر حول العالم بأمان",
+      "أفضل الوجهات السياحية",
+      "الفعاليات والنشاطات في قطر",
+      "الفنادق في تطبيق قطر للتأمين"
+    ]
+  },
+  "statuses": {
+    "en": "ok",
+    "ar": "ok",
+    "ssr": "populated_and_correct_hotels_product",
+    "asset_downloads": "ok_no_failures",
+    "local_asset_references": "ok",
+    "visual_screenshot_verification": "not_performed"
+  },
+  "interactions": {
+    "main": "Both main nodes retain the original hotels layout and now have data-product-id=hotels.",
+    "search_form": "The source search form is retained as data-local-demo-form with its original visual fields; inputs are disabled and aria-disabled=true, there is no native form element or submission action, and [data-test=hotels-search-form-submit] has data-local-action=demo.",
+    "destination_chips": "The three [data-test=hotels-search-chips-top] controls per locale retain their original classes/text and use data-local-action=demo; no destination search or external reservation action is enabled.",
+    "top_destination_tabs": "The seven [data-test^=top-destinations-tabs-] controls per locale retain their original tab styling and use data-local-action=demo. They have no href/hash or original section IDs, and SSR contains only the Europe card set; no missing tab panels were fabricated and no data-local-target=scroll was added.",
+    "faq_accordion": "No FAQ, accordion, details, answer panels, aria-expanded triggers, or hidden panels were present in either SSR page, so no FAQ annotations were needed.",
+    "anchors": "Four staycation hotel-card links, four top-destination links, the travel-insurance CTA, the experiences CTA, and the two app-store links remain normal anchors with collector-preserved public URLs; parent should localize normal internal source paths and keep informational links non-reservational.",
+    "form_limitations": "No personal-data, identity, phone, email, passport, payment, login, API, source JavaScript, analytics, submission, reservation, or checkout behavior was retained."
+  },
+  "asset_check": {
+    "html_local_references_checked_per_locale": 15,
+    "css_local_references_checked_per_locale": 15,
+    "missing_local_files": [],
+    "unresolved_downloads": [],
+    "collector_failures": {
+      "en": [],
+      "ar": []
+    }
+  },
+  "flow": {
+    "entryUrl": "https://qic.online/en/travel/hotels",
+    "steps": [
+      {
+        "en": "Hotels landing page: search form, weekend staycation cards, travel-insurance banner, and top destinations",
+        "ar": "صفحة الفنادق: نموذج البحث وبطاقات الإقامات القصيرة ولافتة تأمين السفر وأفضل الوجهات"
+      },
+      {
+        "en": "Sealine Camp results page: SSR heading plus search/filter/sort controls; inventory, pricing, and booking UI were not observed",
+        "ar": "صفحة نتائج مخيم سيلاين: عنوان SSR وعناصر البحث والتصفية والفرز؛ لم تتم معاينة المخزون أو الأسعار أو واجهة الحجز"
+      },
+      {
+        "en": "Unavailable — reservation, checkout, and payment sequence was not observed",
+        "ar": "غير متاح — لم تتم معاينة تسلسل الحجز أو إتمام الشراء أو الدفع"
+      }
+    ],
+    "observed": false,
+    "boundary": "Only public GET SSR was inspected for the two localized hotels landing pages and the corresponding public Sealine detail results pages. The detail pages returned populated headings and search/filter/sort controls but no stepper, inventory, price, booking CTA, or downstream reservation route. No source JavaScript execution, API, login, form submission, reservation, payment, inventory/pricing inference, or personal-data capture occurred. Parent may implement a demo-only sequence and must stop before real booking; any later step remains unavailable rather than fabricated."
+  },
+  "source_metadata_paths": {
+    "en": "/home/ubuntu/qichome/reference/products/hotels/en-metadata.json",
+    "ar": "/home/ubuntu/qichome/reference/products/hotels/ar-metadata.json"
+  },
+  "blockers": [
+    "No FAQ or accordion content exists in either SSR page.",
+    "Top-destination tabs have no source section targets and only the Europe card set is present in SSR; other tab content is unobserved and was not fabricated.",
+    "The public Sealine detail pages expose no inventory, pricing, booking CTA, stepper, or reservation/checkout continuation; the final booking step is explicitly unavailable.",
+    "No screenshot or visual rendering verification was performed; parent owns representative visual verification."
+  ]
+}

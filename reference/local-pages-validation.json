@@ -1,0 +1,218 @@
+{
+  "pages": 30,
+  "unsafe_controls": [],
+  "missing_assets": [],
+  "remote_images": [],
+  "stats": [
+    {
+      "product": "accidents",
+      "locale": "ar",
+      "characters": 4772,
+      "images": 8,
+      "h1": 1
+    },
+    {
+      "product": "accidents",
+      "locale": "en",
+      "characters": 5376,
+      "images": 8,
+      "h1": 1
+    },
+    {
+      "product": "bills",
+      "locale": "ar",
+      "characters": 2233,
+      "images": 16,
+      "h1": 1
+    },
+    {
+      "product": "bills",
+      "locale": "en",
+      "characters": 2306,
+      "images": 16,
+      "h1": 1
+    },
+    {
+      "product": "boat",
+      "locale": "ar",
+      "characters": 4408,
+      "images": 7,
+      "h1": 1
+    },
+    {
+      "product": "boat",
+      "locale": "en",
+      "characters": 5439,
+      "images": 7,
+      "h1": 1
+    },
+    {
+      "product": "business",
+      "locale": "ar",
+      "characters": 4608,
+      "images": 11,
+      "h1": 1
+    },
+    {
+      "product": "business",
+      "locale": "en",
+      "characters": 5419,
+      "images": 11,
+      "h1": 1
+    },
+    {
+      "product": "car",
+      "locale": "ar",
+      "characters": 15129,
+      "images": 39,
+      "h1": 1
+    },
+    {
+      "product": "car",
+      "locale": "en",
+      "characters": 17371,
+      "images": 39,
+      "h1": 1
+    },
+    {
+      "product": "education",
+      "locale": "ar",
+      "characters": 2624,
+      "images": 4,
+      "h1": 1
+    },
+    {
+      "product": "education",
+      "locale": "en",
+      "characters": 2973,
+      "images": 4,
+      "h1": 1
+    },
+    {
+      "product": "gadget",
+      "locale": "ar",
+      "characters": 3252,
+      "images": 17,
+      "h1": 1
+    },
+    {
+      "product": "gadget",
+      "locale": "en",
+      "characters": 3471,
+      "images": 17,
+      "h1": 1
+    },
+    {
+      "product": "golf",
+      "locale": "ar",
+      "characters": 2167,
+      "images": 6,
+      "h1": 1
+    },
+    {
+      "product": "golf",
+      "locale": "en",
+      "characters": 2282,
+      "images": 6,
+      "h1": 1
+    },
+    {
+      "product": "home",
+      "locale": "ar",
+      "characters": 10471,
+      "images": 66,
+      "h1": 1
+    },
+    {
+      "product": "home",
+      "locale": "en",
+      "characters": 12429,
+      "images": 66,
+      "h1": 1
+    },
+    {
+      "product": "hotels",
+      "locale": "ar",
+      "characters": 924,
+      "images": 16,
+      "h1": 1
+    },
+    {
+      "product": "hotels",
+      "locale": "en",
+      "characters": 889,
+      "images": 16,
+      "h1": 1
+    },
+    {
+      "product": "life-health",
+      "locale": "ar",
+      "characters": 2945,
+      "images": 12,
+      "h1": 1
+    },
+    {
+      "product": "life-health",
+      "locale": "en",
+      "characters": 3229,
+      "images": 12,
+      "h1": 1
+    },
+    {
+      "product": "retirement",
+      "locale": "ar",
+      "characters": 2909,
+      "images": 4,
+      "h1": 1
+    },
+    {
+      "product": "retirement",
+      "locale": "en",
+      "characters": 3129,
+      "images": 4,
+      "h1": 1
+    },
+    {
+      "product": "school",
+      "locale": "ar",
+      "characters": 2952,
+      "images": 24,
+      "h1": 1
+    },
+    {
+      "product": "school",
+      "locale": "en",
+      "characters": 3462,
+      "images": 24,
+      "h1": 1
+    },
+    {
+      "product": "travel",
+      "locale": "ar",
+      "characters": 6583,
+      "images": 25,
+      "h1": 1
+    },
+    {
+      "product": "travel",
+      "locale": "en",
+      "characters": 9193,
+      "images": 25,
+      "h1": 1
+    },
+    {
+      "product": "visitors",
+      "locale": "ar",
+      "characters": 6522,
+      "images": 7,
+      "h1": 1
+    },
+    {
+      "product": "visitors",
+      "locale": "en",
+      "characters": 7287,
+      "images": 7,
+      "h1": 1
+    }
+  ]
+}

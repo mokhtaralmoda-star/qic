@@ -1,0 +1,146 @@
+{
+  "id": "business",
+  "route": "business-shield",
+  "status": "collected-annotated",
+  "arabic_title": "تأمين الأعمال التجارية",
+  "english_title": "Your business insurance",
+  "html_paths": [
+    "/home/ubuntu/qichome/client/src/lib/products/business/en.html",
+    "/home/ubuntu/qichome/client/src/lib/products/business/ar.html"
+  ],
+  "css_paths": [
+    "/home/ubuntu/qichome/client/public/qic-pages/business-en.css",
+    "/home/ubuntu/qichome/client/public/qic-pages/business-ar.css"
+  ],
+  "metadata_path": "/home/ubuntu/qichome/reference/products/business",
+  "metadata_paths": {
+    "en": "/home/ubuntu/qichome/reference/products/business/en-metadata.json",
+    "ar": "/home/ubuntu/qichome/reference/products/business/ar-metadata.json"
+  },
+  "section_titles": {
+    "en": [
+      "Your business insurance",
+      "We cover all bases",
+      "FAQs",
+      "Get in touch"
+    ],
+    "ar": [
+      "تأمين الأعمال التجارية",
+      "نغطي جميع المشاريع",
+      "الأسئلة المتكررة",
+      "خدمة عملاء QIC"
+    ]
+  },
+  "interaction_notes": "Main nodes carry data-product-id=\"business\". Source-visible Continue/متابعة and Explore all coverages/عرض كل التغطيات buttons are data-local-action=\"demo\" with no source submission target. FAQ h3 triggers retain source classes/data-v attrs/icons and use data-local-action=\"accordion\", data-local-panel=\"business-{locale}-faq-N\", aria-controls, and aria-expanded=false; matching answer nodes use id, data-local-answer, and hidden (hardcoded answer display:none removed). The source-hidden eighth FAQ item wrapper remains source-hidden for the existing Show more/المزيد control, which is marked data-local-action=\"faq-more\". No top-tabs were present. Native tel and external WhatsApp anchors remain intact; callback controls remain disabled and form action submission behavior was removed by the collector.",
+  "blockers": [
+    "The source-visible Continue/متابعة CTA requires company name, Qatar phone, business type, company address, and email; stopped before this sensitive boundary.",
+    "No public next URL or rendered stepper labels were present in either SSR response, so no later original stage was inferred or recreated.",
+    "No screenshot-based visual verification was performed; parent agent handles representative visual verification."
+  ],
+  "flow": {
+    "entryUrl": "https://qic.online/en/business-shield",
+    "entryUrls": {
+      "en": "https://qic.online/en/business-shield",
+      "ar": "https://qic.online/ar/business-shield"
+    },
+    "steps": [
+      {
+        "en": "Business insurance landing page with callback form; Continue CTA (observed SSR)",
+        "ar": "صفحة تأمين الأعمال التجارية مع نموذج معاودة الاتصال؛ زر متابعة (مرصود في SSR)"
+      }
+    ],
+    "observed": true,
+    "boundary": "Stopped at the source-visible Continue/متابعة CTA because it requests company name, phone, business type, company address, and email. No public next URL or rendered stepper labels were available; no form submission, API, login, payment, or sensitive flow was attempted."
+  },
+  "faq_interactions": {
+    "en": [
+      {
+        "id": "business-en-faq-1",
+        "question": "What is business insurance?",
+        "initiallyHidden": true
+      },
+      {
+        "id": "business-en-faq-2",
+        "question": "How much does business insurance cost?",
+        "initiallyHidden": true
+      },
+      {
+        "id": "business-en-faq-3",
+        "question": "Can I get business insurance online?",
+        "initiallyHidden": true
+      },
+      {
+        "id": "business-en-faq-4",
+        "question": "What types of coverages are suitable for a startup business?",
+        "initiallyHidden": true
+      },
+      {
+        "id": "business-en-faq-5",
+        "question": "What insurance coverage is suitable for a restaurant business?",
+        "initiallyHidden": true
+      },
+      {
+        "id": "business-en-faq-6",
+        "question": "What types of business insurance do I need for a home-based business?",
+        "initiallyHidden": true
+      },
+      {
+        "id": "business-en-faq-7",
+        "question": "What does business interruption insurance cover?",
+        "initiallyHidden": true
+      },
+      {
+        "id": "business-en-faq-8",
+        "question": "Do I need business insurance for a small business?",
+        "initiallyHidden": true
+      }
+    ],
+    "ar": [
+      {
+        "id": "business-ar-faq-1",
+        "question": "ما هو تأمين الأعمال التجارية؟",
+        "initiallyHidden": true
+      },
+      {
+        "id": "business-ar-faq-2",
+        "question": "كم هو سعر تأمين الأعمال التجارية؟",
+        "initiallyHidden": true
+      },
+      {
+        "id": "business-ar-faq-3",
+        "question": "هل يمكنني الحصول على تأمين الأعمال التجارية عبر الإنترنت؟",
+        "initiallyHidden": true
+      },
+      {
+        "id": "business-ar-faq-4",
+        "question": "ما هو نوع التأمين المناسب للشركات الناشئة؟",
+        "initiallyHidden": true
+      },
+      {
+        "id": "business-ar-faq-5",
+        "question": "ما هو نوع التأمين المناسب للمطاعم؟",
+        "initiallyHidden": true
+      },
+      {
+        "id": "business-ar-faq-6",
+        "question": "ما هو نوع التأمين المناسب للمشاريع المنزلية؟",
+        "initiallyHidden": true
+      },
+      {
+        "id": "business-ar-faq-7",
+        "question": "ما الذي يغطيه تأمين توقف الأعمال؟",
+        "initiallyHidden": true
+      },
+      {
+        "id": "business-ar-faq-8",
+        "question": "هل من المهم للتأمين على الشركات الصغيرة؟",
+        "initiallyHidden": true
+      }
+    ]
+  },
+  "asset_failures": {
+    "en": [],
+    "ar": []
+  },
+  "unresolved_downloads": []
+}

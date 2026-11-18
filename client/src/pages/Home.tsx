@@ -1,4 +1,11 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { useLocation } from "wouter";
 import { X, ArrowUpRight } from "lucide-react";
 import enMarkup from "@/lib/reference/en.html?raw";
@@ -6,6 +13,13 @@ import arMarkup from "@/lib/reference/ar.html?raw";
 import enMenu from "@/lib/reference/en-menu.html?raw";
 import arMenu from "@/lib/reference/ar-menu.html?raw";
 import actionData from "@/lib/reference/snapshot-actions.json";
+import {
+  changeLocalePath,
+  homepageShell,
+  localHref,
+  localizeMarkup,
+  type LocalProduct,
+} from "@/lib/local-pages";
 
 type Locale = "ar" | "en";
 type MenuLink = { label: string; href: string };
@@ -21,6 +35,7 @@ type Panel =
   | "support"
   | "health-support"
   | "callback"
+  | "wordings"
   | null;
 
 const copy = {
@@ -30,6 +45,7 @@ const copy = {
     support: "استفسارات عامة",
     "health-support": "التأمين الصحي الإلزامي",
     callback: "معاودة الاتصال",
+    wordings: "نص الوثيقة",
     close: "إغلاق",
     contact: "التواصل مع قطر للتأمين",
     email: "البريد الإلكتروني",
@@ -46,6 +62,7 @@ const copy = {
     support: "General questions",
     "health-support": "Mandatory health insurance",
     callback: "Request a callback",
+    wordings: "Policy wordings",
     close: "Close",
     contact: "Contact Qatar Insurance Company",
     email: "Email",
@@ -58,9 +75,26 @@ const copy = {
   },
 };
 
-export default function Home() {
+type HomeProps = {
+  mainHtml?: string;
+  content?: ReactNode;
+  title?: string;
+  viewKey?: string;
+  product?: LocalProduct;
+  showDemoNotice?: boolean;
+};
+
+export default function Home({
+  mainHtml,
+  content,
+  title,
+  viewKey: explicitViewKey,
+  product,
+  showDemoNotice = false,
+}: HomeProps = {}) {
   const [location, navigate] = useLocation();
   const locale: Locale = location.startsWith("/en") ? "en" : "ar";
+  const viewKey = explicitViewKey ?? location;
   const text = copy[locale];
   const actions = (actionData as Record<Locale, Actions>)[locale];
   const [panel, setPanel] = useState<Panel>(null);
@@ -69,7 +103,30 @@ export default function Home() {
   const dialog = useRef<HTMLDialogElement>(null);
   const lastTrigger = useRef<HTMLElement | null>(null);
   const closedNav = useRef<string>("");
-  const markup = locale === "ar" ? arMarkup : enMarkup;
+  const baseMarkup = useMemo(
+    () => localizeMarkup(locale === "ar" ? arMarkup : enMarkup, locale),
+    [locale]
+  );
+  const menuMarkup = useMemo(
+    () => localizeMarkup(locale === "ar" ? arMenu : enMenu, locale),
+    [locale]
+  );
+  const shell = useMemo(() => homepageShell(baseMarkup), [baseMarkup]);
+  const notice = showDemoNotice
+    ? `<div class="qic-local-notice" role="note">${locale === "ar" ? "نسخة واجهة تجريبية — ليست خدمة QIC الرسمية. لا تدخل بيانات شخصية أو بيانات دفع." : "Demo recreation — not an official QIC service. Do not enter personal or payment data."}</div>`
+    : "";
+  const productJourney =
+    showDemoNotice && product
+      ? `<div class="qic-local-journey-link"><a href="/${locale}/${product.route}/demo/1">${locale === "ar" ? "متابعة خطوات العرض التجريبي" : "Continue the demo journey"}<span aria-hidden="true">${locale === "ar" ? "←" : "→"}</span></a></div>`
+      : "";
+  const markup =
+    mainHtml !== undefined
+      ? shell.nav +
+        notice +
+        productJourney +
+        localizeMarkup(mainHtml, locale) +
+        shell.footer
+      : baseMarkup;
   const official = (path: string) => `https://qic.online/${locale}${path}`;
 
   useLayoutEffect(() => {
@@ -80,21 +137,18 @@ export default function Home() {
     closedNav.current =
       root.current?.querySelector("nav.navbar")?.outerHTML ?? "";
     document.title =
-      locale === "ar"
+      title ??
+      (locale === "ar"
         ? "شركة قطر للتأمين | الصفحة الرئيسية"
-        : "Qatar Insurance Company | Homepage";
+        : "Qatar Insurance Company | Homepage");
+    window.scrollTo({ top: 0, behavior: "instant" });
     setPanel(null);
-  }, [locale]);
+  }, [locale, viewKey, title]);
 
   useLayoutEffect(() => {
     const nav = root.current?.querySelector("nav.navbar");
     if (nav && closedNav.current) {
-      nav.outerHTML =
-        panel === "menu"
-          ? locale === "ar"
-            ? arMenu
-            : enMenu
-          : closedNav.current;
+      nav.outerHTML = panel === "menu" ? menuMarkup : closedNav.current;
       root.current
         ?.querySelectorAll<HTMLElement>("[data-qic-action='language']")
         .forEach(button => {
@@ -106,11 +160,36 @@ export default function Home() {
     return () => {
       document.body.classList.remove("overflow-hidden");
     };
-  }, [panel, locale, text.language]);
+  }, [panel, locale, text.language, viewKey, menuMarkup]);
 
   useEffect(() => {
     const element = root.current;
     if (!element) return;
+    if (product)
+      element
+        .querySelectorAll<HTMLElement>(".landing-includes__item")
+        .forEach((item, index) => {
+          const heading = item.querySelector<HTMLElement>("h3,h4");
+          const answer = item.querySelector<HTMLElement>("p");
+          if (!heading || !answer || heading.hasAttribute("data-local-action"))
+            return;
+          answer.id = `local-${product.id}-${locale}-coverage-${index}`;
+          answer.dataset.localAnswer = "";
+          answer.hidden = window.matchMedia("(max-width: 767px)").matches;
+          heading.dataset.localAction = "accordion";
+          heading.dataset.localPanel = answer.id;
+          heading.setAttribute("aria-expanded", String(!answer.hidden));
+        });
+    element
+      .querySelectorAll<HTMLElement>('[data-local-action="accordion"]')
+      .forEach(trigger => {
+        trigger.setAttribute("role", "button");
+        trigger.tabIndex = 0;
+      });
+    element.querySelectorAll<HTMLElement>(".faq__item").forEach(item => {
+      if (item.style.display === "none")
+        item.dataset.localInitiallyHidden = "true";
+    });
     const carouselStates = new Map<
       HTMLElement,
       {
@@ -293,6 +372,128 @@ export default function Home() {
     );
     const onClick = (event: MouseEvent) => {
       const target = event.target as Element;
+      const faqMore = target.closest<HTMLElement>(
+        '[data-test="faq-more-button"], [data-local-action="faq-more"]'
+      );
+      if (faqMore && element.contains(faqMore)) {
+        event.preventDefault();
+        const faq = faqMore.closest(".faq") ?? element;
+        const expanded = faqMore.dataset.localExpanded !== "true";
+        faq
+          .querySelectorAll<HTMLElement>('[data-local-initially-hidden="true"]')
+          .forEach(item => {
+            item.style.display = expanded ? "" : "none";
+          });
+        faqMore.dataset.localExpanded = String(expanded);
+        faqMore.setAttribute("aria-expanded", String(expanded));
+        const label =
+          faqMore.querySelector(".ds-base-button__content-inner") ?? faqMore;
+        label.textContent =
+          locale === "ar"
+            ? expanded
+              ? "عرض أقل"
+              : "المزيد"
+            : expanded
+              ? "Show less"
+              : "Show more";
+        return;
+      }
+      const localAction = target.closest<HTMLElement>("[data-local-action]");
+      if (localAction && element.contains(localAction)) {
+        const action = localAction.dataset.localAction;
+        if (action === "accordion") {
+          const answer = document.getElementById(
+            localAction.dataset.localPanel ?? ""
+          );
+          if (answer) {
+            event.preventDefault();
+            answer.hidden = !answer.hidden;
+            answer.style.display = answer.hidden ? "none" : "block";
+            answer.style.maxHeight = answer.hidden ? "0px" : "none";
+            localAction.setAttribute("aria-expanded", String(!answer.hidden));
+            [localAction, localAction.parentElement].forEach(node => {
+              node?.classList.toggle("active", !answer.hidden);
+              node?.classList.toggle("is-open", !answer.hidden);
+            });
+            return;
+          }
+        } else if (action === "tab") {
+          const panelId = localAction.dataset.localPanel;
+          const selectedPanel = panelId
+            ? document.getElementById(panelId)
+            : null;
+          const group = selectedPanel?.dataset.localTabPanel;
+          if (selectedPanel && group) {
+            event.preventDefault();
+            element
+              .querySelectorAll<HTMLElement>("[data-local-tab-panel]")
+              .forEach(panel => {
+                if (panel.dataset.localTabPanel === group)
+                  panel.hidden = panel !== selectedPanel;
+              });
+            element
+              .querySelectorAll<HTMLElement>('[data-local-action="tab"]')
+              .forEach(tab => {
+                const peer = document.getElementById(
+                  tab.dataset.localPanel ?? ""
+                );
+                if (peer?.dataset.localTabPanel !== group) return;
+                const selected = tab === localAction;
+                tab.classList.toggle("ds-tab--active", selected);
+                tab.classList.toggle("covered__tabs-item--active", selected);
+                tab.classList.toggle("active", selected);
+                tab.setAttribute("aria-selected", String(selected));
+                tab.tabIndex = selected ? 0 : -1;
+              });
+            return;
+          }
+        } else if (action === "wordings") {
+          event.preventDefault();
+          lastTrigger.current = localAction;
+          setPanel("wordings");
+          return;
+        } else if (action === "local-route" && localAction.dataset.localHref) {
+          event.preventDefault();
+          navigate(localAction.dataset.localHref);
+          return;
+        } else if (action === "scroll") {
+          const id = (localAction.dataset.localTarget ?? "").replace(/^#/, "");
+          document
+            .getElementById(id)
+            ?.scrollIntoView({ behavior: "smooth", block: "start" });
+          event.preventDefault();
+          return;
+        } else if (
+          ["demo", "quote", "buy", "continue"].includes(action ?? "") &&
+          product
+        ) {
+          event.preventDefault();
+          navigate(`/${locale}/${product.route}/demo/1`);
+          return;
+        }
+      }
+      const anchor = target.closest<HTMLAnchorElement>("a[href]");
+      if (anchor && element.contains(anchor)) {
+        const local = localHref(anchor.getAttribute("href") ?? "", locale);
+        if (local) {
+          if (
+            event.ctrlKey ||
+            event.metaKey ||
+            event.shiftKey ||
+            event.altKey ||
+            event.button !== 0
+          )
+            return;
+          event.preventDefault();
+          if (local === location && anchor.hash)
+            document
+              .getElementById(anchor.hash.slice(1))
+              ?.scrollIntoView({ behavior: "smooth" });
+          else navigate(local);
+          setPanel(null);
+          return;
+        }
+      }
       const trigger = target.closest<HTMLElement>(
         "[data-qic-action], [data-qic-slide]"
       );
@@ -353,20 +554,11 @@ export default function Home() {
         return;
       event.preventDefault();
       if (action === "language") {
-        navigate(locale === "ar" ? "/en" : "/ar");
-        window.scrollTo({ top: 0, behavior: "instant" });
+        navigate(changeLocalePath(location, locale === "ar" ? "en" : "ar"));
       } else if (action === "renew") {
-        window.open(
-          official("/insurance-renewal"),
-          "_blank",
-          "noopener,noreferrer"
-        );
+        navigate(`/${locale}/insurance-renewal`);
       } else if (action === "login") {
-        window.open(
-          official("/account/login"),
-          "_blank",
-          "noopener,noreferrer"
-        );
+        navigate(`/${locale}/account/login`);
       } else if (action === "reads") {
         window.open(official("/blog"), "_blank", "noopener,noreferrer");
       } else if (
@@ -382,7 +574,7 @@ export default function Home() {
       if (
         (event.key === "Enter" || event.key === " ") &&
         target.matches(
-          "[role='button'][data-qic-action], [role='button'][data-qic-slide]"
+          "[role='button'][data-qic-action], [role='button'][data-qic-slide], [role='button'][data-local-action], [role='tab'][data-local-action]"
         )
       ) {
         event.preventDefault();
@@ -403,11 +595,11 @@ export default function Home() {
       element.removeEventListener("click", onClick);
       element.removeEventListener("keydown", onKey);
     };
-  }, [locale, navigate, text.language]);
+  }, [locale, navigate, text.language, viewKey, product, location]);
 
   useEffect(() => {
     const modal = dialog.current;
-    if (panel === "callback") {
+    if (panel === "callback" || panel === "wordings") {
       if (modal && !modal.open) modal.showModal();
     } else if (modal?.open) modal.close();
     const close = (event: KeyboardEvent) => {
@@ -416,7 +608,7 @@ export default function Home() {
     const outside = (event: MouseEvent) => {
       if (
         !(event.target as Element).closest(
-          ".qic-local-popover, .qic-local-dialog, .navbar__menu, [data-qic-action]"
+          ".qic-local-popover, .qic-local-dialog, .navbar__menu, [data-qic-action], [data-local-action]"
         )
       )
         setPanel(null);
@@ -458,11 +650,30 @@ export default function Home() {
     <>
       <div
         ref={root}
-        key={locale}
+        key={`${locale}:${viewKey}`}
         className="qic-reference-page"
-        dangerouslySetInnerHTML={{ __html: markup }}
-      />
-      {panel && !["menu", "callback"].includes(panel) && (
+        {...(content === undefined
+          ? { dangerouslySetInnerHTML: { __html: markup } }
+          : {})}
+      >
+        {content !== undefined ? (
+          <>
+            <div
+              className="qic-shell-header"
+              dangerouslySetInnerHTML={{ __html: shell.nav }}
+            />
+            {showDemoNotice ? (
+              <div dangerouslySetInnerHTML={{ __html: notice }} />
+            ) : null}
+            {content}
+            <div
+              className="qic-shell-footer"
+              dangerouslySetInnerHTML={{ __html: shell.footer }}
+            />
+          </>
+        ) : undefined}
+      </div>
+      {panel && !["menu", "callback", "wordings"].includes(panel) && (
         <div
           className="qic-local-popover"
           role="menu"
@@ -480,8 +691,12 @@ export default function Home() {
             <a
               key={link.href}
               role="menuitem"
-              href={link.href}
-              target={link.href.startsWith("http") ? "_blank" : undefined}
+              href={localHref(link.href, locale) ?? link.href}
+              target={
+                link.href.startsWith("http") && !localHref(link.href, locale)
+                  ? "_blank"
+                  : undefined
+              }
               rel="noopener noreferrer"
               onClick={closePanel}
             >
@@ -507,15 +722,27 @@ export default function Home() {
             </button>
           </div>
           <section>
-            <h2>{text.callback}</h2>
-            <p>{text.callbackNote}</p>
+            <h2>{panel === "wordings" ? text.wordings : text.callback}</h2>
+            <p>
+              {panel === "wordings"
+                ? locale === "ar"
+                  ? "هذا عرض تجريبي للواجهة. لم يُرفق ملف نص الوثيقة لهذا المنتج في المحتوى العام الذي نُقل، ولا تصدر هذه النسخة أي وثيقة تأمين. يمكنك متابعة خطوات العرض محلياً دون بيانات شخصية."
+                  : "This is an interface demo. No wording file for this product was included in the captured public content, and this recreation does not issue insurance policies. You can continue the local demo without personal data."
+                : text.callbackNote}
+            </p>
             <a
               className="qic-local-primary"
-              href={official("/contacts")}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={
+                panel === "wordings" && product
+                  ? `/${locale}/${product.route}/demo/1`
+                  : `/${locale}/contacts`
+              }
             >
-              {text.contact}
+              {panel === "wordings"
+                ? locale === "ar"
+                  ? "متابعة العرض التجريبي"
+                  : "Continue demo"
+                : text.contact}
               <ArrowUpRight size={18} />
             </a>
             <a className="qic-local-phone" href="tel:8000742" dir="ltr">

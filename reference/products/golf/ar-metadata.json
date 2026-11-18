@@ -1,0 +1,36 @@
+{
+  "id": "golf",
+  "route": "golf-insurance",
+  "locale": "ar",
+  "source_url": "https://qic.online/ar/golf-insurance",
+  "title": "تأمين الغولف | شركة قطر للتأمين",
+  "headings": [
+    "تأمين الغولف في دقيقتين",
+    "تأمين الغولف يشمل",
+    "لماذا قطر للتأمين؟",
+    "نفتخر بثقة أكثر من 650,000 عميل في قطر",
+    "الأسئلة المتكررة",
+    "ما هو تأمين الغولف؟",
+    "هل تأمين الغولف يستحق الشراء؟",
+    "لماذا أحتاج إلى تأمين الغولف؟",
+    "كيف يمكنني تقديم مطالبة تأمين الغولف؟"
+  ],
+  "text_length": 2167,
+  "html_path": "/home/ubuntu/qichome/client/src/lib/products/golf/ar.html",
+  "css_path": "/home/ubuntu/qichome/client/public/qic-pages/golf-ar.css",
+  "assets": {
+    "https://qic.online/web-cdn/qic-connect/assets/fonts/PP-Neue-Montreal/en/woff2/PPNeueMontreal-SemiBold.woff2": "/qic-assets/font-semibold.woff2",
+    "https://qic.online/web-cdn/qic-connect/assets/fonts/PP-Neue-Montreal/en/woff2/PPNeueMontreal-Medium.woff2": "/qic-assets/font-medium.woff2",
+    "https://qic.online/web-cdn/qic-connect/assets/fonts/PP-Neue-Montreal/en/woff2/PPNeueMontreal-Regular.woff2": "/qic-assets/font-regular.woff2",
+    "https://qic.online/web-cdn/qic-connect/assets/fonts/PP-Neue-Montreal/ar/woff2/PPNeueMontrealArabic-Regular.woff2": "/qic-assets/font-arabic-regular.woff2",
+    "https://qic.online/web-cdn/qic-connect/assets/fonts/PP-Neue-Montreal/ar/woff2/PPNeueMontrealArabic-SemiBold.woff2": "/qic-assets/font-arabic-semibold.woff2",
+    "https://qic.online/web-cdn/qic-connect/assets/fonts/PP-Neue-Montreal/ar/woff2/PPNeueMontrealArabic-Medium.woff2": "/qic-assets/font-arabic-medium.woff2",
+    "https://qic.online/web-cdn/qatar/global/fonts/SF-Mono/SFMono-Semibold.woff2": "/qic-assets/font-sfmono-semibold.woff2",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/golf-offer.DsMZG3zd.png": "/qic-product-assets/51ecf5a8fe62bdd71e37.png",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/Since_1964_arabic.CC1PP6Lv.png": "/qic-assets/since-1964-arabic.png",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/2m_users.BBOdo3gJ.png": "/qic-product-assets/bcc000ed7c1cf510aa98.png",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/Shield_star.P_xS71yO.png": "/qic-assets/shield-star.png",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/A_rating_arabic.COI7xeRw.png": "/qic-product-assets/dec2a440fa77e90f3c05.png"
+  },
+  "failures": []
+}

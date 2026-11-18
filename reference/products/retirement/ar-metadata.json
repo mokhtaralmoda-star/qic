@@ -1,0 +1,37 @@
+{
+  "id": "retirement",
+  "route": "retirement-insurance",
+  "locale": "ar",
+  "source_url": "https://qic.online/ar/retirement-insurance",
+  "title": "أفضل خطة ادخار للتقاعد | اضمن مستقبلك اليوم مع شركة قطر للتأمين",
+  "headings": [
+    "اضمن تقاعدك مع مدخرات واستثمارات ذكية",
+    "ادخر وقم بتنمية ثروتك بشروط ميسّرة",
+    "مثال على ذلك",
+    "أهم المزايا",
+    "الأسئلة المتكررة",
+    "ما المبلغ الذي سأحتاجه للتقاعد؟",
+    "ماذا سيحدث إذا لم أتمكن من الاستمرار في المساهمة؟",
+    "هل يمكنني الوصول إلى مدخرات التقاعد الخاصة بي قبل الموعد المحدد؟",
+    "هل يمكنني تعديل المبلغ الذي أساهم به مع مرور الوقت؟",
+    "خدمة عملاء QIC"
+  ],
+  "text_length": 2909,
+  "html_path": "/home/ubuntu/qichome/client/src/lib/products/retirement/ar.html",
+  "css_path": "/home/ubuntu/qichome/client/public/qic-pages/retirement-ar.css",
+  "assets": {
+    "https://qic.online/web-cdn/qic-connect/assets/fonts/PP-Neue-Montreal/en/woff2/PPNeueMontreal-SemiBold.woff2": "/qic-assets/font-semibold.woff2",
+    "https://qic.online/web-cdn/qic-connect/assets/fonts/PP-Neue-Montreal/en/woff2/PPNeueMontreal-Medium.woff2": "/qic-assets/font-medium.woff2",
+    "https://qic.online/web-cdn/qic-connect/assets/fonts/PP-Neue-Montreal/en/woff2/PPNeueMontreal-Regular.woff2": "/qic-assets/font-regular.woff2",
+    "https://qic.online/web-cdn/qic-connect/assets/fonts/PP-Neue-Montreal/ar/woff2/PPNeueMontrealArabic-Regular.woff2": "/qic-assets/font-arabic-regular.woff2",
+    "https://qic.online/web-cdn/qic-connect/assets/fonts/PP-Neue-Montreal/ar/woff2/PPNeueMontrealArabic-SemiBold.woff2": "/qic-assets/font-arabic-semibold.woff2",
+    "https://qic.online/web-cdn/qic-connect/assets/fonts/PP-Neue-Montreal/ar/woff2/PPNeueMontrealArabic-Medium.woff2": "/qic-assets/font-arabic-medium.woff2",
+    "https://qic.online/web-cdn/qatar/global/fonts/SF-Mono/SFMono-Semibold.woff2": "/qic-assets/font-sfmono-semibold.woff2",
+    "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=qa.svg": "/qic-product-assets/a77dffc9a4c7682e2a85.svg",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/vault.Bp8pRouh.webp": "/qic-product-assets/9aba93add8d36e614b8f.webp",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/vault.-yzr-gBE.png": "/qic-product-assets/b898290dff6f00be6832.png",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/calendar.CI8uDxFO.webp": "/qic-product-assets/5f99e80c569eb34178ac.webp",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/calendar.BIo_r6UD.png": "/qic-product-assets/c4138473b15e4510f729.png"
+  },
+  "failures": []
+}

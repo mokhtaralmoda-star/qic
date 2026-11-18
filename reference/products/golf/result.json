@@ -1,0 +1,72 @@
+{
+  "id": "golf",
+  "route": "golf-insurance",
+  "status": "complete_with_quote_boundary",
+  "arabic_title": "تأمين الغولف",
+  "english_title": "Golf Insurance",
+  "html_paths": [
+    "/home/ubuntu/qichome/client/src/lib/products/golf/en.html",
+    "/home/ubuntu/qichome/client/src/lib/products/golf/ar.html"
+  ],
+  "css_paths": [
+    "/home/ubuntu/qichome/client/public/qic-pages/golf-en.css",
+    "/home/ubuntu/qichome/client/public/qic-pages/golf-ar.css"
+  ],
+  "metadata_path": "/home/ubuntu/qichome/reference/products/golf",
+  "metadata_paths": [
+    "/home/ubuntu/qichome/reference/products/golf/en-metadata.json",
+    "/home/ubuntu/qichome/reference/products/golf/ar-metadata.json"
+  ],
+  "section_titles": {
+    "en": [
+      "Golf insurance in 2 minutes",
+      "Golf insurance includes",
+      "Why QIC",
+      "Trusted by over 650,000 customers in Qatar",
+      "FAQs",
+      "What is golf insurance?",
+      "Is it worth getting golf insurance?",
+      "Why do I need golf insurance?",
+      "How can I file a golf insurance claim?"
+    ],
+    "ar": [
+      "تأمين الغولف في دقيقتين",
+      "تأمين الغولف يشمل",
+      "لماذا قطر للتأمين؟",
+      "نفتخر بثقة أكثر من 650,000 عميل في قطر",
+      "الأسئلة المتكررة",
+      "ما هو تأمين الغولف؟",
+      "هل تأمين الغولف يستحق الشراء؟",
+      "لماذا أحتاج إلى تأمين الغولف؟",
+      "كيف يمكنني تقديم مطالبة تأمين الغولف؟"
+    ]
+  },
+  "statuses": {
+    "en": {
+      "source_url": "https://qic.online/en/golf-insurance",
+      "main_populated": true,
+      "text_length": 2282,
+      "asset_download_failures": [],
+      "status": "ok"
+    },
+    "ar": {
+      "source_url": "https://qic.online/ar/golf-insurance",
+      "main_populated": true,
+      "text_length": 2167,
+      "asset_download_failures": [],
+      "status": "ok"
+    }
+  },
+  "interaction_notes": "Both locales preserve the product-specific golf offer, includes cards, benefit/rating sections, policy-wording links, mailto claim link, original classes/data-v attributes, and icons. The main nodes have data-product-id=\"golf\". The outer public quote CTA anchor and its nested button retain the original external href but are annotated data-local-action=\"quote\" for the parent safe demo notice. No top-tabs were present. Each of the four .faq__item-title triggers is annotated data-local-action=\"accordion\", data-local-panel=\"golf-{en|ar}-faq-N\", aria-expanded=\"false\", aria-controls, role=\"button\", and tabindex=\"0\"; matching .faq__item-description nodes have the same unique id, data-local-answer=\"\", and hidden, with the source display:none removed so parent-controlled hidden state is coherent. The mailto:golfinsclaims@qic.com.qa link is preserved.",
+  "blockers": [
+    "The quote CTA leads to the external public entry page https://www.qic-insured.com/Online/GolfInsurance.do, not a local QIC page; it must remain a DEMO-only local action and must not submit to the source service.",
+    "The entry page rendered a single-page quote form with required Email Address and Mobile Number fields plus adult/child counts; its form posts to CreateGolfQuote.do. Inspection stopped at this personal-data/submission boundary; no fields, login, payment, API, or submission flow was recreated.",
+    "No screenshot/render verification was performed by this asset-collection item; visual verification remains with the parent."
+  ],
+  "flow": {
+    "entryUrl": "https://www.qic-insured.com/Online/GolfInsurance.do",
+    "steps": [],
+    "observed": false,
+    "boundary": "One public GET of the quote entry page showed the visible Golf Insurance label, a Tell us about you section, and a Get Your Quote control, but no explicit stepper or multi-step labels. Required Email Address and Mobile Number fields and a POST form to CreateGolfQuote.do were visible; inspection stopped before any sensitive input or submission. No original stages are claimed or invented."
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "id": "gadget",
+  "route": "product/gadget-insurance",
+  "localeTitles": {
+    "en": "Gadget Insurance in Qatar - Get Gadget Insurance Quotes | QIC",
+    "ar": "تأمين الأجهزة المحمولة في قطر - احصل على عرض السعر | قطر للتأمين"
+  },
+  "sectionTitles": {
+    "en": [
+      "Gadget insurance  for everyday tech",
+      "What's included in the coverage",
+      "Keep your high-value gadgets safe",
+      "Phones and tablets",
+      "Laptops",
+      "Hassle-free claims",
+      "Report the damage",
+      "Get approved and fix your device",
+      "Trusted by over 650,000 customers in Qatar",
+      "Why choose QIC?",
+      "FAQ"
+    ],
+    "ar": [
+      "تأمين الأجهزة المحمولة للاستخدام اليومي",
+      "ما الذي تشمله التغطية؟",
+      "حافظ على أجهزتك القيمة",
+      "الهواتف والأجهزة اللوحية",
+      "الحاسوب المحمول",
+      "قدّم مطالبتك إلكترونياً – بدون الحاجة للمعاملات الورقية أو زيارة الفروع",
+      "كيفية تقديم مطالبة",
+      "نفتخر بثقة أكثر من 650,000 عميل في قطر",
+      "لماذا قطر للتأمين؟",
+      "الأسئلة المتكررة"
+    ]
+  },
+  "paths": {
+    "html": {
+      "en": "/home/ubuntu/qichome/client/src/lib/products/gadget/en.html",
+      "ar": "/home/ubuntu/qichome/client/src/lib/products/gadget/ar.html"
+    },
+    "css": {
+      "en": "/home/ubuntu/qichome/client/public/qic-pages/gadget-en.css",
+      "ar": "/home/ubuntu/qichome/client/public/qic-pages/gadget-ar.css"
+    },
+    "metadata": {
+      "en": "/home/ubuntu/qichome/reference/products/gadget/en-metadata.json",
+      "ar": "/home/ubuntu/qichome/reference/products/gadget/ar-metadata.json"
+    },
+    "sourceHtml": {
+      "en": "/home/ubuntu/qichome/reference/products/gadget/en-source.html",
+      "ar": "/home/ubuntu/qichome/reference/products/gadget/ar-source.html"
+    }
+  },
+  "statuses": {
+    "en": {
+      "collection": "ok",
+      "mainPopulated": true,
+      "mainSelector": "#__nuxt > div:not(.navbar):not(.footer)",
+      "faqPairs": 7,
+      "faqAnnotations": 7,
+      "faqAnswerAnnotations": 7,
+      "faqMoreControls": 1,
+      "quoteDemoControls": 0,
+      "assetDownloadFailures": 0,
+      "localReferenceCheck": "ok",
+      "localReferencesChecked": 24
+    },
+    "ar": {
+      "collection": "ok",
+      "mainPopulated": true,
+      "mainSelector": "#__nuxt > div:not(.navbar):not(.footer)",
+      "faqPairs": 7,
+      "faqAnnotations": 7,
+      "faqAnswerAnnotations": 7,
+      "faqMoreControls": 1,
+      "quoteDemoControls": 0,
+      "assetDownloadFailures": 0,
+      "localReferenceCheck": "ok",
+      "localReferencesChecked": 24
+    }
+  },
+  "interactions": {
+    "en": {
+      "faqTriggerSelector": ".faq__item-title[data-local-action=\"accordion\"]",
+      "faqPanelSelector": ".faq__item-description[data-local-answer][hidden]",
+      "faqPanelIds": "gadget-en-faq-1 through gadget-en-faq-7",
+      "initialFaqState": "Every FAQ answer is hidden with the source display:none removed; source FAQ-more control is marked for local handling.",
+      "faqMoreSelector": ".faq .dc-link-button[data-local-action=\"faq-more\"]",
+      "quoteDemoSelector": "[data-local-action=\"quote\"], [data-local-action=\"demo\"]",
+      "quoteDemoCount": 0,
+      "nativeActions": "tel: and mailto: links are preserved; the informational Policy wordings button remains unannotated; no form or personal-data control occurs in the landing SSR main."
+    },
+    "ar": {
+      "faqTriggerSelector": ".faq__item-title[data-local-action=\"accordion\"]",
+      "faqPanelSelector": ".faq__item-description[data-local-answer][hidden]",
+      "faqPanelIds": "gadget-ar-faq-1 through gadget-ar-faq-7",
+      "initialFaqState": "Every FAQ answer is hidden with the source display:none removed; source FAQ-more control is marked for local handling.",
+      "faqMoreSelector": ".faq .dc-link-button[data-local-action=\"faq-more\"]",
+      "quoteDemoSelector": "[data-local-action=\"quote\"], [data-local-action=\"demo\"]",
+      "quoteDemoCount": 0,
+      "nativeActions": "tel: and mailto: links are preserved; the informational Policy wordings button remains unannotated; no form or personal-data control occurs in the landing SSR main."
+    }
+  },
+  "flow": {
+    "entryUrl": "https://qic.online/en/product/gadget-insurance",
+    "entryUrls": {
+      "en": "https://qic.online/en/product/gadget-insurance",
+      "ar": "https://qic.online/ar/product/gadget-insurance"
+    },
+    "steps": [
+      {
+        "en": "Get an offer",
+        "ar": "احصل على العرض"
+      },
+      {
+        "en": "Enter your mobile number to get started",
+        "ar": "احصل على عرض شخصي من خلال مكالمة سريعة"
+      }
+    ],
+    "observed": false,
+    "boundary": "Only localized serialized hero labels imply a mobile-number prompt. No CTA target, step transition, phone/device serial field, payment, auth, API, or submission was followed; stop at that boundary."
+  },
+  "provenance": {
+    "cachedSources": {
+      "en": "/home/ubuntu/qichome/reference/products/gadget/en-source.html",
+      "ar": "/home/ubuntu/qichome/reference/products/gadget/ar-source.html"
+    },
+    "selectedRenderedContainer": "#__nuxt > div:not(.navbar):not(.footer)",
+    "collector": "reference/collect_product.py collect(page_id, route, locale, main_selector=...)",
+    "sourcePublicUrls": {
+      "en": "https://qic.online/en/product/gadget-insurance",
+      "ar": "https://qic.online/ar/product/gadget-insurance"
+    },
+    "shellPolicy": "Only nav/header and footer were excluded; no product sections were fabricated or replaced with a template."
+  },
+  "renderingClaim": "No perfect-rendering claim. Outputs preserve the populated SSR product sections, source classes/data-v attributes, downloaded local CSS/assets, and sanitized non-submitting controls; browser visual verification was not performed.",
+  "blockers": [
+    "No SSR quote/buy/continue button or anchor was present; the hero form is empty and the flow stops before mobile-number collection.",
+    "No forms, PII fields, submissions, payments, API/auth calls, or subsequent pages were used."
+  ]
+}

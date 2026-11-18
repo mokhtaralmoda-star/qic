@@ -1,0 +1,167 @@
+{
+  "id": "travel",
+  "route": "travel-insurance",
+  "status": "collected-and-annotated",
+  "arabic_title": "🧳 اشترِ تأمين السفر في دقيقتين | QIC",
+  "english_title": "🧳 Travel Insurance in 2 Mins | Qatar Insurance Company",
+  "html_paths": [
+    "/home/ubuntu/qichome/client/src/lib/products/travel/en.html",
+    "/home/ubuntu/qichome/client/src/lib/products/travel/ar.html"
+  ],
+  "css_paths": [
+    "/home/ubuntu/qichome/client/public/qic-pages/travel-en.css",
+    "/home/ubuntu/qichome/client/public/qic-pages/travel-ar.css"
+  ],
+  "metadata_path": "/home/ubuntu/qichome/reference/products/travel/result.json",
+  "source_paths": {
+    "en": "/home/ubuntu/qichome/reference/products/travel/en-source.html",
+    "ar": "/home/ubuntu/qichome/reference/products/travel/ar-source.html"
+  },
+  "locale_metadata_paths": {
+    "en": "/home/ubuntu/qichome/reference/products/travel/en-metadata.json",
+    "ar": "/home/ubuntu/qichome/reference/products/travel/ar-metadata.json"
+  },
+  "asset_directory": "/home/ubuntu/qichome/client/public/qic-product-assets",
+  "section_titles": {
+    "en": [
+      "What's covered",
+      "Health",
+      "Trip",
+      "Belongings",
+      "Customize your plan",
+      "Get rewarded for being insured",
+      "Why QIC",
+      "Trusted by over 650,000 customers in Qatar",
+      "FAQs",
+      "What does travel insurance cover?",
+      "Where and how can I get travel insurance in Qatar?",
+      "What documents do I need to get insurance? Do I need to scan and submit them after I get the insurance?",
+      "How long can my policy be valid?",
+      "Which countries does travel insurance from Qatar cover?",
+      "Can I use your insurance to apply for a Schengen visa?",
+      "Can I buy travel insurance to Georgia from Qatar?",
+      "Can I get travel insurance for a one-way trip without a return ticket?",
+      "Can people over 70 years of age get a travel insurance policy?",
+      "How do I file a travel insurance claim in Qatar or abroad?",
+      "How much will my travel insurance cost?",
+      "Can I get travel insurance if I’m already traveling?",
+      "Does my travel insurance cover any pre-existing conditions?",
+      "Does QIC offer travel insurance to people traveling to Qatar as well?",
+      "Does travel insurance cover adventure sports and winter activities?",
+      "What does my COVID-19 travel insurance cover include?",
+      "Do you have policy excess?",
+      "Can I buy your travel insurance for the family?"
+    ],
+    "ar": [
+      "تفاصيل التأمين",
+      "الصحة",
+      "السفر",
+      "المتعلقات",
+      "خصص وثيقة تأمينك",
+      "احصل على مكافآت مقابل تأمينك",
+      "لماذا قطر للتأمين؟",
+      "نفتخر بثقة أكثر من 650,000 عميل في قطر",
+      "الأسئلة المتكررة",
+      "ما الذي يغطيه تأمين السفر؟",
+      "أين وكيف يمكنني الحصول على تأمين السفر؟",
+      "ما هي الوثائق التي أحتاجها للحصول على التأمين؟ هل أحتاج إلى تصوير أي أوراق وتقديمها بعد الحصول على التأمين؟",
+      "ما هي مدة صلاحية وثيقة التأمين الخاصة بي؟",
+      "ما هي الدول التي يشملها التأمين؟",
+      "هل يمكنني استخدام التأمين الخاص بكم للتقديم على تأشيرة شنغن؟",
+      "هل يمكنني الحصول على تأمين لرحلة الذهاب فقط؟",
+      "هل يمكن للأشخاص الذين تزيد أعمارهم عن 70 عامًا الحصول على وثيقة تأمين سفر؟",
+      "كيف يمكنني تقديم مطالبة؟",
+      "ما هي تكلفة تأمين السفر الخاص بي؟",
+      "هل تقدمون أي خصومات؟",
+      "هل يغطي تأمين السفر الخاص بي العلاجات الطبية للأمراض الموجودة مسبقا؟",
+      "هل تقدم شركة قطر للتأمين تأمين السفر للمسافرين إلى قطر أيضا؟",
+      "هل يمكنني الحصول على تأمين لرياضات الشتاء من خلالكم؟",
+      "ما الذي تشمله تغطية تأمين السفر الخاصة بكوفيد-19؟",
+      "هل تتضمن الوثيقة رسومًا إضافية؟",
+      "هل يمكنني شراء تأمين السفر لعائلتي؟"
+    ]
+  },
+  "statuses": {
+    "en": {
+      "collection": "success",
+      "source_url": "https://qic.online/en/travel-insurance",
+      "ssr_main": "populated-correct-travel-insurance-page; not loader, redirect, or error",
+      "html": "collected-and-annotated",
+      "css": "collected",
+      "heading_count": 27,
+      "asset_count": 20,
+      "download_failures": 0,
+      "local_asset_check": "passed",
+      "calendar_entry_get": "HTTP 200 Request Rejected; no main; snapshot saved"
+    },
+    "ar": {
+      "collection": "success",
+      "source_url": "https://qic.online/ar/travel-insurance",
+      "ssr_main": "populated-correct-travel-insurance-page; not loader, redirect, or error",
+      "html": "collected-and-annotated",
+      "css": "collected",
+      "heading_count": 26,
+      "asset_count": 20,
+      "download_failures": 0,
+      "local_asset_check": "passed",
+      "calendar_entry_get": "HTTP 200 Request Rejected; no main; snapshot saved"
+    }
+  },
+  "interactions": {
+    "product_identity": "Both <main> nodes carry data-product-id=\"travel\".",
+    "faq": {
+      "trigger_selector": ".faq .faq__item-title[data-local-action=\"accordion\"]",
+      "panel_selector": ".faq .faq__item-description[data-local-answer]",
+      "count_per_locale": {
+        "en": 18,
+        "ar": 17
+      },
+      "panel_id_pattern": "travel-LOCALE-faq-N",
+      "initial_state": "All answer panels retain source-closed state via hidden; hardcoded display:none was removed from answer panels.",
+      "aria": "Each trigger has data-local-panel, aria-controls, and aria-expanded=false; each answer has matching id and data-local-answer."
+    },
+    "safe_actions": [
+      "The normal travel insurance online anchor is annotated data-local-action=\"quote\" in each locale; parent should show a local demo notice rather than follow/submit to the rejected calendar flow.",
+      "No inert Buy/Get quote/Continue buttons were present in either collected product main, so no synthetic button was added.",
+      "No top-tabs or section-navigation controls were observed.",
+      "Native tel: and public WhatsApp anchors were preserved; no login, payment, form, submission, or API flow was recreated.",
+      "Internal/related informational links remain source-resolved for parent localization; no additional product pages were fetched."
+    ],
+    "tabs": "none observed",
+    "forms": "No forms, inputs, textareas, or selects were present in either collected product main."
+  },
+  "flow": {
+    "entryUrl": "https://qic.online/en/travel-insurance",
+    "localizedEntryUrls": {
+      "en": "https://qic.online/en/travel-insurance",
+      "ar": "https://qic.online/ar/travel-insurance"
+    },
+    "calendarEntryUrls": {
+      "en": "https://qic.online/en/travel-insurance/outbound/calendar",
+      "ar": "https://qic.online/ar/travel-insurance/outbound/calendar"
+    },
+    "snapshotPaths": {
+      "en": "/home/ubuntu/qichome/reference/products/travel/en-calendar-source.html",
+      "ar": "/home/ubuntu/qichome/reference/products/travel/ar-calendar-source.html"
+    },
+    "steps": [
+      {
+        "en": "Observed: populated public travel-insurance SSR product page with coverage, rewards, trust, FAQ, policy wording, and a travel-insurance-online quote entry anchor.",
+        "ar": "تمت ملاحظته: صفحة SSR عامة مكتملة لمنتج تأمين السفر تتضمن التغطيات والمكافآت والثقة والأسئلة الشائعة ونص الوثيقة ورابط دخول للحصول على تأمين السفر عبر الإنترنت."
+      },
+      {
+        "en": "Unavailable: the public outbound calendar/quote entry GET returned HTTP 200 \"Request Rejected\" with no <main>; no original calendar, quote, or later step labels were exposed.",
+        "ar": "غير متاح: أعاد طلب GET العام لمدخل تقويم/عرض سعر السفر للخارج HTTP 200 مع \"Request Rejected\" ومن دون <main>؛ لم تظهر تسميات التقويم أو عرض السعر أو أي مراحل لاحقة أصلية."
+      }
+    ],
+    "observed": false,
+    "entry_observed": true,
+    "boundary": "Stopped at the rejected public calendar/quote entry, before any identity, personal-information, authentication, document, or payment stage. Parent may implement only a local demo notice; no downstream original stages were invented or traversed."
+  },
+  "blockers": [
+    "Both localized public calendar/quote entry GETs returned HTTP 200 \"Request Rejected\" with no rendered main, so no original quote/calendar step sequence could be verified.",
+    "The flow was deliberately stopped before identity, personal-information, authentication, document, submission, or payment stages; no source application JavaScript or API was executed.",
+    "No unresolved asset downloads: both collector metadata failures arrays are empty and all local HTML/CSS asset references passed existence checks.",
+    "No screenshot-based rendering claim is made; representative visual verification remains with the parent agent."
+  ]
+}

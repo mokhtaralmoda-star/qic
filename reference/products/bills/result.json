@@ -1,0 +1,166 @@
+{
+  "id": "bills",
+  "route": "product/bill-protect",
+  "status": "ok",
+  "english_title": "Secure Your Finances with QIC's Bill Protect",
+  "arabic_title": "أمّن وضعك المالي مع تأمين الفواتير من قطر للتأمين",
+  "locale_titles": {
+    "en": "Utility bill protection",
+    "ar": "حماية فواتير الخدمات العامة"
+  },
+  "section_titles": {
+    "en": [
+      "What’s covered",
+      "Who needs bill protection",
+      "How bill protection works",
+      "How to make a claim",
+      "Notify us via call center or email",
+      "We transfer payments directly to the service provider",
+      "Trusted by over 650,000 customers in Qatar",
+      "Why QIC"
+    ],
+    "ar": [
+      "تفاصيل التأمين",
+      "من يحتاج إلى تأمين الفواتير؟",
+      "كيف تعمل حماية الفواتير",
+      "كيفية تقديم مطالبة",
+      "أبلغنا عبر مركز الاتصال أو البريد الإلكتروني",
+      "نقوم بتحويل المدفوعات مباشرة إلى مزودي الخدمة",
+      "نفتخر بثقة أكثر من 650,000 عميل في قطر",
+      "اختر شركة التأمين رقم 1"
+    ]
+  },
+  "faq_titles": {
+    "en": [],
+    "ar": []
+  },
+  "html_paths": [
+    "/home/ubuntu/qichome/client/src/lib/products/bills/en.html",
+    "/home/ubuntu/qichome/client/src/lib/products/bills/ar.html"
+  ],
+  "css_paths": [
+    "/home/ubuntu/qichome/client/public/qic-pages/bills-en.css",
+    "/home/ubuntu/qichome/client/public/qic-pages/bills-ar.css"
+  ],
+  "source_paths": [
+    "/home/ubuntu/qichome/reference/products/bills/en-source.html",
+    "/home/ubuntu/qichome/reference/products/bills/ar-source.html"
+  ],
+  "metadata_paths": [
+    "/home/ubuntu/qichome/reference/products/bills/en-metadata.json",
+    "/home/ubuntu/qichome/reference/products/bills/ar-metadata.json"
+  ],
+  "metadata_path": "/home/ubuntu/qichome/reference/products/bills/result.json",
+  "paths": {
+    "en": {
+      "html": "/home/ubuntu/qichome/client/src/lib/products/bills/en.html",
+      "css": "/home/ubuntu/qichome/client/public/qic-pages/bills-en.css",
+      "source": "/home/ubuntu/qichome/reference/products/bills/en-source.html",
+      "metadata": "/home/ubuntu/qichome/reference/products/bills/en-metadata.json"
+    },
+    "ar": {
+      "html": "/home/ubuntu/qichome/client/src/lib/products/bills/ar.html",
+      "css": "/home/ubuntu/qichome/client/public/qic-pages/bills-ar.css",
+      "source": "/home/ubuntu/qichome/reference/products/bills/ar-source.html",
+      "metadata": "/home/ubuntu/qichome/reference/products/bills/ar-metadata.json"
+    }
+  },
+  "selector": "#__nuxt > div:first-of-type",
+  "statuses": {
+    "en": {
+      "collection": "ok",
+      "main": "populated",
+      "annotation": "ok",
+      "faq_count": 0,
+      "faq_more_count": 0,
+      "quote_demo_count": 0,
+      "asset_failures": 0,
+      "forms": 0,
+      "named_inputs": 0
+    },
+    "ar": {
+      "collection": "ok",
+      "main": "populated",
+      "annotation": "ok",
+      "faq_count": 0,
+      "faq_more_count": 0,
+      "quote_demo_count": 0,
+      "asset_failures": 0,
+      "forms": 0,
+      "named_inputs": 0
+    }
+  },
+  "interactions": {
+    "en": {
+      "faq": {
+        "selector": "section.faq .faq__item-title",
+        "action": "accordion",
+        "count": 0,
+        "panel_prefix": "bills-en-faq-N",
+        "answer_selector": "[data-local-answer]",
+        "initial_state": "no rendered FAQ nodes in SSR main",
+        "show_more_count": 0
+      },
+      "quote_demo": {
+        "count": 0,
+        "controls": [],
+        "note": "No rendered quote/buy/continue control; the empty #hero-form is the known source flow boundary."
+      },
+      "policy_wording": {
+        "count": 1,
+        "note": "Rendered as a source button and kept as a non-flow informational control."
+      },
+      "normal_links": "Preserved by the collector; this rendered main contains no anchors.",
+      "forms": "No forms or named controls; no PII/submission/payment flow recreated."
+    },
+    "ar": {
+      "faq": {
+        "selector": "section.faq .faq__item-title",
+        "action": "accordion",
+        "count": 0,
+        "panel_prefix": "bills-ar-faq-N",
+        "answer_selector": "[data-local-answer]",
+        "initial_state": "no rendered FAQ nodes in SSR main",
+        "show_more_count": 0
+      },
+      "quote_demo": {
+        "count": 0,
+        "controls": [],
+        "note": "No rendered quote/buy/continue control; the empty #hero-form is the known source flow boundary."
+      },
+      "policy_wording": {
+        "count": 1,
+        "note": "Rendered as a source button and kept as a non-flow informational control."
+      },
+      "normal_links": "Preserved by the collector; this rendered main contains no anchors.",
+      "forms": "No forms or named controls; no PII/submission/payment flow recreated."
+    }
+  },
+  "interaction_notes": "Both locales retain the actual Bill Protect SSR hero and product sections with source classes, data-v attributes, linked CSS, and local assets. The selected visual container is #__nuxt > div:first-of-type and is renamed to main with data-product-id=bills. The rendered source contains no FAQ nodes, FAQ-more control, or quote/buy/continue control; no interactions or content were fabricated. The empty #hero-form is the known flow boundary and needs no follow-up. The policy-wording button remains a non-flow source control. No PII, forms, submissions, payments, login, or API flow was recreated.",
+  "provenance": {
+    "source_urls": {
+      "en": "https://qic.online/en/product/bill-protect",
+      "ar": "https://qic.online/ar/product/bill-protect"
+    },
+    "collector": "/home/ubuntu/qichome/reference/collect_product.py",
+    "main_selector": "#__nuxt > div:first-of-type",
+    "source_basis": "public SSR HTML plus linked public stylesheets/assets",
+    "rendering_claim": false,
+    "rendering_note": "This is an SSR extraction with source CSS/assets, not a claim of perfect rendering."
+  },
+  "flow": {
+    "entryUrl": {
+      "en": "https://qic.online/en/product/bill-protect",
+      "ar": "https://qic.online/ar/product/bill-protect"
+    },
+    "steps": [
+      {
+        "en": "Request a consultation",
+        "ar": "احصل على عرض شخصي الآن"
+      }
+    ],
+    "observed": true,
+    "boundary": "The public SSR hero form container (#hero-form) is empty. Stop at this known boundary; no follow-up is needed and no form, PII, submission, API, payment, or login flow was recreated."
+  },
+  "blockers": []
+}

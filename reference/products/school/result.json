@@ -1,0 +1,293 @@
+{
+  "id": "school",
+  "route": "product/school-fees",
+  "status": "localized-translation",
+  "english_title": "Secure your child’s education",
+  "arabic_title": "أمّن تعليم طفلك",
+  "html_paths": [
+    "/home/ubuntu/qichome/client/src/lib/products/school/en.html",
+    "/home/ubuntu/qichome/client/src/lib/products/school/ar.html"
+  ],
+  "css_paths": [
+    "/home/ubuntu/qichome/client/public/qic-pages/school-en.css",
+    "/home/ubuntu/qichome/client/public/qic-pages/school-ar.css"
+  ],
+  "metadata_path": "/home/ubuntu/qichome/reference/products/school/result.json",
+  "interaction_notes": "main[data-product-id=\"school\"] is present in both locale artifacts. All three a[data-sf-role=\"hero-continue-button\"] controls retain their original classes, icon markup, and public href provenance, but carry data-local-action=\"demo\" so the parent can intercept them with a safe notice instead of starting a live quote flow. The floating button[data-sf-role=\"show-form\"] also carries data-local-action=\"demo\". The collector converted the two source forms to div[data-local-demo-form] and kept the original presentation while disabling six radio inputs with aria-disabled=\"true\"; there is no form element, submission action, PII field, API call, login, or payment flow. No FAQ/accordion triggers, answer panels, or top-tabs were found inside main, so no accordion/scroll annotations were added. The public Policy wordings PDF and Learn more informational anchor remain normal anchors; no tel: or mailto: actions were present.",
+  "blockers": [
+    "The Arabic artifact now uses a natural Arabic localization of the observed English fallback; no official Arabic source copy was available and no official Arabic wording is claimed.",
+    "The public CTA flow is bounded at the observed /about targets because the captured SSR contains no stepper/progress/wizard labels or additional original stages. No follow-up form, account, payment, API, or personal-data flow was accessed.",
+    "No browser screenshot or visual render verification was performed in this subtask; parent should perform representative visual verification."
+  ],
+  "locales": {
+    "en": {
+      "title": "Secure your child’s education",
+      "source_url": "https://school.qic.online/en",
+      "html_path": "/home/ubuntu/qichome/client/src/lib/products/school/en.html",
+      "css_path": "/home/ubuntu/qichome/client/public/qic-pages/school-en.css",
+      "status": "ok",
+      "headings": [
+        "Secure your child’s education",
+        "Keeping child’s education on track",
+        "If you lose your job unexpectedly",
+        "After child’s loss of a parent or relative",
+        "When your child can’t attend school",
+        "School fee insurance for every stage of education",
+        "Kindergarten",
+        "School",
+        "University",
+        "How school fees protection works",
+        "One full academic year coverage",
+        "Flexible plans for any budget",
+        "Hassle-free claims",
+        "Report the claim via call center",
+        "We process claims  within 7 days",
+        "Trusted by over 650,000 drivers in Qatar",
+        "Why QIC",
+        "Keeping you safe since 1964",
+        "Сustomers  in GCC region",
+        "Best Insurance Company Digital Transformation in Qatar",
+        "MSCI's  Highest ESG Award"
+      ],
+      "section_titles": [
+        "Keeping child’s education on track",
+        "School fee insurance for every stage of education",
+        "How school fees protection works",
+        "Hassle-free claims",
+        "Trusted by over 650,000 drivers in Qatar",
+        "Why QIC"
+      ],
+      "text_length": 3586,
+      "collector_failures": [],
+      "demo_controls": [
+        {
+          "tag": "a",
+          "role": "hero-continue-button",
+          "action": "demo",
+          "label": "Check your price",
+          "href": "https://school.qic.online/en/about"
+        },
+        {
+          "tag": "a",
+          "role": "hero-continue-button",
+          "action": "demo",
+          "label": "Check your price",
+          "href": "https://school.qic.online/en/about"
+        },
+        {
+          "tag": "button",
+          "role": "show-form",
+          "action": "demo",
+          "label": "Get from QAR 29/ year",
+          "href": null
+        },
+        {
+          "tag": "a",
+          "role": "hero-continue-button",
+          "action": "demo",
+          "label": "Check your price",
+          "href": "https://school.qic.online/en/about"
+        }
+      ],
+      "missing_local_files": [],
+      "has_faq_or_accordion": false,
+      "form_count": 0,
+      "demo_form_count": 2,
+      "disabled_control_count": 6
+    },
+    "ar": {
+      "title": "أمّن تعليم طفلك",
+      "source_url": "https://school.qic.online/en",
+      "html_path": "/home/ubuntu/qichome/client/src/lib/products/school/ar.html",
+      "css_path": "/home/ubuntu/qichome/client/public/qic-pages/school-ar.css",
+      "status": "localized-translation",
+      "headings": [
+        "أمّن تعليم طفلك",
+        "حافظ على استمرارية تعليم طفلك",
+        "إذا فقدت وظيفتك بشكل مفاجئ",
+        "بعد فقدان طفلك لأحد والديه أو أقاربه",
+        "عندما يتعذّر على طفلك حضور المدرسة",
+        "تأمين الرسوم الدراسية لكل مرحلة من مراحل التعليم",
+        "روضة الأطفال",
+        "المدرسة",
+        "الجامعة",
+        "كيف تعمل حماية الرسوم الدراسية",
+        "تغطية سنة دراسية كاملة",
+        "خطط مرنة تناسب أي ميزانية",
+        "مطالبات بلا متاعب",
+        "أبلغ عن المطالبة عبر مركز الاتصال",
+        "نعالج المطالبات  خلال 7 أيام",
+        "محل ثقة أكثر من 650,000 سائق في قطر",
+        "لماذا QIC",
+        "نحافظ على سلامتك منذ 1964",
+        "العملاء  في منطقة دول مجلس التعاون الخليجي",
+        "أفضل شركة تأمين في مجال التحول الرقمي في قطر",
+        "أعلى جائزة ESG من MSCI"
+      ],
+      "section_titles": [
+        "حافظ على استمرارية تعليم طفلك",
+        "تأمين الرسوم الدراسية لكل مرحلة من مراحل التعليم",
+        "كيف تعمل حماية الرسوم الدراسية",
+        "مطالبات بلا متاعب",
+        "محل ثقة أكثر من 650,000 سائق في قطر",
+        "لماذا QIC"
+      ],
+      "text_length": 3073,
+      "collector_failures": [],
+      "demo_controls": [
+        {
+          "tag": "a",
+          "role": "hero-continue-button",
+          "action": "demo",
+          "label": "Check your price",
+          "href": "https://school.qic.online/en/about"
+        },
+        {
+          "tag": "a",
+          "role": "hero-continue-button",
+          "action": "demo",
+          "label": "Check your price",
+          "href": "https://school.qic.online/en/about"
+        },
+        {
+          "tag": "button",
+          "role": "show-form",
+          "action": "demo",
+          "label": "Get from QAR 29/ year",
+          "href": null
+        },
+        {
+          "tag": "a",
+          "role": "hero-continue-button",
+          "action": "demo",
+          "label": "Check your price",
+          "href": "https://school.qic.online/en/about"
+        }
+      ],
+      "missing_local_files": [],
+      "has_faq_or_accordion": false,
+      "form_count": 0,
+      "demo_form_count": 2,
+      "disabled_control_count": 6
+    }
+  },
+  "requested_urls": {
+    "en": "https://qic.online/en/product/school-fees",
+    "ar": "https://qic.online/ar/product/school-fees"
+  },
+  "section_titles": {
+    "en": [
+      "Keeping child’s education on track",
+      "School fee insurance for every stage of education",
+      "How school fees protection works",
+      "Hassle-free claims",
+      "Trusted by over 650,000 drivers in Qatar",
+      "Why QIC"
+    ],
+    "ar": [
+      "حافظ على استمرارية تعليم طفلك",
+      "تأمين الرسوم الدراسية لكل مرحلة من مراحل التعليم",
+      "كيف تعمل حماية الرسوم الدراسية",
+      "مطالبات بلا متاعب",
+      "محل ثقة أكثر من 650,000 سائق في قطر",
+      "لماذا QIC"
+    ]
+  },
+  "asset_validation": {
+    "en": {
+      "missing_local_files": [],
+      "metadata_failures": []
+    },
+    "ar": {
+      "missing_local_files": [],
+      "metadata_failures": []
+    }
+  },
+  "flow": {
+    "entryUrl": "https://school.qic.online/en",
+    "steps": [
+      {
+        "en": "Check your price → https://school.qic.online/en/about (repeated hero CTA; public target observed in SSR)",
+        "ar": "ترجمة عربية محلية للنص الإنجليزي المرصود؛ «تحقّق من سعرك» → https://school.qic.online/en/about (تبقى الوجهة العامة الأصلية كما هي)"
+      }
+    ],
+    "observed": false,
+    "boundary": "The captured SSR exposes only public informational targets: Check your price → https://school.qic.online/en/about and Learn more → https://qic.online/en/about. No stepper, progress, wizard, or later stage labels were present; stop before any form/account/payment/personal-data boundary and do not invent later stages."
+  },
+  "interactions": {
+    "en": [
+      {
+        "tag": "a",
+        "role": "hero-continue-button",
+        "action": "demo",
+        "label": "Check your price",
+        "href": "https://school.qic.online/en/about"
+      },
+      {
+        "tag": "a",
+        "role": "hero-continue-button",
+        "action": "demo",
+        "label": "Check your price",
+        "href": "https://school.qic.online/en/about"
+      },
+      {
+        "tag": "button",
+        "role": "show-form",
+        "action": "demo",
+        "label": "Get from QAR 29/ year",
+        "href": null
+      },
+      {
+        "tag": "a",
+        "role": "hero-continue-button",
+        "action": "demo",
+        "label": "Check your price",
+        "href": "https://school.qic.online/en/about"
+      }
+    ],
+    "ar": [
+      {
+        "tag": "a",
+        "role": "hero-continue-button",
+        "action": "demo",
+        "label": "تحقّق من سعرك",
+        "href": "https://school.qic.online/en/about"
+      },
+      {
+        "tag": "a",
+        "role": "hero-continue-button",
+        "action": "demo",
+        "label": "تحقّق من سعرك",
+        "href": "https://school.qic.online/en/about"
+      },
+      {
+        "tag": "button",
+        "role": "show-form",
+        "action": "demo",
+        "label": "ابتداءً من QAR 29/ سنة",
+        "href": null
+      },
+      {
+        "tag": "a",
+        "role": "hero-continue-button",
+        "action": "demo",
+        "label": "تحقّق من سعرك",
+        "href": "https://school.qic.online/en/about"
+      }
+    ],
+    "faq_or_accordion": "none observed in main",
+    "top_tabs": "none observed in main"
+  },
+  "translation_provenance": {
+    "status": "localized-translation",
+    "source_locale": "en",
+    "source_url": "https://school.qic.online/en",
+    "source_basis": "Observed English fallback after the requested Arabic product URL redirected to the English school page.",
+    "official_arabic_copy": false,
+    "scope": "All visible text and textual accessibility attributes in ar.html were translated into natural Arabic; text embedded inside source images is listed separately as untranslatable. DOM, classes, data-local-action demo annotations, image URLs, styles, disabled inputs, and safe demo-only behavior were preserved.",
+    "untranslatable_embedded_image_text": [
+      "1964 since",
+      "AAA rating"
+    ]
+  }
+}

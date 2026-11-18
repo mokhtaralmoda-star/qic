@@ -1,0 +1,125 @@
+{
+  "id": "boat",
+  "route": "boat-yacht-insurance",
+  "status": "complete",
+  "locale_titles": {
+    "en": "Boat & yacht insurance \nin 2 minutes",
+    "ar": "تأمين القوارب واليخوت"
+  },
+  "page_titles": {
+    "en": "⛵ Buy Boat & Yacht Insurance in 2 Mins | QIC",
+    "ar": "⛵ اشترِ تأمين القوارب واليخوت في دقيقتين | احصل على عرض سعر من قطر للتأمين"
+  },
+  "section_titles": {
+    "en": [
+      "What’s covered",
+      "Why QIC",
+      "Trusted by over 650,000 customers in Qatar",
+      "FAQs"
+    ],
+    "ar": [
+      "ما الذي يغطيه؟",
+      "لماذا قطر للتأمين؟",
+      "نفتخر بثقة أكثر من 650,000 عميل في قطر",
+      "الأسئلة المتكررة"
+    ]
+  },
+  "paths": {
+    "html": [
+      "/home/ubuntu/qichome/client/src/lib/products/boat/en.html",
+      "/home/ubuntu/qichome/client/src/lib/products/boat/ar.html"
+    ],
+    "css": [
+      "/home/ubuntu/qichome/client/public/qic-pages/boat-en.css",
+      "/home/ubuntu/qichome/client/public/qic-pages/boat-ar.css"
+    ],
+    "source": [
+      "/home/ubuntu/qichome/reference/products/boat/en-source.html",
+      "/home/ubuntu/qichome/reference/products/boat/ar-source.html"
+    ],
+    "metadata": [
+      "/home/ubuntu/qichome/reference/products/boat/en-metadata.json",
+      "/home/ubuntu/qichome/reference/products/boat/ar-metadata.json"
+    ]
+  },
+  "statuses": {
+    "en": "collected and locally annotated; SSR main verified as populated boat product",
+    "ar": "collected and locally annotated; SSR main verified as populated boat product"
+  },
+  "interactions": {
+    "quote_actions": {
+      "local_action": "quote",
+      "count_per_locale": 2,
+      "labels": {
+        "en": "Check your price",
+        "ar": "عرض السعر الخاص بك"
+      },
+      "boundary": "Buttons are demo-only local quote entry points; no phone value is accepted or submitted."
+    },
+    "faq": {
+      "local_action": "accordion",
+      "count_per_locale": 11,
+      "panel_id_prefix": "boat-LOCALE-faq-N",
+      "initial_state": "All answer panels are closed with hidden; source display:none was removed from answer nodes.",
+      "show_more_selector": "[data-test=\"faq-more-button\"]",
+      "show_more_note": "Source keeps FAQ items 8-11 wrapper-hidden behind the existing Show more/المزيد control; no answer content was fabricated."
+    },
+    "coverage_tabs": {
+      "selectors": [
+        "[data-test=\"TabQC-0\"]",
+        "[data-test=\"TabQC-1\"]"
+      ],
+      "note": "Comprehensive/Third party liability (التأمين الشامل/التأمين ضد الغير) are preserved as source controls; only comprehensive content is present in SSR, so no tab content was invented."
+    },
+    "forms": {
+      "note": "Collector removed source form submission boundaries, stripped control names/values, made phone inputs disabled/aria-disabled, and retained the original visual placeholder presentation."
+    }
+  },
+  "flow": {
+    "entryUrl": {
+      "en": "https://qic.online/en/boat-yacht-insurance",
+      "ar": "https://qic.online/ar/boat-yacht-insurance"
+    },
+    "steps": [
+      {
+        "en": "Enter your mobile number to get started",
+        "ar": "أدخل رقم جوالك لتبدأ"
+      },
+      {
+        "en": "Check your price",
+        "ar": "عرض السعر الخاص بك"
+      }
+    ],
+    "observed": true,
+    "boundary": "Only the public SSR entry prompt and CTA labels were observed. The CTA has no public href or visible stepper/next-stage target; stop before requesting mobile/PII or invoking any API, login, payment, or submission flow. Local implementation must remain demo-only."
+  },
+  "verification": {
+    "en": {
+      "ssr_main_populated": true,
+      "product_visual_marker": true,
+      "quote_buttons": 2,
+      "faq_items": 11,
+      "faq_panels_hidden": 11,
+      "metadata_failures": 0,
+      "local_reference_count": 13
+    },
+    "ar": {
+      "ssr_main_populated": true,
+      "product_visual_marker": true,
+      "quote_buttons": 2,
+      "faq_items": 11,
+      "faq_panels_hidden": 11,
+      "metadata_failures": 0,
+      "local_reference_count": 13
+    }
+  },
+  "unresolved_downloads": [],
+  "blockers": [
+    "The public SSR page exposes no CTA href, stepper labels, or next-stage URL; the quote sequence cannot be observed without crossing the mobile-number/API boundary.",
+    "Phone inputs are intentionally disabled and source form submission is removed in the sanitized local artifact; no real quote, login, payment, or account flow is available locally."
+  ],
+  "metadata_failures": {
+    "en": [],
+    "ar": []
+  }
+}

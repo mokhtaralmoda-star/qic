@@ -1,0 +1,120 @@
+{
+  "id": "visitors",
+  "route": "visitors",
+  "status": "complete_with_flow_boundary",
+  "arabic_title": "التأمين الصحي الإلزامي للزائرين في دقيقتين | قطر للتأمين",
+  "english_title": "Travel Health Insurance for Visitors to Qatar in 2 Mins | QIC",
+  "html_paths": [
+    "/home/ubuntu/qichome/client/src/lib/products/visitors/en.html",
+    "/home/ubuntu/qichome/client/src/lib/products/visitors/ar.html"
+  ],
+  "css_paths": [
+    "/home/ubuntu/qichome/client/public/qic-pages/visitors-en.css",
+    "/home/ubuntu/qichome/client/public/qic-pages/visitors-ar.css"
+  ],
+  "metadata_path": "/home/ubuntu/qichome/reference/products/visitors/result.json",
+  "interaction_notes": "Both <main> nodes retain the product-specific source layout/content/images and now carry data-product-id=visitors. Each locale has 16 FAQ items: h3.faq__item-title triggers carry data-local-action=accordion, data-local-panel=visitors-{locale}-faq-N, aria-controls, and aria-expanded=false; the corresponding .faq__item-description carries the matching id, data-local-answer, and hidden. Hardcoded display:none was removed from answer panels so hidden owns visibility; source item-level display:none for the lazy Show more set was preserved. No visible top-tab controls were present. Source visitor slider pagination remains in its original active-first presentation for parent-local handling. Purchase-flow links to travel-date/holder-info and the policy-download lookup anchor are marked data-local-action=demo; the nested Find my policy/search-policy button remains a native button inside its original anchor. Public policy PDF links and mailto:info@qic.online remain intact. No source form was present in the collected main; collector safety boundaries were validated (no scripts/iframes, neutralized controls, no javascript: URLs).",
+  "blockers": [
+    "The public travel-date entry URLs returned HTTP 200 app shells with only #app and source JavaScript references, not a rendered SSR <main>; English was retried once and still had no main, while Arabic was requested once and also had no main.",
+    "No original flow step labels or subsequent stages could be observed without executing source application JavaScript. No identity, passport, payment, login, API, or form-submit request was made; the flow stops before that boundary and no replacement stages were fabricated."
+  ],
+  "locale_titles": {
+    "en": "Travel Health Insurance for Visitors to Qatar in 2 Mins | QIC",
+    "ar": "التأمين الصحي الإلزامي للزائرين في دقيقتين | قطر للتأمين"
+  },
+  "section_titles": {
+    "en": [
+      "Mandatory visitors’ health insurance for Qatar",
+      "Visitors Insurance includes",
+      "Why QIC",
+      "Trusted by over 650,000 customers in Qatar",
+      "Convenient policy download",
+      "FAQs"
+    ],
+    "ar": [
+      "التأمين الصحي الإلزامي للزائرين",
+      "يشمل تأمين الزائرين",
+      "لماذا قطر للتأمين؟",
+      "نفتخر بثقة أكثر من 650,000 عميل في قطر",
+      "تحميل وثيقة التأمين بسهولة",
+      "الأسئلة المتكررة"
+    ]
+  },
+  "source_metadata_paths": {
+    "en": "/home/ubuntu/qichome/reference/products/visitors/en-metadata.json",
+    "ar": "/home/ubuntu/qichome/reference/products/visitors/ar-metadata.json"
+  },
+  "source_snapshot_paths": {
+    "en": "/home/ubuntu/qichome/reference/products/visitors/en-source.html",
+    "ar": "/home/ubuntu/qichome/reference/products/visitors/ar-source.html"
+  },
+  "annotation_validation_path": "/home/ubuntu/qichome/reference/products/visitors/annotation-validation.json",
+  "statuses": {
+    "collection": {
+      "en": "ok: populated SSR main; 22 headings; 14 mapped assets; 0 helper failures",
+      "ar": "ok: populated SSR main; 22 headings; 14 mapped assets; 0 helper failures"
+    },
+    "html": {
+      "en": "annotated and validated",
+      "ar": "annotated and validated"
+    },
+    "css": {
+      "en": "collected",
+      "ar": "collected"
+    },
+    "local_assets": "26 local HTML/CSS references checked; 0 missing",
+    "unresolved_downloads": []
+  },
+  "interactions": {
+    "en": {
+      "faq_count": 16,
+      "faq_panel_prefix": "visitors-en-faq-N",
+      "faq_panels_initially_hidden": true,
+      "safe_demo_cta_selectors": [
+        "a[data-test=visitors-policy-download]",
+        "a[href*='/en/visitors/travel-date'][data-local-action=demo]",
+        "a[href*='/en/visitors/holder-info'][data-local-action=demo]"
+      ],
+      "top_tabs": "none observed"
+    },
+    "ar": {
+      "faq_count": 16,
+      "faq_panel_prefix": "visitors-ar-faq-N",
+      "faq_panels_initially_hidden": true,
+      "safe_demo_cta_selectors": [
+        "a[data-test=visitors-policy-download]",
+        "a[href*='/ar/visitors/travel-date'][data-local-action=demo]",
+        "a[href*='/ar/visitors/holder-info'][data-local-action=demo]"
+      ],
+      "top_tabs": "none observed"
+    }
+  },
+  "flow": {
+    "entryUrl": {
+      "en": "https://qic.online/en/visitors/travel-date",
+      "ar": "https://qic.online/ar/visitors/travel-date"
+    },
+    "steps": [
+      {
+        "en": "Policy dates — source CTA text observed; destination page unavailable in public SSR",
+        "ar": "تواريخ الوثيقة — لوحظ نص CTA في المصدر؛ صفحة الوجهة غير متاحة في SSR العام",
+        "observed": false,
+        "target": {
+          "en": "https://qic.online/en/visitors/travel-date",
+          "ar": "https://qic.online/ar/visitors/travel-date"
+        }
+      },
+      {
+        "en": "Purchase online — source CTA target observed; holder-info stage not fetched",
+        "ar": "الشراء عبر الإنترنت — لوحظ هدف CTA في المصدر؛ لم تُجلب مرحلة holder-info",
+        "observed": false,
+        "target": {
+          "en": "https://qic.online/en/visitors/holder-info",
+          "ar": "https://qic.online/ar/visitors/holder-info"
+        }
+      }
+    ],
+    "observed": false,
+    "boundary": "Only source CTA destinations were observed. The English travel-date URL was fetched and retried once; the Arabic travel-date URL was fetched once; both returned an HTTP 200 JavaScript app shell with no rendered main or step labels. No holder-info, identity, passport, payment, login, API, or form-submit stage was requested. Parent should implement only a DEMO-safe local notice/sequence and must not infer original stages."
+  }
+}

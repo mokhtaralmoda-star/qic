@@ -1,0 +1,88 @@
+{
+  "id": "education",
+  "route": "education-insurance",
+  "locale_titles": {
+    "en": "Saving Plan for Child Education | Secure & Invest Today",
+    "ar": "خطة ادخار لتعليم الأطفال | أمّن واستثمر اليوم"
+  },
+  "section_titles": {
+    "en": [
+      "Secure Your Child’s Future with the Best Education Plan",
+      "Meaningful results with convenient terms",
+      "For example?",
+      "Key benefits",
+      "FAQs",
+      "Get in touch"
+    ],
+    "ar": [
+      "أمّن مستقبل أطفالك مع أفضل خطة تعليمية",
+      "نتائج فعّالة مع شروط سهلة",
+      "على سبيل المثال:",
+      "أهم المزايا",
+      "الأسئلة المتكررة",
+      "خدمة عملاء QIC"
+    ]
+  },
+  "html_paths": [
+    "/home/ubuntu/qichome/client/src/lib/products/education/en.html",
+    "/home/ubuntu/qichome/client/src/lib/products/education/ar.html"
+  ],
+  "css_paths": [
+    "/home/ubuntu/qichome/client/public/qic-pages/education-en.css",
+    "/home/ubuntu/qichome/client/public/qic-pages/education-ar.css"
+  ],
+  "metadata_path": "/home/ubuntu/qichome/reference/products/education/",
+  "metadata_paths": [
+    "/home/ubuntu/qichome/reference/products/education/en-metadata.json",
+    "/home/ubuntu/qichome/reference/products/education/ar-metadata.json"
+  ],
+  "source_paths": [
+    "/home/ubuntu/qichome/reference/products/education/en-source.html",
+    "/home/ubuntu/qichome/reference/products/education/ar-source.html"
+  ],
+  "statuses": {
+    "en": "ok",
+    "ar": "ok",
+    "ssr_main": "populated_correct_education_product",
+    "css_and_assets": "ok_zero_failures_zero_missing_local_refs"
+  },
+  "interactions": {
+    "en": {
+      "quote": "Two inert Request quote buttons use data-local-action=quote; no source API or navigation is retained.",
+      "faq": "Three h3.faq__item-title triggers use data-local-action=accordion and data-local-panel=education-en-faq-1..3; matching .faq__item-description panels use id=education-en-faq-1..3, data-local-answer, and hidden.",
+      "native": "tel:50441855 hotline anchor and the public Privacy Notice anchor are preserved; no top tabs or public section-link controls were present."
+    },
+    "ar": {
+      "quote": "Two inert اطلب عرض السعر buttons use data-local-action=quote; no source API or navigation is retained.",
+      "faq": "Three h3.faq__item-title triggers use data-local-action=accordion and data-local-panel=education-ar-faq-1..3; matching .faq__item-description panels use id=education-ar-faq-1..3, data-local-answer, and hidden.",
+      "native": "tel:50441855 hotline anchor and the public سياسة الخصوصية anchor are preserved; no top tabs or public section-link controls were present."
+    }
+  },
+  "flow": {
+    "entryUrl": {
+      "en": "https://qic.online/en/education-insurance",
+      "ar": "https://qic.online/ar/education-insurance"
+    },
+    "steps": [
+      {
+        "en": "Education insurance landing page with an on-page Request quote form visible; the SSR page exposes no public next-step URL or stepper labels.",
+        "ar": "صفحة تأمين التعليم مع نموذج اطلب عرض السعر ظاهر داخل الصفحة؛ لا تعرض SSR أي رابط عام لخطوة تالية أو تسميات لمؤشر خطوات."
+      }
+    ],
+    "observed": true,
+    "boundary": "Stopped at the source form boundary. The form visibly requests full name, phone, email, and privacy consent, so no personal data was entered, no CTA was submitted, and no later stage was invented or observed."
+  },
+  "interaction_notes": "SSR main content is populated and product-specific for education in both locales. Collector safety boundaries remain intact: source scripts/iframes were removed, forms were converted to non-submitting containers, and full-name/phone/email/consent controls remain disabled with aria-disabled=true. Quote CTAs are demo-only data-local-action=quote. FAQ answers begin closed using hidden rather than hardcoded display:none; parent can toggle hidden/class/aria-expanded. Hotline tel action and Privacy Notice public anchor remain intact. No top-tabs or section-navigation controls were found. No screenshot-based rendering claim is made.",
+  "blockers": [
+    "The quote flow is intentionally stopped at the sensitive form boundary because it requests full name, phone, email, and consent; no form submission, personal-data entry, login, payment, or later step was attempted.",
+    "No public CTA destination or stepper labels were present in the inspected SSR HTML, so no original later stages could be observed without inventing them."
+  ],
+  "asset_failures": {
+    "en": [],
+    "ar": []
+  },
+  "local_file_check": {
+    "en": "passed",
+    "ar": "passed"
+  }
+}

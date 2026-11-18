@@ -1,0 +1,152 @@
+{
+  "id": "accidents",
+  "route": "personal-accident-insurance",
+  "status": "ok",
+  "arabic_title": "تأمين الحوادث الشخصية",
+  "english_title": "Personal accident insurance",
+  "html_paths": [
+    "/home/ubuntu/qichome/client/src/lib/products/accidents/en.html",
+    "/home/ubuntu/qichome/client/src/lib/products/accidents/ar.html"
+  ],
+  "css_paths": [
+    "/home/ubuntu/qichome/client/public/qic-pages/accidents-en.css",
+    "/home/ubuntu/qichome/client/public/qic-pages/accidents-ar.css"
+  ],
+  "metadata_path": "/home/ubuntu/qichome/reference/products/accidents/result.json",
+  "locale_titles": {
+    "en": "Personal accident insurance",
+    "ar": "تأمين الحوادث الشخصية"
+  },
+  "section_titles": {
+    "en": [
+      "When you might need this the most",
+      "What’s covered",
+      "Protect you family’s wellbeing, whatever life brings",
+      "Why QIC",
+      "Trusted by over 650,000 customers in Qatar",
+      "FAQs"
+    ],
+    "ar": [
+      "في أي حالات ستحتاج إلى هذا النوع من التأمين",
+      "ما الذي يغطيه؟",
+      "حماية لك ولعائلتك، مهما تغيّرت ظروف الحياة",
+      "لماذا قطر للتأمين؟",
+      "نفتخر بثقة أكثر من 650,000 عميل في قطر",
+      "الأسئلة المتكررة"
+    ]
+  },
+  "faq_titles": {
+    "en": [
+      "Do I need to scan and submit any paperwork after getting my personal accident insurance quote online?",
+      "What is a personal accident insurance?",
+      "Does QIC offer monthly personal accident insurance?",
+      "For how long can my personal accident insurance policy be valid?",
+      "What kind of accidents does personal accident insurance cover?",
+      "Is there an estimated price list for personal accident insurance premiums?",
+      "Can I choose between individual and group personal accident insurance if I wish to insure my family members under one policy?",
+      "Does QIC offer personal accident insurance for home employees?",
+      "Can elderly and senior citizens get a QIC personal accident policy with sickness as well as death insurance?",
+      "Does QIC offer personal accident insurance to self employed people?",
+      "Does my personal accident insurance cover travel-related public liability and PAB to a passenger travelling abroad?",
+      "How can I file a claim?",
+      "What are the QIC branches where I can buy or inquire about personal accident insurance?",
+      "What are your contact details for general personal accident insurance inquiries?"
+    ],
+    "ar": [
+      "هل أحتاج إلى تصوير أي أوراق وتقديمها بعد الحصول على تأمين الحوادث الشخصية رقميا؟",
+      "ما هو التأمين ضد الحوادث الشخصية؟",
+      "هل تقدم شركة قطر للتأمين التأمين الشهري ضد الحوادث الشخصية؟",
+      "ما هي فترة صلاحية تأمين الحوادث الشخصية الخاص بي؟",
+      "ما هي أنواع الحوادث التي يغطيها التأمين ضد الحوادث الشخصية؟",
+      "هل توجد قائمة أسعار تقديرية لأقساط التأمين ضد الحوادث الشخصية؟",
+      "هل يمكنني الاختيار بين التأمين ضد الحوادث الشخصية الفردية والجماعية إذا كنت أرغب في تأمين أفراد عائلتي بموجب وثيقة واحدة؟",
+      "هل تقدم شركة قطر للتأمين تأمين الحوادث الشخصية للخدم؟",
+      "هل يمكن لكبار السن الحصول على وثيقة تأمين الحوادث الشخصية من شركة قطر للتأمين يشمل التأمين ضد المرض والوفاة؟",
+      "هل تقدم شركة قطر للتأمين التأمين الشخصي ضد الحوادث لأصحاب الأعمال الحرة؟",
+      "هل يغطي تأميني الشخصي ضد الحوادث المسؤولية العامة عند السفر إلى الخارج؟",
+      "كيف يمكنني تقديم مطالبة؟",
+      "ما هي فروع شركة قطر للتأمين التي يمكنني فيها الاستفسار عن تأمين الحوادث الشخصية؟",
+      "ما هي معلومات الاتصال بكم من أجل الاستفسارات العامة المتعلقة بتأمين الحوادث الشخصية؟"
+    ]
+  },
+  "paths": {
+    "en": {
+      "html": "/home/ubuntu/qichome/client/src/lib/products/accidents/en.html",
+      "css": "/home/ubuntu/qichome/client/public/qic-pages/accidents-en.css",
+      "source": "/home/ubuntu/qichome/reference/products/accidents/en-source.html",
+      "metadata": "/home/ubuntu/qichome/reference/products/accidents/en-metadata.json"
+    },
+    "ar": {
+      "html": "/home/ubuntu/qichome/client/src/lib/products/accidents/ar.html",
+      "css": "/home/ubuntu/qichome/client/public/qic-pages/accidents-ar.css",
+      "source": "/home/ubuntu/qichome/reference/products/accidents/ar-source.html",
+      "metadata": "/home/ubuntu/qichome/reference/products/accidents/ar-metadata.json"
+    }
+  },
+  "statuses": {
+    "en": {
+      "collection": "ok",
+      "main": "populated",
+      "annotation": "ok",
+      "asset_failures": 0
+    },
+    "ar": {
+      "collection": "ok",
+      "main": "populated",
+      "annotation": "ok",
+      "asset_failures": 0
+    }
+  },
+  "interactions": {
+    "faq": {
+      "selector": "section.faq .faq__item-title",
+      "action": "accordion",
+            "count": 14,
+      "panel_prefix": "accidents-LOCALE-faq-N",
+      "answer_selector": "[data-local-answer]",
+      "initial_state": "all answers hidden; source-hidden extra FAQ items remain display:none until local Show more handling",
+      "show_more_selector": "[data-test=\"faq-more-button\"]"
+    },
+    "quote_boundary": {
+      "selector": "[data-test=\"offer-pab-go-to-anchor\"]",
+      "action": "quote",
+      "note": "Source hero arrow is an inert form-jump control in SSR; no local form or stepper was fabricated."
+    },
+    "cross_sell": {
+      "selector": "[data-test=\"go-to-life-classic\"]",
+      "action": "demo",
+      "note": "Source button is a non-anchor cross-sell to Life Classic; local demo notice only."
+    },
+    "normal_links": "Policy PDF and mailto/tel/WhatsApp links were preserved; no source purchase/login/payment/submission action is wired."
+  },
+  "flow": {
+    "entryUrl": {
+      "en": "https://qic.online/en/personal-accident-insurance",
+      "ar": "https://qic.online/ar/personal-accident-insurance"
+    },
+    "steps": [
+      {
+        "en": "Enter your details",
+        "ar": "أدخل بياناتك"
+      },
+      {
+        "en": "Choose a cover",
+        "ar": "املأ الاستمارة"
+      },
+      {
+        "en": "Pay online",
+        "ar": "حمل المستندات"
+      },
+      {
+        "en": "Done!",
+        "ar": "تم!"
+      }
+    ],
+    "observed": true,
+    "boundary": "The four labels were observed only in public page metadata; the SSR main contains no live form or stepper. Local demo must stop before entering personal data, uploading documents, payment, login, or submission, and must not claim any unobserved intermediate stages."
+  },
+  "interaction_notes": "Both locale mains retain the original product-specific markup, classes, icons, images, and section layout. Main carries data-product-id=accidents. Each of 14 FAQ triggers uses data-local-action=accordion, data-local-panel=accidents-LOCALE-faq-N, aria-controls, and aria-expanded=false; each answer has the matching id, data-local-answer, hidden, and no hard-coded display:none. The FAQ Show more control remains source-marked by data-test for parent-local reveal. The inert hero form-jump is data-local-action=quote and the Life Classic cross-sell is data-local-action=demo. Public policy, mailto, tel, and WhatsApp anchors remain unchanged. Source form/stepper was not rendered, so no PII, upload, payment, login, API, or submission flow was recreated.",
+  "blockers": [
+    "The public SSR main did not render the quote form or stepper; only the four flow labels in public metadata were observable, so no original intermediate stages or CTA destination beyond the inert hero form-jump could be verified."
+  ]
+}

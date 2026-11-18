@@ -1,0 +1,169 @@
+{
+  "id": "life-health",
+  "route": "life-health-protection",
+  "status": "render-verified-and-annotated",
+  "arabic_title": "حماية متاكملة للحياة والصحة في قطر | شركة قطر للتأمين",
+  "english_title": "Comprehensive Life & Health Protection in Qatar | QIC",
+  "html_paths": [
+    "/home/ubuntu/qichome/client/src/lib/products/life-health/en.html",
+    "/home/ubuntu/qichome/client/src/lib/products/life-health/ar.html"
+  ],
+  "css_paths": [
+    "/home/ubuntu/qichome/client/public/qic-pages/life-health-en.css",
+    "/home/ubuntu/qichome/client/public/qic-pages/life-health-ar.css"
+  ],
+  "metadata_path": "/home/ubuntu/qichome/reference/products/life-health/result.json",
+  "source_paths": {
+    "en": "/home/ubuntu/qichome/reference/products/life-health/en-source.html",
+    "ar": "/home/ubuntu/qichome/reference/products/life-health/ar-source.html"
+  },
+  "locale_metadata_paths": {
+    "en": "/home/ubuntu/qichome/reference/products/life-health/en-metadata.json",
+    "ar": "/home/ubuntu/qichome/reference/products/life-health/ar-metadata.json"
+  },
+  "asset_directory": "/home/ubuntu/qichome/client/public/qic-product-assets",
+  "section_titles": {
+    "en": [
+      "Trusted by over 650,000 customers in Qatar",
+      "Claim online",
+      "FAQs",
+      "Is QAR 225 per year a final price for any policy?",
+      "How long will it take to get a payout on a claim?",
+      "Do I need a medical examination to get life insurance?",
+      "What’s the difference between Critical illness, Medical, and Woman care policies?",
+      "How do I pay for my life insurance?",
+      "Do you have installments?",
+      "Can I cancel my life insurance at any time?",
+      "If I cancel my life insurance policy, can I get my money back?",
+      "Can I keep my life insurance policy if I move abroad?",
+      "What are the age restrictions for your life insurance?",
+      "Am I covered if I go overseas?",
+      "Can I give third-party access to someone else on my policy?",
+      "What can I do if I experience financial hardship but still want to keep my life insurance?",
+      "Other products that may be suitable for you",
+      "Get in touch"
+    ],
+    "ar": [
+      "نفتخر بثقة أكثر من 650,000 عميل في قطر",
+      "مطالبة عبر الإنترنت",
+      "الأسئلة المتكررة",
+      "هل التكلفة السنوية البالغة ٢٢٥ ريال قطري هي التكلفة النهائية لأي وثيقة؟",
+      "كم من الوقت يستغرق الحصول على تعويض عن مطالبة؟",
+      "هل أحتاج إلى فحص طبي للحصول على تأمين على الحياة؟",
+      "ما هو الفرق بين تأمين الأمراض الخطيرة والتأمين الطبي وتأمين رعاية المرأة؟",
+      "كيف أدفع تكلفة التأمين على الحياة؟",
+      "هل يمكنني الدفع بالتقسيط؟",
+      "هل يمكنني إلغاء التأمين على الحياة في أي وقت؟",
+      "إذا قمت بإلغاء وثيقة التأمين على الحياة، هل يمكنني استعادة أموالي؟",
+      "هل يمكنني الاحتفاظ بوثيقة التأمين على الحياة إذا انتقلت إلى دولة أخرى؟",
+      "ما هي شروط السن للتأمين على الحياة؟",
+      "هل يشملني التأمين إذا سافرت إلى دولة أخرى؟",
+      "هل يمكنني منح طرف ثالث حق الوصول إلى وثيقة التأمين الخاصة بي؟",
+      "ماذا أفعل إذا واجهت ضائقة مالية ولكنني أرغب في الاحتفاظ بتأمين حياتي؟",
+      "منتجات أخرى قد تناسبك",
+      "خدمة عملاء QIC"
+    ]
+  },
+  "statuses": {
+    "en": {
+      "collection": "success",
+      "source_url": "https://qic.online/en/life-health-protection",
+      "main": "real hydrated public product-card main captured; six populated cards, not loader, redirect, or error",
+      "heading_count": 18,
+      "asset_count": 24,
+      "download_failures": 0,
+      "local_asset_check": "passed",
+      "html_annotation": "passed"
+    },
+    "ar": {
+      "collection": "success",
+      "source_url": "https://qic.online/ar/life-health-protection",
+      "main": "real hydrated public product-card main captured; six populated cards, not loader, redirect, or error",
+      "heading_count": 18,
+      "asset_count": 24,
+      "download_failures": 0,
+      "local_asset_check": "passed",
+      "html_annotation": "passed"
+    }
+  },
+  "interactions": {
+    "product_identity": "Both <main> nodes carry data-product-id=life-health.",
+    "faq": {
+      "count_per_locale": 13,
+      "trigger_selector": ".faq .faq__item-title[data-local-action=accordion]",
+      "panel_selector": ".faq .faq__item-description[data-local-answer]",
+      "panel_id_pattern": "life-health-LOCALE-faq-N",
+      "initial_state": "All answer panels retain source-closed state via hidden; hardcoded display:none was removed from answer panels. Item-level source display:none for initially revealed/hidden FAQ rows was otherwise preserved.",
+      "aria": "Each trigger has data-local-panel, aria-controls, and aria-expanded=false; each answer has the matching id and data-local-answer attribute."
+    },
+    "safe_actions": [
+      "The Claim online / Go to QLM website button is annotated data-local-action=demo in both locales; no source href was exposed.",
+      "The source Show more FAQ button remains a visually preserved inert button; its source application behavior was not executed.",
+      "Native tel:+97444444756 and public WhatsApp anchors were preserved; no login, payment, form, or submission flow was recreated.",
+      "Internal and related-product anchors remain source-resolved for the parent to localize; their source URLs were not followed."
+    ]
+  },
+  "flow": {
+    "entryUrl": "https://qic.online/en/life-health-protection",
+    "entryUrls": {
+      "en": "https://qic.online/en/life-health-protection",
+      "ar": "https://qic.online/ar/life-health-protection"
+    },
+    "steps": [
+      {
+        "en": "Observed: public Life & Health Protection SSR page is the entry stage.",
+        "ar": "تمت ملاحظته: صفحة حماية الحياة والصحة العامة المولّدة عبر SSR هي مرحلة الدخول."
+      },
+      {
+        "en": "Observed: Claim online section says there is no need to visit an office and instructs the visitor to log in and send documents within their account.",
+        "ar": "تمت ملاحظته: يوضح قسم المطالبة عبر الإنترنت عدم الحاجة إلى زيارة المكتب، ويطلب تسجيل الدخول وإرسال المستندات عبر الحساب."
+      },
+      {
+        "en": "Unknown/not fetched: Go to QLM website button has no public SSR href; its destination and any public stepper labels are not exposed without executing source application JavaScript.",
+        "ar": "غير معروف/لم يتم جلبه: زر الانتقال إلى موقع كيو إل إم لا يحتوي على href عام في SSR؛ لا تظهر وجهته أو أي تسميات لمسار الخطوات دون تشغيل JavaScript الخاص بالتطبيق المصدر."
+      },
+      {
+        "en": "Boundary: stop before QLM identity/login, health or other personal-data collection, document upload/submission, authentication, and payment; parent must implement only a demo notice.",
+        "ar": "الحد: التوقف قبل تسجيل الهوية/الدخول في QLM، أو جمع البيانات الصحية أو أي بيانات شخصية، أو رفع/إرسال المستندات، أو المصادقة، أو الدفع؛ يجب على الوالد تنفيذ إشعار تجريبي فقط."
+      }
+    ],
+    "observed": true,
+    "observation_note": "The public entry pages were observed after load in the shared read-only browser; each rendered six populated product cards and localized FAQ content. No login, submission, payment, upload, or API flow was opened.",
+    "boundary": "Unknown external QLM account/login and document-submission boundary; sensitive identity, health/PII, authentication, and payment stages are out of scope."
+  },
+  "blockers": [
+    "The primary claim CTA is an inert SSR button without a public href, so its destination and downstream stepper remain unknown without prohibited source application JavaScript execution.",
+    "The visible claim copy describes account login and document submission; those sensitive stages were deliberately not opened or recreated.",
+    "No authentication, health/PII collection, document upload/submission, or payment behavior was recreated; the CTA remains demo-only."
+  ],
+  "render_status": {
+    "en": "verified hydrated public render: six populated product cards captured after load",
+    "ar": "verified hydrated public render: six populated product cards captured after load"
+  },
+  "render_evidence": {
+    "en_source_url": "https://qic.online/en/life-health-protection",
+    "ar_source_url": "https://qic.online/ar/life-health-protection",
+    "en_capture": "shared-manus-tools browser navigation rendered the six-card region and public copy",
+    "ar_capture": "shared-manus-tools browser navigation/view rendered the six-card region and public copy"
+  },
+  "product_cards": {
+    "count_per_locale": 6,
+    "classes_preserved": true,
+    "asset_mappings": {
+      "product1_png": "/qic-product-assets/dd0670042a8cfe1aa578.png",
+      "product1_webp": "/qic-product-assets/4880d449b6674c21a362.webp",
+      "product2_png": "/qic-product-assets/62731ae1c0b58e1f0763.png",
+      "product2_webp": "/qic-product-assets/41e2ce8ac6bb6fe504a4.webp",
+      "product3_png": "/qic-product-assets/5c38a66eba25856104dc.png",
+      "product3_webp": "/qic-product-assets/ca0edeecf66d4cf4fcae.webp",
+      "product5_desktop_png": "/qic-product-assets/caa5e3c0dfb53d52218e.png",
+      "product5_desktop_webp": "/qic-product-assets/acfb8094b8aaf0701b56.webp",
+      "product5_mobile_png": "/qic-product-assets/bf7e1a327cdae4f10242.png",
+      "product5_mobile_webp": "/qic-product-assets/f414d3f532a3c5a0be1b.webp",
+      "product4_png": "/qic-product-assets/069479ac60937060d3f4.png",
+      "product4_webp": "/qic-product-assets/049756569d0b0d761c0b.webp",
+      "product6_png": "/qic-product-assets/e48db883b9751adbeb6a.png",
+      "product6_webp": "/qic-product-assets/ce09a645ee259cef6443.webp"
+    }
+  }
+}

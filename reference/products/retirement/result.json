@@ -1,0 +1,102 @@
+{
+  "id": "retirement",
+  "route": "retirement-insurance",
+  "status": "complete",
+  "locale_titles": {
+    "en": "Best Retirement Saving Plan | Secure Your Future Today with QIC",
+    "ar": "أفضل خطة ادخار للتقاعد | اضمن مستقبلك اليوم مع شركة قطر للتأمين"
+  },
+  "section_titles": {
+    "en": [
+      "Secure Your Retirement with Smart Savings & Investments",
+      "Save and grow your wealth on favorable terms",
+      "For example?",
+      "Key benefits",
+      "FAQs",
+      "Get in touch"
+    ],
+    "ar": [
+      "اضمن تقاعدك مع مدخرات واستثمارات ذكية",
+      "ادخر وقم بتنمية ثروتك بشروط ميسّرة",
+      "مثال على ذلك",
+      "أهم المزايا",
+      "الأسئلة المتكررة",
+      "خدمة عملاء QIC"
+    ]
+  },
+  "paths": {
+    "html": {
+      "en": "/home/ubuntu/qichome/client/src/lib/products/retirement/en.html",
+      "ar": "/home/ubuntu/qichome/client/src/lib/products/retirement/ar.html"
+    },
+    "css": {
+      "en": "/home/ubuntu/qichome/client/public/qic-pages/retirement-en.css",
+      "ar": "/home/ubuntu/qichome/client/public/qic-pages/retirement-ar.css"
+    },
+    "source": {
+      "en": "/home/ubuntu/qichome/reference/products/retirement/en-source.html",
+      "ar": "/home/ubuntu/qichome/reference/products/retirement/ar-source.html"
+    },
+    "metadata": {
+      "en": "/home/ubuntu/qichome/reference/products/retirement/en-metadata.json",
+      "ar": "/home/ubuntu/qichome/reference/products/retirement/ar-metadata.json"
+    }
+  },
+  "statuses": {
+    "en": {
+      "source_url": "https://qic.online/en/retirement-insurance",
+      "ssr_main": "populated-correct-retirement-page",
+      "html": "collected-and-annotated",
+      "css": "collected",
+      "assets": "12 mapped; 0 download failures"
+    },
+    "ar": {
+      "source_url": "https://qic.online/ar/retirement-insurance",
+      "ssr_main": "populated-correct-retirement-page",
+      "html": "collected-and-annotated",
+      "css": "collected",
+      "assets": "12 mapped; 0 download failures"
+    }
+  },
+  "interactions": {
+    "faq": {
+      "trigger_selector": ".faq__item-title[data-local-action=\"accordion\"]",
+      "panel_selector": ".faq__item-description[data-local-answer]",
+      "count_per_locale": 4,
+      "panel_ids": [
+        "retirement-LOCALE-faq-1",
+        "retirement-LOCALE-faq-2",
+        "retirement-LOCALE-faq-3",
+        "retirement-LOCALE-faq-4"
+      ],
+      "initial_state": "all panels have hidden attribute; source display:none removed"
+    },
+    "quote": {
+      "selector": "button[data-local-action=\"quote\"]",
+      "count_per_locale": 2,
+      "behavior": "inert local quote/demo boundary; no source submission or API"
+    },
+    "preserved_anchors": [
+      "tel:50441855",
+      "/pdf/QIC_Data_Privacy_Notice.pdf"
+    ],
+    "tabs": "none observed",
+    "forms": "Source quote fields are preserved visually but disabled with aria-disabled; collector removes names/values and submission attributes. No PII is accepted."
+  },
+  "flow": {
+    "entryUrl": "https://qic.online/en/retirement-insurance",
+    "localizedEntryUrls": {
+      "en": "https://qic.online/en/retirement-insurance",
+      "ar": "https://qic.online/ar/retirement-insurance"
+    },
+    "steps": [],
+    "observed": false,
+    "entry_observed": true,
+    "boundary": "Only the public SSR entry pages were inspected. No source stepper or public CTA destination exists: both Request quote buttons are same-page inert controls and the quote fields are personal-information inputs. Stop here; parent may show a local demo notice, but no original downstream stages are invented or traversed."
+  },
+  "blockers": [
+    "No source-defined stepper labels or public CTA href target was exposed in either SSR page, so there are no verified downstream sequence stages.",
+    "The quote boundary is intentionally non-interactive: source personal-information fields remain disabled and no form/API/login/payment flow was accessed.",
+    "No unresolved asset downloads; both locale metadata files report empty failures arrays."
+  ]
+}

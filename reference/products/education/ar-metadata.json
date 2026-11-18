@@ -1,0 +1,36 @@
+{
+  "id": "education",
+  "route": "education-insurance",
+  "locale": "ar",
+  "source_url": "https://qic.online/ar/education-insurance",
+  "title": "خطة ادخار لتعليم الأطفال | أمّن واستثمر اليوم",
+  "headings": [
+    "أمّن مستقبل أطفالك مع أفضل خطة تعليمية",
+    "نتائج فعّالة مع شروط سهلة",
+    "على سبيل المثال:",
+    "أهم المزايا",
+    "الأسئلة المتكررة",
+    "ماذا سيحدث إذا لم أتمكن من الاستمرار في الدفع؟",
+    "ماذا إذا لم يعد طفلي بحاجة إلى صندوق التعليم؟",
+    "هل يمكنني تعديل المبلغ الذي أساهم به مع مرور الوقت؟",
+    "خدمة عملاء QIC"
+  ],
+  "text_length": 2624,
+  "html_path": "/home/ubuntu/qichome/client/src/lib/products/education/ar.html",
+  "css_path": "/home/ubuntu/qichome/client/public/qic-pages/education-ar.css",
+  "assets": {
+    "https://qic.online/web-cdn/qic-connect/assets/fonts/PP-Neue-Montreal/en/woff2/PPNeueMontreal-SemiBold.woff2": "/qic-assets/font-semibold.woff2",
+    "https://qic.online/web-cdn/qic-connect/assets/fonts/PP-Neue-Montreal/en/woff2/PPNeueMontreal-Medium.woff2": "/qic-assets/font-medium.woff2",
+    "https://qic.online/web-cdn/qic-connect/assets/fonts/PP-Neue-Montreal/en/woff2/PPNeueMontreal-Regular.woff2": "/qic-assets/font-regular.woff2",
+    "https://qic.online/web-cdn/qic-connect/assets/fonts/PP-Neue-Montreal/ar/woff2/PPNeueMontrealArabic-Regular.woff2": "/qic-assets/font-arabic-regular.woff2",
+    "https://qic.online/web-cdn/qic-connect/assets/fonts/PP-Neue-Montreal/ar/woff2/PPNeueMontrealArabic-SemiBold.woff2": "/qic-assets/font-arabic-semibold.woff2",
+    "https://qic.online/web-cdn/qic-connect/assets/fonts/PP-Neue-Montreal/ar/woff2/PPNeueMontrealArabic-Medium.woff2": "/qic-assets/font-arabic-medium.woff2",
+    "https://qic.online/web-cdn/qatar/global/fonts/SF-Mono/SFMono-Semibold.woff2": "/qic-assets/font-sfmono-semibold.woff2",
+    "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=qa.svg": "/qic-product-assets/a77dffc9a4c7682e2a85.svg",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/backpack.DWoIt2zx.webp": "/qic-product-assets/707ceb7489a9391aceb6.webp",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/backpack.Cp0W9_0-.png": "/qic-product-assets/a7e6d3ef7d89c9492be2.png",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/calendar.CI8uDxFO.webp": "/qic-product-assets/5f99e80c569eb34178ac.webp",
+    "https://portal.static.qic.online/13eb2dba/_qatarnuxt/calendar.BIo_r6UD.png": "/qic-product-assets/c4138473b15e4510f729.png"
+  },
+  "failures": []
+}

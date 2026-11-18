@@ -1,0 +1,97 @@
+{
+  "id": "car",
+  "route": "car-insurance",
+  "localeTitles": {
+    "en": "Car Insurance Qatar in 2 Mins | QIC Insurance Quotes -10% ☑️",
+    "ar": "تأمين السيارات في قطر خلال دقيقتين | عرض سعر من قطر للتأمين -10% ☑️"
+  },
+  "sectionTitles": {
+    "en": [
+      "FAQs",
+      "How to find us"
+    ],
+    "ar": [
+      "الأسئلة المتكررة",
+      "فروعنا"
+    ]
+  },
+  "paths": {
+    "html": {
+      "en": "/home/ubuntu/qichome/client/src/lib/products/car/en.html",
+      "ar": "/home/ubuntu/qichome/client/src/lib/products/car/ar.html"
+    },
+    "css": {
+      "en": "/home/ubuntu/qichome/client/public/qic-pages/car-en.css",
+      "ar": "/home/ubuntu/qichome/client/public/qic-pages/car-ar.css"
+    },
+    "metadata": {
+      "en": "/home/ubuntu/qichome/reference/products/car/en-metadata.json",
+      "ar": "/home/ubuntu/qichome/reference/products/car/ar-metadata.json"
+    },
+    "sourceHtml": {
+      "en": "/home/ubuntu/qichome/reference/products/car/en-source.html",
+      "ar": "/home/ubuntu/qichome/reference/products/car/ar-source.html"
+    }
+  },
+  "statuses": {
+    "en": {
+      "collection": "ok",
+      "mainPopulated": true,
+      "faqPairs": 37,
+      "quoteAnchors": 2,
+      "assetDownloadFailures": 0,
+      "localReferenceCheck": "ok"
+    },
+    "ar": {
+      "collection": "ok",
+      "mainPopulated": true,
+      "faqPairs": 36,
+      "quoteAnchors": 2,
+      "assetDownloadFailures": 0,
+      "localReferenceCheck": "ok"
+    }
+  },
+  "interactions": {
+    "en": {
+      "faqTriggerSelector": ".faq__item-title[data-local-action=\"accordion\"]",
+      "faqPanelSelector": ".faq__item-description[data-local-answer]",
+      "faqPanelIds": "car-en-faq-1 through car-en-faq-37",
+      "initialFaqState": "Every answer has hidden; source later FAQ items retain their original item-level style=\"display:none;\" until the source Show more control is locally handled.",
+      "quoteSelector": "a[data-local-action=\"quote\"]",
+      "quoteHref": "https://qic.online/en/car-insurance/flow/phone",
+      "quoteCount": 2,
+      "otherControls": "Show more remains identified by data-test=faq-more-button; See offices remains a native anchor-wrapped button to the localized contacts URL.",
+      "nativeActions": "tel: and mailto: links are preserved; no forms or personal-data controls occur in the landing SSR main."
+    },
+    "ar": {
+      "faqTriggerSelector": ".faq__item-title[data-local-action=\"accordion\"]",
+      "faqPanelSelector": ".faq__item-description[data-local-answer]",
+      "faqPanelIds": "car-ar-faq-1 through car-ar-faq-36",
+      "initialFaqState": "Every answer has hidden; source later FAQ items retain their original item-level style=\"display:none;\" until the source المزيد control is locally handled.",
+      "quoteSelector": "a[data-local-action=\"quote\"]",
+      "quoteHref": "https://qic.online/ar/car-insurance/flow/phone",
+      "quoteCount": 2,
+      "otherControls": "المزيد remains the source FAQ-more control; مواقع فروعنا remains a native anchor-wrapped button to the localized contacts URL.",
+      "nativeActions": "tel: and mailto: links are preserved; no forms or personal-data controls occur in the landing SSR main."
+    }
+  },
+  "flow": {
+    "entryUrl": "https://qic.online/en/car-insurance/flow/phone",
+    "entryUrls": {
+      "en": "https://qic.online/en/car-insurance/flow/phone",
+      "ar": "https://qic.online/ar/car-insurance/flow/phone"
+    },
+    "steps": [],
+    "observed": false,
+    "boundary": "Both localized public GET quote URLs returned HTTP 200 app-shell HTML (2,697 bytes) with no SSR <main>, form, labels, controls, or visible stepper/stage names. Stop at this public shell boundary; no phone/identity fields, later stages, source app JS, cookies, APIs, or submissions were used or inferred."
+  },
+  "blockers": [
+    "The public quote entry URLs are client-rendered app shells without SSR main content or visible step names, so no later quote-flow stages can be evidenced safely; parent may author only an explicitly marked demo continuation.",
+    "No screenshot/render verification was performed; parent owns representative visual verification."
+  ],
+  "helperFailures": {
+    "en": [],
+    "ar": []
+  },
+  "unresolvedLocalDownloads": []
+}

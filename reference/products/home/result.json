@@ -1,0 +1,110 @@
+{
+  "id": "home",
+  "route": "home-insurance",
+  "status": "complete",
+  "locale_titles": {
+    "en": "Home Insurance in Qatar | Get Online Quote in 2 Mins | QIC",
+    "ar": "اشترِ تأمين البيت في دقيقتين | احصل على عرض سعر من قطر للتأمين"
+  },
+  "section_titles": {
+    "en": [
+      "When you might need this the most",
+      "What’s covered",
+      "How to file a claim",
+      "Get QIC App to manage your policy",
+      "Why QIC",
+      "Trusted by over 650,000 customers in Qatar",
+      "FAQs"
+    ],
+    "ar": [
+      "في أي حالات ستحتاج إلى هذا النوع من التأمين",
+      "ما الذي يغطيه؟",
+      "كيفية تقديم مطالبة",
+      "حمّل تطبيق قطر للتأمين لإدارة تأميناتك",
+      "لماذا قطر للتأمين؟",
+      "نفتخر بثقة أكثر من 650,000 عميل في قطر",
+      "الأسئلة المتكررة"
+    ]
+  },
+  "paths": {
+    "en": {
+      "html": "/home/ubuntu/qichome/client/src/lib/products/home/en.html",
+      "css": "/home/ubuntu/qichome/client/public/qic-pages/home-en.css",
+      "metadata": "/home/ubuntu/qichome/reference/products/home/en-metadata.json",
+      "source": "/home/ubuntu/qichome/reference/products/home/en-source.html"
+    },
+    "ar": {
+      "html": "/home/ubuntu/qichome/client/src/lib/products/home/ar.html",
+      "css": "/home/ubuntu/qichome/client/public/qic-pages/home-ar.css",
+      "metadata": "/home/ubuntu/qichome/reference/products/home/ar-metadata.json",
+      "source": "/home/ubuntu/qichome/reference/products/home/ar-source.html"
+    }
+  },
+  "statuses": {
+    "en": {
+      "source_url": "https://qic.online/en/home-insurance",
+      "ssr_main": "populated_correct_home_product",
+      "headings": 27,
+      "faq_items": 20,
+      "asset_failures": 0,
+      "missing_local_files": 0
+    },
+    "ar": {
+      "source_url": "https://qic.online/ar/home-insurance",
+      "ssr_main": "populated_correct_home_product",
+      "headings": 27,
+      "faq_items": 20,
+      "asset_failures": 0,
+      "missing_local_files": 0
+    }
+  },
+  "interactions": {
+    "faq": {
+      "selector": ".faq__item-title",
+      "action": "accordion",
+      "count": 20,
+      "panel_id_prefix": "home-{locale}-faq-N",
+      "initial_state": "all answer panels have hidden; source-hidden item containers for items 8-20 remain intact"
+    },
+    "faq_more": {
+      "selector": "button[data-test=\"faq-more-button\"]",
+      "action": "faq-more",
+      "en_label": "Show more",
+      "ar_label": "المزيد",
+      "source_behavior": "items 8-20 are initially display:none; no additional content was fabricated"
+    },
+    "coverage_tabs": {
+      "selector": ".landing-includes .ds-tab",
+      "en_labels": ["Tenant", "Owner"],
+      "ar_labels": ["المستأجر", "المالك"],
+      "source_state": "Tenant/المستأجر is active in SSR; only its cards are populated in SSR, so no owner tab content was invented"
+    },
+    "claims_instructions": {
+      "selector": ".how-to-claim button",
+      "action": "demo",
+      "en_label": "See claim instructions",
+      "ar_label": "اكتشف كيف",
+      "boundary": "safe local demo notice; no source submission or claim flow"
+    },
+    "product_identity": "main[data-product-id=\"home\"]"
+  },
+  "interaction_notes": "The source product main is informational and has no form, input, quote/buy/continue CTA, or named stepper in SSR. The tenant/owner coverage tabs retain their original classes/data-test markers; only Tenant/المستأجر content is SSR-populated. FAQ triggers are annotated with accordion actions and unique home-en/home-ar panel IDs; answer display:none declarations were removed so hidden controls visibility. FAQ-more is annotated with the established faq-more action. The claim-instructions button is demo-only. Native policy, app, about, tel, and mailto-style anchor behavior was not replaced; no personal-data, identity, login, payment, submission, or API flow was recreated.",
+  "flow": {
+    "entryUrl": "https://qic.online/{locale}/home-insurance",
+    "entryUrls": {
+      "en": "https://qic.online/en/home-insurance",
+      "ar": "https://qic.online/ar/home-insurance"
+    },
+    "steps": [],
+    "observed": false,
+    "boundary": "No public quote/buy/continue CTA target or stepper labels were present in the saved SSR product page. Stop at the informational product page before any sensitive, authenticated, form, payment, or source-server flow; do not invent original stages. No additional public page GET was needed beyond the mandated English and Arabic product pages."
+  },
+  "blockers": [
+    "The public SSR product page exposes no quote journey or stepper, so an original page sequence to the end could not be observed without source application execution or crossing the prohibited sensitive boundary."
+  ],
+  "assets": {
+    "en_failures": [],
+    "ar_failures": [],
+    "local_reference_audit": "passed"
+  }
+}

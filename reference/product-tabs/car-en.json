@@ -1,0 +1,30 @@
+{
+  "product": "car",
+  "locale": "en",
+  "group": "car-en-covered",
+  "wrapper": ".covered__content",
+  "buttons": [
+    ".covered__tabs-item:nth-child(1)",
+    ".covered__tabs-item:nth-child(2)"
+  ],
+  "panels": [
+    "<div class=\"covered__content\" data-local-tab-panel=\"car-en-covered\" data-v-c0fe2365=\"\" id=\"car-en-tab-0\"><div class=\"covered__content-item\" data-v-c0fe2365=\"\"><div class=\"covered__content-text\" data-v-c0fe2365=\"\"><h4 data-v-c0fe2365=\"\">Third party liability <!-- --></h4><p data-v-c0fe2365=\"\">Damages you may accidentally cause to other people’s cars</p></div><!-- --><!-- --><!-- --><!-- --><!-- --><!-- --></div><div class=\"covered__content-item\" data-v-c0fe2365=\"\"><div class=\"covered__content-text\" data-v-c0fe2365=\"\"><h4 data-v-c0fe2365=\"\">Passenger liability <!-- --></h4><p data-v-c0fe2365=\"\">Covers injuries you and passengers may suffer in an accident</p></div><!-- --><!-- --><!-- --><!-- --><!-- --><!-- --></div><div class=\"covered__content-item\" data-v-c0fe2365=\"\"><div class=\"covered__content-text\" data-v-c0fe2365=\"\"><h4 data-v-c0fe2365=\"\">Own damage <!-- --></h4><p data-v-c0fe2365=\"\">Damages your car may sustain in an accident</p></div><!-- --><!-- --><!-- --><!-- --><!-- --><!-- --></div><div class=\"covered__content-item\" data-v-c0fe2365=\"\"><div class=\"covered__content-text\" data-v-c0fe2365=\"\"><h4 data-v-c0fe2365=\"\">24/7 elite roadside assistance <span data-v-c0fe2365=\"\">Add-on</span></h4><p data-v-c0fe2365=\"\">We'll help you if your car breaks down on the road</p></div><!-- --><!-- --><!-- --><!-- --><!-- --><!-- --></div><div class=\"covered__content-item\" data-v-c0fe2365=\"\"><div class=\"covered__content-text\" data-v-c0fe2365=\"\"><h4 data-v-c0fe2365=\"\">Personal accident benefit <span data-v-c0fe2365=\"\">Add-on</span></h4><p data-v-c0fe2365=\"\">We will compensate you if you get injured in an accident</p></div><!-- --><!-- --><!-- --><!-- --><!-- --><!-- --></div><div class=\"covered__content-item\" data-v-c0fe2365=\"\"><div class=\"covered__content-text\" data-v-c0fe2365=\"\"><h4 data-v-c0fe2365=\"\">Agency repairs <span data-v-c0fe2365=\"\">Add-on</span></h4><p data-v-c0fe2365=\"\">High quality repairs done at your car dealership</p></div><!-- --><!-- --><!-- --><!-- --><!-- --><!-- --></div><div class=\"covered__content-item\" data-v-c0fe2365=\"\"><div class=\"covered__content-text\" data-v-c0fe2365=\"\"><h4 data-v-c0fe2365=\"\">Replacement hire car <span data-v-c0fe2365=\"\">Add-on</span></h4><p data-v-c0fe2365=\"\">We'll give you a replacement vehicle while your car is in repairs</p></div><!-- --><!-- --><!-- --><!-- --><!-- --><!-- --></div><div class=\"covered__content-item\" data-v-c0fe2365=\"\"><div class=\"covered__content-text\" data-v-c0fe2365=\"\"><h4 data-v-c0fe2365=\"\">Riots, strikes, storms &amp; floods <span data-v-c0fe2365=\"\">Add-on</span></h4><p data-v-c0fe2365=\"\">Gets you covered against natural disasters and vandalism</p></div><!-- --><!-- --><!-- --><!-- --><!-- --><!-- --></div><div class=\"covered__content-item\" data-v-c0fe2365=\"\"><div class=\"covered__content-text\" data-v-c0fe2365=\"\"><h4 data-v-c0fe2365=\"\">Unidentified motorist damage <span data-v-c0fe2365=\"\">Add-on</span></h4><p data-v-c0fe2365=\"\">Covers you if the accident is caused by an unknown driver</p></div><!-- --><!-- --><!-- --><!-- --><!-- --><!-- --></div><div class=\"covered__content-item\" data-v-c0fe2365=\"\"><div class=\"covered__content-text\" data-v-c0fe2365=\"\"><h4 data-v-c0fe2365=\"\">Off-road 360 <span data-v-c0fe2365=\"\">Add-on</span></h4><p data-v-c0fe2365=\"\">Covers accidents while driving on all kinds of terrain, including sand dunes</p></div><!-- --><!-- --><!-- --><!-- --><!-- --><!-- --></div><div class=\"covered__content-item\" data-v-c0fe2365=\"\"><div class=\"covered__content-text\" data-v-c0fe2365=\"\"><h4 data-v-c0fe2365=\"\">GCC extension of comprehensive plan <span data-v-c0fe2365=\"\">Add-on</span></h4><p data-v-c0fe2365=\"\">Your insurance will keep you covered in the UAE, Kuwait, and Oman</p></div><!-- --><!-- --><!-- --><!-- --><!-- --><!-- --></div><div class=\"covered__content-item\" data-v-c0fe2365=\"\"><div class=\"covered__content-text\" data-v-c0fe2365=\"\"><h4 data-v-c0fe2365=\"\">Zero depreciation cover <span data-v-c0fe2365=\"\">Add-on</span></h4><p data-v-c0fe2365=\"\">Replacement of worn out car parts at no extra cost</p></div><!-- --><!-- --><!-- --><!-- --><!-- --><!-- --></div></div>",
+    "<div class=\"covered__content\" data-local-tab-panel=\"car-en-covered\" data-v-c0fe2365=\"\" hidden=\"\" id=\"car-en-tab-1\"><div class=\"covered__content-item\" data-v-c0fe2365=\"\"><div class=\"covered__content-text\" data-v-c0fe2365=\"\"><h4 data-v-c0fe2365=\"\">24/7 elite roadside assistance <span data-v-c0fe2365=\"\">Add-on</span></h4><p data-v-c0fe2365=\"\">We'll help you if your car breaks down on the road</p></div><!-- --><!-- --><!-- --><!-- --><!-- --><!-- --></div><div class=\"covered__content-item\" data-v-c0fe2365=\"\"><div class=\"covered__content-text\" data-v-c0fe2365=\"\"><h4 data-v-c0fe2365=\"\">Third party liability <!-- --></h4><p data-v-c0fe2365=\"\">Damages you may accidentally cause to other people’s cars</p></div><!-- --><!-- --><!-- --><!-- --><!-- --><!-- --></div><div class=\"covered__content-item\" data-v-c0fe2365=\"\"><div class=\"covered__content-text\" data-v-c0fe2365=\"\"><h4 data-v-c0fe2365=\"\">Passenger liability <!-- --></h4><p data-v-c0fe2365=\"\">Covers injuries you and passengers may suffer in an accident</p></div><!-- --><!-- --><!-- --><!-- --><!-- --><!-- --></div></div>"
+  ],
+  "provenance": {
+    "source_url": "https://qic.online/en/car-insurance",
+    "activated_tab": "TPL",
+    "captured_file": "qic_online_car-insurance_1794998388110.html",
+    "tpl_headings_en": [
+      "24/7 elite roadside assistance Add-on",
+      "Third party liability",
+      "Passenger liability"
+    ],
+    "source_card_indices": [
+      3,
+      0,
+      1
+    ],
+    "arabic_source": "Matching official Arabic cards from ar-source.html; SVG path identities verified against English cards."
+  }
+}
