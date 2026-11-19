@@ -1,8 +1,13 @@
 import {
   lifeClassicBirthError,
-  maskLifeClassicBirth,
+  formatLifeClassicBirthEdit,
 } from "../life-classic-date-rules";
 import { installLifeClassicDatepicker } from "../life-classic-datepicker";
+import { installLifeClassicStickyForm } from "../life-classic-sticky-form";
+import {
+  formatLifeClassicPhoneEdit,
+  lifeClassicPhonePasteDigits,
+} from "../life-classic-phone-input";
 
 export type LifeHealthLocale = "ar" | "en";
 
@@ -474,6 +479,18 @@ export function installLifeHealthControls(
   // Imported templates contain a source validation snapshot, not the pristine gate.
   clearValidation(dateInput);
   clearValidation(phoneInput);
+  const dateComponent = dateInput?.closest<HTMLElement>(
+    '[data-test="InputDateQC"]'
+  );
+  if (dateComponent) {
+    rememberAttribute(dateComponent, "style", seen, restoreActions);
+    // Vue Datepicker's .dp__main * rule otherwise defaults all descendants to LTR.
+    dateComponent.style.setProperty(
+      "--dp-direction",
+      context.locale === "ar" ? "rtl" : "ltr"
+    );
+  }
+  listenerRemovals.push(installLifeClassicStickyForm(scope));
   let touched = false;
   const cleanupDatepicker = dateInput
     ? installLifeClassicDatepicker(scope, dateInput, { locale: context.locale })
@@ -516,7 +533,7 @@ export function installLifeHealthControls(
     errorListFor(phoneInput, message, seen, restoreActions);
     return false;
   };
-  const renderPhone = () => {
+  const renderPhone = (preserveSelection = false) => {
     if (!phoneInput) return;
     const digits = phoneDigits();
     rememberClass(phoneInput, seen, restoreActions);
@@ -524,7 +541,17 @@ export function installLifeHealthControls(
       "ds-base-input__field--only-placeholder",
       !digits
     );
-    phoneInput.value = `+974 ${digits.slice(0, 4)}${digits.length > 4 ? " " + digits.slice(4) : ""}`;
+    const edit = formatLifeClassicPhoneEdit(
+      phoneInput.value,
+      phoneInput.selectionStart ?? phoneInput.value.length,
+      phoneInput.selectionEnd ?? phoneInput.value.length
+    );
+    if (phoneInput.value !== edit.value) phoneInput.value = edit.value;
+    if (
+      preserveSelection &&
+      phoneInput.ownerDocument.activeElement === phoneInput
+    )
+      phoneInput.setSelectionRange(edit.start, edit.end);
     const letters = phoneComponent?.querySelectorAll<HTMLElement>(
       ".ds-base-input__input-placeholder-letter"
     );
@@ -548,6 +575,61 @@ export function installLifeHealthControls(
     phoneInput.placeholder = " ";
     renderPhone();
   }
+  const phoneWrapper = phoneInput?.closest(".ds-base-input__wrapper");
+  if (phoneWrapper && phoneInput) {
+    const focusPhone = (event: Event) => {
+      // Placeholder/country-lock layers live outside the input's narrow box.
+      // Like DSBaseInput's wrapper click handler, they must focus the real input.
+      if (event.target === phoneInput) return;
+      phoneInput.focus({ preventScroll: true });
+      phoneInput.setSelectionRange(
+        phoneInput.value.length,
+        phoneInput.value.length
+      );
+    };
+    phoneWrapper.addEventListener("click", focusPhone);
+    listenerRemovals.push(() =>
+      phoneWrapper.removeEventListener("click", focusPhone)
+    );
+  }
+  if (phoneInput) {
+    const protectPrefix = (event: InputEvent) => {
+      if (!phoneInput.value.startsWith("+974 ") || event.isComposing) return;
+      const start = phoneInput.selectionStart ?? 5;
+      const end = phoneInput.selectionEnd ?? start;
+      if (
+        event.inputType.startsWith("delete") &&
+        start === end &&
+        (start < 5 || (start === 5 && event.inputType.endsWith("Backward")))
+      ) {
+        event.preventDefault();
+        phoneInput.setSelectionRange(5, 5);
+      } else if (start < 5) {
+        phoneInput.setSelectionRange(5, Math.max(5, end));
+      }
+    };
+    const handlePaste = (event: ClipboardEvent) => {
+      const text = event.clipboardData?.getData("text");
+      if (text === undefined) return;
+      event.preventDefault();
+      const digits = lifeClassicPhonePasteDigits(text);
+      if (!digits) return;
+      const start = Math.max(
+        5,
+        phoneInput.selectionStart ?? phoneInput.value.length
+      );
+      const end = Math.max(start, phoneInput.selectionEnd ?? start);
+      phoneInput.setRangeText(digits, start, end, "end");
+      renderPhone(true);
+      if (touched) validatePhone();
+    };
+    phoneInput.addEventListener("beforeinput", protectPrefix);
+    phoneInput.addEventListener("paste", handlePaste);
+    listenerRemovals.push(() => {
+      phoneInput.removeEventListener("beforeinput", protectPrefix);
+      phoneInput.removeEventListener("paste", handlePaste);
+    });
+  }
   const listen = (
     field: HTMLInputElement | null,
     event: string,
@@ -558,14 +640,23 @@ export function installLifeHealthControls(
     listenerRemovals.push(() => field.removeEventListener(event, callback));
   };
   listen(dateInput, "input", () => {
-    if (dateInput) dateInput.value = maskLifeClassicBirth(dateInput.value);
+    if (dateInput) {
+      const edit = formatLifeClassicBirthEdit(
+        dateInput.value,
+        dateInput.selectionStart ?? dateInput.value.length,
+        dateInput.selectionEnd ?? dateInput.value.length
+      );
+      if (dateInput.value !== edit.value) dateInput.value = edit.value;
+      if (dateInput.ownerDocument.activeElement === dateInput)
+        dateInput.setSelectionRange(edit.start, edit.end);
+    }
     if (touched) validateDate();
   });
   listen(dateInput, "change", () => {
     if (touched) validateDate();
   });
   listen(phoneInput, "input", () => {
-    renderPhone();
+    renderPhone(true);
     if (touched) validatePhone();
   });
   listen(phoneInput, "blur", () => {

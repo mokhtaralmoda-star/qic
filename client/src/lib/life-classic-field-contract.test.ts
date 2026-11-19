@@ -34,6 +34,30 @@ describe("Classic local field ownership and privacy contract", () => {
     expect(adapter).toContain('[data-test="en-lang-header"]');
     expect(adapter).toContain('"data-original-flow-language"');
   });
+  it("focuses the real phone from its visible mask and preserves editing positions", () => {
+    expect(adapter).toContain(
+      'phoneWrapper.addEventListener("click", focusPhone)'
+    );
+    expect(adapter).toContain(
+      'phoneWrapper.removeEventListener("click", focusPhone)'
+    );
+    expect(adapter).toContain("phoneInput.focus({ preventScroll: true })");
+    expect(adapter).toContain("formatLifeClassicPhoneEdit(");
+    expect(adapter).toContain("renderPhone(true)");
+    expect(adapter).toContain(
+      'phoneInput.removeEventListener("beforeinput", protectPrefix)'
+    );
+    expect(adapter).toContain(
+      'phoneInput.removeEventListener("paste", handlePaste)'
+    );
+  });
+  it("restores the calendar direction variable and source same-node sticky installer", () => {
+    expect(adapter).toContain('"--dp-direction"');
+    expect(adapter).toContain('context.locale === "ar" ? "rtl" : "ltr"');
+    expect(adapter).toContain(
+      "listenerRemovals.push(installLifeClassicStickyForm(scope))"
+    );
+  });
   it("clears both fields and refuses form/quote submission even when validation passes", () => {
     expect(adapter).toContain('if (dateInput) dateInput.value = ""');
     expect(adapter).toContain('if (phoneInput) phoneInput.value = ""');

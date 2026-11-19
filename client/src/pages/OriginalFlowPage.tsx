@@ -20,6 +20,7 @@ import { carPreviewStageLinks } from "@/lib/car-preview-stage-links";
 import { clearCarPublicVehicleSelection } from "@/lib/car-vehicle-state";
 import { installRegisteredProductControls } from "@/lib/product-controls";
 import { loadStyledPage } from "@/lib/styled-page-loader";
+import { installFeedbackLayout } from "@/lib/feedback-layout";
 import {
   installSchoolQuoteControls,
   installSchoolSummaryContext,
@@ -249,6 +250,7 @@ export default function OriginalFlowPage({
     const root = captureRoot.current;
     const main = root ? findFlowMain(root, product.id) : null;
     if (!root || !main) return;
+    const cleanupFeedback = installFeedbackLayout(main);
 
     const unmarkedInputs = Array.from(
       main.querySelectorAll<HTMLInputElement>("input:not([data-local-phone])")
@@ -604,6 +606,7 @@ export default function OriginalFlowPage({
     root.addEventListener("submit", handleSubmit);
 
     return () => {
+      cleanupFeedback();
       cleanupCar();
       cleanupCarDetails();
       cleanupCarDownstream();

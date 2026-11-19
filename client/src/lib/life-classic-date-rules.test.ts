@@ -5,6 +5,7 @@ import {
   parseLifeClassicBirth,
   formatLifeClassicBirth,
   maskLifeClassicBirth,
+  formatLifeClassicBirthEdit,
   LIFE_CLASSIC_DEFAULT_YEAR,
 } from "./life-classic-date-rules";
 
@@ -43,5 +44,27 @@ describe("source Life Classic DOB field rules", () => {
     expect(maskLifeClassicBirth("20/11/1991")).toBe("20/11/1991");
     expect(parseLifeClassicBirth("29/02/1992")).not.toBeNull();
     expect(parseLifeClassicBirth("29/02/1991")).toBeNull();
+  });
+  it("preserves caret and selection when separators are inserted", () => {
+    expect(formatLifeClassicBirthEdit("20111991", 3)).toEqual({
+      value: "20/11/1991",
+      start: 4,
+      end: 4,
+    });
+    expect(formatLifeClassicBirthEdit("20111991", 2, 6)).toEqual({
+      value: "20/11/1991",
+      start: 2,
+      end: 8,
+    });
+    expect(formatLifeClassicBirthEdit("20/11/1991", 3, 6)).toEqual({
+      value: "20/11/1991",
+      start: 3,
+      end: 6,
+    });
+    expect(formatLifeClassicBirthEdit("20/1/1991", 4)).toEqual({
+      value: "20/11/991",
+      start: 4,
+      end: 4,
+    });
   });
 });

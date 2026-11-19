@@ -567,7 +567,7 @@ export function installLifeClassicDatepicker(
     }
   };
 
-  const open = () => {
+  const open = (focusMenu = false) => {
     if (cleaned) return;
     if (portal) {
       close();
@@ -588,6 +588,7 @@ export function installLifeClassicDatepicker(
     portal.style.zIndex = "99999";
     portal.style.setProperty("--calendar-width", `${CALENDAR_WIDTH}px`);
     portal.style.setProperty("--dp-menu-width", `${MENU_WIDTH}px`);
+    portal.style.setProperty("--dp-direction", locale === "ar" ? "rtl" : "ltr");
 
     outer = document.createElement("div");
     outer.tabIndex = 0;
@@ -618,7 +619,8 @@ export function installLifeClassicDatepicker(
     portal.addEventListener("click", onPortalClick);
     anchorPortal(portal, input);
     render();
-    outer.focus({ preventScroll: true });
+    if (focusMenu) outer.focus({ preventScroll: true });
+    else input.focus({ preventScroll: true });
   };
 
   const onComponentClick = (event: MouseEvent) => {
@@ -630,13 +632,15 @@ export function installLifeClassicDatepicker(
         "button,[role=button],svg,[data-test*=calendar i],[aria-label*=calendar i]"
       )
     );
-    if (isInput || isCalendarControl) open();
+    if (isInput) {
+      if (!portal) open();
+    } else if (isCalendarControl) open();
   };
 
   const onInputKeyDown = (event: KeyboardEvent) => {
     if (event.altKey && event.key === "ArrowDown") {
       event.preventDefault();
-      open();
+      open(true);
     }
   };
 

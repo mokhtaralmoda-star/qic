@@ -53,6 +53,33 @@ export function maskLifeClassicBirth(value: string): string {
   );
 }
 
+export function formatLifeClassicBirthEdit(
+  raw: string,
+  selectionStart = raw.length,
+  selectionEnd = selectionStart
+): { value: string; start: number; end: number } {
+  const value = maskLifeClassicBirth(raw);
+  const length = value.replace(/\D/g, "").length;
+  const position = (offset: number) => {
+    if (value === raw) return Math.min(value.length, Math.max(0, offset));
+    const before = raw.slice(0, Math.max(0, offset));
+    const count = Math.min(length, before.replace(/\D/g, "").length);
+    const afterSeparator =
+      (count === 2 || count === 4) && count < length && before.endsWith("/");
+    return (
+      count +
+      (count > 2 ? 1 : 0) +
+      (count > 4 ? 1 : 0) +
+      (afterSeparator ? 1 : 0)
+    );
+  };
+  return {
+    value,
+    start: position(selectionStart),
+    end: position(selectionEnd),
+  };
+}
+
 export type LifeClassicBirthError = "required" | "adult" | "under70" | null;
 export function lifeClassicBirthError(
   value: string,

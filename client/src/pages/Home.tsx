@@ -26,6 +26,7 @@ import { enableLocalPreviewControls } from "@/lib/local-form-controls";
 import { installVisitorCoverageControls } from "@/lib/visitor-coverage-controls";
 import { installSourceProductDialogs } from "@/lib/source-product-dialogs";
 import { installRegisteredProductControls } from "@/lib/product-controls";
+import { installFeedbackLayout } from "@/lib/feedback-layout";
 import {
   changeLocalePath,
   homepageShell,
@@ -218,6 +219,7 @@ export default function Home({
       }
     >();
     const cleanups: (() => void)[] = [];
+    cleanups.push(installFeedbackLayout(element));
 
     if (product) {
       cleanups.push(enableLocalPreviewControls(element));
