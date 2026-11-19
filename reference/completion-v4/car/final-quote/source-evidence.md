@@ -1,0 +1,11 @@
+# Car final quote/review recovery evidence
+
+- Primary body source: `reference/motor-public/assets/QuotePage-SUhVHAWe.js` (SHA-256 `6316f770c1d51c8f4c3a053e47bc165a68d511f2944250449301a6d261045159`).
+- Primary page stylesheet: `reference/motor-public/assets/QuotePage-DRMTX6FH.css` (SHA-256 `d1720a21dbb3c1943a9a3aa2c291de7cd3abc354ad81a9ae12de8fb2ba6abbfb`).
+- Shared shell provenance: `client/src/lib/original-flows/car/en-more-details.html`; its balanced flow widget/header/footer hierarchy is reused and the progress bar is hidden because the source state is runtime-dependent.
+- Exact local source messages: `reference/recovery-v2/common/motor-messages-ar.json` and `reference/recovery-v2/common/motor-messages-en.json`, under the `text` object. Literal source keys used by the templates include `car.quote.title`, `car.quote.subtitle`, `car.quote.car.*`, `car.quote.ph.*`, `car.quote.inclusive`, `car.quote.product.*`, `qic.checkout.*`, `qic.qar`, `qic.continue`, `qic.close`, and `qic.ssl-reminder`.
+- Render order proven by the cached `QuotePage` render function: `QuoteInformation`, `QuoteCar`, `QuotePolicyholder`, `QuoteIncludes`, optional add-ons/upsell, then `QuoteCheckout` and `QuoteStickyPaymentBlock`.
+- Transaction preconditions proven in the source: selected/loaded quote and tariff prices, payment methods, accepted terms, and policy/customer state feed `createPayment`; the core path can call `createPolicy`, and the legacy path calls payment/redirect helpers. None are enabled in this static recovery.
+- Exact downloaded PNG/SVG assets are staged under `client/public/qic-product-assets/final-quote-*` and listed in `manifest.json`. The source's runtime-only icon-library chevron/arrow, payment-method branch selection, accepted-cards/terms ModalQC state, Apple Pay/Google Pay, installments, add-ons, and upsell branches remain unavailable and are marked rather than approximated.
+
+The two HTML files contain no `form`, `action`, `script`, `iframe`, event attribute, external asset URL, service endpoint, storage operation, session/token/PII, or transaction handler. Parent integration must register the route and stylesheet only; it must not enable the disabled transaction hooks.

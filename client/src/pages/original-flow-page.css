@@ -199,4 +199,21 @@
 }
 .qic-original-flow-badge details[open] {
   max-width: 300px;
+  max-height: min(400px, 65vh);
+  overflow-y: auto;
+}
+.qic-original-flow-stage-index p {
+  margin: 8px 0 4px;
+}
+.qic-original-flow-stage-index ol {
+  margin: 0;
+  padding-inline-start: 20px;
+}
+.qic-original-flow-stage-index a {
+  color: #504ca8;
+  display: inline-block;
+  padding-block: 3px;
+}
+.qic-original-flow-stage-index a[aria-current="page"] {
+  font-weight: 700;
 }

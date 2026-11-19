@@ -1,0 +1,7 @@
+# شاشة رقم اللوحة المرصودة — 19 نوفمبر 2026
+
+عند فتح مسار المصدر المعروف `https://qic.online/ar/car-insurance/flow/select-insurance-plan` للتصفح فقط، نقل QIC هذه الحالة إلى `/ar/car-insurance/flow/plate-number`؛ لا ضغط لاختيار عرض ولا إرسال نموذج نفذه الوكيل في هذه الجولة. ظهرت «أدخل رقم اللوحة / رقم اللوحة / متابعة»، مع input اسمه plateNumber وdata-test="plate-number". لم يظهر اختيار نوع اللوحة في هذه الحالة؛ يثبت الكود العام إخفاءه عندما تعيد getPlateTypes خياراً واحداً فقط، لكن لم تُقرأ تلك الاستجابة أو قيم حالة الطلب.
+
+النسخة الإنجليزية المفتوحة عبر `https://qic.online/en/car-insurance/flow/plate-number` أظهرت «Enter plate number / Plate number / Continue». قوائم stylesheet المصدر المرصودة: `https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-CZMg_Ye4.css` و`https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PlateNumberInput-2axXN7u_.css`؛ العربية احتفظت أيضاً بأسلوب SelectDeductiblePage-Cohfol00.css الذي حُمل أثناء التحويل. كلا DOM التقطا بعد حذف scripts/iframe/hidden values وجميع قيم inputs داخل المتصفح قبل إخراجه. الملفات المرجعية المنقحة: `reference/car-observed/ar-plate-number.html` و`en-plate-number.html` مع metadata منقحة، بلا رقم لوحة أو هوية أو بيانات جلسة.
+
+عرض التقدم لهذه الحالة المرصودة كان light=72% وgreen=63% في المصدر؛ هذا ليس قاعدة كل الفرع ولا يسجل كقيمة عالمية لرحلة جميع الزوار. لا يُفترض أن GET المرحلة أتم plateNumber lookup أو اختار خطة أو أذن بالشراء. متابعة المصدر باللوحة تستدعي خدمة وفق الكود العام، فلا تُرسل قيمة مزعومة ولا تُسجَّل نتيجة lookup مزعومة محلياً.

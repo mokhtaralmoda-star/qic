@@ -1,0 +1,97 @@
+{
+  "productId": "car",
+  "provenance": "observed",
+  "screens": [
+    {
+      "capture": {
+        "productId": "car",
+        "locale": "ar",
+        "route": "car-insurance/flow/plate-number",
+        "entryRoute": "car-insurance/flow",
+        "title": "أدخل رقم اللوحة",
+        "htmlKey": "car/observed-ar-plate-number.html",
+        "styleHref": "/qic-pages/car-flow-plate-number-ar.css",
+        "sourceUrl": "https://qic.online/ar/car-insurance/flow/plate-number",
+        "blocker": "شاشة مرصودة منقحة بلا إرسال رقم لوحة أو بحث عميل؛ خيارات نوع اللوحة الأخرى ونتائج الخدمة غير منقولة.",
+        "entry": false,
+        "provenance": "observed",
+        "previousRoute": "car-insurance/flow/select-insurance-plan",
+        "nextRoute": "car-insurance/flow/insured-info",
+        "missingRuntime": [
+          "Observed branch exposes no plate-type select. Other branches depend on getPlateTypes(vehicleTypeId,vehicleUsageId) and current-year registration.",
+          "Validation operates locally only; plate lookup, identifier submission, quotes, customer, payment and issuance remain unconnected."
+        ]
+      },
+      "assets": {
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/bts-content-DZll9eCS.png": "/qic-product-assets/67f16629d1e674ba3939.png",
+        "https://webcdn.static.qic.online/qatar/global/fonts/SF-Mono/SFMono-Medium.woff2": "/qic-product-assets/f66f77e896b481a96eb9.woff2",
+        "https://webcdn.static.qic.online/qatar/global/fonts/SF-Mono/SFMono-Semibold.woff2": "/qic-product-assets/22dac52d66a0ff8d1621.woff2",
+        "https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/en/woff2/PPNeueMontreal-Regular.woff2": "/qic-product-assets/660b5482daad80df30bc.woff2",
+        "https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/en/woff/PPNeueMontreal-Regular.woff": "/qic-product-assets/6f0c32d54a5936b9f987.woff",
+        "https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/en/woff2/PPNeueMontreal-Medium.woff2": "/qic-product-assets/2ef31e953b242a6cb1a3.woff2",
+        "https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/en/woff/PPNeueMontreal-Medium.woff": "/qic-product-assets/d7eb628585fe1bc790b1.woff",
+        "https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/en/woff2/PPNeueMontreal-SemiBold.woff2": "/qic-product-assets/13d9b62b7b39b91c75a1.woff2",
+        "https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/en/woff/PPNeueMontreal-SemiBold.woff": "/qic-product-assets/69117d213e2246454225.woff",
+        "https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/ar/woff2/PPNeueMontrealArabic-Regular.woff2": "/qic-product-assets/a9b2aabcfdfca3a0c62a.woff2",
+        "https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/ar/woff/PPNeueMontrealArabic-Regular.woff": "/qic-product-assets/5a0cbfb40204d2ad0cb4.woff",
+        "https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/ar/woff2/PPNeueMontrealArabic-Medium.woff2": "/qic-product-assets/a3b59ef44100597983c1.woff2",
+        "https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/ar/woff/PPNeueMontrealArabic-Medium.woff": "/qic-product-assets/13e0cd22a143cf611685.woff",
+        "https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/ar/woff2/PPNeueMontrealArabic-SemiBold.woff2": "/qic-product-assets/e4585c7cfd4ccbfd590c.woff2",
+        "https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/ar/woff/PPNeueMontrealArabic-SemiBold.woff": "/qic-product-assets/7353371dcdf45c034bdb.woff",
+        "https://webcdn.static.qic.online/qic-connect/assets/fonts/Noto_Sans_Mono/en/ttf/NotoSansMono-SemiBold.ttf": "/qic-product-assets/d4fd3d07069ac4691927.ttf",
+        "https://webcdn.static.qic.online/qic-connect/assets/fonts/Noto_Sans_Mono/en/ttf/NotoSansMono-Regular.ttf": "/qic-product-assets/0bc9c9e9b8b712dfb94a.ttf",
+        "https://webcdn.static.qic.online/qic-connect/assets/fonts/Noto_Sans_Mono/en/ttf/NotoSansMono-Medium.ttf": "/qic-product-assets/b4d1dcf469bc49feee04.ttf"
+      },
+      "sourceCssFiles": [
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-CZMg_Ye4.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/SelectDeductiblePage-Cohfol00.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PlateNumberInput-2axXN7u_.css"
+      ]
+    },
+    {
+      "capture": {
+        "productId": "car",
+        "locale": "en",
+        "route": "car-insurance/flow/plate-number",
+        "entryRoute": "car-insurance/flow",
+        "title": "Enter plate number",
+        "htmlKey": "car/observed-en-plate-number.html",
+        "styleHref": "/qic-pages/car-flow-plate-number-en.css",
+        "sourceUrl": "https://qic.online/en/car-insurance/flow/plate-number",
+        "blocker": "Sanitized observed screen; no plate submission or customer lookup. Other plate-type branches and service results are not copied.",
+        "entry": false,
+        "provenance": "observed",
+        "previousRoute": "car-insurance/flow/select-insurance-plan",
+        "nextRoute": "car-insurance/flow/insured-info",
+        "missingRuntime": [
+          "Observed branch exposes no plate-type select. Other branches depend on getPlateTypes(vehicleTypeId,vehicleUsageId) and current-year registration.",
+          "Validation operates locally only; plate lookup, identifier submission, quotes, customer, payment and issuance remain unconnected."
+        ]
+      },
+      "assets": {
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/bts-content-DZll9eCS.png": "/qic-product-assets/67f16629d1e674ba3939.png",
+        "https://webcdn.static.qic.online/qatar/global/fonts/SF-Mono/SFMono-Medium.woff2": "/qic-product-assets/f66f77e896b481a96eb9.woff2",
+        "https://webcdn.static.qic.online/qatar/global/fonts/SF-Mono/SFMono-Semibold.woff2": "/qic-product-assets/22dac52d66a0ff8d1621.woff2",
+        "https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/en/woff2/PPNeueMontreal-Regular.woff2": "/qic-product-assets/660b5482daad80df30bc.woff2",
+        "https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/en/woff/PPNeueMontreal-Regular.woff": "/qic-product-assets/6f0c32d54a5936b9f987.woff",
+        "https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/en/woff2/PPNeueMontreal-Medium.woff2": "/qic-product-assets/2ef31e953b242a6cb1a3.woff2",
+        "https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/en/woff/PPNeueMontreal-Medium.woff": "/qic-product-assets/d7eb628585fe1bc790b1.woff",
+        "https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/en/woff2/PPNeueMontreal-SemiBold.woff2": "/qic-product-assets/13d9b62b7b39b91c75a1.woff2",
+        "https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/en/woff/PPNeueMontreal-SemiBold.woff": "/qic-product-assets/69117d213e2246454225.woff",
+        "https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/ar/woff2/PPNeueMontrealArabic-Regular.woff2": "/qic-product-assets/a9b2aabcfdfca3a0c62a.woff2",
+        "https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/ar/woff/PPNeueMontrealArabic-Regular.woff": "/qic-product-assets/5a0cbfb40204d2ad0cb4.woff",
+        "https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/ar/woff2/PPNeueMontrealArabic-Medium.woff2": "/qic-product-assets/a3b59ef44100597983c1.woff2",
+        "https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/ar/woff/PPNeueMontrealArabic-Medium.woff": "/qic-product-assets/13e0cd22a143cf611685.woff",
+        "https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/ar/woff2/PPNeueMontrealArabic-SemiBold.woff2": "/qic-product-assets/e4585c7cfd4ccbfd590c.woff2",
+        "https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/ar/woff/PPNeueMontrealArabic-SemiBold.woff": "/qic-product-assets/7353371dcdf45c034bdb.woff",
+        "https://webcdn.static.qic.online/qic-connect/assets/fonts/Noto_Sans_Mono/en/ttf/NotoSansMono-SemiBold.ttf": "/qic-product-assets/d4fd3d07069ac4691927.ttf",
+        "https://webcdn.static.qic.online/qic-connect/assets/fonts/Noto_Sans_Mono/en/ttf/NotoSansMono-Regular.ttf": "/qic-product-assets/0bc9c9e9b8b712dfb94a.ttf",
+        "https://webcdn.static.qic.online/qic-connect/assets/fonts/Noto_Sans_Mono/en/ttf/NotoSansMono-Medium.ttf": "/qic-product-assets/b4d1dcf469bc49feee04.ttf"
+      },
+      "sourceCssFiles": [
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-CZMg_Ye4.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PlateNumberInput-2axXN7u_.css"
+      ]
+    }
+  ]
+}

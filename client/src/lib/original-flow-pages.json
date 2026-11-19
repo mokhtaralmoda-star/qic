@@ -133,6 +133,25 @@
     {
       "productId": "car",
       "locale": "ar",
+      "route": "car-insurance/flow/plate-number",
+      "entryRoute": "car-insurance/flow",
+      "title": "أدخل رقم اللوحة",
+      "htmlKey": "car/observed-ar-plate-number.html",
+      "styleHref": "/qic-pages/car-flow-plate-number-ar.css",
+      "sourceUrl": "https://qic.online/ar/car-insurance/flow/plate-number",
+      "blocker": "شاشة مرصودة منقحة بلا إرسال رقم لوحة أو بحث عميل؛ خيارات نوع اللوحة الأخرى ونتائج الخدمة غير منقولة.",
+      "entry": false,
+      "provenance": "observed",
+      "previousRoute": "car-insurance/flow/select-insurance-plan",
+      "nextRoute": "car-insurance/flow/insured-info",
+      "missingRuntime": [
+        "Observed branch exposes no plate-type select. Other branches depend on getPlateTypes(vehicleTypeId,vehicleUsageId) and current-year registration.",
+        "Validation operates locally only; plate lookup, identifier submission, quotes, customer, payment and issuance remain unconnected."
+      ]
+    },
+    {
+      "productId": "car",
+      "locale": "ar",
       "route": "car-insurance/flow/policy-date",
       "entryRoute": "car-insurance/flow",
       "title": "حدد تاريخ بدء التأمين",
@@ -156,6 +175,35 @@
       ],
       "previousRoute": "car-insurance/flow/insured-info",
       "nextRoute": "car-insurance/flow/quote"
+    },
+    {
+      "productId": "car",
+      "locale": "ar",
+      "route": "car-insurance/flow/quote",
+      "entryRoute": "car-insurance/flow",
+      "title": "عرض سعرك",
+      "htmlKey": "car/recovered-ar-quote.html",
+      "styleHref": "/qic-pages/recovered-car-ar-quote.css",
+      "sourceUrl": "https://qic.online/ar/car-insurance/flow/quote",
+      "sourceUrls": [
+        "https://qic.online/ar/car-insurance/flow/quote",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/QuotePage-SUhVHAWe.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/QuotePage-DRMTX6FH.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-X2LgJmRT.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-CZMg_Ye4.css"
+      ],
+      "blocker": "قالب واجهة عام مستعاد؛ لا خدمة تأمين أو تسعير أو إرسال بيانات.",
+      "entry": false,
+      "provenance": "public-template",
+      "missingRuntime": [
+        "Quote/offer retrieval, tariff, vehicle/car, policyholder, quote number, insurance period, included-cover, add-on, payment-method, price, and terms-document state are unavailable locally; dynamic customer/car values remain blank and all monetary values are em dashes.",
+        "Source header progress state is runtime-dependent and remains hidden with data-missing-runtime=source-flow-progress-state.",
+        "The source creates the Insurance Terms & Conditions href through a runtime documents service; no arbitrary URL is substituted and the visible label is inert.",
+        "No purchase/payment/identity submit, policy creation, redirect, success/result page, network, storage, auth, session, token, PII, form action, or executable script is included.",
+        "Quote offer/tariff retrieval and all customer/car/date/quote/pricing values remain unavailable; dynamic values stay blank and monetary values are em dashes.",
+        "Apple Pay, Google Pay, monthly installments, unified credit/debit presentation, add-ons/upsell, and accepted-cards/terms ModalQC interactions are branch/runtime-dependent and are not enabled."
+      ],
+      "previousRoute": "car-insurance/flow/policy-date"
     },
     {
       "productId": "car",
@@ -293,6 +341,25 @@
     {
       "productId": "car",
       "locale": "en",
+      "route": "car-insurance/flow/plate-number",
+      "entryRoute": "car-insurance/flow",
+      "title": "Enter plate number",
+      "htmlKey": "car/observed-en-plate-number.html",
+      "styleHref": "/qic-pages/car-flow-plate-number-en.css",
+      "sourceUrl": "https://qic.online/en/car-insurance/flow/plate-number",
+      "blocker": "Sanitized observed screen; no plate submission or customer lookup. Other plate-type branches and service results are not copied.",
+      "entry": false,
+      "provenance": "observed",
+      "previousRoute": "car-insurance/flow/select-insurance-plan",
+      "nextRoute": "car-insurance/flow/insured-info",
+      "missingRuntime": [
+        "Observed branch exposes no plate-type select. Other branches depend on getPlateTypes(vehicleTypeId,vehicleUsageId) and current-year registration.",
+        "Validation operates locally only; plate lookup, identifier submission, quotes, customer, payment and issuance remain unconnected."
+      ]
+    },
+    {
+      "productId": "car",
+      "locale": "en",
       "route": "car-insurance/flow/policy-date",
       "entryRoute": "car-insurance/flow",
       "title": "Select policy start date",
@@ -316,6 +383,35 @@
       ],
       "previousRoute": "car-insurance/flow/insured-info",
       "nextRoute": "car-insurance/flow/quote"
+    },
+    {
+      "productId": "car",
+      "locale": "en",
+      "route": "car-insurance/flow/quote",
+      "entryRoute": "car-insurance/flow",
+      "title": "Your quote",
+      "htmlKey": "car/recovered-en-quote.html",
+      "styleHref": "/qic-pages/recovered-car-en-quote.css",
+      "sourceUrl": "https://qic.online/en/car-insurance/flow/quote",
+      "sourceUrls": [
+        "https://qic.online/en/car-insurance/flow/quote",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/QuotePage-SUhVHAWe.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/QuotePage-DRMTX6FH.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-X2LgJmRT.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-CZMg_Ye4.css"
+      ],
+      "blocker": "Recovered public UI template; no insurance, pricing or data submission service.",
+      "entry": false,
+      "provenance": "public-template",
+      "missingRuntime": [
+        "Quote/offer retrieval, tariff, vehicle/car, policyholder, quote number, insurance period, included-cover, add-on, payment-method, price, and terms-document state are unavailable locally; dynamic customer/car values remain blank and all monetary values are em dashes.",
+        "Source header progress state is runtime-dependent and remains hidden with data-missing-runtime=source-flow-progress-state.",
+        "The source creates the Insurance Terms & Conditions href through a runtime documents service; no arbitrary URL is substituted and the visible label is inert.",
+        "No purchase/payment/identity submit, policy creation, redirect, success/result page, network, storage, auth, session, token, PII, form action, or executable script is included.",
+        "Quote offer/tariff retrieval and all customer/car/date/quote/pricing values remain unavailable; dynamic values stay blank and monetary values are em dashes.",
+        "Apple Pay, Google Pay, monthly installments, unified credit/debit presentation, add-ons/upsell, and accepted-cards/terms ModalQC interactions are branch/runtime-dependent and are not enabled."
+      ],
+      "previousRoute": "car-insurance/flow/policy-date"
     },
     {
       "productId": "car",

@@ -13,6 +13,8 @@ import { installCarVehicleControls } from "@/lib/car-vehicle-controls";
 import { installCarMoreDetailsControls } from "@/lib/car-more-details-controls";
 import { installCarDownstreamControls } from "@/lib/car-downstream-controls";
 import { installCarCalendarControls } from "@/lib/car-calendar-controls";
+import { installCarCompletionControls } from "@/lib/car-completion-controls";
+import { carPreviewStageLinks } from "@/lib/car-preview-stage-links";
 import { clearCarPublicVehicleSelection } from "@/lib/car-vehicle-state";
 import { installRegisteredProductControls } from "@/lib/product-controls";
 import { loadStyledPage } from "@/lib/styled-page-loader";
@@ -259,6 +261,13 @@ export default function OriginalFlowPage({
     });
     const cleanupCarCalendar = installCarCalendarControls(main, {
       locale,
+      onNotice: setStatusNote,
+      navigate,
+    });
+    const cleanupCarCompletion = installCarCompletionControls(main, {
+      locale,
+      route: capture.route,
+      navigate,
       onNotice: setStatusNote,
     });
     const cleanupSchool =
@@ -538,6 +547,7 @@ export default function OriginalFlowPage({
       cleanupCarDetails();
       cleanupCarDownstream();
       cleanupCarCalendar();
+      cleanupCarCompletion();
       cleanupSchool();
       cleanupSummary();
       cleanupProduct();
@@ -613,6 +623,70 @@ export default function OriginalFlowPage({
             <span>
               {blockerLabel[locale]} {capture.blocker}
             </span>
+          ) : null}
+          {product.id === "car" ? (
+            <nav
+              className="qic-original-flow-stage-index"
+              aria-label={
+                locale === "ar"
+                  ? "استعراض الشاشات المنقولة"
+                  : "Captured screen index"
+              }
+            >
+              <p>
+                {locale === "ar"
+                  ? "استعراض الشاشات فقط، وليس طلب تأمين:"
+                  : "Screen preview only, not an insurance application:"}
+              </p>
+              <ol>
+                {carPreviewStageLinks(locale).map(item => (
+                  <li key={item.path}>
+                    <a
+                      href={item.path}
+                      aria-current={
+                        capture.route.endsWith(`/${item.stage}`)
+                          ? "page"
+                          : undefined
+                      }
+                      onClick={event => {
+                        if (
+                          event.ctrlKey ||
+                          event.metaKey ||
+                          event.shiftKey ||
+                          event.button !== 0
+                        )
+                          return;
+                        event.preventDefault();
+                        navigate(item.path);
+                      }}
+                    >
+                      {item.title}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          ) : null}
+          {product.id === "car" &&
+          captureForPath(
+            `/${locale === "ar" ? "en" : "ar"}/${capture.route}`
+          ) ? (
+            <a
+              href={`/${locale === "ar" ? "en" : "ar"}/${capture.route}`}
+              onClick={event => {
+                if (
+                  event.ctrlKey ||
+                  event.metaKey ||
+                  event.shiftKey ||
+                  event.button !== 0
+                )
+                  return;
+                event.preventDefault();
+                navigate(`/${locale === "ar" ? "en" : "ar"}/${capture.route}`);
+              }}
+            >
+              {locale === "ar" ? "English" : "العربية"}
+            </a>
           ) : null}
         </details>
         {product.id === "car" ? (

@@ -147,8 +147,14 @@ describe("local product routing", () => {
       expect(localHref(`https://qic.online${path}`, capture.locale)).toBe(path);
       expect(capture.sourceUrl).toMatch(/^https:\/\//);
     }
-    expect(captureForPath("/ar/car-insurance/flow/quote")).toBeNull();
-    expect(productForPath("/ar/car-insurance/flow/quote")).toBeUndefined();
+    expect(captureForPath("/ar/car-insurance/flow/quote")?.provenance).toBe(
+      "public-template"
+    );
+    expect(productForPath("/ar/car-insurance/flow/quote")?.id).toBe("car");
+    expect(captureForPath("/ar/car-insurance/flow/payment-result")).toBeNull();
+    expect(
+      productForPath("/ar/car-insurance/flow/payment-result")
+    ).toBeUndefined();
     expect(flowEntryPath("retirement", "ar")).toBeNull();
   });
   it("accepts only source-defined navigation to a registered screen of the same product", () => {

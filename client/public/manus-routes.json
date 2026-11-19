@@ -137,8 +137,16 @@
       "title": "إختر نوع التأمين"
     },
     {
+      "path": "/ar/car-insurance/flow/plate-number",
+      "title": "أدخل رقم اللوحة"
+    },
+    {
       "path": "/ar/car-insurance/flow/policy-date",
       "title": "حدد تاريخ بدء التأمين"
+    },
+    {
+      "path": "/ar/car-insurance/flow/quote",
+      "title": "عرض سعرك"
     },
     {
       "path": "/ar/car-insurance/flow/select-insurance-plan",
@@ -321,8 +329,16 @@
       "title": "Select plan"
     },
     {
+      "path": "/en/car-insurance/flow/plate-number",
+      "title": "Enter plate number"
+    },
+    {
       "path": "/en/car-insurance/flow/policy-date",
       "title": "Select policy start date"
+    },
+    {
+      "path": "/en/car-insurance/flow/quote",
+      "title": "Your quote"
     },
     {
       "path": "/en/car-insurance/flow/select-insurance-plan",

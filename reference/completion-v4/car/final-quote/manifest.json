@@ -1,0 +1,139 @@
+{
+  "productId": "car",
+  "controls": "client/src/lib/car-downstream-controls.ts",
+  "shellProvenance": "observed-more-details-shell",
+  "screens": [
+    {
+      "locale": "ar",
+      "route": "car-insurance/flow/quote",
+      "title": "عرض سعرك",
+      "htmlPath": "client/src/lib/original-flows/car/recovered-ar-quote.html",
+      "cssPath": "client/public/qic-pages/recovered-car-ar-quote.css",
+      "sourceUrls": [
+        "https://qic.online/ar/car-insurance/flow/quote",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/QuotePage-SUhVHAWe.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/QuotePage-DRMTX6FH.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-X2LgJmRT.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-CZMg_Ye4.css"
+      ],
+      "provenance": "public-template",
+      "previousRoute": "car-insurance/flow/policy-date",
+      "missingRuntime": [
+        "Quote/offer retrieval, tariff, vehicle/car, policyholder, quote number, insurance period, included-cover, add-on, payment-method, price, and terms-document state are unavailable locally; dynamic customer/car values remain blank and all monetary values are em dashes.",
+        "Source header progress state is runtime-dependent and remains hidden with data-missing-runtime=source-flow-progress-state.",
+        "The source creates the Insurance Terms & Conditions href through a runtime documents service; no arbitrary URL is substituted and the visible label is inert.",
+        "No purchase/payment/identity submit, policy creation, redirect, success/result page, network, storage, auth, session, token, PII, form action, or executable script is included.",
+        "Quote offer/tariff retrieval and all customer/car/date/quote/pricing values remain unavailable; dynamic values stay blank and monetary values are em dashes.",
+        "Apple Pay, Google Pay, monthly installments, unified credit/debit presentation, add-ons/upsell, and accepted-cards/terms ModalQC interactions are branch/runtime-dependent and are not enabled."
+      ]
+    },
+    {
+      "locale": "en",
+      "route": "car-insurance/flow/quote",
+      "title": "Your quote",
+      "htmlPath": "client/src/lib/original-flows/car/recovered-en-quote.html",
+      "cssPath": "client/public/qic-pages/recovered-car-en-quote.css",
+      "sourceUrls": [
+        "https://qic.online/en/car-insurance/flow/quote",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/QuotePage-SUhVHAWe.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/QuotePage-DRMTX6FH.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-X2LgJmRT.js",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-CZMg_Ye4.css"
+      ],
+      "provenance": "public-template",
+      "previousRoute": "car-insurance/flow/policy-date",
+      "missingRuntime": [
+        "Quote/offer retrieval, tariff, vehicle/car, policyholder, quote number, insurance period, included-cover, add-on, payment-method, price, and terms-document state are unavailable locally; dynamic customer/car values remain blank and all monetary values are em dashes.",
+        "Source header progress state is runtime-dependent and remains hidden with data-missing-runtime=source-flow-progress-state.",
+        "The source creates the Insurance Terms & Conditions href through a runtime documents service; no arbitrary URL is substituted and the visible label is inert.",
+        "No purchase/payment/identity submit, policy creation, redirect, success/result page, network, storage, auth, session, token, PII, form action, or executable script is included.",
+        "Quote offer/tariff retrieval and all customer/car/date/quote/pricing values remain unavailable; dynamic values stay blank and monetary values are em dashes.",
+        "Apple Pay, Google Pay, monthly installments, unified credit/debit presentation, add-ons/upsell, and accepted-cards/terms ModalQC interactions are branch/runtime-dependent and are not enabled."
+      ]
+    }
+  ],
+  "route": "car-insurance/flow/quote",
+  "title": {
+    "ar": "عرض سعرك",
+    "en": "Your quote"
+  },
+  "html": {
+    "ar": "client/src/lib/original-flows/car/recovered-ar-quote.html",
+    "en": "client/src/lib/original-flows/car/recovered-en-quote.html"
+  },
+  "css": {
+    "ar": "client/public/qic-pages/recovered-car-ar-quote.css",
+    "en": "client/public/qic-pages/recovered-car-en-quote.css"
+  },
+  "sourceUrls": [
+    "https://qic.online/en/car-insurance/flow/quote",
+    "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/QuotePage-SUhVHAWe.js",
+    "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/QuotePage-DRMTX6FH.css",
+    "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-X2LgJmRT.js",
+    "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-CZMg_Ye4.css"
+  ],
+  "provenance": "public-template-static-literal-recovery",
+  "sourceSha256": {
+    "QuotePage-SUhVHAWe.js": "6316f770c1d51c8f4c3a053e47bc165a68d511f2944250449301a6d261045159",
+    "QuotePage-DRMTX6FH.css": "d1720a21dbb3c1943a9a3aa2c291de7cd3abc354ad81a9ae12de8fb2ba6abbfb"
+  },
+  "sourceComponents": [
+    "QuotePage",
+    "QuoteInformation",
+    "QuoteCar",
+    "QuotePolicyholder",
+    "QuoteIncludes",
+    "QuoteCheckout",
+    "QuoteStickyPaymentBlock"
+  ],
+  "localMessageFiles": [
+    "reference/recovery-v2/common/motor-messages-ar.json",
+    "reference/recovery-v2/common/motor-messages-en.json"
+  ],
+  "missingRuntime": [
+    "Quote/offer retrieval, tariff, vehicle/car, policyholder, quote number, insurance period, included-cover, add-on, payment-method, price, and terms-document state are unavailable locally; dynamic customer/car values remain blank and all monetary values are em dashes.",
+    "Source header progress state is runtime-dependent and remains hidden with data-missing-runtime=source-flow-progress-state.",
+    "The source creates the Insurance Terms & Conditions href through a runtime documents service; no arbitrary URL is substituted and the visible label is inert.",
+    "No purchase/payment/identity submit, policy creation, redirect, success/result page, network, storage, auth, session, token, PII, form action, or executable script is included.",
+    "Quote offer/tariff retrieval and all customer/car/date/quote/pricing values remain unavailable; dynamic values stay blank and monetary values are em dashes.",
+    "Apple Pay, Google Pay, monthly installments, unified credit/debit presentation, add-ons/upsell, and accepted-cards/terms ModalQC interactions are branch/runtime-dependent and are not enabled.",
+    "The source chevron and arrow-narrow icons are runtime icon-library components; they are marked data-missing-runtime rather than redrawn."
+  ],
+  "stagedExactAssets": [
+    "client/public/qic-product-assets/final-quote-amex-CF0zboti.svg",
+    "client/public/qic-product-assets/final-quote-himyan_ar-BDuWJxQG.svg",
+    "client/public/qic-product-assets/final-quote-lock-done-Civcre-a.png",
+    "client/public/qic-product-assets/final-quote-mastercard-0D5QN67M.svg",
+    "client/public/qic-product-assets/final-quote-payment_amex-NcA8F3rA.svg",
+    "client/public/qic-product-assets/final-quote-payment_mastercard-9gd4HH6P.svg",
+    "client/public/qic-product-assets/final-quote-car-icon.svg"
+  ],
+  "unresolvedBranchDependencies": [
+    "Quote offer/tariff retrieval and all customer/car/date/quote/pricing values remain unavailable; dynamic values stay blank and monetary values are em dashes.",
+    "Apple Pay, Google Pay, monthly installments, unified credit/debit presentation, add-ons/upsell, and accepted-cards/terms ModalQC interactions are branch/runtime-dependent and are not enabled.",
+    "The source chevron and arrow-narrow icons are runtime icon-library components; they are marked data-missing-runtime rather than redrawn."
+  ],
+  "safeHooks": [
+    "data-local-action=navigate-back on the shell back control",
+    "data-local-action=toggle-review-details on the two review accordions",
+    "data-local-action=transaction-submit-disabled and data-original-flow-gate=quote-transaction on the disabled Buy now control",
+    "data-test=terms-conditions-checkbox, data-test=payterms-link, and data-test=credit-card/debit-card remain inert/disabled for parent-side static interaction handling only"
+  ],
+  "policy": {
+    "mode": "static literal DOM/CSS parsing",
+    "executed": false,
+    "imported": false,
+    "network": false,
+    "browser": false,
+    "storage": false,
+    "auth": false,
+    "serviceCalls": false,
+    "forms": false,
+    "scriptsInTemplates": false
+  },
+  "observedIconSources": [
+    "client/src/lib/original-flows/car/ar-more-details.html",
+    "client/src/lib/original-flows/car/observed-ar-plate-number.html",
+    "client/src/lib/original-flows/car/observed-en-plate-number.html"
+  ]
+}

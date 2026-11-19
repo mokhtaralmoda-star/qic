@@ -13,6 +13,7 @@ type Step =
   | "select-insurance-plan"
   | "policy-date"
   | "insured-info"
+  | "quote"
   | null;
 const installed = new WeakMap<HTMLElement, () => void>();
 const COPY = {
@@ -48,6 +49,7 @@ function stepFor(route: string): Step {
     return "select-insurance-plan";
   if (clean === "car-insurance/flow/policy-date") return "policy-date";
   if (clean === "car-insurance/flow/insured-info") return "insured-info";
+  if (clean === "car-insurance/flow/quote") return "quote";
   return null;
 }
 function mainFor(root: HTMLElement): HTMLElement | null {
@@ -90,6 +92,24 @@ export function installCarDownstreamControls(
   const main = mainFor(root);
   if (!main) return () => {};
   const listeners: Array<() => void> = [];
+  if (step === "quote") {
+    main
+      .querySelectorAll<
+        HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+      >("input, select, textarea")
+      .forEach(field => {
+        field.disabled = true;
+        field.setAttribute("aria-disabled", "true");
+      });
+    main
+      .querySelectorAll<HTMLButtonElement>(
+        '[data-original-flow-gate="quote-transaction"], [data-local-action="transaction-submit-disabled"]'
+      )
+      .forEach(button => {
+        button.disabled = true;
+        button.setAttribute("aria-disabled", "true");
+      });
+  }
   const mobile = window.matchMedia("(max-width: 768px)");
   const updateMobile = () => {
     main.querySelectorAll<HTMLElement>("[data-local-modal]").forEach(modal => {
@@ -132,6 +152,33 @@ export function installCarDownstreamControls(
       event.stopImmediatePropagation();
       const path = back.getAttribute("data-original-flow-back");
       if (path) context.navigate(path);
+      return;
+    }
+    const review = target.closest<HTMLButtonElement>(
+      '[data-local-action="toggle-review-details"]'
+    );
+    if (step === "quote" && review && main.contains(review)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      const card = review.closest(".quote-details");
+      const body = card?.querySelector(".quote-details__body");
+      const icon = card?.querySelector(".quote-details__icon");
+      const expanded = review.getAttribute("aria-expanded") !== "true";
+      review.setAttribute("aria-expanded", String(expanded));
+      body?.classList.toggle("quote-details__body--open", expanded);
+      body?.setAttribute("aria-hidden", String(!expanded));
+      icon?.classList.toggle("quote-details__icon--open", expanded);
+      return;
+    }
+    if (
+      step === "quote" &&
+      target.closest(
+        '[data-local-action="transaction-submit-disabled"], [data-original-flow-gate="quote-transaction"]'
+      )
+    ) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      notice(context, "blocked");
       return;
     }
     const open = target.closest<HTMLElement>("[data-local-modal-open]");

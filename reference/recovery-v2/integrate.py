@@ -99,7 +99,7 @@ def main() -> None:
     if args.manifest:
         candidates = []
         for raw in args.manifest:
-            manifest_path = relative_file(raw, RECOVERY)
+            manifest_path = relative_file(raw, ROOT / 'reference')
             product_id = json.loads(manifest_path.read_text()).get('productId')
             if product_id not in PRODUCTS:
                 raise ValueError('Unknown manifest product')

@@ -1,8 +1,11 @@
+import { captureForPath } from "./original-flow-pages";
+
 export type CarCalendarLocale = "ar" | "en";
 
 export type CarCalendarControlsContext = {
   locale: CarCalendarLocale;
   onNotice?: (text: string) => void;
+  navigate?: (path: string) => void;
 };
 
 const installedRoots = new WeakMap<HTMLElement, () => void>();
@@ -325,6 +328,14 @@ export function installCarCalendarControls(
       event.preventDefault();
       event.stopImmediatePropagation();
       context.onNotice?.(COPY[context.locale]);
+      const path = `/${context.locale}/car-insurance/flow/quote`;
+      const capture = captureForPath(path);
+      if (
+        capture?.productId === "car" &&
+        capture.provenance === "public-template"
+      ) {
+        context.navigate?.(path);
+      }
     }
   };
 
