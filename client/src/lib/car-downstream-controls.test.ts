@@ -41,6 +41,21 @@ describe("source-backed car downstream templates", () => {
           );
           continue;
         }
+        if (stage === "insured-info") {
+          expect(capture?.provenance).toBe("observed");
+          expect(capture?.variantKey).toBe("company");
+          expect(capture?.htmlKey).toBe(
+            `car/observed-${locale}-insured-company.html`
+          );
+          const personal = capture?.variants?.find(
+            variant => variant.key === "personal"
+          );
+          expect(personal?.provenance).toBe("public-template");
+          expect(personal?.htmlKey).toBe(
+            `car/recovered-${locale}-insured-info.html`
+          );
+          continue;
+        }
         expect(capture?.provenance).toBe("public-template");
         expect(capture?.htmlKey).toBe(`car/recovered-${locale}-${stage}.html`);
         expect(

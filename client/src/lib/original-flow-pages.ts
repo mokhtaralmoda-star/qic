@@ -1,5 +1,16 @@
 import captureRegistry from "./original-flow-pages.json";
 
+export interface OriginalFlowVariant {
+  key: string;
+  label: string;
+  htmlKey: string;
+  styleHref: string;
+  provenance: "observed" | "public-template";
+  blocker: string;
+  sourceUrls?: string[];
+  missingRuntime?: string[];
+}
+
 export interface OriginalFlowCapture {
   productId: string;
   locale: "ar" | "en";
@@ -16,6 +27,9 @@ export interface OriginalFlowCapture {
   previousRoute?: string;
   nextRoute?: string;
   missingRuntime?: string[];
+  variantKey?: string;
+  variantLabel?: string;
+  variants?: OriginalFlowVariant[];
 }
 
 type OriginalFlowRegistry = {
@@ -47,6 +61,29 @@ export function captureForPath(path: string): OriginalFlowCapture | null {
           (capture.entry && capture.entryRoute === route))
     ) ?? null
   );
+}
+
+/** Explicit local display variant only; source path/product/locale remain unchanged. */
+export function capturedDisplayVariant(
+  capture: OriginalFlowCapture,
+  key: string | null
+): OriginalFlowCapture {
+  const variant = key
+    ? capture.variants?.find(item => item.key === key)
+    : undefined;
+  return variant
+    ? {
+        ...capture,
+        htmlKey: variant.htmlKey,
+        styleHref: variant.styleHref,
+        provenance: variant.provenance,
+        blocker: variant.blocker,
+        sourceUrls: variant.sourceUrls ?? capture.sourceUrls,
+        missingRuntime: variant.missingRuntime ?? capture.missingRuntime,
+        variantKey: variant.key,
+        variantLabel: variant.label,
+      }
+    : capture;
 }
 
 export function flowEntryPath(

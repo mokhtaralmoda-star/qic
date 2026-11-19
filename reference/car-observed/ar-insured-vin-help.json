@@ -1,0 +1,11 @@
+{
+  "sourceUrl": "https://qic.online/ar/car-insurance/flow/insured-info",
+  "sanitized": true,
+  "personalValuesRemoved": true,
+  "method": "Original observed ModalQC wrapper with exact public Arabic translation keys; not a live Arabic popup capture",
+  "sourceTranslationKeys": [
+    "car.chassis.popup.title",
+    "car.chassis.popup.description"
+  ],
+  "sourceJs": "reference/offline-motor/assets/QuestionButton-BzIyIUPL.js"
+}

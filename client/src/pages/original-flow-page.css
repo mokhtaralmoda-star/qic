@@ -217,3 +217,22 @@
 .qic-original-flow-stage-index a[aria-current="page"] {
   font-weight: 700;
 }
+
+.qic-original-flow-variants p {
+  margin: 8px 0 4px;
+}
+.qic-original-flow-variants button {
+  margin-inline-end: 4px;
+  margin-block: 3px;
+  border: 1px solid #dedcf4;
+  border-radius: 6px;
+  padding: 5px 7px;
+  background: #fff;
+  color: #504ca8;
+  font: inherit;
+  cursor: pointer;
+}
+.qic-original-flow-variants button[aria-pressed="true"] {
+  background: #efeeff;
+  font-weight: 700;
+}

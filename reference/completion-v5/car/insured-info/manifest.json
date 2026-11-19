@@ -1,0 +1,165 @@
+{
+  "artifact": "bounded-observed-insured-company-branch",
+  "generatedAt": "2026-11-19T10:16:39.525603+00:00",
+  "product": "car",
+  "route": "car-insurance/flow/insured-info",
+  "branch": "company",
+  "provenance": "observed",
+  "sourceCapture": {
+    "ar": "reference/car-observed/ar-insured-company.html",
+    "en": "reference/car-observed/en-insured-company.html"
+  },
+  "sourceRules": {
+    "pageBundle": "reference/motor-public/assets/InsuredInfoPage-DWsxVlVn.js",
+    "emailHelper": "reference/motor-public/assets/EmailInput.vue_vue_type_script_setup_true_lang-DYZ3K0Kb.js",
+    "emailRegex": "reference/offline-motor/assets/utils-BLku6MTl.js",
+    "validationMessages": {
+      "ar": "reference/recovery-v2/common/motor-messages-ar.json",
+      "en": "reference/recovery-v2/common/motor-messages-en.json"
+    },
+    "vinMask": "reference/source-flows/car/assets/vinMaskConfig-CeF896ZW.js"
+  },
+  "outputs": {
+    "ar": {
+      "sourcePath": "reference/car-observed/ar-insured-company.html",
+      "sourceSha256": "b87bbecddbaebe8964473edd5158a803b46878cb21fdeb8a7cc9c6378f615d08",
+      "outputPath": "client/src/lib/original-flows/car/observed-ar-insured-company.html",
+      "outputSha256": "830c96619d5b1d6afd89cf44b2b5aafec9ed7473ccbd6ed3f68a25d520ff5c33",
+      "popup": {
+        "available": true,
+        "sourcePath": "reference/car-observed/ar-insured-vin-help.html",
+        "provenance": "public-translation",
+        "sourceUrl": "https://static.qic.online/apps/motor-qatar-car/b8c06208/istimara/vin.png"
+      },
+      "inputValuesRemoved": true,
+      "civilIdDisabled": true,
+      "formActionsRemoved": true,
+      "scriptsAndIframesRemoved": true,
+      "cssPath": "client/public/qic-pages/car-observed-insured-company-ar.css",
+      "cssSha256": "eff19c7e4f57f85b8810be8c5983a5e7eaebc46f1e060804d517f09d9a2a0d38"
+    },
+    "en": {
+      "sourcePath": "reference/car-observed/en-insured-company.html",
+      "sourceSha256": "2ea5187b289bdf0549e808d9f1a2ad81f68c5f5703ed9b4274f5b95fb03c641c",
+      "outputPath": "client/src/lib/original-flows/car/observed-en-insured-company.html",
+      "outputSha256": "253783bac9332eb168b0455d7c5799b21852deb91c2af8cb500354c25dc2074c",
+      "popup": {
+        "available": true,
+        "sourcePath": "reference/car-observed/en-insured-vin-help.html",
+        "provenance": "observed",
+        "sourceUrl": "https://static.qic.online/apps/motor-qatar-car/b8c06208/istimara/vin.png"
+      },
+      "inputValuesRemoved": true,
+      "civilIdDisabled": true,
+      "formActionsRemoved": true,
+      "scriptsAndIframesRemoved": true,
+      "cssPath": "client/public/qic-pages/car-observed-insured-company-en.css",
+      "cssSha256": "7c6efbf1b99ad0123b0246ff70d0d8e4fa8848b96f370195a139f42fe5c74ee9"
+    }
+  },
+  "cssAssets": {
+    "ar": [
+      {
+        "sourceUrl": "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-CZMg_Ye4.css",
+        "sourcePath": "reference/motor-public/assets/index-CZMg_Ye4.css",
+        "sourceSha256": "a2f22de2a2c55f3eeedc6f9b45dca71143dd482059dd00633be7ecddcf2697b3",
+        "localCssBundle": "/qic-pages/car-observed-insured-company-ar.css"
+      },
+      {
+        "sourceUrl": "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PlateNumberInput-2axXN7u_.css",
+        "sourcePath": "reference/motor-public/assets/PlateNumberInput-2axXN7u_.css",
+        "sourceSha256": "2b0997427ccf49c5060660ac8bd5f2c3b95ecc54143cfdd14e8b837ed9d97173",
+        "localCssBundle": "/qic-pages/car-observed-insured-company-ar.css"
+      },
+      {
+        "sourceUrl": "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/EmailInput-NvnZFBqy.css",
+        "sourcePath": "reference/motor-public/assets/EmailInput-NvnZFBqy.css",
+        "sourceSha256": "a7741f451ecf9b708d92b743880ae4e71cacc011578cc00d07cf6400696a1adb",
+        "localCssBundle": "/qic-pages/car-observed-insured-company-ar.css"
+      },
+      {
+        "sourceUrl": "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/QuestionButton-0Oy6GGeD.css",
+        "sourcePath": "reference/motor-public/assets/QuestionButton-0Oy6GGeD.css",
+        "sourceSha256": "71c81453806a76de4da190e32c59963ea78a8b7d2d7666fd720645f0c2dea8bd",
+        "localCssBundle": "/qic-pages/car-observed-insured-company-ar.css"
+      },
+      {
+        "sourceUrl": "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/InsuredInfoPage-DfSGAOiO.css",
+        "sourcePath": "reference/motor-public/assets/InsuredInfoPage-DfSGAOiO.css",
+        "sourceSha256": "d2f065ab2875a4b4baa4bd511f1c7c628341a24913f2baf0b598adc39e82421d",
+        "localCssBundle": "/qic-pages/car-observed-insured-company-ar.css"
+      }
+    ],
+    "en": [
+      {
+        "sourceUrl": "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-CZMg_Ye4.css",
+        "sourcePath": "reference/motor-public/assets/index-CZMg_Ye4.css",
+        "sourceSha256": "a2f22de2a2c55f3eeedc6f9b45dca71143dd482059dd00633be7ecddcf2697b3",
+        "localCssBundle": "/qic-pages/car-observed-insured-company-en.css"
+      },
+      {
+        "sourceUrl": "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/EmailInput-NvnZFBqy.css",
+        "sourcePath": "reference/motor-public/assets/EmailInput-NvnZFBqy.css",
+        "sourceSha256": "a7741f451ecf9b708d92b743880ae4e71cacc011578cc00d07cf6400696a1adb",
+        "localCssBundle": "/qic-pages/car-observed-insured-company-en.css"
+      },
+      {
+        "sourceUrl": "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/QuestionButton-0Oy6GGeD.css",
+        "sourcePath": "reference/motor-public/assets/QuestionButton-0Oy6GGeD.css",
+        "sourceSha256": "71c81453806a76de4da190e32c59963ea78a8b7d2d7666fd720645f0c2dea8bd",
+        "localCssBundle": "/qic-pages/car-observed-insured-company-en.css"
+      },
+      {
+        "sourceUrl": "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/InsuredInfoPage-DfSGAOiO.css",
+        "sourcePath": "reference/motor-public/assets/InsuredInfoPage-DfSGAOiO.css",
+        "sourceSha256": "d2f065ab2875a4b4baa4bd511f1c7c628341a24913f2baf0b598adc39e82421d",
+        "localCssBundle": "/qic-pages/car-observed-insured-company-en.css"
+      }
+    ]
+  },
+  "vinHelpAsset": {
+    "sourceUrl": "https://static.qic.online/apps/motor-qatar-car/b8c06208/istimara/vin.png",
+    "localization": "inline-data-uri",
+    "sha256": "c01aaa6499dd7d8b59b9b27e3bee126020d188555ac3edf0ef7277f7e3ac2358",
+    "fetchError": null
+  },
+  "runtime": {
+    "export": "installObservedCarInsuredCompanyControls",
+    "contextFields": [
+      "locale",
+      "route",
+      "navigate",
+      "onNotice"
+    ],
+    "nextRoute": "car-insurance/flow/policy-date",
+    "nextAction": "observed-insured-preview-next",
+    "network": false,
+    "storage": false,
+    "sourceJsExecution": false,
+    "priceOrOfferLogic": false,
+    "missingRuntime": [
+      "Arabic VIN-help copy is public-translation-derived, not a live popup capture.",
+      "The source GET /getemaildomains suggestion list and keyboard menu are not captured or reproduced; no service URL/session/API proxy was guessed."
+    ]
+  },
+  "localizedCssAssets": {
+    "ar": {
+      "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/bts-content-DZll9eCS.png": "/qic-product-assets/67f16629d1e674ba3939.png",
+      "https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/en/woff/PPNeueMontreal-Regular.woff": "/qic-product-assets/6f0c32d54a5936b9f987.woff",
+      "https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/en/woff/PPNeueMontreal-Medium.woff": "/qic-product-assets/d7eb628585fe1bc790b1.woff",
+      "https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/en/woff/PPNeueMontreal-SemiBold.woff": "/qic-product-assets/69117d213e2246454225.woff",
+      "https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/ar/woff/PPNeueMontrealArabic-Regular.woff": "/qic-product-assets/5a0cbfb40204d2ad0cb4.woff",
+      "https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/ar/woff/PPNeueMontrealArabic-Medium.woff": "/qic-product-assets/13e0cd22a143cf611685.woff",
+      "https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/ar/woff/PPNeueMontrealArabic-SemiBold.woff": "/qic-product-assets/7353371dcdf45c034bdb.woff"
+    },
+    "en": {
+      "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/bts-content-DZll9eCS.png": "/qic-product-assets/67f16629d1e674ba3939.png",
+      "https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/en/woff/PPNeueMontreal-Regular.woff": "/qic-product-assets/6f0c32d54a5936b9f987.woff",
+      "https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/en/woff/PPNeueMontreal-Medium.woff": "/qic-product-assets/d7eb628585fe1bc790b1.woff",
+      "https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/en/woff/PPNeueMontreal-SemiBold.woff": "/qic-product-assets/69117d213e2246454225.woff",
+      "https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/ar/woff/PPNeueMontrealArabic-Regular.woff": "/qic-product-assets/5a0cbfb40204d2ad0cb4.woff",
+      "https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/ar/woff/PPNeueMontrealArabic-Medium.woff": "/qic-product-assets/13e0cd22a143cf611685.woff",
+      "https://webcdn.static.qic.online/qic-connect/assets/fonts/PP-Neue-Montreal/ar/woff/PPNeueMontrealArabic-SemiBold.woff": "/qic-product-assets/7353371dcdf45c034bdb.woff"
+    }
+  }
+}

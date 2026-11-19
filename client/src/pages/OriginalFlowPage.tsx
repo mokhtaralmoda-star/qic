@@ -14,6 +14,7 @@ import { installCarMoreDetailsControls } from "@/lib/car-more-details-controls";
 import { installCarDownstreamControls } from "@/lib/car-downstream-controls";
 import { installCarCalendarControls } from "@/lib/car-calendar-controls";
 import { installCarCompletionControls } from "@/lib/car-completion-controls";
+import { installObservedCarInsuredCompanyControls } from "@/lib/car-insured-observed-controls";
 import { carPreviewStageLinks } from "@/lib/car-preview-stage-links";
 import { clearCarPublicVehicleSelection } from "@/lib/car-vehicle-state";
 import { installRegisteredProductControls } from "@/lib/product-controls";
@@ -24,6 +25,7 @@ import {
 } from "@/lib/school-quote-controls";
 import {
   captureForPath,
+  capturedDisplayVariant,
   nextCapturedPath,
   previousCapturedPath,
   type OriginalFlowCapture,
@@ -132,12 +134,22 @@ export default function OriginalFlowPage({
       : `?${search}`
     : "";
   const pathCapture = captureForPath(path);
-  const capture =
-    pathCapture &&
-    pathCapture.productId === product.id &&
-    pathCapture.locale === locale
-      ? pathCapture
-      : null;
+  const [displayVariant, setDisplayVariant] = useState<{
+    route: string;
+    key: string;
+  } | null>(null);
+  const capture = useMemo(() => {
+    if (
+      !pathCapture ||
+      pathCapture.productId !== product.id ||
+      pathCapture.locale !== locale
+    )
+      return null;
+    return capturedDisplayVariant(
+      pathCapture,
+      displayVariant?.route === pathCapture.route ? displayVariant.key : null
+    );
+  }, [pathCapture, product.id, locale, displayVariant]);
   const captureKey = capture
     ? `${capture.productId}:${capture.locale}:${capture.route}:${capture.htmlKey}`
     : `uncaptured:${product.id}:${locale}:${path}`;
@@ -145,6 +157,10 @@ export default function OriginalFlowPage({
   const [statusNote, setStatusNote] = useState<string | null>(null);
   const localPhones = useRef(new Map<string, string>());
   const captureRoot = useRef<HTMLDivElement>(null);
+  const pendingLocalNotice = useRef<{ path: string; text: string } | null>(
+    null
+  );
+  const insuredLocalNotice = useRef<string | null>(null);
 
   useEffect(() => {
     let canceled = false;
@@ -180,7 +196,10 @@ export default function OriginalFlowPage({
   }, [capture, captureKey, product.id]);
 
   useEffect(() => {
-    setStatusNote(null);
+    const pending = pendingLocalNotice.current;
+    setStatusNote(pending?.path === location ? pending.text : null);
+    pendingLocalNotice.current = null;
+    insuredLocalNotice.current = null;
   }, [captureKey, location]);
 
   useLayoutEffect(() => {
@@ -269,6 +288,26 @@ export default function OriginalFlowPage({
       route: capture.route,
       navigate,
       onNotice: setStatusNote,
+    });
+    const cleanupCarInsured = installObservedCarInsuredCompanyControls(main, {
+      locale,
+      route: capture.route,
+      navigate: next => {
+        if (
+          insuredLocalNotice.current &&
+          next === `/${locale}/car-insurance/flow/policy-date`
+        )
+          pendingLocalNotice.current = {
+            path: next,
+            text: insuredLocalNotice.current,
+          };
+        navigate(next);
+      },
+      onNotice: text => {
+        insuredLocalNotice.current = text;
+        setStatusNote(text);
+      },
+      isRouteRegistered: path => captureForPath(path)?.productId === "car",
     });
     const cleanupSchool =
       product.id === "school" && capture.route === "school-fees/about"
@@ -548,6 +587,7 @@ export default function OriginalFlowPage({
       cleanupCarDownstream();
       cleanupCarCalendar();
       cleanupCarCompletion();
+      cleanupCarInsured();
       cleanupSchool();
       cleanupSummary();
       cleanupProduct();
@@ -623,6 +663,45 @@ export default function OriginalFlowPage({
             <span>
               {blockerLabel[locale]} {capture.blocker}
             </span>
+          ) : null}
+          {pathCapture?.variantKey && pathCapture.variants?.length ? (
+            <div
+              className="qic-original-flow-variants"
+              role="group"
+              aria-label={
+                locale === "ar"
+                  ? "فرع المعاينة المحلية"
+                  : "Local display branch"
+              }
+            >
+              <p>
+                {locale === "ar"
+                  ? "اختيار فرع الاستعراض فقط؛ ليس تصنيفاً أو طلباً لدى QIC:"
+                  : "Display branch only; not a classification or application with QIC:"}
+              </p>
+              {[
+                {
+                  key: pathCapture.variantKey,
+                  label: pathCapture.variantLabel ?? pathCapture.variantKey,
+                },
+                ...pathCapture.variants,
+              ].map(variant => (
+                <button
+                  key={variant.key}
+                  type="button"
+                  data-local-display-variant={variant.key}
+                  aria-pressed={capture.variantKey === variant.key}
+                  onClick={() =>
+                    setDisplayVariant({
+                      route: pathCapture.route,
+                      key: variant.key,
+                    })
+                  }
+                >
+                  {variant.label}
+                </button>
+              ))}
+            </div>
           ) : null}
           {product.id === "car" ? (
             <nav

@@ -44,33 +44,58 @@
       "route": "car-insurance/flow/insured-info",
       "entryRoute": "car-insurance/flow",
       "title": "أدخل البيانات",
-      "htmlKey": "car/recovered-ar-insured-info.html",
-      "styleHref": "/qic-pages/recovered-car-ar-insured-info.css",
+      "htmlKey": "car/observed-ar-insured-company.html",
+      "styleHref": "/qic-pages/car-observed-insured-company-ar.css",
       "sourceUrl": "https://qic.online/ar/car-insurance/flow/insured-info",
       "sourceUrls": [
         "https://qic.online/ar/car-insurance/flow/insured-info",
-        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/InsuredInfoPage-DWsxVlVn.js",
-        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/InsuredInfoPage-DfSGAOiO.css",
-        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-X2LgJmRT.js",
-        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/InputDateQC.vue_vue_type_style_index_0_lang-CUG0X1EM-OY4Zr9Aa.js",
-        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/EmailInput.vue_vue_type_script_setup_true_lang-DYZ3K0Kb.js",
-        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PhoneInput.vue_vue_type_script_setup_true_lang-BCaE1WBx.js",
-        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/CalendarQC-BaGBRAOx-Cb2bcZ0r.js",
-        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/QuestionButton-BzIyIUPL.js",
-        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/Car.constants-vUOK8DLZ.js",
-        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/vinMaskConfig-CeF896ZW.js"
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-CZMg_Ye4.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PlateNumberInput-2axXN7u_.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/EmailInput-NvnZFBqy.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/QuestionButton-0Oy6GGeD.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/InsuredInfoPage-DfSGAOiO.css"
       ],
-      "blocker": "قالب واجهة عام مستعاد؛ لا خدمة تأمين أو تسعير أو إرسال بيانات.",
+      "blocker": "فرع شركة مرصود منقح؛ كل القيم فارغة ولا إرسال أو تحقق عميل. فرع الفرد البديل قالب عام وليس مرصوداً.",
       "entry": false,
-      "provenance": "public-template",
+      "provenance": "observed",
       "missingRuntime": [
-        "Customer type, prefilled identity, expiry lookup, source customer/VIN/phone conditions and insured-info submission are unavailable.",
-        "The public GenderInput list was recovered in source order (male code 1, female code 2); customer-specific visibility and values remain unavailable.",
-        "Identifiers and lookup remain disabled; ordinary blank fields stay local-only, never stored or sent.",
-        "The exact source flow progress/skip state is runtime-dependent; the copied shell progress is hidden rather than showing an incorrect percentage."
+        "No user/company identifier, name, email or VIN from the source is copied, transmitted or saved.",
+        "Individual customer lookup, identity expiry/gender/full-name branches remain unobserved; the existing public template is an explicit local display alternative only.",
+        "Local ordinary validation/navigation are not QIC insuredInfo submission, active-policy lookup, live quote retrieval, payment or issuance."
       ],
       "previousRoute": "car-insurance/flow/plate-number",
-      "nextRoute": "car-insurance/flow/policy-date"
+      "nextRoute": "car-insurance/flow/policy-date",
+      "variantKey": "company",
+      "variantLabel": "شركة — مرصود",
+      "variants": [
+        {
+          "htmlKey": "car/recovered-ar-insured-info.html",
+          "styleHref": "/qic-pages/recovered-car-ar-insured-info.css",
+          "provenance": "public-template",
+          "blocker": "قالب واجهة عام مستعاد؛ لا خدمة تأمين أو تسعير أو إرسال بيانات.",
+          "sourceUrls": [
+            "https://qic.online/ar/car-insurance/flow/insured-info",
+            "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/InsuredInfoPage-DWsxVlVn.js",
+            "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/InsuredInfoPage-DfSGAOiO.css",
+            "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-X2LgJmRT.js",
+            "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/InputDateQC.vue_vue_type_style_index_0_lang-CUG0X1EM-OY4Zr9Aa.js",
+            "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/EmailInput.vue_vue_type_script_setup_true_lang-DYZ3K0Kb.js",
+            "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PhoneInput.vue_vue_type_script_setup_true_lang-BCaE1WBx.js",
+            "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/CalendarQC-BaGBRAOx-Cb2bcZ0r.js",
+            "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/QuestionButton-BzIyIUPL.js",
+            "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/Car.constants-vUOK8DLZ.js",
+            "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/vinMaskConfig-CeF896ZW.js"
+          ],
+          "missingRuntime": [
+            "Customer type, prefilled identity, expiry lookup, source customer/VIN/phone conditions and insured-info submission are unavailable.",
+            "The public GenderInput list was recovered in source order (male code 1, female code 2); customer-specific visibility and values remain unavailable.",
+            "Identifiers and lookup remain disabled; ordinary blank fields stay local-only, never stored or sent.",
+            "The exact source flow progress/skip state is runtime-dependent; the copied shell progress is hidden rather than showing an incorrect percentage."
+          ],
+          "key": "personal",
+          "label": "فرد — قالب عام غير مرصود"
+        }
+      ]
     },
     {
       "productId": "car",
@@ -252,33 +277,57 @@
       "route": "car-insurance/flow/insured-info",
       "entryRoute": "car-insurance/flow",
       "title": "Fill in the information",
-      "htmlKey": "car/recovered-en-insured-info.html",
-      "styleHref": "/qic-pages/recovered-car-en-insured-info.css",
+      "htmlKey": "car/observed-en-insured-company.html",
+      "styleHref": "/qic-pages/car-observed-insured-company-en.css",
       "sourceUrl": "https://qic.online/en/car-insurance/flow/insured-info",
       "sourceUrls": [
         "https://qic.online/en/car-insurance/flow/insured-info",
-        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/InsuredInfoPage-DWsxVlVn.js",
-        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/InsuredInfoPage-DfSGAOiO.css",
-        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-X2LgJmRT.js",
-        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/InputDateQC.vue_vue_type_style_index_0_lang-CUG0X1EM-OY4Zr9Aa.js",
-        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/EmailInput.vue_vue_type_script_setup_true_lang-DYZ3K0Kb.js",
-        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PhoneInput.vue_vue_type_script_setup_true_lang-BCaE1WBx.js",
-        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/CalendarQC-BaGBRAOx-Cb2bcZ0r.js",
-        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/QuestionButton-BzIyIUPL.js",
-        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/Car.constants-vUOK8DLZ.js",
-        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/vinMaskConfig-CeF896ZW.js"
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-CZMg_Ye4.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/EmailInput-NvnZFBqy.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/QuestionButton-0Oy6GGeD.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/InsuredInfoPage-DfSGAOiO.css"
       ],
-      "blocker": "Recovered public UI template; no insurance, pricing or data submission service.",
+      "blocker": "Sanitized observed company branch; blank values and no submission/customer lookup. The individual alternative is a public template, not observed.",
       "entry": false,
-      "provenance": "public-template",
+      "provenance": "observed",
       "missingRuntime": [
-        "Customer type, prefilled identity, expiry lookup, source customer/VIN/phone conditions and insured-info submission are unavailable.",
-        "The public GenderInput list was recovered in source order (male code 1, female code 2); customer-specific visibility and values remain unavailable.",
-        "Identifiers and lookup remain disabled; ordinary blank fields stay local-only, never stored or sent.",
-        "The exact source flow progress/skip state is runtime-dependent; the copied shell progress is hidden rather than showing an incorrect percentage."
+        "No user/company identifier, name, email or VIN from the source is copied, transmitted or saved.",
+        "Individual customer lookup, identity expiry/gender/full-name branches remain unobserved; the existing public template is an explicit local display alternative only.",
+        "Local ordinary validation/navigation are not QIC insuredInfo submission, active-policy lookup, live quote retrieval, payment or issuance."
       ],
       "previousRoute": "car-insurance/flow/plate-number",
-      "nextRoute": "car-insurance/flow/policy-date"
+      "nextRoute": "car-insurance/flow/policy-date",
+      "variantKey": "company",
+      "variantLabel": "Company — observed",
+      "variants": [
+        {
+          "htmlKey": "car/recovered-en-insured-info.html",
+          "styleHref": "/qic-pages/recovered-car-en-insured-info.css",
+          "provenance": "public-template",
+          "blocker": "Recovered public UI template; no insurance, pricing or data submission service.",
+          "sourceUrls": [
+            "https://qic.online/en/car-insurance/flow/insured-info",
+            "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/InsuredInfoPage-DWsxVlVn.js",
+            "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/InsuredInfoPage-DfSGAOiO.css",
+            "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-X2LgJmRT.js",
+            "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/InputDateQC.vue_vue_type_style_index_0_lang-CUG0X1EM-OY4Zr9Aa.js",
+            "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/EmailInput.vue_vue_type_script_setup_true_lang-DYZ3K0Kb.js",
+            "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PhoneInput.vue_vue_type_script_setup_true_lang-BCaE1WBx.js",
+            "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/CalendarQC-BaGBRAOx-Cb2bcZ0r.js",
+            "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/QuestionButton-BzIyIUPL.js",
+            "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/Car.constants-vUOK8DLZ.js",
+            "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/vinMaskConfig-CeF896ZW.js"
+          ],
+          "missingRuntime": [
+            "Customer type, prefilled identity, expiry lookup, source customer/VIN/phone conditions and insured-info submission are unavailable.",
+            "The public GenderInput list was recovered in source order (male code 1, female code 2); customer-specific visibility and values remain unavailable.",
+            "Identifiers and lookup remain disabled; ordinary blank fields stay local-only, never stored or sent.",
+            "The exact source flow progress/skip state is runtime-dependent; the copied shell progress is hidden rather than showing an incorrect percentage."
+          ],
+          "key": "personal",
+          "label": "Individual — public template, not observed"
+        }
+      ]
     },
     {
       "productId": "car",
