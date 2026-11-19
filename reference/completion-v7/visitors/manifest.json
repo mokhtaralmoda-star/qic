@@ -1,0 +1,34 @@
+[
+  {
+    "locale": "ar",
+    "source": "https://qic.online/ar/visitors",
+    "branch": "hydrated-prefill",
+    "html": "client/src/lib/products/visitors/ar.html",
+    "assets": {
+      "https://portal.static.qic.online/13eb2dba/_qatarnuxt/visitors-prefill-hero-mobile.B4-uqwHO.webp": "/qic-product-assets/819a1c30ac28efa55c91.webp",
+      "https://portal.static.qic.online/13eb2dba/_qatarnuxt/visitors-prefill-hero-mobile.DdVrDkZp.png": "/qic-product-assets/bd648b6b408a492e771a.png",
+      "https://portal.static.qic.online/13eb2dba/_qatarnuxt/visitors-prefill-hero-desktop.DMqPX_6F.webp": "/qic-product-assets/c110301b05d7d3e52257.webp",
+      "https://portal.static.qic.online/13eb2dba/_qatarnuxt/visitors-prefill-hero-desktop.Bu7icMLJ.png": "/qic-product-assets/cc4ea3119c1319604a8a.png",
+      "https://portal.static.qic.online/13eb2dba/_qatarnuxt/ooredoo-logo.CunjscMy.svg": "/qic-product-assets/97ab7578532df776d31a.svg",
+      "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=qa.svg": "/qic-product-assets/a77dffc9a4c7682e2a85.svg",
+      "https://qic.online/pdf/QIC_Data_Privacy_Notice.pdf": "/qic-product-assets/0823109b78f861c3a850.pdf"
+    },
+    "failures": []
+  },
+  {
+    "locale": "en",
+    "source": "https://qic.online/en/visitors",
+    "branch": "hydrated-prefill",
+    "html": "client/src/lib/products/visitors/en.html",
+    "assets": {
+      "https://portal.static.qic.online/13eb2dba/_qatarnuxt/visitors-prefill-hero-mobile.B4-uqwHO.webp": "/qic-product-assets/819a1c30ac28efa55c91.webp",
+      "https://portal.static.qic.online/13eb2dba/_qatarnuxt/visitors-prefill-hero-mobile.DdVrDkZp.png": "/qic-product-assets/bd648b6b408a492e771a.png",
+      "https://portal.static.qic.online/13eb2dba/_qatarnuxt/visitors-prefill-hero-desktop.DMqPX_6F.webp": "/qic-product-assets/c110301b05d7d3e52257.webp",
+      "https://portal.static.qic.online/13eb2dba/_qatarnuxt/visitors-prefill-hero-desktop.Bu7icMLJ.png": "/qic-product-assets/cc4ea3119c1319604a8a.png",
+      "https://portal.static.qic.online/13eb2dba/_qatarnuxt/ooredoo-logo.CunjscMy.svg": "/qic-product-assets/97ab7578532df776d31a.svg",
+      "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=qa.svg": "/qic-product-assets/a77dffc9a4c7682e2a85.svg",
+      "https://qic.online/pdf/QIC_Data_Privacy_Notice.pdf": "/qic-product-assets/0823109b78f861c3a850.pdf"
+    },
+    "failures": []
+  }
+]

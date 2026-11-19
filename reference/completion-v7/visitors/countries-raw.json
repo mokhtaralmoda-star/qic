@@ -1,0 +1,1454 @@
+[
+  {
+    "iso": "qa",
+    "name": "Qatar (‫قطر‬‎)",
+    "callingCode": "+974",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=qa.svg"
+  },
+  {
+    "iso": "af",
+    "name": "Afghanistan (‫افغانستان‬‎)",
+    "callingCode": "+93",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=af.svg"
+  },
+  {
+    "iso": "al",
+    "name": "Albania (Shqipëri)",
+    "callingCode": "+355",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=al.svg"
+  },
+  {
+    "iso": "dz",
+    "name": "Algeria (‫الجزائر‬‎)",
+    "callingCode": "+213",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=dz.svg"
+  },
+  {
+    "iso": "as",
+    "name": "American Samoa",
+    "callingCode": "+1684",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=as.svg"
+  },
+  {
+    "iso": "ad",
+    "name": "Andorra",
+    "callingCode": "+376",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ad.svg"
+  },
+  {
+    "iso": "ao",
+    "name": "Angola",
+    "callingCode": "+244",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ao.svg"
+  },
+  {
+    "iso": "ai",
+    "name": "Anguilla",
+    "callingCode": "+1264",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ai.svg"
+  },
+  {
+    "iso": "ag",
+    "name": "Antigua and Barbuda",
+    "callingCode": "+1268",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ag.svg"
+  },
+  {
+    "iso": "ar",
+    "name": "Argentina",
+    "callingCode": "+54",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ar.svg"
+  },
+  {
+    "iso": "am",
+    "name": "Armenia (Հայաստան)",
+    "callingCode": "+374",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=am.svg"
+  },
+  {
+    "iso": "aw",
+    "name": "Aruba",
+    "callingCode": "+297",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=aw.svg"
+  },
+  {
+    "iso": "au",
+    "name": "Australia",
+    "callingCode": "+61",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=au.svg"
+  },
+  {
+    "iso": "at",
+    "name": "Austria (Österreich)",
+    "callingCode": "+43",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=at.svg"
+  },
+  {
+    "iso": "az",
+    "name": "Azerbaijan (Azərbaycan)",
+    "callingCode": "+994",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=az.svg"
+  },
+  {
+    "iso": "bs",
+    "name": "Bahamas",
+    "callingCode": "+1242",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=bs.svg"
+  },
+  {
+    "iso": "bh",
+    "name": "Bahrain (‫البحرين‬‎)",
+    "callingCode": "+973",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=bh.svg"
+  },
+  {
+    "iso": "bd",
+    "name": "Bangladesh (বাংলাদেশ)",
+    "callingCode": "+880",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=bd.svg"
+  },
+  {
+    "iso": "bb",
+    "name": "Barbados",
+    "callingCode": "+1246",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=bb.svg"
+  },
+  {
+    "iso": "by",
+    "name": "Belarus (Беларусь)",
+    "callingCode": "+375",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=by.svg"
+  },
+  {
+    "iso": "be",
+    "name": "Belgium (België)",
+    "callingCode": "+32",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=be.svg"
+  },
+  {
+    "iso": "bz",
+    "name": "Belize",
+    "callingCode": "+501",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=bz.svg"
+  },
+  {
+    "iso": "bj",
+    "name": "Benin (Bénin)",
+    "callingCode": "+229",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=bj.svg"
+  },
+  {
+    "iso": "bm",
+    "name": "Bermuda",
+    "callingCode": "+1441",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=bm.svg"
+  },
+  {
+    "iso": "bt",
+    "name": "Bhutan (འབྲུག)",
+    "callingCode": "+975",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=bt.svg"
+  },
+  {
+    "iso": "bo",
+    "name": "Bolivia",
+    "callingCode": "+591",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=bo.svg"
+  },
+  {
+    "iso": "ba",
+    "name": "Bosnia and Herzegovina (Босна и Херцеговина)",
+    "callingCode": "+387",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ba.svg"
+  },
+  {
+    "iso": "bw",
+    "name": "Botswana",
+    "callingCode": "+267",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=bw.svg"
+  },
+  {
+    "iso": "br",
+    "name": "Brazil (Brasil)",
+    "callingCode": "+55",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=br.svg"
+  },
+  {
+    "iso": "io",
+    "name": "British Indian Ocean Territory",
+    "callingCode": "+246",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=io.svg"
+  },
+  {
+    "iso": "vg",
+    "name": "British Virgin Islands",
+    "callingCode": "+1284",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=vg.svg"
+  },
+  {
+    "iso": "bn",
+    "name": "Brunei",
+    "callingCode": "+673",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=bn.svg"
+  },
+  {
+    "iso": "bg",
+    "name": "Bulgaria (България)",
+    "callingCode": "+359",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=bg.svg"
+  },
+  {
+    "iso": "bf",
+    "name": "Burkina Faso",
+    "callingCode": "+226",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=bf.svg"
+  },
+  {
+    "iso": "bi",
+    "name": "Burundi (Uburundi)",
+    "callingCode": "+257",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=bi.svg"
+  },
+  {
+    "iso": "kh",
+    "name": "Cambodia (កម្ពុជា)",
+    "callingCode": "+855",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=kh.svg"
+  },
+  {
+    "iso": "cm",
+    "name": "Cameroon (Cameroun)",
+    "callingCode": "+237",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=cm.svg"
+  },
+  {
+    "iso": "ca",
+    "name": "Canada",
+    "callingCode": "+1",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ca.svg"
+  },
+  {
+    "iso": "cv",
+    "name": "Cape Verde (Kabu Verdi)",
+    "callingCode": "+238",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=cv.svg"
+  },
+  {
+    "iso": "bq",
+    "name": "Caribbean Netherlands",
+    "callingCode": "+599",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=bq.svg"
+  },
+  {
+    "iso": "ky",
+    "name": "Cayman Islands",
+    "callingCode": "+1345",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ky.svg"
+  },
+  {
+    "iso": "cf",
+    "name": "Central African Republic (République centrafricaine)",
+    "callingCode": "+236",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=cf.svg"
+  },
+  {
+    "iso": "td",
+    "name": "Chad (Tchad)",
+    "callingCode": "+235",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=td.svg"
+  },
+  {
+    "iso": "cl",
+    "name": "Chile",
+    "callingCode": "+56",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=cl.svg"
+  },
+  {
+    "iso": "cn",
+    "name": "China (中国)",
+    "callingCode": "+86",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=cn.svg"
+  },
+  {
+    "iso": "cx",
+    "name": "Christmas Island",
+    "callingCode": "+61",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=cx.svg"
+  },
+  {
+    "iso": "cc",
+    "name": "Cocos (Keeling) Islands",
+    "callingCode": "+61",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=cc.svg"
+  },
+  {
+    "iso": "co",
+    "name": "Colombia",
+    "callingCode": "+57",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=co.svg"
+  },
+  {
+    "iso": "km",
+    "name": "Comoros (‫جزر القمر‬‎)",
+    "callingCode": "+269",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=km.svg"
+  },
+  {
+    "iso": "cd",
+    "name": "Congo (DRC) (Jamhuri ya Kidemokrasia ya Kongo)",
+    "callingCode": "+243",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=cd.svg"
+  },
+  {
+    "iso": "cg",
+    "name": "Congo (Republic) (Congo-Brazzaville)",
+    "callingCode": "+242",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=cg.svg"
+  },
+  {
+    "iso": "ck",
+    "name": "Cook Islands",
+    "callingCode": "+682",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ck.svg"
+  },
+  {
+    "iso": "cr",
+    "name": "Costa Rica",
+    "callingCode": "+506",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=cr.svg"
+  },
+  {
+    "iso": "ci",
+    "name": "Côte d’Ivoire",
+    "callingCode": "+225",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ci.svg"
+  },
+  {
+    "iso": "hr",
+    "name": "Croatia (Hrvatska)",
+    "callingCode": "+385",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=hr.svg"
+  },
+  {
+    "iso": "cu",
+    "name": "Cuba",
+    "callingCode": "+53",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=cu.svg"
+  },
+  {
+    "iso": "cw",
+    "name": "Curaçao",
+    "callingCode": "+599",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=cw.svg"
+  },
+  {
+    "iso": "cy",
+    "name": "Cyprus (Κύπρος)",
+    "callingCode": "+357",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=cy.svg"
+  },
+  {
+    "iso": "cz",
+    "name": "Czech Republic (Česká republika)",
+    "callingCode": "+420",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=cz.svg"
+  },
+  {
+    "iso": "dk",
+    "name": "Denmark (Danmark)",
+    "callingCode": "+45",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=dk.svg"
+  },
+  {
+    "iso": "dj",
+    "name": "Djibouti",
+    "callingCode": "+253",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=dj.svg"
+  },
+  {
+    "iso": "dm",
+    "name": "Dominica",
+    "callingCode": "+1767",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=dm.svg"
+  },
+  {
+    "iso": "do",
+    "name": "Dominican Republic (República Dominicana)",
+    "callingCode": "+1",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=do.svg"
+  },
+  {
+    "iso": "ec",
+    "name": "Ecuador",
+    "callingCode": "+593",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ec.svg"
+  },
+  {
+    "iso": "eg",
+    "name": "Egypt (‫مصر‬‎)",
+    "callingCode": "+20",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=eg.svg"
+  },
+  {
+    "iso": "sv",
+    "name": "El Salvador",
+    "callingCode": "+503",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=sv.svg"
+  },
+  {
+    "iso": "gq",
+    "name": "Equatorial Guinea (Guinea Ecuatorial)",
+    "callingCode": "+240",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=gq.svg"
+  },
+  {
+    "iso": "er",
+    "name": "Eritrea",
+    "callingCode": "+291",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=er.svg"
+  },
+  {
+    "iso": "ee",
+    "name": "Estonia (Eesti)",
+    "callingCode": "+372",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ee.svg"
+  },
+  {
+    "iso": "et",
+    "name": "Ethiopia",
+    "callingCode": "+251",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=et.svg"
+  },
+  {
+    "iso": "fk",
+    "name": "Falkland Islands (Islas Malvinas)",
+    "callingCode": "+500",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=fk.svg"
+  },
+  {
+    "iso": "fo",
+    "name": "Faroe Islands (Føroyar)",
+    "callingCode": "+298",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=fo.svg"
+  },
+  {
+    "iso": "fj",
+    "name": "Fiji",
+    "callingCode": "+679",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=fj.svg"
+  },
+  {
+    "iso": "fi",
+    "name": "Finland (Suomi)",
+    "callingCode": "+358",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=fi.svg"
+  },
+  {
+    "iso": "fr",
+    "name": "France",
+    "callingCode": "+33",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=fr.svg"
+  },
+  {
+    "iso": "gf",
+    "name": "French Guiana (Guyane française)",
+    "callingCode": "+594",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=gf.svg"
+  },
+  {
+    "iso": "pf",
+    "name": "French Polynesia (Polynésie française)",
+    "callingCode": "+689",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=pf.svg"
+  },
+  {
+    "iso": "ga",
+    "name": "Gabon",
+    "callingCode": "+241",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ga.svg"
+  },
+  {
+    "iso": "gm",
+    "name": "Gambia",
+    "callingCode": "+220",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=gm.svg"
+  },
+  {
+    "iso": "ge",
+    "name": "Georgia (საქართველო)",
+    "callingCode": "+995",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ge.svg"
+  },
+  {
+    "iso": "de",
+    "name": "Germany (Deutschland)",
+    "callingCode": "+49",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=de.svg"
+  },
+  {
+    "iso": "gh",
+    "name": "Ghana (Gaana)",
+    "callingCode": "+233",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=gh.svg"
+  },
+  {
+    "iso": "gi",
+    "name": "Gibraltar",
+    "callingCode": "+350",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=gi.svg"
+  },
+  {
+    "iso": "gr",
+    "name": "Greece (Ελλάδα)",
+    "callingCode": "+30",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=gr.svg"
+  },
+  {
+    "iso": "gl",
+    "name": "Greenland (Kalaallit Nunaat)",
+    "callingCode": "+299",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=gl.svg"
+  },
+  {
+    "iso": "gd",
+    "name": "Grenada",
+    "callingCode": "+1473",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=gd.svg"
+  },
+  {
+    "iso": "gp",
+    "name": "Guadeloupe",
+    "callingCode": "+590",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=gp.svg"
+  },
+  {
+    "iso": "gu",
+    "name": "Guam",
+    "callingCode": "+1671",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=gu.svg"
+  },
+  {
+    "iso": "gt",
+    "name": "Guatemala",
+    "callingCode": "+502",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=gt.svg"
+  },
+  {
+    "iso": "gg",
+    "name": "Guernsey",
+    "callingCode": "+44",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=gg.svg"
+  },
+  {
+    "iso": "gn",
+    "name": "Guinea (Guinée)",
+    "callingCode": "+224",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=gn.svg"
+  },
+  {
+    "iso": "gw",
+    "name": "Guinea-Bissau (Guiné Bissau)",
+    "callingCode": "+245",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=gw.svg"
+  },
+  {
+    "iso": "gy",
+    "name": "Guyana",
+    "callingCode": "+592",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=gy.svg"
+  },
+  {
+    "iso": "ht",
+    "name": "Haiti",
+    "callingCode": "+509",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ht.svg"
+  },
+  {
+    "iso": "hn",
+    "name": "Honduras",
+    "callingCode": "+504",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=hn.svg"
+  },
+  {
+    "iso": "hk",
+    "name": "Hong Kong (香港)",
+    "callingCode": "+852",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=hk.svg"
+  },
+  {
+    "iso": "hu",
+    "name": "Hungary (Magyarország)",
+    "callingCode": "+36",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=hu.svg"
+  },
+  {
+    "iso": "is",
+    "name": "Iceland (Ísland)",
+    "callingCode": "+354",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=is.svg"
+  },
+  {
+    "iso": "in",
+    "name": "India (भारत)",
+    "callingCode": "+91",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=in.svg"
+  },
+  {
+    "iso": "id",
+    "name": "Indonesia",
+    "callingCode": "+62",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=id.svg"
+  },
+  {
+    "iso": "ir",
+    "name": "Iran (‫ایران‬‎)",
+    "callingCode": "+98",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ir.svg"
+  },
+  {
+    "iso": "iq",
+    "name": "Iraq (‫العراق‬‎)",
+    "callingCode": "+964",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=iq.svg"
+  },
+  {
+    "iso": "ie",
+    "name": "Ireland",
+    "callingCode": "+353",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ie.svg"
+  },
+  {
+    "iso": "im",
+    "name": "Isle of Man",
+    "callingCode": "+44",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=im.svg"
+  },
+  {
+    "iso": "it",
+    "name": "Italy (Italia)",
+    "callingCode": "+39",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=it.svg"
+  },
+  {
+    "iso": "jm",
+    "name": "Jamaica",
+    "callingCode": "+1876",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=jm.svg"
+  },
+  {
+    "iso": "jp",
+    "name": "Japan (日本)",
+    "callingCode": "+81",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=jp.svg"
+  },
+  {
+    "iso": "je",
+    "name": "Jersey",
+    "callingCode": "+44",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=je.svg"
+  },
+  {
+    "iso": "jo",
+    "name": "Jordan (‫الأردن‬‎)",
+    "callingCode": "+962",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=jo.svg"
+  },
+  {
+    "iso": "kz",
+    "name": "Kazakhstan (Казахстан)",
+    "callingCode": "+7",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=kz.svg"
+  },
+  {
+    "iso": "ke",
+    "name": "Kenya",
+    "callingCode": "+254",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ke.svg"
+  },
+  {
+    "iso": "ki",
+    "name": "Kiribati",
+    "callingCode": "+686",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ki.svg"
+  },
+  {
+    "iso": "xk",
+    "name": "Kosovo",
+    "callingCode": "+383",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=xk.svg"
+  },
+  {
+    "iso": "kw",
+    "name": "Kuwait (‫الكويت‬‎)",
+    "callingCode": "+965",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=kw.svg"
+  },
+  {
+    "iso": "kg",
+    "name": "Kyrgyzstan (Кыргызстан)",
+    "callingCode": "+996",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=kg.svg"
+  },
+  {
+    "iso": "la",
+    "name": "Laos (ລາວ)",
+    "callingCode": "+856",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=la.svg"
+  },
+  {
+    "iso": "lv",
+    "name": "Latvia (Latvija)",
+    "callingCode": "+371",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=lv.svg"
+  },
+  {
+    "iso": "lb",
+    "name": "Lebanon (‫لبنان‬‎)",
+    "callingCode": "+961",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=lb.svg"
+  },
+  {
+    "iso": "ls",
+    "name": "Lesotho",
+    "callingCode": "+266",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ls.svg"
+  },
+  {
+    "iso": "lr",
+    "name": "Liberia",
+    "callingCode": "+231",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=lr.svg"
+  },
+  {
+    "iso": "ly",
+    "name": "Libya (‫ليبيا‬‎)",
+    "callingCode": "+218",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ly.svg"
+  },
+  {
+    "iso": "li",
+    "name": "Liechtenstein",
+    "callingCode": "+423",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=li.svg"
+  },
+  {
+    "iso": "lt",
+    "name": "Lithuania (Lietuva)",
+    "callingCode": "+370",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=lt.svg"
+  },
+  {
+    "iso": "lu",
+    "name": "Luxembourg",
+    "callingCode": "+352",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=lu.svg"
+  },
+  {
+    "iso": "mo",
+    "name": "Macau (澳門)",
+    "callingCode": "+853",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=mo.svg"
+  },
+  {
+    "iso": "mk",
+    "name": "Macedonia (FYROM) (Македонија)",
+    "callingCode": "+389",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=mk.svg"
+  },
+  {
+    "iso": "mg",
+    "name": "Madagascar (Madagasikara)",
+    "callingCode": "+261",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=mg.svg"
+  },
+  {
+    "iso": "mw",
+    "name": "Malawi",
+    "callingCode": "+265",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=mw.svg"
+  },
+  {
+    "iso": "my",
+    "name": "Malaysia",
+    "callingCode": "+60",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=my.svg"
+  },
+  {
+    "iso": "mv",
+    "name": "Maldives",
+    "callingCode": "+960",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=mv.svg"
+  },
+  {
+    "iso": "ml",
+    "name": "Mali",
+    "callingCode": "+223",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ml.svg"
+  },
+  {
+    "iso": "mt",
+    "name": "Malta",
+    "callingCode": "+356",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=mt.svg"
+  },
+  {
+    "iso": "mh",
+    "name": "Marshall Islands",
+    "callingCode": "+692",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=mh.svg"
+  },
+  {
+    "iso": "mq",
+    "name": "Martinique",
+    "callingCode": "+596",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=mq.svg"
+  },
+  {
+    "iso": "mr",
+    "name": "Mauritania (‫موريتانيا‬‎)",
+    "callingCode": "+222",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=mr.svg"
+  },
+  {
+    "iso": "mu",
+    "name": "Mauritius (Moris)",
+    "callingCode": "+230",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=mu.svg"
+  },
+  {
+    "iso": "yt",
+    "name": "Mayotte",
+    "callingCode": "+262",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=yt.svg"
+  },
+  {
+    "iso": "mx",
+    "name": "Mexico (México)",
+    "callingCode": "+52",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=mx.svg"
+  },
+  {
+    "iso": "fm",
+    "name": "Micronesia",
+    "callingCode": "+691",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=fm.svg"
+  },
+  {
+    "iso": "md",
+    "name": "Moldova (Republica Moldova)",
+    "callingCode": "+373",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=md.svg"
+  },
+  {
+    "iso": "mc",
+    "name": "Monaco",
+    "callingCode": "+377",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=mc.svg"
+  },
+  {
+    "iso": "mn",
+    "name": "Mongolia (Монгол)",
+    "callingCode": "+976",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=mn.svg"
+  },
+  {
+    "iso": "me",
+    "name": "Montenegro (Crna Gora)",
+    "callingCode": "+382",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=me.svg"
+  },
+  {
+    "iso": "ms",
+    "name": "Montserrat",
+    "callingCode": "+1664",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ms.svg"
+  },
+  {
+    "iso": "ma",
+    "name": "Morocco (‫المغرب‬‎)",
+    "callingCode": "+212",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ma.svg"
+  },
+  {
+    "iso": "mz",
+    "name": "Mozambique (Moçambique)",
+    "callingCode": "+258",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=mz.svg"
+  },
+  {
+    "iso": "mm",
+    "name": "Myanmar (Burma) (မြန်မာ)",
+    "callingCode": "+95",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=mm.svg"
+  },
+  {
+    "iso": "na",
+    "name": "Namibia (Namibië)",
+    "callingCode": "+264",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=na.svg"
+  },
+  {
+    "iso": "nr",
+    "name": "Nauru",
+    "callingCode": "+674",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=nr.svg"
+  },
+  {
+    "iso": "np",
+    "name": "Nepal (नेपाल)",
+    "callingCode": "+977",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=np.svg"
+  },
+  {
+    "iso": "nl",
+    "name": "Netherlands (Nederland)",
+    "callingCode": "+31",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=nl.svg"
+  },
+  {
+    "iso": "nc",
+    "name": "New Caledonia (Nouvelle-Calédonie)",
+    "callingCode": "+687",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=nc.svg"
+  },
+  {
+    "iso": "nz",
+    "name": "New Zealand",
+    "callingCode": "+64",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=nz.svg"
+  },
+  {
+    "iso": "ni",
+    "name": "Nicaragua",
+    "callingCode": "+505",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ni.svg"
+  },
+  {
+    "iso": "ne",
+    "name": "Niger (Nijar)",
+    "callingCode": "+227",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ne.svg"
+  },
+  {
+    "iso": "ng",
+    "name": "Nigeria",
+    "callingCode": "+234",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ng.svg"
+  },
+  {
+    "iso": "nu",
+    "name": "Niue",
+    "callingCode": "+683",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=nu.svg"
+  },
+  {
+    "iso": "nf",
+    "name": "Norfolk Island",
+    "callingCode": "+672",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=nf.svg"
+  },
+  {
+    "iso": "kp",
+    "name": "North Korea (조선 민주주의 인민 공화국)",
+    "callingCode": "+850",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=kp.svg"
+  },
+  {
+    "iso": "mp",
+    "name": "Northern Mariana Islands",
+    "callingCode": "+1670",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=mp.svg"
+  },
+  {
+    "iso": "no",
+    "name": "Norway (Norge)",
+    "callingCode": "+47",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=no.svg"
+  },
+  {
+    "iso": "om",
+    "name": "Oman (‫عُمان‬‎)",
+    "callingCode": "+968",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=om.svg"
+  },
+  {
+    "iso": "pk",
+    "name": "Pakistan (‫پاکستان‬‎)",
+    "callingCode": "+92",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=pk.svg"
+  },
+  {
+    "iso": "pw",
+    "name": "Palau",
+    "callingCode": "+680",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=pw.svg"
+  },
+  {
+    "iso": "ps",
+    "name": "Palestine (‫فلسطين‬‎)",
+    "callingCode": "+970",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ps.svg"
+  },
+  {
+    "iso": "pa",
+    "name": "Panama (Panamá)",
+    "callingCode": "+507",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=pa.svg"
+  },
+  {
+    "iso": "pg",
+    "name": "Papua New Guinea",
+    "callingCode": "+675",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=pg.svg"
+  },
+  {
+    "iso": "py",
+    "name": "Paraguay",
+    "callingCode": "+595",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=py.svg"
+  },
+  {
+    "iso": "pe",
+    "name": "Peru (Perú)",
+    "callingCode": "+51",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=pe.svg"
+  },
+  {
+    "iso": "ph",
+    "name": "Philippines",
+    "callingCode": "+63",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ph.svg"
+  },
+  {
+    "iso": "pl",
+    "name": "Poland (Polska)",
+    "callingCode": "+48",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=pl.svg"
+  },
+  {
+    "iso": "pt",
+    "name": "Portugal",
+    "callingCode": "+351",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=pt.svg"
+  },
+  {
+    "iso": "pr",
+    "name": "Puerto Rico",
+    "callingCode": "+1",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=pr.svg"
+  },
+  {
+    "iso": "re",
+    "name": "Réunion (La Réunion)",
+    "callingCode": "+262",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=re.svg"
+  },
+  {
+    "iso": "ro",
+    "name": "Romania (România)",
+    "callingCode": "+40",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ro.svg"
+  },
+  {
+    "iso": "ru",
+    "name": "Russia (Россия)",
+    "callingCode": "+7",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ru.svg"
+  },
+  {
+    "iso": "rw",
+    "name": "Rwanda",
+    "callingCode": "+250",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=rw.svg"
+  },
+  {
+    "iso": "bl",
+    "name": "Saint Barthélemy",
+    "callingCode": "+590",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=bl.svg"
+  },
+  {
+    "iso": "sh",
+    "name": "Saint Helena",
+    "callingCode": "+290",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=sh.svg"
+  },
+  {
+    "iso": "kn",
+    "name": "Saint Kitts and Nevis",
+    "callingCode": "+1869",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=kn.svg"
+  },
+  {
+    "iso": "lc",
+    "name": "Saint Lucia",
+    "callingCode": "+1758",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=lc.svg"
+  },
+  {
+    "iso": "mf",
+    "name": "Saint Martin (Saint-Martin (partie française))",
+    "callingCode": "+590",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=mf.svg"
+  },
+  {
+    "iso": "pm",
+    "name": "Saint Pierre and Miquelon (Saint-Pierre-et-Miquelon)",
+    "callingCode": "+508",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=pm.svg"
+  },
+  {
+    "iso": "vc",
+    "name": "Saint Vincent and the Grenadines",
+    "callingCode": "+1784",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=vc.svg"
+  },
+  {
+    "iso": "ws",
+    "name": "Samoa",
+    "callingCode": "+685",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ws.svg"
+  },
+  {
+    "iso": "sm",
+    "name": "San Marino",
+    "callingCode": "+378",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=sm.svg"
+  },
+  {
+    "iso": "st",
+    "name": "São Tomé and Príncipe (São Tomé e Príncipe)",
+    "callingCode": "+239",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=st.svg"
+  },
+  {
+    "iso": "sa",
+    "name": "Saudi Arabia (‫المملكة العربية السعودية‬‎)",
+    "callingCode": "+966",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=sa.svg"
+  },
+  {
+    "iso": "sn",
+    "name": "Senegal (Sénégal)",
+    "callingCode": "+221",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=sn.svg"
+  },
+  {
+    "iso": "rs",
+    "name": "Serbia (Србија)",
+    "callingCode": "+381",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=rs.svg"
+  },
+  {
+    "iso": "sc",
+    "name": "Seychelles",
+    "callingCode": "+248",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=sc.svg"
+  },
+  {
+    "iso": "sl",
+    "name": "Sierra Leone",
+    "callingCode": "+232",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=sl.svg"
+  },
+  {
+    "iso": "sg",
+    "name": "Singapore",
+    "callingCode": "+65",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=sg.svg"
+  },
+  {
+    "iso": "sx",
+    "name": "Sint Maarten",
+    "callingCode": "+1721",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=sx.svg"
+  },
+  {
+    "iso": "sk",
+    "name": "Slovakia (Slovensko)",
+    "callingCode": "+421",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=sk.svg"
+  },
+  {
+    "iso": "si",
+    "name": "Slovenia (Slovenija)",
+    "callingCode": "+386",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=si.svg"
+  },
+  {
+    "iso": "sb",
+    "name": "Solomon Islands",
+    "callingCode": "+677",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=sb.svg"
+  },
+  {
+    "iso": "so",
+    "name": "Somalia (Soomaaliya)",
+    "callingCode": "+252",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=so.svg"
+  },
+  {
+    "iso": "za",
+    "name": "South Africa",
+    "callingCode": "+27",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=za.svg"
+  },
+  {
+    "iso": "kr",
+    "name": "South Korea (대한민국)",
+    "callingCode": "+82",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=kr.svg"
+  },
+  {
+    "iso": "ss",
+    "name": "South Sudan (‫جنوب السودان‬‎)",
+    "callingCode": "+211",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ss.svg"
+  },
+  {
+    "iso": "es",
+    "name": "Spain (España)",
+    "callingCode": "+34",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=es.svg"
+  },
+  {
+    "iso": "lk",
+    "name": "Sri Lanka (ශ්‍රී ලංකාව)",
+    "callingCode": "+94",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=lk.svg"
+  },
+  {
+    "iso": "sd",
+    "name": "Sudan (‫السودان‬‎)",
+    "callingCode": "+249",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=sd.svg"
+  },
+  {
+    "iso": "sr",
+    "name": "Suriname",
+    "callingCode": "+597",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=sr.svg"
+  },
+  {
+    "iso": "sj",
+    "name": "Svalbard and Jan Mayen",
+    "callingCode": "+47",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=sj.svg"
+  },
+  {
+    "iso": "sz",
+    "name": "Swaziland",
+    "callingCode": "+268",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=sz.svg"
+  },
+  {
+    "iso": "se",
+    "name": "Sweden (Sverige)",
+    "callingCode": "+46",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=se.svg"
+  },
+  {
+    "iso": "ch",
+    "name": "Switzerland (Schweiz)",
+    "callingCode": "+41",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ch.svg"
+  },
+  {
+    "iso": "sy",
+    "name": "Syria (‫سوريا‬‎)",
+    "callingCode": "+963",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=sy.svg"
+  },
+  {
+    "iso": "tw",
+    "name": "Taiwan (台灣)",
+    "callingCode": "+886",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=tw.svg"
+  },
+  {
+    "iso": "tj",
+    "name": "Tajikistan",
+    "callingCode": "+992",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=tj.svg"
+  },
+  {
+    "iso": "tz",
+    "name": "Tanzania",
+    "callingCode": "+255",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=tz.svg"
+  },
+  {
+    "iso": "th",
+    "name": "Thailand (ไทย)",
+    "callingCode": "+66",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=th.svg"
+  },
+  {
+    "iso": "tl",
+    "name": "Timor-Leste",
+    "callingCode": "+670",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=tl.svg"
+  },
+  {
+    "iso": "tg",
+    "name": "Togo",
+    "callingCode": "+228",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=tg.svg"
+  },
+  {
+    "iso": "tk",
+    "name": "Tokelau",
+    "callingCode": "+690",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=tk.svg"
+  },
+  {
+    "iso": "to",
+    "name": "Tonga",
+    "callingCode": "+676",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=to.svg"
+  },
+  {
+    "iso": "tt",
+    "name": "Trinidad and Tobago",
+    "callingCode": "+1868",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=tt.svg"
+  },
+  {
+    "iso": "tn",
+    "name": "Tunisia (‫تونس‬‎)",
+    "callingCode": "+216",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=tn.svg"
+  },
+  {
+    "iso": "tr",
+    "name": "Turkey (Türkiye)",
+    "callingCode": "+90",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=tr.svg"
+  },
+  {
+    "iso": "tm",
+    "name": "Turkmenistan",
+    "callingCode": "+993",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=tm.svg"
+  },
+  {
+    "iso": "tc",
+    "name": "Turks and Caicos Islands",
+    "callingCode": "+1649",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=tc.svg"
+  },
+  {
+    "iso": "tv",
+    "name": "Tuvalu",
+    "callingCode": "+688",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=tv.svg"
+  },
+  {
+    "iso": "vi",
+    "name": "U.S. Virgin Islands",
+    "callingCode": "+1340",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=vi.svg"
+  },
+  {
+    "iso": "ug",
+    "name": "Uganda",
+    "callingCode": "+256",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ug.svg"
+  },
+  {
+    "iso": "ua",
+    "name": "Ukraine (Україна)",
+    "callingCode": "+380",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ua.svg"
+  },
+  {
+    "iso": "ae",
+    "name": "United Arab Emirates (‫الإمارات العربية المتحدة‬‎)",
+    "callingCode": "+971",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ae.svg"
+  },
+  {
+    "iso": "gb",
+    "name": "United Kingdom",
+    "callingCode": "+44",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=gb.svg"
+  },
+  {
+    "iso": "us",
+    "name": "United States",
+    "callingCode": "+1",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=us.svg"
+  },
+  {
+    "iso": "uy",
+    "name": "Uruguay",
+    "callingCode": "+598",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=uy.svg"
+  },
+  {
+    "iso": "uz",
+    "name": "Uzbekistan (Oʻzbekiston)",
+    "callingCode": "+998",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=uz.svg"
+  },
+  {
+    "iso": "vu",
+    "name": "Vanuatu",
+    "callingCode": "+678",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=vu.svg"
+  },
+  {
+    "iso": "va",
+    "name": "Vatican City (Città del Vaticano)",
+    "callingCode": "+39",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=va.svg"
+  },
+  {
+    "iso": "ve",
+    "name": "Venezuela",
+    "callingCode": "+58",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ve.svg"
+  },
+  {
+    "iso": "vn",
+    "name": "Vietnam (Việt Nam)",
+    "callingCode": "+84",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=vn.svg"
+  },
+  {
+    "iso": "wf",
+    "name": "Wallis and Futuna (Wallis-et-Futuna)",
+    "callingCode": "+681",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=wf.svg"
+  },
+  {
+    "iso": "eh",
+    "name": "Western Sahara (‫الصحراء الغربية‬‎)",
+    "callingCode": "+212",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=eh.svg"
+  },
+  {
+    "iso": "ye",
+    "name": "Yemen (‫اليمن‬‎)",
+    "callingCode": "+967",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ye.svg"
+  },
+  {
+    "iso": "zm",
+    "name": "Zambia",
+    "callingCode": "+260",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=zm.svg"
+  },
+  {
+    "iso": "zw",
+    "name": "Zimbabwe",
+    "callingCode": "+263",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=zw.svg"
+  },
+  {
+    "iso": "ax",
+    "name": "Åland Islands",
+    "callingCode": "+358",
+    "flag": "https://webcdn.static.qic.online/qic-connect/assets/images/flags/Country=ax.svg"
+  }
+]

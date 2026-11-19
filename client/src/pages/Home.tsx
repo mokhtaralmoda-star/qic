@@ -229,6 +229,11 @@ export default function Home({
           'input[data-test*="phone"], .ds-base-phone-input input, .offer-visitors-prefill__field input, input[type="tel"]'
         )
         .forEach(phone => {
+          if (
+            product.id === "visitors" &&
+            phone.closest(".offer-visitors-prefill")
+          )
+            return;
           let localValue = product.id === "car" ? localPhone.current : "";
           phone.disabled = false;
           phone.readOnly = false;

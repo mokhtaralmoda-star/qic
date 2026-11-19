@@ -3,6 +3,7 @@ import {
   isCompleteProductPhone,
 } from "../source-phone-rules";
 import { qatarPhoneDigits } from "../local-phone";
+import { installVisitorPhoneCountries } from "../visitor-phone-countries";
 
 export type VisitorLocale = "ar" | "en";
 
@@ -783,6 +784,20 @@ export function installVisitorControls(
   const initialAction = submit.dataset.localAction;
   const initialPrivate = submit.getAttribute("data-private");
   let cleaned = false;
+  const placeholderMask = input.parentElement?.querySelector<HTMLElement>(
+    ".ds-base-input__input-placeholder"
+  );
+  const maskLetters = Array.from(
+    placeholderMask?.querySelectorAll<HTMLElement>(
+      ".ds-base-input__input-placeholder-letter"
+    ) ?? []
+  );
+  const initialHiddenLetters = maskLetters.map(letter =>
+    letter.classList.contains("ds-base-input__input-placeholder-letter--hidden")
+  );
+  const originallyFocused = form.classList.contains(
+    "offer-visitors-prefill__form--focused"
+  );
 
   input.disabled = false;
   input.readOnly = false;
@@ -790,30 +805,82 @@ export function installVisitorControls(
   input.type = "tel";
   input.inputMode = "numeric";
   input.autocomplete = "off";
-  input.placeholder = context.locale === "en" ? "+974 0000 0000" : "0000 0000";
+  input.placeholder = placeholderMask
+    ? " "
+    : context.locale === "en"
+      ? "+974 0000 0000"
+      : "0000 0000";
   input.dir = "ltr";
   input.setAttribute("data-local-phone", "true");
   input.setAttribute("data-private", "true");
   input.setAttribute("data-hj-suppress", "");
-  input.classList.remove("ds-base-input__field--only-placeholder");
+  if (!placeholderMask)
+    input.classList.remove("ds-base-input__field--only-placeholder");
   input
     .closest(".ds-base-input__wrapper")
     ?.classList.remove("ds-base-input__wrapper--loading-overlay");
   submit.type = "button";
   submit.setAttribute("data-private", "true");
 
+  const synchronizeMask = () => {
+    if (!placeholderMask) return;
+    const nationalDigits = input.value.replace(/\D/g, "");
+    const countryCode = countryPicker.selected().callingCode.replace(/\D/g, "");
+    input.classList.toggle(
+      "ds-base-input__field--only-placeholder",
+      !nationalDigits || nationalDigits === countryCode
+    );
+    const currentLetters = Array.from(
+      placeholderMask.querySelectorAll<HTMLElement>(
+        ".ds-base-input__input-placeholder-letter"
+      )
+    );
+    currentLetters.forEach((letter, index) => {
+      letter.classList.toggle(
+        "ds-base-input__input-placeholder-letter--hidden",
+        index < input.value.length
+      );
+    });
+  };
+  const onFocus = () => {
+    form.classList.add("offer-visitors-prefill__form--focused");
+  };
+  const onBlur = () => {
+    form.classList.remove("offer-visitors-prefill__form--focused");
+  };
+
   const clearValidation = () => {
     if (cleaned) return;
     setValidationState(form, field, input, context.locale, "valid");
   };
+  const countryPicker = installVisitorPhoneCountries(
+    main,
+    context.locale,
+    input,
+    () => {
+      input.placeholder = placeholderMask ? " " : input.placeholder;
+      synchronizeMask();
+      clearValidation();
+    }
+  );
+  if (placeholderMask) {
+    input.placeholder = " ";
+    synchronizeMask();
+  }
   const onInput = () => {
-    input.value = formatProductPhone("visitors", input.value);
+    input.value = countryPicker.format(input.value);
     input.setCustomValidity("");
+    synchronizeMask();
     clearValidation();
   };
   const onSubmit = (event: Event) => {
     event.preventDefault();
     event.stopPropagation();
+    if (countryPicker.selected().iso !== "qa") {
+      clearValidation();
+      context.onNotice(localNotice(context.locale));
+      return;
+    }
     const validation = validateVisitorPhone(input.value);
     if (validation !== "valid") {
       setValidationState(form, field, input, context.locale, validation);
@@ -827,19 +894,48 @@ export function installVisitorControls(
     if (event.key !== "Enter") return;
     onSubmit(event);
   };
+  const corporateLink = main.querySelector<HTMLElement>(
+    ".offer-visitors-prefill__b2b-link"
+  );
+  const onCorporate = (event: Event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    context.onNotice(
+      context.locale === "ar"
+        ? "واجهة تأمين الشركات والمجموعات للزوار لم تُنقل بعد؛ لا نفتح منتجاً مختلفاً ولا نرسل بيانات."
+        : "The visitors corporate/group insurance flow has not been copied yet; no unrelated product is opened and no data is submitted."
+    );
+  };
 
   // Capture before the generic product click router, which intentionally does
   // not know the visitor-specific `preview-only` action.
   submit.addEventListener("click", onSubmit, true);
   input.addEventListener("input", onInput, true);
   input.addEventListener("keydown", onKeydown, true);
+  input.addEventListener("focus", onFocus);
+  input.addEventListener("blur", onBlur);
+  corporateLink?.addEventListener("click", onCorporate, true);
 
   const cleanup = () => {
     if (cleaned) return;
     cleaned = true;
+    countryPicker.cleanup();
+    corporateLink?.removeEventListener("click", onCorporate, true);
     submit.removeEventListener("click", onSubmit, true);
     input.removeEventListener("input", onInput, true);
     input.removeEventListener("keydown", onKeydown, true);
+    input.removeEventListener("focus", onFocus);
+    input.removeEventListener("blur", onBlur);
+    form.classList.toggle(
+      "offer-visitors-prefill__form--focused",
+      originallyFocused
+    );
+    maskLetters.forEach((letter, index) =>
+      letter.classList.toggle(
+        "ds-base-input__input-placeholder-letter--hidden",
+        initialHiddenLetters[index]
+      )
+    );
     input.value = "";
     input.classList.toggle(
       "ds-base-input__field--only-placeholder",
