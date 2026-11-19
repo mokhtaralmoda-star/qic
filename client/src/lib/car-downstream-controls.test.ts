@@ -56,6 +56,20 @@ describe("source-backed car downstream templates", () => {
           );
           continue;
         }
+        if (stage === "policy-date") {
+          expect(capture?.provenance).toBe("observed");
+          expect(capture?.htmlKey).toBe(
+            `car/observed-${locale}-policy-date.html`
+          );
+          expect(capture?.styleHref).toBe(
+            `/qic-pages/car-observed-policy-date-${locale}.css`
+          );
+          expect(capture?.previousRoute).toBe(
+            "car-insurance/flow/insured-info"
+          );
+          expect(capture?.nextRoute).toBe("car-insurance/flow/quote");
+          continue;
+        }
         expect(capture?.provenance).toBe("public-template");
         expect(capture?.htmlKey).toBe(`car/recovered-${locale}-${stage}.html`);
         expect(

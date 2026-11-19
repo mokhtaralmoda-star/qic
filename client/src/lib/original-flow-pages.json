@@ -180,23 +180,23 @@
       "route": "car-insurance/flow/policy-date",
       "entryRoute": "car-insurance/flow",
       "title": "حدد تاريخ بدء التأمين",
-      "htmlKey": "car/recovered-ar-policy-date.html",
-      "styleHref": "/qic-pages/recovered-car-ar-policy-date.css",
+      "htmlKey": "car/observed-ar-policy-date.html",
+      "styleHref": "/qic-pages/car-observed-policy-date-ar.css",
       "sourceUrl": "https://qic.online/ar/car-insurance/flow/policy-date",
       "sourceUrls": [
         "https://qic.online/ar/car-insurance/flow/policy-date",
-        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PolicyDatePage-BTK5BgTr.js",
-        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PolicyDatePage-BtMaF2ic.css",
-        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-X2LgJmRT.js",
-        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/CalendarQC-BaGBRAOx-Cb2bcZ0r.js"
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-CZMg_Ye4.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/EmailInput-NvnZFBqy.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/QuestionButton-0Oy6GGeD.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/InsuredInfoPage-DfSGAOiO.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PolicyDatePage-BtMaF2ic.css"
       ],
-      "blocker": "قالب واجهة عام مستعاد؛ لا خدمة تأمين أو تسعير أو إرسال بيانات.",
+      "blocker": "تقويم مرصود منقح مع قوائم الأشهر والسنوات وقواعد محلية فقط؛ لا تاريخ المستخدم أو saveDate أو عرض/شراء.",
       "entry": false,
-      "provenance": "public-template",
+      "provenance": "observed",
       "missingRuntime": [
-        "Existing/active-policy dates and source policy/quote service are absent; only the public new-policy default is computed locally (today through today+30 days).",
-        "The CalendarQC-compatible day grid and end-date text use local DOM state only; no service request or policy creation occurs.",
-        "The exact source flow progress/skip state is runtime-dependent; the copied shell progress is hidden rather than showing an incorrect percentage."
+        "Captured selected/end dates were removed; only local today..today+30 new-policy branch is interactive.",
+        "Policy-date submission, existing-policy bounds, pricing, final offers and purchase are not reproduced."
       ],
       "previousRoute": "car-insurance/flow/insured-info",
       "nextRoute": "car-insurance/flow/quote"
@@ -228,7 +228,27 @@
         "Quote offer/tariff retrieval and all customer/car/date/quote/pricing values remain unavailable; dynamic values stay blank and monetary values are em dashes.",
         "Apple Pay, Google Pay, monthly installments, unified credit/debit presentation, add-ons/upsell, and accepted-cards/terms ModalQC interactions are branch/runtime-dependent and are not enabled."
       ],
-      "previousRoute": "car-insurance/flow/policy-date"
+      "previousRoute": "car-insurance/flow/policy-date",
+      "variantKey": "summary",
+      "variantLabel": "الملخص — قالب عام",
+      "variants": [
+        {
+          "key": "load-error",
+          "label": "خطأ تحميل — مرصود",
+          "htmlKey": "car/observed-ar-quote-load-error.html",
+          "styleHref": "/qic-pages/car-quote-load-error-ar.css",
+          "provenance": "observed",
+          "blocker": "حالة خطأ المصدر المرصودة؛ لا إعادة تسعير أو سجلات خطأ أو تواصل من النسخة.",
+          "sourceUrls": [
+            "https://qic.online/ar/car-insurance/flow/quote"
+          ],
+          "missingRuntime": [
+            "Actual source returned error before summary loading; details and quote retries were not opened or submitted.",
+            "English labels derive from public i18n, not a live English quote reload.",
+            "No pricing/payment/private application data is available in this branch."
+          ]
+        }
+      ]
     },
     {
       "productId": "car",
@@ -412,23 +432,20 @@
       "route": "car-insurance/flow/policy-date",
       "entryRoute": "car-insurance/flow",
       "title": "Select policy start date",
-      "htmlKey": "car/recovered-en-policy-date.html",
-      "styleHref": "/qic-pages/recovered-car-en-policy-date.css",
+      "htmlKey": "car/observed-en-policy-date.html",
+      "styleHref": "/qic-pages/car-observed-policy-date-en.css",
       "sourceUrl": "https://qic.online/en/car-insurance/flow/policy-date",
       "sourceUrls": [
         "https://qic.online/en/car-insurance/flow/policy-date",
-        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PolicyDatePage-BTK5BgTr.js",
-        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PolicyDatePage-BtMaF2ic.css",
-        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-X2LgJmRT.js",
-        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/CalendarQC-BaGBRAOx-Cb2bcZ0r.js"
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-CZMg_Ye4.css",
+        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/PolicyDatePage-BtMaF2ic.css"
       ],
-      "blocker": "Recovered public UI template; no insurance, pricing or data submission service.",
+      "blocker": "Sanitized observed calendar with month/year lists and local rules only; no source-selected date, saveDate, quote or purchase.",
       "entry": false,
-      "provenance": "public-template",
+      "provenance": "observed",
       "missingRuntime": [
-        "Existing/active-policy dates and source policy/quote service are absent; only the public new-policy default is computed locally (today through today+30 days).",
-        "The CalendarQC-compatible day grid and end-date text use local DOM state only; no service request or policy creation occurs.",
-        "The exact source flow progress/skip state is runtime-dependent; the copied shell progress is hidden rather than showing an incorrect percentage."
+        "Captured selected/end dates were removed; only local today..today+30 new-policy branch is interactive.",
+        "Policy-date submission, existing-policy bounds, pricing, final offers and purchase are not reproduced."
       ],
       "previousRoute": "car-insurance/flow/insured-info",
       "nextRoute": "car-insurance/flow/quote"
@@ -460,7 +477,27 @@
         "Quote offer/tariff retrieval and all customer/car/date/quote/pricing values remain unavailable; dynamic values stay blank and monetary values are em dashes.",
         "Apple Pay, Google Pay, monthly installments, unified credit/debit presentation, add-ons/upsell, and accepted-cards/terms ModalQC interactions are branch/runtime-dependent and are not enabled."
       ],
-      "previousRoute": "car-insurance/flow/policy-date"
+      "previousRoute": "car-insurance/flow/policy-date",
+      "variantKey": "summary",
+      "variantLabel": "Summary — public template",
+      "variants": [
+        {
+          "key": "load-error",
+          "label": "Load error — source i18n-derived",
+          "htmlKey": "car/recovered-en-quote-load-error.html",
+          "styleHref": "/qic-pages/car-quote-load-error-en.css",
+          "provenance": "public-template",
+          "blocker": "Observed Arabic error structure with public English source copy; no quote retry, error logs or contact from this preview.",
+          "sourceUrls": [
+            "https://qic.online/ar/car-insurance/flow/quote"
+          ],
+          "missingRuntime": [
+            "Actual source returned error before summary loading; details and quote retries were not opened or submitted.",
+            "English labels derive from public i18n, not a live English quote reload.",
+            "No pricing/payment/private application data is available in this branch."
+          ]
+        }
+      ]
     },
     {
       "productId": "car",

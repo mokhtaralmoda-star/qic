@@ -1,0 +1,12 @@
+{
+  "source": "reference/car-observed/ar-quote-load-error.html",
+  "status": "observed-ar-error-with-i18n-derived-en",
+  "files": [
+    "client/src/lib/original-flows/car/observed-ar-quote-load-error.html",
+    "client/public/qic-pages/car-quote-load-error-ar.css",
+    "client/src/lib/original-flows/car/recovered-en-quote-load-error.html",
+    "client/public/qic-pages/car-quote-load-error-en.css"
+  ],
+  "sourceRetry": false,
+  "privateValues": false
+}

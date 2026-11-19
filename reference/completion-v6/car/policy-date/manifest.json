@@ -1,0 +1,75 @@
+{
+  "artifact": "car-policy-date-calendar",
+  "version": "completion-v6",
+  "status": "local-observed-ar-en",
+  "source": {
+    "ar": [
+      "reference/car-observed/ar-policy-date.html",
+      "reference/car-observed/ar-policy-date-months.html",
+      "reference/car-observed/ar-policy-date-years.html"
+    ],
+    "en": [
+      "reference/car-observed/en-policy-date.html",
+      "reference/car-observed/en-policy-date-months.html",
+      "reference/car-observed/en-policy-date-years.html"
+    ],
+    "cached_css": "reference/motor-public/assets/PolicyDatePage-BtMaF2ic.css",
+    "shared_css": {
+      "ar": "client/public/qic-pages/car-observed-insured-company-ar.css",
+      "en": "client/public/qic-pages/car-observed-insured-company-en.css"
+    },
+    "template_basis": "actual sanitized observed DOM, not recovered shell"
+  },
+  "observation": {
+    "calendar_width": "448px",
+    "week_start": "Sunday",
+    "weekday_count": 7,
+    "physical_rows": 6,
+    "month_order": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "initial_cursor": "public capture current-local date",
+    "navigation": "previous and next month arrows remain enabled even when visible days are disabled",
+    "month_overlay": "12 cells in 3/3/3/3 row order; cells outside public bounds use dp__overlay_cell_disabled",
+    "year_overlay": "inclusive min-year..max-year public-bound span only; no generic 1970..2100 list",
+    "overlay_back": {
+      "ar": "عودة إلى التقويم",
+      "en": "Back to calendar"
+    },
+    "selected_overlay_class": "Source selection stripped at capture; active local today/month/year restored from local default only.",
+    "direction": "CalendarQC --dp-direction scoped to calendar by locale; native source outer DOM/scopes and controls retained."
+  },
+  "local_policy": {
+    "min": "local startOfDay(today)",
+    "max": "local startOfDay(today) + 30 days",
+    "initial_selection": "today in DOM memory only; captured selected/end dates are never read or copied",
+    "input": "disabled hidden input[name=policyStartDate] for local state only",
+    "continue": "type=button data-local-action=runtime-submit; registered car quote route only; no purchase/payment/service call",
+    "network": false,
+    "source_bundle_execution": false,
+    "browser_or_storage_access": false,
+    "captured_personal_values": false
+  },
+  "owned_files": [
+    "reference/completion-v6/car/policy-date/install-observed.py",
+    "reference/completion-v6/car/policy-date/manifest.json",
+    "reference/completion-v6/car/policy-date/notes.md",
+    "client/src/lib/original-flows/car/observed-ar-policy-date.html",
+    "client/src/lib/original-flows/car/observed-en-policy-date.html",
+    "client/public/qic-pages/car-observed-policy-date-ar.css",
+    "client/public/qic-pages/car-observed-policy-date-en.css",
+    "client/src/lib/car-calendar-controls.ts",
+    "client/src/lib/car-calendar-controls.test.ts"
+  ]
+}

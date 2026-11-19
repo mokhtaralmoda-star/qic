@@ -1,0 +1,12 @@
+{
+  "errorDetailsNotOpened": true,
+  "inputValuesRemoved": true,
+  "noBrowserStateRead": true,
+  "noQuoteRetry": true,
+  "sanitized": true,
+  "sourceUrl": "https://qic.online/ar/car-insurance/flow/quote",
+  "state": "quote-load-error",
+  "locale": "ar",
+  "capturedAt": "2026-11-19T11:01:33.922505+00:00",
+  "personalValuesRemoved": true
+}

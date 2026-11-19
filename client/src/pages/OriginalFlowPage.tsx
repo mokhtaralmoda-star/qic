@@ -15,6 +15,7 @@ import { installCarDownstreamControls } from "@/lib/car-downstream-controls";
 import { installCarCalendarControls } from "@/lib/car-calendar-controls";
 import { installCarCompletionControls } from "@/lib/car-completion-controls";
 import { installObservedCarInsuredCompanyControls } from "@/lib/car-insured-observed-controls";
+import { installCarQuoteErrorControls } from "@/lib/car-quote-error-controls";
 import { carPreviewStageLinks } from "@/lib/car-preview-stage-links";
 import { clearCarPublicVehicleSelection } from "@/lib/car-vehicle-state";
 import { installRegisteredProductControls } from "@/lib/product-controls";
@@ -161,6 +162,7 @@ export default function OriginalFlowPage({
     null
   );
   const insuredLocalNotice = useRef<string | null>(null);
+  const calendarLocalNotice = useRef<string | null>(null);
 
   useEffect(() => {
     let canceled = false;
@@ -200,6 +202,7 @@ export default function OriginalFlowPage({
     setStatusNote(pending?.path === location ? pending.text : null);
     pendingLocalNotice.current = null;
     insuredLocalNotice.current = null;
+    calendarLocalNotice.current = null;
   }, [captureKey, location]);
 
   useLayoutEffect(() => {
@@ -278,10 +281,27 @@ export default function OriginalFlowPage({
       navigate,
       onNotice: setStatusNote,
     });
-    const cleanupCarCalendar = installCarCalendarControls(main, {
+    const cleanupQuoteError = installCarQuoteErrorControls(main, {
       locale,
       onNotice: setStatusNote,
-      navigate,
+    });
+    const cleanupCarCalendar = installCarCalendarControls(main, {
+      locale,
+      onNotice: text => {
+        calendarLocalNotice.current = text;
+        setStatusNote(text);
+      },
+      navigate: next => {
+        if (
+          calendarLocalNotice.current &&
+          next === `/${locale}/car-insurance/flow/quote`
+        )
+          pendingLocalNotice.current = {
+            path: next,
+            text: calendarLocalNotice.current,
+          };
+        navigate(next);
+      },
     });
     const cleanupCarCompletion = installCarCompletionControls(main, {
       locale,
@@ -585,6 +605,7 @@ export default function OriginalFlowPage({
       cleanupCar();
       cleanupCarDetails();
       cleanupCarDownstream();
+      cleanupQuoteError();
       cleanupCarCalendar();
       cleanupCarCompletion();
       cleanupCarInsured();
