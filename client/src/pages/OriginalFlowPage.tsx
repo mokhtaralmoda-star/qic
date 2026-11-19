@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useSearch } from "wouter";
 import Home from "./Home";
+import ProviderQuoteLauncher from "@/components/ProviderQuoteDialog";
 import { qatarPhoneDigits } from "@/lib/local-phone";
 import {
   formatProductPhone,
@@ -614,6 +615,9 @@ export default function OriginalFlowPage({
             </span>
           ) : null}
         </details>
+        {product.id === "car" ? (
+          <ProviderQuoteLauncher locale={locale} />
+        ) : null}
       </aside>
       {statusNote ? (
         <aside
