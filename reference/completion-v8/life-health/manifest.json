@@ -1,0 +1,26 @@
+[
+  {
+    "locale": "ar",
+    "sourceUrl": "https://qic.online/ar/life-health-protection",
+    "provenance": "observed-hydrated-public-dom",
+    "savedCapture": "reference/flow-captures/life-health/life-health/01-arabic-life-health-public.html",
+    "html": "client/src/lib/products/life-health/ar.html",
+    "css": "client/public/qic-pages/life-health-ar.css",
+    "assets": {
+      "https://portal.static.qic.online/13eb2dba/_qatarnuxt/background-lg.D9WVjtzo.jpg": "/qic-product-assets/12cb8ad3a23415934bf7.jpg"
+    },
+    "failures": []
+  },
+  {
+    "locale": "en",
+    "sourceUrl": "https://qic.online/en/life-health-protection",
+    "provenance": "observed-hydrated-public-dom",
+    "savedCapture": "reference/flow-captures/life-health/life-health/02-english-life-health-public.html",
+    "html": "client/src/lib/products/life-health/en.html",
+    "css": "client/public/qic-pages/life-health-en.css",
+    "assets": {
+      "https://portal.static.qic.online/13eb2dba/_qatarnuxt/background-lg.D9WVjtzo.jpg": "/qic-product-assets/12cb8ad3a23415934bf7.jpg"
+    },
+    "failures": []
+  }
+]
