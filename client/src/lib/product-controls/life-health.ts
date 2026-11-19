@@ -1,3 +1,9 @@
+import {
+  lifeClassicBirthError,
+  maskLifeClassicBirth,
+} from "../life-classic-date-rules";
+import { installLifeClassicDatepicker } from "../life-classic-datepicker";
+
 export type LifeHealthLocale = "ar" | "en";
 
 export interface LifeHealthControlsContext {
@@ -16,12 +22,20 @@ const COPY = {
   ar: {
     dateRequired: "املأ الحقل",
     phoneRequired: "أدخل رقم جوالك",
+    dateAdult: "التغطية متاحة فقط للبالغين الذين تبلغ أعمارهم 18 عاماً أو أكثر",
+    dateUnder70: "التغطية متاحة فقط للبالغين الذين تقل أعمارهم عن 70 عاماً",
+    phoneIncomplete: "يجب أن يتكون من 11 رقم",
+    phoneStart: "يجب أن يبدأ بالأرقام 3، 5، 6، 7",
     boundary:
       "هذه معاينة محلية فقط؛ لم يتم إرسال عرض سعر أو رمز تحقق أو بيانات شخصية.",
   },
   en: {
     dateRequired: "Fill in the field",
     phoneRequired: "Enter your mobile number",
+    dateAdult: "Coverage is available only for adults aged 18 and above",
+    dateUnder70: "Coverage is available only for adults under 70",
+    phoneIncomplete: "It has to consist of 11 digits",
+    phoneStart: "It has to start with 3, 5, 6, 7",
     boundary:
       "Local preview only; no quote, OTP, or personal data was submitted.",
   },
@@ -229,6 +243,8 @@ function errorListFor(
   if (!list) {
     list = baseInput.ownerDocument.createElement("ul");
     list.className = "ds-errors-list text-small-regular";
+    list.setAttribute("data-v-71767c25", "");
+    list.setAttribute("data-v-aef2441b", "");
     baseInput.appendChild(list);
     const createdList = list;
     restoreActions.push(() => createdList.remove());
@@ -240,11 +256,12 @@ function errorListFor(
   const item = baseInput.ownerDocument.createElement("li");
   item.className = "ds-errors-list__item";
   item.setAttribute("data-test", "ErrorsListItem");
+  item.setAttribute("data-v-71767c25", "");
   item.textContent = message;
   list.appendChild(item);
 }
 
-function markProtectedField(
+function markLocalDateField(
   field: HTMLInputElement | null,
   localField: "date-of-birth" | "phone",
   seen: WeakMap<Element, Set<string>>,
@@ -263,8 +280,25 @@ function markProtectedField(
   );
   rememberAttribute(field, "aria-disabled", seen, restoreActions);
   rememberAttribute(field, "data-local-field", seen, restoreActions);
-  field.disabled = true;
-  field.setAttribute("aria-disabled", "true");
+  rememberProperty(
+    field,
+    "readOnly",
+    () => field.readOnly,
+    value => {
+      field.readOnly = value;
+    },
+    seen,
+    restoreActions
+  );
+  ["autocomplete", "data-private", "data-hj-suppress"].forEach(name =>
+    rememberAttribute(field, name, seen, restoreActions)
+  );
+  field.disabled = false;
+  field.readOnly = false;
+  field.removeAttribute("aria-disabled");
+  field.setAttribute("autocomplete", "off");
+  field.setAttribute("data-private", "true");
+  field.setAttribute("data-hj-suppress", "");
   field.setAttribute("data-local-field", localField);
 }
 
@@ -298,6 +332,7 @@ function markLocalPhoneField(
     "aria-disabled",
     "data-local-field",
     "data-local-phone",
+    "data-local-phone-owner",
     "autocomplete",
     "data-private",
     "data-hj-suppress",
@@ -306,9 +341,8 @@ function markLocalPhoneField(
   field.readOnly = false;
   field.removeAttribute("aria-disabled");
   field.setAttribute("data-local-field", "phone");
-  // OriginalFlow's generic phone pass runs after this adapter and keys off
-  // this marker; Home's pass already handled the same field before this call.
   field.setAttribute("data-local-phone", "true");
+  field.setAttribute("data-local-phone-owner", "life-classic");
   field.setAttribute("autocomplete", "off");
   field.setAttribute("data-private", "true");
   field.setAttribute("data-hj-suppress", "");
@@ -326,8 +360,8 @@ export function isLifeClassicControlsRoute(route: string): boolean {
 
 /**
  * Install the public Life Classic gate preview only. The source stops at a
- * protected Qatar-phone/DOB entry gate; this adapter enables only local phone
- * typing, never stores it, and never calls the protected lead/quote flow.
+ * protected Qatar-phone/DOB entry gate; these fields are local DOM-only,
+ * cleared on cleanup, and never call the protected lead/quote flow.
  */
 export function installLifeHealthControls(
   root: HTMLElement,
@@ -350,6 +384,23 @@ export function installLifeHealthControls(
   const restoreActions: CleanupAction[] = [];
   const listenerRemovals: CleanupAction[] = [];
 
+  scope
+    .querySelectorAll<HTMLElement>(
+      '[data-test="ar-lang-header"], [data-test="en-lang-header"]'
+    )
+    .forEach(button => {
+      rememberAttribute(
+        button,
+        "data-original-flow-language",
+        seen,
+        restoreActions
+      );
+      button.setAttribute(
+        "data-original-flow-language",
+        context.locale === "ar" ? "en" : "ar"
+      );
+    });
+
   const dateInput =
     scope.querySelector<HTMLInputElement>(
       'input[data-local-field="date-of-birth"]'
@@ -366,7 +417,7 @@ export function installLifeHealthControls(
     '[data-test="PhoneQC"]'
   );
 
-  markProtectedField(dateInput, "date-of-birth", seen, restoreActions);
+  markLocalDateField(dateInput, "date-of-birth", seen, restoreActions);
   markLocalPhoneField(phoneInput, seen, restoreActions);
   if (phoneComponent) {
     rememberAttribute(phoneComponent, "data-local-field", seen, restoreActions);
@@ -380,6 +431,148 @@ export function installLifeHealthControls(
     phoneComponent.setAttribute("data-local-prefix", "+974");
   }
 
+  const clearValidation = (field: HTMLInputElement | null) => {
+    if (!field) return;
+    const component = field.closest<HTMLElement>(
+      '[data-test="InputDateQC"], [data-test="PhoneQC"]'
+    );
+    const base = field.closest<HTMLElement>(".ds-base-input");
+    [
+      component,
+      base?.querySelector<HTMLElement>(".ds-base-input__wrapper"),
+      base?.querySelector<HTMLElement>(".ds-base-input__label"),
+    ].forEach(element => {
+      if (!element) return;
+      rememberClass(element, seen, restoreActions);
+      element.classList.remove(
+        "ds-base-phone-input--error",
+        "ds-base-input__wrapper--error",
+        "ds-base-input__label--error",
+        "ds-base-input__wrapper--loading-overlay"
+      );
+    });
+    rememberAttribute(field, "aria-invalid", seen, restoreActions);
+    field.removeAttribute("aria-invalid");
+    field.setCustomValidity("");
+    const list = base?.querySelector<HTMLElement>("ul.ds-errors-list");
+    if (list?.parentElement) {
+      const parent = list.parentElement;
+      const next = list.nextSibling;
+      rememberOnce(
+        list,
+        "placement",
+        () => {
+          parent.insertBefore(list, next?.parentNode === parent ? next : null);
+        },
+        seen,
+        restoreActions
+      );
+      list.remove();
+    }
+  };
+
+  // Imported templates contain a source validation snapshot, not the pristine gate.
+  clearValidation(dateInput);
+  clearValidation(phoneInput);
+  let touched = false;
+  const cleanupDatepicker = dateInput
+    ? installLifeClassicDatepicker(scope, dateInput, { locale: context.locale })
+    : () => {};
+  listenerRemovals.push(cleanupDatepicker);
+  const copy = COPY[context.locale];
+  const validateDate = () => {
+    if (!dateInput) return false;
+    clearValidation(dateInput);
+    const error = lifeClassicBirthError(dateInput.value);
+    if (!error) return true;
+    errorListFor(
+      dateInput,
+      error === "adult"
+        ? copy.dateAdult
+        : error === "under70"
+          ? copy.dateUnder70
+          : copy.dateRequired,
+      seen,
+      restoreActions
+    );
+    return false;
+  };
+  const phoneDigits = () => {
+    const digits = (phoneInput?.value ?? "").replace(/\D/g, "");
+    return digits.startsWith("974") ? digits.slice(3) : digits;
+  };
+  const validatePhone = () => {
+    if (!phoneInput) return false;
+    clearValidation(phoneInput);
+    const digits = phoneDigits();
+    const message = !digits
+      ? copy.phoneRequired
+      : digits.length < 8
+        ? copy.phoneIncomplete
+        : !isLifeHealthQatarPhone(phoneInput.value)
+          ? copy.phoneStart
+          : null;
+    if (!message) return true;
+    errorListFor(phoneInput, message, seen, restoreActions);
+    return false;
+  };
+  const renderPhone = () => {
+    if (!phoneInput) return;
+    const digits = phoneDigits();
+    rememberClass(phoneInput, seen, restoreActions);
+    phoneInput.classList.toggle(
+      "ds-base-input__field--only-placeholder",
+      !digits
+    );
+    phoneInput.value = `+974 ${digits.slice(0, 4)}${digits.length > 4 ? " " + digits.slice(4) : ""}`;
+    const letters = phoneComponent?.querySelectorAll<HTMLElement>(
+      ".ds-base-input__input-placeholder-letter"
+    );
+    letters?.forEach((letter, index) => {
+      rememberClass(letter, seen, restoreActions);
+      letter.classList.toggle(
+        "ds-base-input__input-placeholder-letter--hidden",
+        index < phoneInput.value.length
+      );
+    });
+  };
+  if (phoneInput) {
+    const base = phoneInput.closest(".ds-base-input");
+    if (base) {
+      rememberAttribute(base, "data-client-phone", seen, restoreActions);
+      base.removeAttribute("data-client-phone");
+    }
+    rememberAttribute(phoneInput, "type", seen, restoreActions);
+    phoneInput.type = "text";
+    rememberAttribute(phoneInput, "placeholder", seen, restoreActions);
+    phoneInput.placeholder = " ";
+    renderPhone();
+  }
+  const listen = (
+    field: HTMLInputElement | null,
+    event: string,
+    callback: () => void
+  ) => {
+    if (!field) return;
+    field.addEventListener(event, callback);
+    listenerRemovals.push(() => field.removeEventListener(event, callback));
+  };
+  listen(dateInput, "input", () => {
+    if (dateInput) dateInput.value = maskLifeClassicBirth(dateInput.value);
+    if (touched) validateDate();
+  });
+  listen(dateInput, "change", () => {
+    if (touched) validateDate();
+  });
+  listen(phoneInput, "input", () => {
+    renderPhone();
+    if (touched) validatePhone();
+  });
+  listen(phoneInput, "blur", () => {
+    renderPhone();
+    if (touched) validatePhone();
+  });
+
   gateButtons.forEach(button => {
     rememberAttribute(
       button,
@@ -390,14 +583,11 @@ export function installLifeHealthControls(
     button.setAttribute("data-local-non-submitting", "true");
   });
 
-  const showEmptyValidation = () => {
-    const copy = COPY[context.locale];
-    if (!dateInput?.value.trim())
-      if (dateInput)
-        errorListFor(dateInput, copy.dateRequired, seen, restoreActions);
-    if (!phoneInput?.value.trim())
-      if (phoneInput)
-        errorListFor(phoneInput, copy.phoneRequired, seen, restoreActions);
+  const showValidation = () => {
+    touched = true;
+    const dateValid = validateDate();
+    const phoneValid = validatePhone();
+    return dateValid && phoneValid;
   };
 
   const handleGate = (event: MouseEvent) => {
@@ -411,11 +601,7 @@ export function installLifeHealthControls(
     event.preventDefault();
     event.stopPropagation();
     event.stopImmediatePropagation();
-    showEmptyValidation();
-
-    const hasDate = Boolean(dateInput?.value.trim());
-    const hasPhone = Boolean(phoneInput?.value.trim());
-    if (!hasDate || !hasPhone) return;
+    if (!showValidation()) return;
 
     // A valid-looking local preview still cannot claim a quote. The branch is
     // exposed only in a boundary notice; navigate() is deliberately unused.
@@ -430,7 +616,7 @@ export function installLifeHealthControls(
     event.preventDefault();
     event.stopPropagation();
     event.stopImmediatePropagation();
-    showEmptyValidation();
+    if (showValidation()) context.onNotice(COPY[context.locale].boundary);
   };
 
   root.addEventListener("click", handleGate, true);
@@ -447,6 +633,8 @@ export function installLifeHealthControls(
     if (cleaned) return;
     cleaned = true;
     listenerRemovals.forEach(remove => remove());
+    if (dateInput) dateInput.value = "";
+    if (phoneInput) phoneInput.value = "";
     for (let index = restoreActions.length - 1; index >= 0; index -= 1)
       restoreActions[index]();
     installedRoots.delete(root);

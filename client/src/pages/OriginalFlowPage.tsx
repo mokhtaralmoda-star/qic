@@ -375,7 +375,9 @@ export default function OriginalFlowPage({
       });
 
     const phones = Array.from(
-      main.querySelectorAll<HTMLInputElement>("input[data-local-phone]")
+      main.querySelectorAll<HTMLInputElement>(
+        'input[data-local-phone]:not([data-local-phone-owner="life-classic"])'
+      )
     );
     const phoneListeners = phones.map((phone, index) => {
       const phoneIdentifier = phone.name || phone.id || String(index);
