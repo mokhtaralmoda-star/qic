@@ -7,6 +7,7 @@ import {
   chooseLifeClassicReferenceLimit,
   isLifeClassicFlowLimitsRoute,
   lifeClassicReferenceSelection,
+  lifeClassicPersonalDetailsPreviewPath,
   type LifeClassicReferenceLimit,
 } from "./life-classic-reference-flow";
 
@@ -171,11 +172,8 @@ export function installLifeClassicFlowLimitsControls(
     }
     if (target.closest("[data-local-limits-continue]")) {
       stop(event);
-      context.onNotice(
-        context.locale === "ar"
-          ? "هذه خطوة حدود التغطية المحلية فقط. مرجع مراحل صاحب الوثيقة والمستفيد والدفع غير متاح؛ لم يبدأ طلب أو تُرسل بيانات."
-          : "This is the local limits step only. Policyholder, beneficiary and payment references are unavailable; no application was started or data sent."
-      );
+      closeInfo();
+      context.navigate(lifeClassicPersonalDetailsPreviewPath(context.locale));
       return;
     }
     const row = target.closest<HTMLElement>("[data-local-limit-row]");

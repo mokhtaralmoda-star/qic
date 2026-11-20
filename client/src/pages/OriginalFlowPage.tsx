@@ -642,6 +642,12 @@ export default function OriginalFlowPage({
   const title = capture?.title || product.title[locale];
   const viewKey = `${path}:${captureKey}`;
   const productHref = `/${locale}/${product.route}`;
+  const isPersonalDetails =
+    capture?.route === "life-classic/flow/personal-details";
+  const hasClassicReferenceTools =
+    isPersonalDetails ||
+    capture?.route === "life-classic/flow/plans" ||
+    capture?.route === "life-classic/flow/limits";
   const uncapturedMain = `<main class="qic-original-flow-empty"><h1>${escapeHtml(product.title[locale])}</h1><p>${uncapturedCopy[locale]}</p><a href="${productHref}">${locale === "ar" ? "العودة إلى صفحة المنتج" : "Back to the product page"}</a></main>`;
   const loadingMain = `<main class="qic-original-flow-empty" aria-busy="true"><p>${locale === "ar" ? "تحميل الشاشة…" : "Loading screen…"}</p></main>`;
   const errorMain = `<main class="qic-original-flow-empty"><h1>${escapeHtml(title)}</h1><p>${loadErrorCopy[locale]}</p><a href="${productHref}">${locale === "ar" ? "العودة إلى صفحة المنتج" : "Back to the product page"}</a></main>`;
@@ -675,19 +681,22 @@ export default function OriginalFlowPage({
         dangerouslySetInnerHTML={markupPayload}
       />
       <aside className="qic-original-flow-badge" role="note">
-        {capture.route === "life-classic/flow/plans" ||
-        capture.route === "life-classic/flow/limits" ? (
+        {hasClassicReferenceTools ? (
           <p
             className="qic-original-flow-reference-prices"
             data-local-reference-price-note
           >
             {locale === "ar"
-              ? capture.route === "life-classic/flow/limits"
-                ? "أرقام لقطة بلس مرجعية؛ ليست تسعير كلاسيك أو عرضاً حياً"
-                : "أسعار الصورة مرجعية وليست عرض سعر حي"
-              : capture.route === "life-classic/flow/limits"
-                ? "Plus screenshot figures only; not Classic pricing or a live quote"
-                : "Screenshot prices are reference-only, not a live quote"}
+              ? isPersonalDetails
+                ? "مبلغ655.00ر.ق مرجع الصورة؛ لا عرض حي ولا رفع للهوية أو إرسال بيانات"
+                : capture.route === "life-classic/flow/limits"
+                  ? "أرقام لقطة بلس مرجعية؛ ليست تسعير كلاسيك أو عرضاً حياً"
+                  : "أسعار الصورة مرجعية وليست عرض سعر حي"
+              : isPersonalDetails
+                ? "655.00 QAR is a screenshot reference; no live quote, identity upload or data submission"
+                : capture.route === "life-classic/flow/limits"
+                  ? "Plus screenshot figures only; not Classic pricing or a live quote"
+                  : "Screenshot prices are reference-only, not a live quote"}
           </p>
         ) : null}
         <details>
@@ -705,8 +714,7 @@ export default function OriginalFlowPage({
               {blockerLabel[locale]} {capture.blocker}
             </span>
           ) : null}
-          {capture.route === "life-classic/flow/plans" ||
-          capture.route === "life-classic/flow/limits" ? (
+          {hasClassicReferenceTools ? (
             <nav
               className="qic-original-flow-stage-index"
               aria-label={
@@ -731,13 +739,17 @@ export default function OriginalFlowPage({
                   );
                 }}
               >
-                {capture.route === "life-classic/flow/limits"
+                {isPersonalDetails
                   ? locale === "ar"
-                    ? "العودة إلى الخطط"
-                    : "Back to plans"
-                  : locale === "ar"
-                    ? "العودة إلى كلاسيك"
-                    : "Back to Classic"}
+                    ? "العودة إلى حدود التغطية"
+                    : "Back to coverage limits"
+                  : capture.route === "life-classic/flow/limits"
+                    ? locale === "ar"
+                      ? "العودة إلى الخطط"
+                      : "Back to plans"
+                    : locale === "ar"
+                      ? "العودة إلى كلاسيك"
+                      : "Back to Classic"}
               </a>
               <span aria-hidden="true"> · </span>
               <a

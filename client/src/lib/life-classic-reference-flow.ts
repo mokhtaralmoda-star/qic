@@ -41,3 +41,18 @@ export function isLifeClassicFlowLimitsRoute(route: string): boolean {
 export function lifeClassicLimitsPreviewPath(locale: "ar" | "en"): string {
   return `/${locale}/life-classic/flow/limits`;
 }
+
+export function isLifeClassicPersonalDetailsRoute(route: string): boolean {
+  return (
+    route
+      .split(/[?#]/, 1)[0]
+      .replace(/^\/+|\/+$/g, "")
+      .replace(/^(ar|en)\//, "") === "life-classic/flow/personal-details"
+  );
+}
+
+export function lifeClassicPersonalDetailsPreviewPath(
+  locale: "ar" | "en"
+): string {
+  return `/${locale}/life-classic/flow/personal-details`;
+}

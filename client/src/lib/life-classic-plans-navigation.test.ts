@@ -54,7 +54,28 @@ describe("Classic landing to local reference plans navigation", () => {
       expect(previousCapturedPath(capture!, "life-health-protection")).toBe(
         `/${locale}/life-classic/flow/plans`
       );
-      expect(capture?.nextRoute).toBeUndefined();
+      expect(nextCapturedPath(capture!)).toBe(
+        `/${locale}/life-classic/flow/personal-details`
+      );
+      expect(path).not.toMatch(/[?#]/);
+    }
+  );
+  it.each(["ar", "en"] as const)(
+    "registers the source-backed %s personal-details step without a fabricated next screen",
+    locale => {
+      const path = `/${locale}/life-classic/flow/personal-details`;
+      const capture = captureForPath(path);
+      expect(capture?.productId).toBe("life-health");
+      expect(capture?.locale).toBe(locale);
+      expect(capture?.provenance).toBe("public-template");
+      expect(capture?.styleHref).toBe(
+        `/qic-pages/life-classic-flow-personal-details-${locale}.css?v=personal-v14-r2`
+      );
+      expect(productForPath(path)?.id).toBe("life-health");
+      expect(previousCapturedPath(capture!, "life-health-protection")).toBe(
+        `/${locale}/life-classic/flow/limits`
+      );
+      expect(nextCapturedPath(capture!)).toBeNull();
       expect(path).not.toMatch(/[?#]/);
     }
   );

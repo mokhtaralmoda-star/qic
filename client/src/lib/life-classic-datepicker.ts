@@ -144,7 +144,8 @@ function overlayBackIcon(): string {
 export function getLifeClassicCalendarCells(
   cursor: Date,
   min: Date,
-  max: Date
+  max: Date,
+  relativeToDate = max
 ): LifeClassicCalendarCell[] {
   const first = monthStart(cursor);
   const firstCell = addDays(first, -first.getDay());
@@ -158,8 +159,8 @@ export function getLifeClassicCalendarCells(
       date,
       currentMonth,
       allowed,
-      past: date.getTime() <= max.getTime(),
-      future: date.getTime() > max.getTime(),
+      past: date.getTime() <= relativeToDate.getTime(),
+      future: date.getTime() > relativeToDate.getTime(),
     };
   });
 }
@@ -190,12 +191,9 @@ export function getLifeClassicYearOverlay(min: Date, max: Date): number[] {
   );
 }
 
-function mainFor(root: HTMLElement): HTMLElement | null {
-  if (root.matches('main[data-product-id="life-health-flow-classic"]'))
-    return root;
-  return root.querySelector<HTMLElement>(
-    'main[data-product-id="life-health-flow-classic"]'
-  );
+function mainFor(root: HTMLElement, selector: string): HTMLElement | null {
+  if (root.matches(selector)) return root;
+  return root.querySelector<HTMLElement>(selector);
 }
 
 function button(
@@ -348,7 +346,8 @@ function buildCalendarBody(
   min: Date,
   max: Date,
   locale: LifeClassicDatepickerLocale,
-  overlay: LifeClassicDatepickerOverlay
+  overlay: LifeClassicDatepickerOverlay,
+  relativeToDate?: Date
 ): void {
   body.className = "dp__menu_inner";
   body.setAttribute("data-local-calendar-body", "true");
@@ -454,10 +453,12 @@ function buildCalendarBody(
     const rowElement = document.createElement("div");
     rowElement.className = "dp__calendar_row";
     rowElement.setAttribute("role", "row");
-    for (const cellData of getLifeClassicCalendarCells(cursor, min, max).slice(
-      row * 7,
-      row * 7 + 7
-    )) {
+    for (const cellData of getLifeClassicCalendarCells(
+      cursor,
+      min,
+      max,
+      relativeToDate
+    ).slice(row * 7, row * 7 + 7)) {
       const item = document.createElement("div");
       item.className = "dp__calendar_item";
       item.id = `dp-${isoDate(cellData.date)}`;
@@ -516,39 +517,55 @@ function anchorPortal(portal: HTMLElement, input: HTMLInputElement): void {
 
 export type LifeClassicDatepickerOptions = {
   locale: LifeClassicDatepickerLocale;
+  scopeSelector?: string;
+  bounds?: { min: Date; max: Date };
+  defaultDate?: Date;
+  parse?: (value: string) => Date | null;
+  format?: (value: Date) => string;
+  calendarLabel?: string;
+  footerText?: () => string;
+  relativeToDate?: Date;
 };
 
-/** Install the local, source-shaped DOB calendar without changing manual input behavior. */
+/** Source-shaped local calendar. DOB defaults remain unchanged; policy dates use explicit bounds. */
 export function installLifeClassicDatepicker(
   root: HTMLElement,
   input: HTMLInputElement,
   options: LifeClassicDatepickerOptions
 ): () => void {
   installedRoots.get(root)?.();
-  const main = mainFor(root);
+  const main = mainFor(
+    root,
+    options.scopeSelector ?? 'main[data-product-id="life-health-flow-classic"]'
+  );
   if (!main || !main.contains(input)) return () => {};
 
   const locale = options.locale;
-  const { min, max } = lifeClassicBirthBounds();
+  const { min, max } = options.bounds ?? lifeClassicBirthBounds();
+  const parse = options.parse ?? parseLifeClassicBirth;
+  const format = options.format ?? formatLifeClassicBirth;
+  const defaultDate =
+    options.defaultDate ?? new Date(LIFE_CLASSIC_DEFAULT_YEAR, 0, 1);
   const component =
     input.closest<HTMLElement>('[data-test="InputDateQC"]') ??
     input.parentElement;
   let portal: HTMLElement | null = null;
   let outer: HTMLElement | null = null;
-  let selected = parseLifeClassicBirth(input.value);
+  let selected = parse(input.value);
   if (selected && !inBounds(selected, min, max)) selected = null;
-  let cursor = monthStart(
-    selected ?? new Date(LIFE_CLASSIC_DEFAULT_YEAR, 0, 1)
-  );
+  let cursor = monthStart(selected ?? defaultDate);
   let overlay: LifeClassicDatepickerOverlay = null;
   let cleaned = false;
 
-  const close = () => {
+  const close = (restoreFocus = true) => {
+    const focusedInside = Boolean(portal?.contains(document.activeElement));
     portal?.removeEventListener("click", onPortalClick);
     portal?.remove();
     portal = null;
     outer = null;
     overlay = null;
+    if (restoreFocus && focusedInside && input.isConnected)
+      input.focus({ preventScroll: true });
   };
 
   const render = () => {
@@ -558,7 +575,30 @@ export function installLifeClassicDatepicker(
     );
     const body = outer.querySelector<HTMLElement>(".dp__menu_inner");
     if (!innerShell || !body) return;
-    buildCalendarBody(body, cursor, selected, min, max, locale, overlay);
+    buildCalendarBody(
+      body,
+      cursor,
+      selected,
+      min,
+      max,
+      locale,
+      overlay,
+      options.relativeToDate
+    );
+    if (options.footerText) {
+      let footer = outer.querySelector<HTMLElement>(
+        "[data-local-calendar-footer]"
+      );
+      if (!footer) {
+        footer = document.createElement("div");
+        footer.className =
+          "dp__action_extra ds-base-calendar__action-extra text-small-regular";
+        footer.dataset.localCalendarFooter = "true";
+        footer.style.textAlign = "center";
+        outer.append(footer);
+      }
+      footer.textContent = options.footerText();
+    }
     if (overlay) {
       const active = outer.querySelector<HTMLElement>(
         `.dp__overlay[role="dialog"] [data-local-overlay-${overlay === "month" ? "month" : "year"}][aria-selected="true"]`
@@ -573,13 +613,13 @@ export function installLifeClassicDatepicker(
       close();
       return;
     }
-    const manualDate = parseLifeClassicBirth(input.value);
+    const manualDate = parse(input.value);
     if (manualDate && inBounds(manualDate, min, max)) {
       selected = manualDate;
       cursor = monthStart(manualDate);
     } else if (!input.value.trim()) {
       selected = null;
-      cursor = new Date(LIFE_CLASSIC_DEFAULT_YEAR, 0, 1);
+      cursor = monthStart(defaultDate);
     }
     portal = document.createElement("div");
     portal.className = `ds-base-calendar${locale === "ar" ? " ds-base-calendar--rtl" : ""}`;
@@ -596,7 +636,8 @@ export function installLifeClassicDatepicker(
     outer.setAttribute("role", "dialog");
     outer.setAttribute(
       "aria-label",
-      locale === "ar" ? "اختيار تاريخ الميلاد" : "Date of birth picker"
+      options.calendarLabel ??
+        (locale === "ar" ? "اختيار تاريخ الميلاد" : "Date of birth picker")
     );
     outer.style.setProperty("--calendar-width", `${CALENDAR_WIDTH}px`);
     outer.style.setProperty("--dp-menu-width", `${MENU_WIDTH}px`);
@@ -739,7 +780,7 @@ export function installLifeClassicDatepicker(
     if (!date || !inBounds(date, min, max)) return;
     selected = date;
     cursor = monthStart(date);
-    input.value = formatLifeClassicBirth(date);
+    input.value = format(date);
     input.dispatchEvent(new Event("input", { bubbles: true }));
     input.dispatchEvent(new Event("change", { bubbles: true }));
     close();
@@ -765,9 +806,9 @@ export function installLifeClassicDatepicker(
     document.removeEventListener("keydown", onDocumentKeyDown, true);
     window.removeEventListener("resize", onViewportChange);
     window.removeEventListener("scroll", onViewportChange, true);
-    close();
+    close(false);
     selected = null;
-    cursor = new Date(LIFE_CLASSIC_DEFAULT_YEAR, 0, 1);
+    cursor = monthStart(defaultDate);
     installedRoots.delete(root);
   };
   installedRoots.set(root, cleanup);

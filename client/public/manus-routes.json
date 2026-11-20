@@ -177,6 +177,10 @@
       "title": "حدود التغطية — تأمين كلاسيك"
     },
     {
+      "path": "/ar/life-classic/flow/personal-details",
+      "title": "أدخل بياناتك الشخصية | تأمين كلاسيك"
+    },
+    {
       "path": "/ar/school-fees/about",
       "title": "Calculate Your School Fees Insurance Quote | QIC"
     },
@@ -367,6 +371,10 @@
     {
       "path": "/en/life-classic/flow/limits",
       "title": "Coverage limits — Life Classic"
+    },
+    {
+      "path": "/en/life-classic/flow/personal-details",
+      "title": "Enter your personal details | Life Classic"
     },
     {
       "path": "/en/school-fees/about",
