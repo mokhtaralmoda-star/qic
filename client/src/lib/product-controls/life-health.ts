@@ -8,6 +8,11 @@ import {
   formatLifeClassicPhoneEdit,
   lifeClassicPhonePasteDigits,
 } from "../life-classic-phone-input";
+import { captureForPath } from "../original-flow-pages";
+import {
+  installLifeClassicFlowPlansControls,
+  isLifeClassicFlowPlansRoute,
+} from "../life-classic-flow-plans-controls";
 
 export type LifeHealthLocale = "ar" | "en";
 
@@ -363,10 +368,18 @@ export function isLifeClassicControlsRoute(route: string): boolean {
   );
 }
 
+/** The screen is a local reference view, not a personalised pricing result. */
+export function lifeClassicPlansPreviewPath(
+  locale: LifeHealthLocale
+): string | null {
+  const path = `/${locale}/life-classic/flow/plans`;
+  return captureForPath(path)?.productId === "life-health" ? path : null;
+}
+
 /**
- * Install the public Life Classic gate preview only. The source stops at a
- * protected Qatar-phone/DOB entry gate; these fields are local DOM-only,
- * cleared on cleanup, and never call the protected lead/quote flow.
+ * Install the local Classic gate. Valid input can open a registered reference
+ * plans screen without sending a lead, carrying field values, or pricing a quote.
+ * The two fields remain DOM-only and are cleared when this screen is left.
  */
 export function installLifeHealthControls(
   root: HTMLElement,
@@ -375,6 +388,8 @@ export function installLifeHealthControls(
   const previous = installedRoots.get(root);
   if (previous) previous();
 
+  if (isLifeClassicFlowPlansRoute(context.route))
+    return installLifeClassicFlowPlansControls(root, context);
   if (!isLifeClassicControlsRoute(context.route)) return () => {};
 
   const scope = flowScope(root);
@@ -681,6 +696,17 @@ export function installLifeHealthControls(
     return dateValid && phoneValid;
   };
 
+  const advanceToPlans = () => {
+    if (!showValidation()) return;
+    const next = lifeClassicPlansPreviewPath(context.locale);
+    if (!next) {
+      context.onNotice(COPY[context.locale].boundary);
+      return;
+    }
+    // No DOB/phone, derived age, or source session is placed in the route/state.
+    context.navigate(next);
+  };
+
   const handleGate = (event: MouseEvent) => {
     const target = event.target;
     if (!(target instanceof Element)) return;
@@ -692,13 +718,7 @@ export function installLifeHealthControls(
     event.preventDefault();
     event.stopPropagation();
     event.stopImmediatePropagation();
-    if (!showValidation()) return;
-
-    // A valid-looking local preview still cannot claim a quote. The branch is
-    // exposed only in a boundary notice; navigate() is deliberately unused.
-    const branch = dateInput ? lifeClassicPreviewBranch(dateInput.value) : null;
-    const suffix = branch ? ` (${branch})` : "";
-    context.onNotice(`${COPY[context.locale].boundary}${suffix}`);
+    advanceToPlans();
   };
 
   const handleSubmit = (event: SubmitEvent) => {
@@ -707,16 +727,30 @@ export function installLifeHealthControls(
     event.preventDefault();
     event.stopPropagation();
     event.stopImmediatePropagation();
-    if (showValidation()) context.onNotice(COPY[context.locale].boundary);
+    advanceToPlans();
+  };
+
+  const handleFieldEnter = (event: KeyboardEvent) => {
+    if (event.key !== "Enter" || event.isComposing || event.defaultPrevented)
+      return;
+    if (event.target !== dateInput && event.target !== phoneInput) return;
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
+    advanceToPlans();
   };
 
   root.addEventListener("click", handleGate, true);
   root.addEventListener("submit", handleSubmit, true);
+  root.addEventListener("keydown", handleFieldEnter);
   listenerRemovals.push(() =>
     root.removeEventListener("click", handleGate, true)
   );
   listenerRemovals.push(() =>
     root.removeEventListener("submit", handleSubmit, true)
+  );
+  listenerRemovals.push(() =>
+    root.removeEventListener("keydown", handleFieldEnter)
   );
 
   let cleaned = false;

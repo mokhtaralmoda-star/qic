@@ -169,6 +169,10 @@
       "title": "تأمين كلاسيك | خطة تأمين على الحياة وتوفير في قطر | قطر للتأمين"
     },
     {
+      "path": "/ar/life-classic/flow/plans",
+      "title": "اختر خطة التأمين | تأمين كلاسيك"
+    },
+    {
       "path": "/ar/school-fees/about",
       "title": "Calculate Your School Fees Insurance Quote | QIC"
     },
@@ -351,6 +355,10 @@
     {
       "path": "/en/life-classic",
       "title": "Life Classic | Life Insurance & Savings Plan in Qatar | QIC"
+    },
+    {
+      "path": "/en/life-classic/flow/plans",
+      "title": "Select your insurance plan | Life Classic"
     },
     {
       "path": "/en/school-fees/about",

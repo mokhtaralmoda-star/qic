@@ -239,9 +239,7 @@
           "styleHref": "/qic-pages/car-quote-load-error-ar.css",
           "provenance": "observed",
           "blocker": "حالة خطأ المصدر المرصودة؛ لا إعادة تسعير أو سجلات خطأ أو تواصل من النسخة.",
-          "sourceUrls": [
-            "https://qic.online/ar/car-insurance/flow/quote"
-          ],
+          "sourceUrls": ["https://qic.online/ar/car-insurance/flow/quote"],
           "missingRuntime": [
             "Actual source returned error before summary loading; details and quote retries were not opened or submitted.",
             "English labels derive from public i18n, not a live English quote reload.",
@@ -488,9 +486,7 @@
           "styleHref": "/qic-pages/car-quote-load-error-en.css",
           "provenance": "public-template",
           "blocker": "Observed Arabic error structure with public English source copy; no quote retry, error logs or contact from this preview.",
-          "sourceUrls": [
-            "https://qic.online/ar/car-insurance/flow/quote"
-          ],
+          "sourceUrls": ["https://qic.online/ar/car-insurance/flow/quote"],
           "missingRuntime": [
             "Actual source returned error before summary loading; details and quote retries were not opened or submitted.",
             "English labels derive from public i18n, not a live English quote reload.",
@@ -761,7 +757,8 @@
       "htmlKey": "life-health/ar-classic.html",
       "styleHref": "/qic-pages/life-health-flow-classic-ar.css",
       "sourceUrl": "https://qic.online/ar/life-classic",
-      "blocker": "الشاشات التالية غير مكتملة دون مرجع إضافي؛ لا إرسال بيانات.",
+      "blocker": "ينتقل التحقق المحلي إلى شاشة خطط مرجعية فقط؛ لا إرسال بيانات أو تسعير حي.",
+      "nextRoute": "life-classic/flow/plans",
       "entry": true,
       "sourceFailures": []
     },
@@ -774,9 +771,48 @@
       "htmlKey": "life-health/en-classic.html",
       "styleHref": "/qic-pages/life-health-flow-classic-en.css",
       "sourceUrl": "https://qic.online/en/life-classic",
-      "blocker": "Following screens are incomplete without additional reference; no data is sent.",
+      "blocker": "Local validation opens a reference plans screen only; no data submission or live pricing.",
+      "nextRoute": "life-classic/flow/plans",
       "entry": true,
       "sourceFailures": []
+    },
+    {
+      "productId": "life-health",
+      "locale": "ar",
+      "route": "life-classic/flow/plans",
+      "entryRoute": "life-health-protection/flow",
+      "title": "اختر خطة التأمين | تأمين كلاسيك",
+      "htmlKey": "life-health/ar-classic-flow-plans.html",
+      "styleHref": "/qic-pages/life-classic-flow-plans-ar.css",
+      "sourceUrl": "https://qic.online/ar/life-classic/flow/plans",
+      "blocker": "أسعار لقطة مرجعية وليست عرض سعر حي؛ لا ربط للهاتف أو الميلاد أو طلب/دفع. المراحل التالية غير مكتملة.",
+      "provenance": "public-template",
+      "previousRoute": "life-classic",
+      "entry": false,
+      "missingRuntime": [
+        "Reference screenshot amounts 345/438 QAR are static presentation only, not a live or personalised quote.",
+        "No source lead/quote/OTP, customer state, policyholder/beneficiary submission, payment or issuance is performed.",
+        "The local landing fields are cleared; neither their values nor an age/pricing result is stored or carried to this route."
+      ]
+    },
+    {
+      "productId": "life-health",
+      "locale": "en",
+      "route": "life-classic/flow/plans",
+      "entryRoute": "life-health-protection/flow",
+      "title": "Select your insurance plan | Life Classic",
+      "htmlKey": "life-health/en-classic-flow-plans.html",
+      "styleHref": "/qic-pages/life-classic-flow-plans-en.css",
+      "sourceUrl": "https://qic.online/en/life-classic/flow/plans",
+      "blocker": "Reference screenshot prices, not a live quote; no linked phone/DOB or application/payment. Later steps are incomplete.",
+      "provenance": "public-template",
+      "previousRoute": "life-classic",
+      "entry": false,
+      "missingRuntime": [
+        "Reference screenshot amounts 345/438 QAR are static presentation only, not a live or personalised quote.",
+        "No source lead/quote/OTP, customer state, policyholder/beneficiary submission, payment or issuance is performed.",
+        "The local landing fields are cleared; neither their values nor an age/pricing result is stored or carried to this route."
+      ]
     },
     {
       "productId": "school",

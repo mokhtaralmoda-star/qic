@@ -1,0 +1,61 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import {
+  captureForPath,
+  nextCapturedPath,
+  previousCapturedPath,
+} from "./original-flow-pages";
+import { productForPath } from "./local-pages";
+import { lifeClassicPlansPreviewPath } from "./product-controls/life-health";
+
+const adapter = readFileSync(
+  new URL("./product-controls/life-health.ts", import.meta.url),
+  "utf8"
+);
+
+describe("Classic landing to local reference plans navigation", () => {
+  it.each(["ar", "en"] as const)(
+    "opens only the registered %s plans path without personal query/state",
+    locale => {
+      const path = `/${locale}/life-classic/flow/plans`;
+      expect(lifeClassicPlansPreviewPath(locale)).toBe(path);
+      const capture = captureForPath(path);
+      expect(capture?.productId).toBe("life-health");
+      expect(capture?.locale).toBe(locale);
+      expect(capture?.entry).toBe(false);
+      expect(productForPath(path)?.id).toBe("life-health");
+      expect(previousCapturedPath(capture!, "life-health-protection")).toBe(
+        `/${locale}/life-classic`
+      );
+      expect(nextCapturedPath(captureForPath(`/${locale}/life-classic`)!)).toBe(
+        path
+      );
+      expect(path).not.toMatch(/[?#]/);
+    }
+  );
+  it("uses one successful validation transition for pointer, form submit and Enter", () => {
+    expect(adapter).toContain("const advanceToPlans = () => {");
+    expect(adapter).toContain("if (!showValidation()) return;");
+    expect(adapter).toContain("context.navigate(next)");
+    expect(adapter.match(/advanceToPlans\(\);/g)).toHaveLength(3);
+    expect(adapter).toContain('event.key !== "Enter"');
+    expect(adapter).toContain(
+      "event.target !== dateInput && event.target !== phoneInput"
+    );
+    expect(adapter).toContain(
+      'root.removeEventListener("keydown", handleFieldEnter)'
+    );
+  });
+  it("keeps no original lead, pricing, saved field values or purchase transition", () => {
+    expect(adapter).not.toMatch(
+      /\b(fetch|XMLHttpRequest|localStorage|sessionStorage|sendBeacon)\b/
+    );
+    expect(adapter).toContain('if (dateInput) dateInput.value = ""');
+    expect(adapter).toContain('if (phoneInput) phoneInput.value = ""');
+    expect(adapter).toContain("event.preventDefault()");
+    expect(adapter).toContain("event.stopImmediatePropagation()");
+    expect(adapter).not.toMatch(
+      /context\.navigate\([^)]*(dateInput|phoneInput|\.value)/
+    );
+  });
+});
