@@ -45,11 +45,15 @@ describe("Classic plans source template contract", () => {
     const page = read("../pages/OriginalFlowPage.tsx");
     expect(page).toContain("data-local-reference-price-note");
     expect(page).toContain('className="qic-original-flow-stage-index"');
-    expect(page).toContain("/life-classic/flow/plans");
+    expect(page).toContain('capture.route === "life-classic/flow/plans"');
+    expect(page).toContain('capture.route === "life-classic/flow/limits"');
+    expect(page).toContain('${locale === "ar" ? "en" : "ar"}/${capture.route}');
     expect(page).toContain(
       "Screenshot prices are reference-only, not a live quote"
     );
-    expect(page).toContain("href={`/${locale}/life-classic`}");
+    expect(page).toContain(
+      'href={`/${locale}/${capture.previousRoute ?? "life-classic"}`}'
+    );
     expect(page.indexOf("data-local-reference-price-note")).toBeGreaterThan(
       page.indexOf("dangerouslySetInnerHTML={markupPayload}")
     );

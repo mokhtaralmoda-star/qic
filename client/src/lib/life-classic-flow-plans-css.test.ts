@@ -69,15 +69,18 @@ describe("Classic plans scoped stylesheet contract", () => {
       ),
       "utf8"
     );
-    const normalized = css.replace(/\s+/g, " ");
+    const normalized = css
+      .replace(/\s+/g, " ")
+      .replace(/\(\s+/g, "(")
+      .replace(/\s+\)/g, ")");
     expect(normalized).toContain(
-      'main[data-product-id="life-classic-flow-plans"] .qic-life-classic-coverage__root'
+      ':is(main[data-product-id="life-classic-flow-plans"], main[data-product-id="life-classic-flow-limits"]) .qic-life-classic-coverage__root'
     );
     expect(css).toContain("padding: var(--spacing-8);");
     expect(css).toContain("width: min(524px, 100%);");
     expect(css).toContain("padding-inline-end: 12px;");
     expect(normalized).toContain(
-      'main[data-product-id="life-classic-flow-plans"] .qic-life-classic-coverage[hidden]'
+      ':is(main[data-product-id="life-classic-flow-plans"], main[data-product-id="life-classic-flow-limits"]) .qic-life-classic-coverage[hidden]'
     );
   });
 });

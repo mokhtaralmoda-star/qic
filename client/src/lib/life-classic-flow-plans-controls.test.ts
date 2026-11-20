@@ -218,21 +218,39 @@ describe("Classic reference flow plans controls", () => {
   ])("does not take ownership of %s", route =>
     expect(isLifeClassicFlowPlansRoute(route)).toBe(false)
   );
-  it("selects a reference plan only, without navigation or a quote", () => {
+  it("opens local limits after either choice, without creating a quote", () => {
     const f = fixture();
     const clicked = dispatch(f.root, "click", f.plus);
     expect(clicked.preventDefault).toHaveBeenCalled();
     expect(f.plus.getAttribute("aria-pressed")).toBe("true");
     expect(f.classic.getAttribute("aria-pressed")).toBe("false");
-    expect(f.context.navigate).not.toHaveBeenCalled();
-    expect(f.context.onNotice).toHaveBeenCalledWith(
-      expect.stringContaining("السعر مرجعي")
+    expect(f.context.navigate).toHaveBeenCalledWith(
+      "/ar/life-classic/flow/limits"
     );
+    expect(f.context.onNotice).not.toHaveBeenCalled();
     dispatch(f.root, "click", f.classic);
     expect(f.classic.getAttribute("aria-pressed")).toBe("true");
     expect(f.plus.getAttribute("aria-pressed")).toBe("false");
+    expect(f.context.navigate).toHaveBeenCalledTimes(2);
+    expect(f.context.navigate).toHaveBeenLastCalledWith(
+      "/ar/life-classic/flow/limits"
+    );
     f.cleanup();
   });
+  it.each(["ar", "en"] as const)(
+    "restores the selected plan when plans remount in %s",
+    locale => {
+      const first = fixture();
+      dispatch(first.root, "click", first.classic);
+      first.cleanup();
+      const remounted = fixture(locale);
+      expect(remounted.classic.getAttribute("aria-pressed")).toBe("true");
+      expect(remounted.plus.getAttribute("aria-pressed")).toBe("false");
+      remounted.cleanup();
+      expect(remounted.classic.getAttribute("aria-pressed")).toBe("false");
+      expect(remounted.plus.getAttribute("aria-pressed")).toBe("false");
+    }
+  );
   it.each(["ar", "en"] as const)(
     "returns locally to the %s landing",
     locale => {

@@ -1,5 +1,11 @@
 import EmblaCarousel, { type EmblaCarouselType } from "embla-carousel";
 import { lifeClassicCoverageMarkup } from "./life-classic-coverage-markup";
+import {
+  chooseLifeClassicReferencePlan,
+  isLifeClassicFlowLimitsRoute,
+  lifeClassicLimitsPreviewPath,
+  lifeClassicReferenceSelection,
+} from "./life-classic-reference-flow";
 
 export interface LifeClassicFlowPlansContext {
   locale: "ar" | "en";
@@ -25,12 +31,12 @@ export function installLifeClassicFlowPlansControls(
   context: LifeClassicFlowPlansContext
 ): () => void {
   installed.get(root)?.();
-  if (!isLifeClassicFlowPlansRoute(context.route)) return () => {};
-  const scope = root.matches('main[data-product-id="life-classic-flow-plans"]')
+  const limits = isLifeClassicFlowLimitsRoute(context.route);
+  if (!limits && !isLifeClassicFlowPlansRoute(context.route)) return () => {};
+  const scopeSelector = `main[data-product-id="life-classic-flow-${limits ? "limits" : "plans"}"]`;
+  const scope = root.matches(scopeSelector)
     ? root
-    : root.querySelector<HTMLElement>(
-        'main[data-product-id="life-classic-flow-plans"]'
-      );
+    : root.querySelector<HTMLElement>(scopeSelector);
   if (!scope) return () => {};
   const restores: (() => void)[] = [];
   const seen = new WeakMap<Element, Set<string>>();
@@ -56,6 +62,19 @@ export function installLifeClassicFlowPlansControls(
     if (value === null) element.removeAttribute(name);
     else element.setAttribute(name, value);
   };
+  const renderPlanSelection = () => {
+    const selected = lifeClassicReferenceSelection().plan;
+    scope
+      .querySelectorAll<HTMLElement>("[data-local-plan-choice]")
+      .forEach(button =>
+        attribute(
+          button,
+          "aria-pressed",
+          String(button.dataset.localPlanChoice === selected)
+        )
+      );
+  };
+  if (!limits) renderPlanSelection();
   const slides = Array.from(
     scope.querySelectorAll<HTMLElement>("[data-local-review-slide]")
   );
@@ -152,20 +171,9 @@ export function installLifeClassicFlowPlansControls(
       const plan = choice.dataset.localPlanChoice;
       if (plan !== "plus" && plan !== "classic") return;
       stop(event);
-      scope
-        .querySelectorAll<HTMLElement>("[data-local-plan-choice]")
-        .forEach(button =>
-          attribute(
-            button,
-            "aria-pressed",
-            String(button.dataset.localPlanChoice === plan)
-          )
-        );
-      context.onNotice(
-        context.locale === "ar"
-          ? `تم اختيار ${plan === "plus" ? "بلس" : "كلاسيك"} في المعاينة فقط؛ السعر مرجعي وليس عرضاً حياً، ولم يبدأ طلب تأمين.`
-          : `${plan === "plus" ? "Plus" : "Classic"} selected in preview only; this reference price is not a live quote and no insurance application was started.`
-      );
+      chooseLifeClassicReferencePlan(plan);
+      renderPlanSelection();
+      context.navigate(lifeClassicLimitsPreviewPath(context.locale));
       return;
     }
     const dot = target.closest<HTMLElement>("[data-local-review-index]");

@@ -793,6 +793,26 @@
         "Reference screenshot amounts 345/438 QAR are static presentation only, not a live or personalised quote.",
         "No source lead/quote/OTP, customer state, policyholder/beneficiary submission, payment or issuance is performed.",
         "The local landing fields are cleared; neither their values nor an age/pricing result is stored or carried to this route."
+      ],
+      "nextRoute": "life-classic/flow/limits"
+    },
+    {
+      "productId": "life-health",
+      "locale": "ar",
+      "route": "life-classic/flow/limits",
+      "entryRoute": "life-health-protection/flow",
+      "title": "عدّل حدود تغطية التأمين | تأمين كلاسيك",
+      "htmlKey": "life-health/ar-classic-flow-limits.html",
+      "styleHref": "/qic-pages/life-classic-flow-limits-ar.css?v=limits-v12-r2",
+      "sourceUrl": "https://qic.online/ar/life-classic/flow/limits",
+      "blocker": "أسعار وحدود لقطة بلس مرجعية فقط؛ لا تسعير حي أو قيم مستقلة موثقة لكلاسيك. المراحل الشخصية والدفع غير منقولة.",
+      "provenance": "public-template",
+      "previousRoute": "life-classic/flow/plans",
+      "entry": false,
+      "missingRuntime": [
+        "The four limits and prices are static amounts from the supplied Plus screenshot, not a personalised quote or independently verified Classic prices.",
+        "Only public plan and limit choices remain in module memory; no personal field, lead, age, OTP, quote, application or payment is sent or stored.",
+        "No original service, beneficiary, policyholder, payment or issuance step is called."
       ]
     },
     {
@@ -812,6 +832,26 @@
         "Reference screenshot amounts 345/438 QAR are static presentation only, not a live or personalised quote.",
         "No source lead/quote/OTP, customer state, policyholder/beneficiary submission, payment or issuance is performed.",
         "The local landing fields are cleared; neither their values nor an age/pricing result is stored or carried to this route."
+      ],
+      "nextRoute": "life-classic/flow/limits"
+    },
+    {
+      "productId": "life-health",
+      "locale": "en",
+      "route": "life-classic/flow/limits",
+      "entryRoute": "life-health-protection/flow",
+      "title": "Adjust your coverage limits | Life Classic",
+      "htmlKey": "life-health/en-classic-flow-limits.html",
+      "styleHref": "/qic-pages/life-classic-flow-limits-en.css?v=limits-v12-r2",
+      "sourceUrl": "https://qic.online/en/life-classic/flow/limits",
+      "blocker": "Plus screenshot amounts and limits are reference-only; no live quote or independently verified Classic amounts. Personal and payment steps are not transferred.",
+      "provenance": "public-template",
+      "previousRoute": "life-classic/flow/plans",
+      "entry": false,
+      "missingRuntime": [
+        "The four limits and prices are static amounts from the supplied Plus screenshot, not a personalised quote or independently verified Classic prices.",
+        "Only public plan and limit choices remain in module memory; no personal field, lead, age, OTP, quote, application or payment is sent or stored.",
+        "No original service, beneficiary, policyholder, payment or issuance step is called."
       ]
     },
     {

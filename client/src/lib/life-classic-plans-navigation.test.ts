@@ -36,6 +36,28 @@ describe("Classic landing to local reference plans navigation", () => {
       expect(path).not.toMatch(/[?#]/);
     }
   );
+  it.each(["ar", "en"] as const)(
+    "registers the %s limits step after plans with a local previous route",
+    locale => {
+      const path = `/${locale}/life-classic/flow/limits`;
+      const capture = captureForPath(path);
+      expect(capture?.productId).toBe("life-health");
+      expect(capture?.locale).toBe(locale);
+      expect(capture?.entry).toBe(false);
+      expect(capture?.styleHref).toBe(
+        `/qic-pages/life-classic-flow-limits-${locale}.css?v=limits-v12-r2`
+      );
+      expect(productForPath(path)?.id).toBe("life-health");
+      expect(
+        nextCapturedPath(captureForPath(`/${locale}/life-classic/flow/plans`)!)
+      ).toBe(path);
+      expect(previousCapturedPath(capture!, "life-health-protection")).toBe(
+        `/${locale}/life-classic/flow/plans`
+      );
+      expect(capture?.nextRoute).toBeUndefined();
+      expect(path).not.toMatch(/[?#]/);
+    }
+  );
   it("uses one successful validation transition for pointer, form submit and Enter", () => {
     expect(adapter).toContain("const advanceToPlans = () => {");
     expect(adapter).toContain("if (!showValidation()) return;");

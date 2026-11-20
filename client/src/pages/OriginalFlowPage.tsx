@@ -675,14 +675,19 @@ export default function OriginalFlowPage({
         dangerouslySetInnerHTML={markupPayload}
       />
       <aside className="qic-original-flow-badge" role="note">
-        {capture.route === "life-classic/flow/plans" ? (
+        {capture.route === "life-classic/flow/plans" ||
+        capture.route === "life-classic/flow/limits" ? (
           <p
             className="qic-original-flow-reference-prices"
             data-local-reference-price-note
           >
             {locale === "ar"
-              ? "أسعار الصورة مرجعية وليست عرض سعر حي"
-              : "Screenshot prices are reference-only, not a live quote"}
+              ? capture.route === "life-classic/flow/limits"
+                ? "أرقام لقطة بلس مرجعية؛ ليست تسعير كلاسيك أو عرضاً حياً"
+                : "أسعار الصورة مرجعية وليست عرض سعر حي"
+              : capture.route === "life-classic/flow/limits"
+                ? "Plus screenshot figures only; not Classic pricing or a live quote"
+                : "Screenshot prices are reference-only, not a live quote"}
           </p>
         ) : null}
         <details>
@@ -700,7 +705,8 @@ export default function OriginalFlowPage({
               {blockerLabel[locale]} {capture.blocker}
             </span>
           ) : null}
-          {capture.route === "life-classic/flow/plans" ? (
+          {capture.route === "life-classic/flow/plans" ||
+          capture.route === "life-classic/flow/limits" ? (
             <nav
               className="qic-original-flow-stage-index"
               aria-label={
@@ -710,24 +716,7 @@ export default function OriginalFlowPage({
               }
             >
               <a
-                href={`/${locale}/life-classic`}
-                onClick={event => {
-                  if (
-                    event.ctrlKey ||
-                    event.metaKey ||
-                    event.shiftKey ||
-                    event.button !== 0
-                  )
-                    return;
-                  event.preventDefault();
-                  navigate(`/${locale}/life-classic`);
-                }}
-              >
-                {locale === "ar" ? "العودة إلى كلاسيك" : "Back to Classic"}
-              </a>
-              <span aria-hidden="true"> · </span>
-              <a
-                href={`/${locale === "ar" ? "en" : "ar"}/life-classic/flow/plans`}
+                href={`/${locale}/${capture.previousRoute ?? "life-classic"}`}
                 onClick={event => {
                   if (
                     event.ctrlKey ||
@@ -738,7 +727,32 @@ export default function OriginalFlowPage({
                     return;
                   event.preventDefault();
                   navigate(
-                    `/${locale === "ar" ? "en" : "ar"}/life-classic/flow/plans`
+                    `/${locale}/${capture.previousRoute ?? "life-classic"}`
+                  );
+                }}
+              >
+                {capture.route === "life-classic/flow/limits"
+                  ? locale === "ar"
+                    ? "العودة إلى الخطط"
+                    : "Back to plans"
+                  : locale === "ar"
+                    ? "العودة إلى كلاسيك"
+                    : "Back to Classic"}
+              </a>
+              <span aria-hidden="true"> · </span>
+              <a
+                href={`/${locale === "ar" ? "en" : "ar"}/${capture.route}`}
+                onClick={event => {
+                  if (
+                    event.ctrlKey ||
+                    event.metaKey ||
+                    event.shiftKey ||
+                    event.button !== 0
+                  )
+                    return;
+                  event.preventDefault();
+                  navigate(
+                    `/${locale === "ar" ? "en" : "ar"}/${capture.route}`
                   );
                 }}
               >

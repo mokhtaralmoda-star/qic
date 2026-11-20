@@ -13,6 +13,8 @@ import {
   installLifeClassicFlowPlansControls,
   isLifeClassicFlowPlansRoute,
 } from "../life-classic-flow-plans-controls";
+import { installLifeClassicFlowLimitsControls } from "../life-classic-flow-limits-controls";
+import { isLifeClassicFlowLimitsRoute } from "../life-classic-reference-flow";
 
 export type LifeHealthLocale = "ar" | "en";
 
@@ -388,6 +390,8 @@ export function installLifeHealthControls(
   const previous = installedRoots.get(root);
   if (previous) previous();
 
+  if (isLifeClassicFlowLimitsRoute(context.route))
+    return installLifeClassicFlowLimitsControls(root, context);
   if (isLifeClassicFlowPlansRoute(context.route))
     return installLifeClassicFlowPlansControls(root, context);
   if (!isLifeClassicControlsRoute(context.route)) return () => {};
