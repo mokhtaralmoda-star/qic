@@ -17,7 +17,7 @@ describe("Classic plans scoped stylesheet contract", () => {
       const css = stylesheet(locale);
 
       expect(css).toContain(
-        '@import url("/qic-pages/life-classic-flow-coverage.css");'
+        '@import url("/qic-pages/life-classic-flow-coverage.css?v=1e2cbf8");'
       );
       expect(css).toContain(
         'main[data-product-id="life-classic-flow-plans"] *'

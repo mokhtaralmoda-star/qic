@@ -23,6 +23,9 @@ describe("Classic landing to local reference plans navigation", () => {
       expect(capture?.productId).toBe("life-health");
       expect(capture?.locale).toBe(locale);
       expect(capture?.entry).toBe(false);
+      expect(capture?.styleHref).toBe(
+        `/qic-pages/life-classic-flow-plans-${locale}.css?v=1e2cbf8`
+      );
       expect(productForPath(path)?.id).toBe("life-health");
       expect(previousCapturedPath(capture!, "life-health-protection")).toBe(
         `/${locale}/life-classic`
