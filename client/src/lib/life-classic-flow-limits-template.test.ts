@@ -54,7 +54,7 @@ describe("Source-backed local limits page", () => {
         '@import url("/qic-pages/life-classic-flow-coverage.css?v=limits-v12-r2");'
       );
       expect(css).toContain(
-        '@import url("/qic-pages/life-classic-flow-limit-info.css?v=limits-v12-r2");'
+        '@import url("/qic-pages/life-classic-flow-limit-info.css?v=limits-v13-r2");'
       );
       expect(css).toContain('main[data-product-id="life-classic-flow-limits"]');
       expect(css).not.toContain(
@@ -66,9 +66,9 @@ describe("Source-backed local limits page", () => {
     }
   );
   it.each(["ar", "en"] as const)(
-    "opens the %s source side modal with a known aggregate and no invented cover table",
+    "keeps the %s source side modal without inventing a Classic cover table",
     locale => {
-      const markup = lifeClassicLimitInfoMarkup(locale, "1502500");
+      const markup = lifeClassicLimitInfoMarkup(locale, "1502500", "classic");
       expect(markup).toContain("ds-modal--side");
       expect(markup).toContain('role="dialog"');
       expect(markup).toContain("1,502,500");

@@ -122,7 +122,11 @@ export function installLifeClassicFlowLimitsControls(
         .querySelector<HTMLElement>("[data-local-coverage-close]")
         ?.click();
     const template = scope.ownerDocument.createElement("template");
-    template.innerHTML = lifeClassicLimitInfoMarkup(context.locale, amount);
+    template.innerHTML = lifeClassicLimitInfoMarkup(
+      context.locale,
+      amount,
+      lifeClassicReferenceSelection().plan
+    );
     dialog = template.content.firstElementChild as HTMLElement | null;
     if (!dialog) return;
     returnFocus = opener;
