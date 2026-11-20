@@ -688,12 +688,12 @@ export default function OriginalFlowPage({
           >
             {locale === "ar"
               ? isPersonalDetails
-                ? "مبلغ655.00ر.ق مرجع الصورة؛ لا عرض حي ولا رفع للهوية أو إرسال بيانات"
+                ? "مبلغ655.00ر.ق مرجع الصورة؛ اختيار الملفات محلي ومؤقت، بلا إرسال أو حفظ على خادم"
                 : capture.route === "life-classic/flow/limits"
                   ? "أرقام لقطة بلس مرجعية؛ ليست تسعير كلاسيك أو عرضاً حياً"
                   : "أسعار الصورة مرجعية وليست عرض سعر حي"
               : isPersonalDetails
-                ? "655.00 QAR is a screenshot reference; no live quote, identity upload or data submission"
+                ? "655.00 QAR is a screenshot reference; file selection is local and temporary, with no submission or server storage"
                 : capture.route === "life-classic/flow/limits"
                   ? "Plus screenshot figures only; not Classic pricing or a live quote"
                   : "Screenshot prices are reference-only, not a live quote"}

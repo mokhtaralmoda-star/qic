@@ -160,25 +160,43 @@
                 <section aria-labelledby="qid-upload-title" class="upload-documents" data-test="documents-upload-block">
                   <h2 class="upload-documents__title text-medium" id="qid-upload-title">Upload your Qatar ID</h2>
                   <div class="upload-documents__list">
-                    <div class="file-upload">
+                    <div class="file-upload" data-local-personal-upload="front">
                       <span class="file-upload__label text-medium">Front side</span>
-                      <button aria-describedby="qid-upload-hint" class="file-upload__dropzone" data-local-personal-upload-slot="front" type="button">
-                        <img alt="" class="file-upload__img file-upload__img--front" src="/qic-assets/qid-front.svg" />
-                        <span class="file-upload__content">
-                          <span class="file-upload__action-text text-medium"><span>Drag and drop or</span> <strong>select file</strong></span>
-                          <span class="file-upload__description text-small-regular" id="qid-upload-hint">JPEG, JPG, or HEIC up to 15 MB in good quality</span>
-                        </span>
-                      </button>
+                      <div class="file-upload__picker">
+                        <button aria-controls="personal-qid-front" aria-describedby="qid-upload-hint" class="file-upload__dropzone ds-file-uploader ds-file-uploader--small" data-local-personal-upload-slot="front" type="button">
+                          <img alt="" class="file-upload__img file-upload__img--front" src="/qic-assets/qid-front.svg" />
+                          <span class="file-upload__content">
+                            <span class="file-upload__action-text text-medium" data-local-personal-upload-empty=""><span>Drag and drop or</span> <strong>select file</strong></span>
+                            <span class="file-upload__name ds-file-uploader__content-text text-medium" data-local-personal-upload-name="" dir="auto" hidden=""></span>
+                            <span class="file-upload__size ds-file-uploader__content-subtitle text-small-regular" data-local-personal-upload-size="" hidden=""></span>
+                            <span class="file-upload__action-text text-medium" data-local-personal-upload-replace="" hidden=""><strong>Change file</strong></span>
+                            <span class="file-upload__description text-small-regular" data-local-personal-upload-hint="" id="qid-upload-hint">JPEG, JPG, or HEIC up to 15 MB in good quality</span>
+                          </span>
+                        </button>
+                        <input accept=".jpg,.jpeg,.png,.heic,image/jpg,image/jpeg,image/png,image/heic" aria-label="Choose the front-side file — local selection only" data-local-personal-upload-input="front" data-private="true" data-testid="file-input" hidden="" id="personal-qid-front" tabindex="-1" type="file" />
+                        <button aria-label="Remove front-side file" class="file-upload__remove" data-local-personal-upload-remove="front" data-testid="delete-icon" hidden="" type="button"><svg aria-hidden="true" fill="none" height="20" viewBox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M3 5h14M7 5V3h6v2M5 5l1 12h8l1-12M8 8v6M12 8v6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></button>
+                      </div>
+                      <p class="ds-file-uploader__content-error text-small-regular" data-local-personal-upload-error="front" hidden="" id="qid-upload-error-front" role="alert"></p>
+                      <span aria-live="polite" class="personal-details__sr-only" data-local-personal-upload-status="front" role="status"></span>
                     </div>
-                    <div class="file-upload">
+                    <div class="file-upload" data-local-personal-upload="back">
                       <span class="file-upload__label text-medium">Back side</span>
-                      <button aria-describedby="qid-upload-hint-back" class="file-upload__dropzone" data-local-personal-upload-slot="back" type="button">
-                        <img alt="" class="file-upload__img file-upload__img--back" src="/qic-assets/qid-back.svg" />
-                        <span class="file-upload__content">
-                          <span class="file-upload__action-text text-medium"><span>Drag and drop or</span> <strong>select file</strong></span>
-                          <span class="file-upload__description text-small-regular" id="qid-upload-hint-back">JPEG, JPG, or HEIC up to 15 MB in good quality</span>
-                        </span>
-                      </button>
+                      <div class="file-upload__picker">
+                        <button aria-controls="personal-qid-back" aria-describedby="qid-upload-hint-back" class="file-upload__dropzone ds-file-uploader ds-file-uploader--small" data-local-personal-upload-slot="back" type="button">
+                          <img alt="" class="file-upload__img file-upload__img--back" src="/qic-assets/qid-back.svg" />
+                          <span class="file-upload__content">
+                            <span class="file-upload__action-text text-medium" data-local-personal-upload-empty=""><span>Drag and drop or</span> <strong>select file</strong></span>
+                            <span class="file-upload__name ds-file-uploader__content-text text-medium" data-local-personal-upload-name="" dir="auto" hidden=""></span>
+                            <span class="file-upload__size ds-file-uploader__content-subtitle text-small-regular" data-local-personal-upload-size="" hidden=""></span>
+                            <span class="file-upload__action-text text-medium" data-local-personal-upload-replace="" hidden=""><strong>Change file</strong></span>
+                            <span class="file-upload__description text-small-regular" data-local-personal-upload-hint="" id="qid-upload-hint-back">JPEG, JPG, or HEIC up to 15 MB in good quality</span>
+                          </span>
+                        </button>
+                        <input accept=".jpg,.jpeg,.png,.heic,image/jpg,image/jpeg,image/png,image/heic" aria-label="Choose the back-side file — local selection only" data-local-personal-upload-input="back" data-private="true" data-testid="file-input" hidden="" id="personal-qid-back" tabindex="-1" type="file" />
+                        <button aria-label="Remove back-side file" class="file-upload__remove" data-local-personal-upload-remove="back" data-testid="delete-icon" hidden="" type="button"><svg aria-hidden="true" fill="none" height="20" viewBox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M3 5h14M7 5V3h6v2M5 5l1 12h8l1-12M8 8v6M12 8v6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></button>
+                      </div>
+                      <p class="ds-file-uploader__content-error text-small-regular" data-local-personal-upload-error="back" hidden="" id="qid-upload-error-back" role="alert"></p>
+                      <span aria-live="polite" class="personal-details__sr-only" data-local-personal-upload-status="back" role="status"></span>
                     </div>
                   </div>
                 </section>

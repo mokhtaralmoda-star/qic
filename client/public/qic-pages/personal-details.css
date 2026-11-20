@@ -190,7 +190,7 @@ main[data-product-id="life-classic-flow-personal-details"] .ds-base-calendar-men
 main[data-product-id="life-classic-flow-personal-details"] .ds-base-calendar-menu .dp__overlay_cell_active{border-color:var(--colorBgSrfAccentBrand);background:var(--colorBgSrfAccentBrand);color:#fff}
 main[data-product-id="life-classic-flow-personal-details"] [dir="rtl"] .ds-base-calendar-menu .dp__inner_nav{transform:rotate(180deg)}
 
-/* Source DocumentsUpload/FileUploader shape, intentionally stacked and visual-only here. */
+/* Source DocumentsUpload/FileUploader shape; local selection without provider upload. */
 main[data-product-id="life-classic-flow-personal-details"] .upload-documents{align-items:flex-start;gap:var(--spacing-5);flex-direction:column;align-self:stretch;display:flex}
 main[data-product-id="life-classic-flow-personal-details"] .upload-documents__title{color:var(--colorTxtSrfPrimary);font-weight:600}
 main[data-product-id="life-classic-flow-personal-details"] .upload-documents__list{align-items:stretch;gap:var(--spacing-5);flex-direction:column;align-self:stretch;display:flex}
@@ -203,6 +203,16 @@ main[data-product-id="life-classic-flow-personal-details"] .file-upload__content
 main[data-product-id="life-classic-flow-personal-details"] .file-upload__action-text{align-content:flex-start;align-items:flex-start;gap:4px var(--spacing-2);color:var(--colorTxtSrfPrimary);text-align:start;flex-wrap:wrap;align-self:stretch;display:flex}
 main[data-product-id="life-classic-flow-personal-details"] .file-upload__action-text strong{color:var(--colorBgSrfAccentBrand);font-weight:500}
 main[data-product-id="life-classic-flow-personal-details"] .file-upload__description{color:var(--colorTxtSrfTertiary)}
+main[data-product-id="life-classic-flow-personal-details"] .file-upload__picker{display:flex;align-self:stretch;position:relative;min-width:0}
+main[data-product-id="life-classic-flow-personal-details"] .file-upload__picker .file-upload__dropzone{width:100%}
+main[data-product-id="life-classic-flow-personal-details"] .ds-file-uploader--drag-over{border-color:var(--colorBrdrSrfBrandPurple)}
+/* Filename/size are an explicit local-only addition, not a provider success/progress state. */
+main[data-product-id="life-classic-flow-personal-details"] .ds-file-uploader--local-selected{padding-inline-end:52px}
+main[data-product-id="life-classic-flow-personal-details"] .file-upload__name{align-self:stretch;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--colorTxtSrfPrimary);text-align:start;unicode-bidi:plaintext}
+main[data-product-id="life-classic-flow-personal-details"] .file-upload__size{color:var(--colorTxtSrfTertiary);overflow-wrap:anywhere}
+main[data-product-id="life-classic-flow-personal-details"] .file-upload__remove{position:absolute;inset-block-start:12px;inset-inline-end:12px;display:flex;align-items:center;justify-content:center;width:36px;height:36px;padding:8px;border:0;border-radius:var(--radius-3);background:var(--colorBgSrfPrimary);color:var(--colorTxtSrfSecondary);cursor:pointer}
+main[data-product-id="life-classic-flow-personal-details"] .file-upload__remove:hover{background:var(--colorBgSrfSecondary);color:var(--colorTxtSrfPrimary)}
+main[data-product-id="life-classic-flow-personal-details"] .ds-file-uploader__content-error{color:var(--colorTxtSrfErrorRed,#d62934);margin:0;overflow-wrap:anywhere}
 
 /* Local consent/action continuation retained below the source PersonalDetails content. */
 main[data-product-id="life-classic-flow-personal-details"] .personal-details__consent{align-items:flex-start;gap:var(--spacing-3);color:var(--colorTxtSrfSecondary);line-height:20px;display:flex}

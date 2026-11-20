@@ -69,7 +69,7 @@ describe("Classic landing to local reference plans navigation", () => {
       expect(capture?.locale).toBe(locale);
       expect(capture?.provenance).toBe("public-template");
       expect(capture?.styleHref).toBe(
-        `/qic-pages/life-classic-flow-personal-details-${locale}.css?v=personal-v15-focus-r1`
+        `/qic-pages/life-classic-flow-personal-details-${locale}.css?v=personal-v16-files-r1`
       );
       expect(productForPath(path)?.id).toBe("life-health");
       expect(previousCapturedPath(capture!, "life-health-protection")).toBe(

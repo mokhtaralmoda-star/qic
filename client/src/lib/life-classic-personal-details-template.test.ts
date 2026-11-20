@@ -32,8 +32,14 @@ describe("Source-backed personal-details screen", () => {
       for (const kind of ["maritalStatus", "nationality"])
         expect(html).toContain(`data-local-personal-select="${kind}"`);
       expect(html.match(/data-local-personal-upload-slot=/g)).toHaveLength(2);
+      expect(html.match(/type="file"/g)).toHaveLength(2);
+      for (const side of ["front", "back"]) {
+        expect(html).toContain(`data-local-personal-upload-input="${side}"`);
+        expect(html).toContain(`data-local-personal-upload-remove="${side}"`);
+        expect(html).toContain(`data-local-personal-upload-error="${side}"`);
+      }
       expect(html).not.toMatch(
-        /<script|<iframe|<form\b|type="file"|\bon[a-z]+\s*=|(?:src|href|action)="https?:\/\//i
+        /<script|<iframe|<form\b|\bon[a-z]+\s*=|(?:src|href|action)="https?:\/\//i
       );
       expect(html).toContain(
         locale === "ar" ? "أدخل بياناتك الشخصية" : "personal"
@@ -48,13 +54,11 @@ describe("Source-backed personal-details screen", () => {
     expect(controller).toContain(
       'root.removeEventListener("submit", submit, true)'
     );
-    expect(controller).toContain(
-      'root.removeEventListener("drop", drop, true)'
-    );
+    expect(controller).toContain("installLifeClassicPersonalFilePicker");
+    expect(controller).toContain("cleanupFilePicker()");
     expect(controller).not.toMatch(
       /\b(fetch|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|FileReader|FormData)\b/
     );
-    expect(controller).not.toContain("dataTransfer.files");
   });
   it("keeps limits Continue navigation local and personal Continue non-transactional", () => {
     const limits = read("./life-classic-flow-limits-controls.ts");

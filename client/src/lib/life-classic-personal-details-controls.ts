@@ -1,5 +1,6 @@
 import type { LifeClassicFlowPlansContext } from "./life-classic-flow-plans-controls";
 import { installLifeClassicDatepicker } from "./life-classic-datepicker";
+import { installLifeClassicPersonalFilePicker } from "./life-classic-personal-file-picker";
 import { personalDetailsOptions } from "./life-classic-personal-options";
 import {
   isLifeClassicPersonalDetailsRoute,
@@ -19,7 +20,7 @@ const installed = new WeakMap<HTMLElement, () => void>();
 const selector = 'main[data-product-id="life-classic-flow-personal-details"]';
 const menuKinds = ["maritalStatus", "nationality"] as const;
 
-/** Local presentation only. No identity document, provider request or persistent personal state. */
+/** Local controls only. No provider request or persistent personal state. */
 export function installLifeClassicPersonalDetailsControls(
   root: HTMLElement,
   context: LifeClassicFlowPlansContext
@@ -30,6 +31,10 @@ export function installLifeClassicPersonalDetailsControls(
     ? root
     : root.querySelector<HTMLElement>(selector);
   if (!scope) return () => {};
+  const cleanupFilePicker = installLifeClassicPersonalFilePicker(
+    scope,
+    context.locale
+  );
   const restorers: Array<() => void> = [];
   const rememberAttribute = (element: Element, name: string) => {
     const value = element.getAttribute(name);
@@ -236,17 +241,11 @@ export function installLifeClassicPersonalDetailsControls(
     event.stopPropagation();
     event.stopImmediatePropagation();
   };
-  const uploadNotice = () =>
-    context.onNotice(
-      context.locale === "ar"
-        ? "هذه نسخة عرض محلية؛ لا تقبل صور بطاقتك القطرية أو ترفعها أو ترسلها. لم يبدأ طلب تأمين."
-        : "This local preview does not accept, upload or send images of your Qatar ID. No insurance application was started."
-    );
   const continueNotice = () =>
     context.onNotice(
       context.locale === "ar"
-        ? "صفحة البيانات الشخصية معروضة محلياً فقط، ولا ترسل مدخلاتك أو تقبل وثائق هوية. صفحة المستفيد والدفع لم تُنقل بعد؛ لم يُقدم طلب تأمين."
-        : "Personal details are a local preview only; inputs are not submitted and identity documents are not accepted. Beneficiary and payment screens have not been transferred; no insurance application was submitted."
+        ? "البيانات والملفات المختارة محلية ومؤقتة، ولم تُرسل أو تُحفظ على خادم. صفحة المستفيد والدفع لم تُنقل بعد؛ لم يُقدم طلب تأمين."
+        : "Details and selected files are local and temporary; nothing was sent or saved to a server. Beneficiary and payment screens have not been transferred; no insurance application was submitted."
     );
   const click = (event: MouseEvent) => {
     const target = event.target;
@@ -254,11 +253,6 @@ export function installLifeClassicPersonalDetailsControls(
     if (target.closest("[data-local-personal-back]")) {
       stop(event);
       context.navigate(lifeClassicLimitsPreviewPath(context.locale));
-      return;
-    }
-    if (target.closest("[data-local-personal-upload-slot]")) {
-      stop(event);
-      uploadNotice();
       return;
     }
     if (target.closest("[data-local-personal-continue]")) {
@@ -442,26 +436,18 @@ export function installLifeClassicPersonalDetailsControls(
     stop(event);
     continueNotice();
   };
-  const drop = (event: DragEvent) => {
-    if (!(event.target instanceof Element) || !scope.contains(event.target))
-      return;
-    if (!event.target.closest("[data-local-personal-upload-slot]")) return;
-    stop(event);
-    if (event.type === "drop") uploadNotice();
-  };
   root.addEventListener("click", click, true);
   root.addEventListener("input", input, true);
   root.addEventListener("change", completeDate, true);
   root.addEventListener("focusout", completeDate, true);
   root.addEventListener("keydown", keydown);
   root.addEventListener("submit", submit, true);
-  root.addEventListener("dragover", drop, true);
-  root.addEventListener("drop", drop, true);
   let cleaned = false;
   const cleanup = () => {
     if (cleaned) return;
     cleaned = true;
     cleanupCalendar();
+    cleanupFilePicker();
     closeMenus();
     root.removeEventListener("click", click, true);
     root.removeEventListener("input", input, true);
@@ -469,8 +455,6 @@ export function installLifeClassicPersonalDetailsControls(
     root.removeEventListener("focusout", completeDate, true);
     root.removeEventListener("keydown", keydown);
     root.removeEventListener("submit", submit, true);
-    root.removeEventListener("dragover", drop, true);
-    root.removeEventListener("drop", drop, true);
     localLists.forEach(list => list.remove());
     restorers.reverse().forEach(restore => restore());
     fields.forEach(field => (field.value = ""));

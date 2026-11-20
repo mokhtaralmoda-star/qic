@@ -863,16 +863,16 @@
       "entryRoute": "life-health-protection/flow",
       "title": "أدخل بياناتك الشخصية | تأمين كلاسيك",
       "htmlKey": "life-health/ar-personal-details.html",
-      "styleHref": "/qic-pages/life-classic-flow-personal-details-ar.css?v=personal-v15-focus-r1",
+      "styleHref": "/qic-pages/life-classic-flow-personal-details-ar.css?v=personal-v16-files-r1",
       "sourceUrl": "https://qic.online/ar/life-classic/flow/personal-details",
-      "blocker": "واجهة محلية غير رسمية بلا إرسال أو حفظ بيانات أو قبول مستندات هوية. مبلغ655.00ر.ق مرجع الصورة وليس سعراً حياً؛ المستفيد والدفع غير منقولين.",
+      "blocker": "واجهة غير رسمية؛ اختيار الملفات محلي ومؤقت، ولا تُرسل أو تُحفظ على خادم. مبلغ655.00ر.ق مرجع الصورة وليس سعراً حياً؛ المستفيد والدفع غير منقولين.",
       "provenance": "public-template",
       "previousRoute": "life-classic/flow/limits",
       "entry": false,
       "missingRuntime": [
         "The screen is recovered from public UI source and the supplied empty Arabic screenshot, not from a submitted application.",
         "The 655.00 QAR total is an independent screenshot reference, not calculated from the selected limit or a live rate.",
-        "No identity documents are accepted, uploaded, stored or sent; ordinary fields stay in local DOM and are cleared on departure.",
+        "Files can be selected locally and temporarily: only name and size are displayed, no content is decoded or uploaded, and file references and ordinary fields are cleared on departure.",
         "Marital status and nationality use an anonymous public catalog snapshot locally; cover descriptions for this independent summary are unavailable, not guessed.",
         "No provider lead, policyholder submission, identity verification, beneficiary, payment or issuance is called."
       ]
@@ -884,16 +884,16 @@
       "entryRoute": "life-health-protection/flow",
       "title": "Enter your personal details | Life Classic",
       "htmlKey": "life-health/en-personal-details.html",
-      "styleHref": "/qic-pages/life-classic-flow-personal-details-en.css?v=personal-v15-focus-r1",
+      "styleHref": "/qic-pages/life-classic-flow-personal-details-en.css?v=personal-v16-files-r1",
       "sourceUrl": "https://qic.online/en/life-classic/flow/personal-details",
-      "blocker": "Unofficial local UI, without submission, stored personal data or identity files. The 655.00 QAR total is a screenshot reference, not a live rate. Beneficiary and payment are not transferred.",
+      "blocker": "Unofficial UI; file selection is local and temporary, with no submission or server storage. The 655.00 QAR total is a screenshot reference, not a live rate. Beneficiary and payment are not transferred.",
       "provenance": "public-template",
       "previousRoute": "life-classic/flow/limits",
       "entry": false,
       "missingRuntime": [
         "The screen is recovered from public UI source and the supplied empty Arabic screenshot; English text is source-backed, not a verified English application state.",
         "The 655.00 QAR total is an independent screenshot reference, not calculated from the selected limit or a live rate.",
-        "No identity documents are accepted, uploaded, stored or sent; ordinary fields stay in local DOM and are cleared on departure.",
+        "Files can be selected locally and temporarily: only name and size are displayed, no content is decoded or uploaded, and file references and ordinary fields are cleared on departure.",
         "Marital status and nationality use an anonymous public catalog snapshot locally; cover descriptions for this independent summary are unavailable, not guessed.",
         "No provider lead, policyholder submission, identity verification, beneficiary, payment or issuance is called."
       ]
