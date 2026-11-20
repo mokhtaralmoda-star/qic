@@ -644,8 +644,10 @@ export default function OriginalFlowPage({
   const productHref = `/${locale}/${product.route}`;
   const isPersonalDetails =
     capture?.route === "life-classic/flow/personal-details";
+  const isWorkInfo = capture?.route === "life-classic/flow/work-info";
   const hasClassicReferenceTools =
     isPersonalDetails ||
+    isWorkInfo ||
     capture?.route === "life-classic/flow/plans" ||
     capture?.route === "life-classic/flow/limits";
   const uncapturedMain = `<main class="qic-original-flow-empty"><h1>${escapeHtml(product.title[locale])}</h1><p>${uncapturedCopy[locale]}</p><a href="${productHref}">${locale === "ar" ? "العودة إلى صفحة المنتج" : "Back to the product page"}</a></main>`;
@@ -689,14 +691,18 @@ export default function OriginalFlowPage({
             {locale === "ar"
               ? isPersonalDetails
                 ? "مبلغ655.00ر.ق مرجع الصورة؛ اختيار الملفات محلي ومؤقت، بلا إرسال أو حفظ على خادم"
-                : capture.route === "life-classic/flow/limits"
-                  ? "أرقام لقطة بلس مرجعية؛ ليست تسعير كلاسيك أو عرضاً حياً"
-                  : "أسعار الصورة مرجعية وليست عرض سعر حي"
+                : isWorkInfo
+                  ? "مبلغ3,523.00ر.ق والتواريخ مرجع الصورة؛ حقول العمل محلية ومؤقتة، بلا إرسال أو حفظ"
+                  : capture.route === "life-classic/flow/limits"
+                    ? "أرقام لقطة بلس مرجعية؛ ليست تسعير كلاسيك أو عرضاً حياً"
+                    : "أسعار الصورة مرجعية وليست عرض سعر حي"
               : isPersonalDetails
                 ? "655.00 QAR is a screenshot reference; file selection is local and temporary, with no submission or server storage"
-                : capture.route === "life-classic/flow/limits"
-                  ? "Plus screenshot figures only; not Classic pricing or a live quote"
-                  : "Screenshot prices are reference-only, not a live quote"}
+                : isWorkInfo
+                  ? "3,523.00 QAR and dates are screenshot references; work fields are local and temporary, with no submission or storage"
+                  : capture.route === "life-classic/flow/limits"
+                    ? "Plus screenshot figures only; not Classic pricing or a live quote"
+                    : "Screenshot prices are reference-only, not a live quote"}
           </p>
         ) : null}
         <details>
@@ -743,13 +749,17 @@ export default function OriginalFlowPage({
                   ? locale === "ar"
                     ? "العودة إلى حدود التغطية"
                     : "Back to coverage limits"
-                  : capture.route === "life-classic/flow/limits"
+                  : isWorkInfo
                     ? locale === "ar"
-                      ? "العودة إلى الخطط"
-                      : "Back to plans"
-                    : locale === "ar"
-                      ? "العودة إلى كلاسيك"
-                      : "Back to Classic"}
+                      ? "العودة إلى البيانات الشخصية"
+                      : "Back to personal details"
+                    : capture.route === "life-classic/flow/limits"
+                      ? locale === "ar"
+                        ? "العودة إلى الخطط"
+                        : "Back to plans"
+                      : locale === "ar"
+                        ? "العودة إلى كلاسيك"
+                        : "Back to Classic"}
               </a>
               <span aria-hidden="true"> · </span>
               <a

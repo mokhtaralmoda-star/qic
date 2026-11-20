@@ -6,6 +6,7 @@ import {
   isLifeClassicPersonalDetailsRoute,
   lifeClassicLimitsPreviewPath,
   lifeClassicReferenceSelection,
+  lifeClassicWorkInfoPreviewPath,
 } from "./life-classic-reference-flow";
 import {
   PERSONAL_DETAILS_REFERENCE_TOTAL,
@@ -241,12 +242,8 @@ export function installLifeClassicPersonalDetailsControls(
     event.stopPropagation();
     event.stopImmediatePropagation();
   };
-  const continueNotice = () =>
-    context.onNotice(
-      context.locale === "ar"
-        ? "البيانات والملفات المختارة محلية ومؤقتة، ولم تُرسل أو تُحفظ على خادم. صفحة المستفيد والدفع لم تُنقل بعد؛ لم يُقدم طلب تأمين."
-        : "Details and selected files are local and temporary; nothing was sent or saved to a server. Beneficiary and payment screens have not been transferred; no insurance application was submitted."
-    );
+  const advanceToWorkInfo = () =>
+    context.navigate(lifeClassicWorkInfoPreviewPath(context.locale));
   const click = (event: MouseEvent) => {
     const target = event.target;
     if (!(target instanceof Element) || !scope.contains(target)) return;
@@ -257,7 +254,7 @@ export function installLifeClassicPersonalDetailsControls(
     }
     if (target.closest("[data-local-personal-continue]")) {
       stop(event);
-      continueNotice();
+      advanceToWorkInfo();
       return;
     }
     const option = target.closest<HTMLElement>("[data-local-personal-option]");
@@ -434,7 +431,7 @@ export function installLifeClassicPersonalDetailsControls(
     if (!(event.target instanceof Element) || !scope.contains(event.target))
       return;
     stop(event);
-    continueNotice();
+    advanceToWorkInfo();
   };
   root.addEventListener("click", click, true);
   root.addEventListener("input", input, true);

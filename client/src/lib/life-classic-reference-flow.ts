@@ -56,3 +56,16 @@ export function lifeClassicPersonalDetailsPreviewPath(
 ): string {
   return `/${locale}/life-classic/flow/personal-details`;
 }
+
+export function isLifeClassicWorkInfoRoute(route: string): boolean {
+  return (
+    route
+      .split(/[?#]/, 1)[0]
+      .replace(/^\/+|\/+$/g, "")
+      .replace(/^(ar|en)\//, "") === "life-classic/flow/work-info"
+  );
+}
+
+export function lifeClassicWorkInfoPreviewPath(locale: "ar" | "en"): string {
+  return `/${locale}/life-classic/flow/work-info`;
+}

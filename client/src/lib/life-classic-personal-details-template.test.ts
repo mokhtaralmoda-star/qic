@@ -65,11 +65,14 @@ describe("Source-backed personal-details screen", () => {
     expect(limits).toContain(
       "context.navigate(lifeClassicPersonalDetailsPreviewPath(context.locale))"
     );
-    expect(controller.match(/context\.navigate\(/g)).toHaveLength(1);
+    expect(controller.match(/context\.navigate\(/g)).toHaveLength(2);
     expect(controller).toContain(
       "context.navigate(lifeClassicLimitsPreviewPath(context.locale))"
     );
-    expect(controller).toContain("continueNotice()");
+    expect(controller).toContain(
+      "context.navigate(lifeClassicWorkInfoPreviewPath(context.locale))"
+    );
+    expect(controller.match(/advanceToWorkInfo\(\);/g)).toHaveLength(2);
     expect(controller).not.toMatch(
       /saveLead|updateCustomer|uploadDocument|createPolicy|policyNumber/
     );

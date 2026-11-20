@@ -15,9 +15,11 @@ import {
 } from "../life-classic-flow-plans-controls";
 import { installLifeClassicFlowLimitsControls } from "../life-classic-flow-limits-controls";
 import { installLifeClassicPersonalDetailsControls } from "../life-classic-personal-details-controls";
+import { installLifeClassicWorkInfoControls } from "../life-classic-work-info-controls";
 import {
   isLifeClassicFlowLimitsRoute,
   isLifeClassicPersonalDetailsRoute,
+  isLifeClassicWorkInfoRoute,
 } from "../life-classic-reference-flow";
 
 export type LifeHealthLocale = "ar" | "en";
@@ -394,6 +396,8 @@ export function installLifeHealthControls(
   const previous = installedRoots.get(root);
   if (previous) previous();
 
+  if (isLifeClassicWorkInfoRoute(context.route))
+    return installLifeClassicWorkInfoControls(root, context);
   if (isLifeClassicPersonalDetailsRoute(context.route))
     return installLifeClassicPersonalDetailsControls(root, context);
   if (isLifeClassicFlowLimitsRoute(context.route))

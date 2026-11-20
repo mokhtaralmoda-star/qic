@@ -75,7 +75,28 @@ describe("Classic landing to local reference plans navigation", () => {
       expect(previousCapturedPath(capture!, "life-health-protection")).toBe(
         `/${locale}/life-classic/flow/limits`
       );
-      expect(nextCapturedPath(capture!)).toBeNull();
+      expect(nextCapturedPath(capture!)).toBe(
+        `/${locale}/life-classic/flow/work-info`
+      );
+      expect(path).not.toMatch(/[?#]/);
+    }
+  );
+  it.each(["ar", "en"] as const)(
+    "registers the source-backed %s work-info step and no fabricated beneficiary",
+    locale => {
+      const path = `/${locale}/life-classic/flow/work-info`;
+      const capture = captureForPath(path)!;
+      expect(capture.productId).toBe("life-health");
+      expect(capture.locale).toBe(locale);
+      expect(capture.provenance).toBe("public-template");
+      expect(capture.styleHref).toBe(
+        `/qic-pages/life-classic-flow-work-info-${locale}.css?v=work-v17-r1`
+      );
+      expect(productForPath(path)?.id).toBe("life-health");
+      expect(previousCapturedPath(capture, "life-health-protection")).toBe(
+        `/${locale}/life-classic/flow/personal-details`
+      );
+      expect(nextCapturedPath(capture)).toBeNull();
       expect(path).not.toMatch(/[?#]/);
     }
   );

@@ -239,7 +239,9 @@
           "styleHref": "/qic-pages/car-quote-load-error-ar.css",
           "provenance": "observed",
           "blocker": "حالة خطأ المصدر المرصودة؛ لا إعادة تسعير أو سجلات خطأ أو تواصل من النسخة.",
-          "sourceUrls": ["https://qic.online/ar/car-insurance/flow/quote"],
+          "sourceUrls": [
+            "https://qic.online/ar/car-insurance/flow/quote"
+          ],
           "missingRuntime": [
             "Actual source returned error before summary loading; details and quote retries were not opened or submitted.",
             "English labels derive from public i18n, not a live English quote reload.",
@@ -486,7 +488,9 @@
           "styleHref": "/qic-pages/car-quote-load-error-en.css",
           "provenance": "public-template",
           "blocker": "Observed Arabic error structure with public English source copy; no quote retry, error logs or contact from this preview.",
-          "sourceUrls": ["https://qic.online/ar/car-insurance/flow/quote"],
+          "sourceUrls": [
+            "https://qic.online/ar/car-insurance/flow/quote"
+          ],
           "missingRuntime": [
             "Actual source returned error before summary loading; details and quote retries were not opened or submitted.",
             "English labels derive from public i18n, not a live English quote reload.",
@@ -875,6 +879,31 @@
         "Files can be selected locally and temporarily: only name and size are displayed, no content is decoded or uploaded, and file references and ordinary fields are cleared on departure.",
         "Marital status and nationality use an anonymous public catalog snapshot locally; cover descriptions for this independent summary are unavailable, not guessed.",
         "No provider lead, policyholder submission, identity verification, beneficiary, payment or issuance is called."
+      ],
+      "nextRoute": "life-classic/flow/work-info"
+    },
+    {
+      "productId": "life-health",
+      "locale": "ar",
+      "route": "life-classic/flow/work-info",
+      "entryRoute": "life-health-protection/flow",
+      "title": "أخبرنا عن عملك | تأمين كلاسيك",
+      "htmlKey": "life-health/ar-work-info.html",
+      "styleHref": "/qic-pages/life-classic-flow-work-info-ar.css?v=work-v17-r1",
+      "sourceUrl": "https://qic.online/ar/life-classic/flow/work-info",
+      "blocker": "واجهة غير رسمية؛ حقول العمل محلية ومؤقتة ولا ترسل أو تحفظ. مبلغ3,523.00ر.ق والتواريخ مرجع صورة مستقل، لا سعر حي؛ المستفيد والدفع غير منقولين.",
+      "provenance": "public-template",
+      "previousRoute": "life-classic/flow/personal-details",
+      "entry": false,
+      "sourceUrls": [
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/workInfo-Dz6y6pnq.js",
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/policySummary-BBfewLwP.js"
+      ],
+      "missingRuntime": [
+        "Recovered public WorkInfo template with supplied Arabic layout reference; English strings are source-backed, not a verified English application state.",
+        "Occupation/source-of-fund menus use a local anonymous public reference catalog snapshot; all values and work fields are cleared on departure.",
+        "No personal fields or File references are carried from PersonalDetails; the independent 3,523.00 total and dates are screenshot-only, not computed from another stage.",
+        "Unobserved coverage descriptions/amounts are not guessed; The source next KycInfo screen is not transferred; no provider work-details submission, lead, quote, identity verification, beneficiary/payment, or insurance issuance is called."
       ]
     },
     {
@@ -896,6 +925,31 @@
         "Files can be selected locally and temporarily: only name and size are displayed, no content is decoded or uploaded, and file references and ordinary fields are cleared on departure.",
         "Marital status and nationality use an anonymous public catalog snapshot locally; cover descriptions for this independent summary are unavailable, not guessed.",
         "No provider lead, policyholder submission, identity verification, beneficiary, payment or issuance is called."
+      ],
+      "nextRoute": "life-classic/flow/work-info"
+    },
+    {
+      "productId": "life-health",
+      "locale": "en",
+      "route": "life-classic/flow/work-info",
+      "entryRoute": "life-health-protection/flow",
+      "title": "Tell us about your work | Life Classic",
+      "htmlKey": "life-health/en-work-info.html",
+      "styleHref": "/qic-pages/life-classic-flow-work-info-en.css?v=work-v17-r1",
+      "sourceUrl": "https://qic.online/en/life-classic/flow/work-info",
+      "blocker": "Unofficial UI; work fields are local and temporary, with no submission or storage. 3,523.00 QAR and dates are independent screenshot references, not live pricing. Beneficiary/payment are not transferred.",
+      "provenance": "public-template",
+      "previousRoute": "life-classic/flow/personal-details",
+      "entry": false,
+      "sourceUrls": [
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/workInfo-Dz6y6pnq.js",
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/policySummary-BBfewLwP.js"
+      ],
+      "missingRuntime": [
+        "Recovered public WorkInfo template with supplied Arabic layout reference; English strings are source-backed, not a verified English application state.",
+        "Occupation/source-of-fund menus use a local anonymous public reference catalog snapshot; all values and work fields are cleared on departure.",
+        "No personal fields or File references are carried from PersonalDetails; the independent 3,523.00 total and dates are screenshot-only, not computed from another stage.",
+        "Unobserved coverage descriptions/amounts are not guessed; The source next KycInfo screen is not transferred; no provider work-details submission, lead, quote, identity verification, beneficiary/payment, or insurance issuance is called."
       ]
     },
     {
