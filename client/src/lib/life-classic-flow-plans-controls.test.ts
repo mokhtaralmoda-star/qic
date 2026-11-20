@@ -1,8 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import EmblaCarousel from "embla-carousel";
 import {
   installLifeClassicFlowPlansControls,
   isLifeClassicFlowPlansRoute,
 } from "./life-classic-flow-plans-controls";
+
+vi.mock("embla-carousel", () => ({ default: vi.fn() }));
 
 class TestElement {
   attributes = new Map<string, string>();
@@ -46,6 +49,10 @@ class TestElement {
   matches(selector: string) {
     if (selector.startsWith("main["))
       return this.getAttribute("data-product-id") === "life-classic-flow-plans";
+    if (selector.startsWith("."))
+      return (this.getAttribute("class") ?? "")
+        .split(/\s+/)
+        .includes(selector.slice(1));
     const attribute = selector.match(/^\[([^\]=]+)(?:="([^"]*)")?\]$/);
     return (
       !!attribute &&
@@ -246,17 +253,19 @@ describe("Classic reference flow plans controls", () => {
     expect(f.slides[2].hasAttribute("hidden")).toBe(false);
     expect(f.dots[2].getAttribute("data-active")).toBe("true");
     dispatch(f.root, "keydown", f.dots[2], { key: "ArrowLeft" });
-    expect(f.slides[0].hasAttribute("hidden")).toBe(false);
-    expect(f.root.ownerDocument.activeElement).toBe(f.dots[0]);
+    expect(f.slides[2].hasAttribute("hidden")).toBe(false);
+    expect(f.root.ownerDocument.activeElement).toBe(f.dots[2]);
+    dispatch(f.root, "keydown", f.dots[2], { key: "ArrowRight" });
+    expect(f.slides[1].hasAttribute("hidden")).toBe(false);
     dispatch(
       f.root,
       "click",
       f.root.append(new TestElement({ "data-local-review-index": "999" }))
     );
-    expect(f.slides[0].hasAttribute("hidden")).toBe(false);
+    expect(f.slides[1].hasAttribute("hidden")).toBe(false);
     f.cleanup();
   });
-  it("explains the unavailable coverage modal without inventing a route or PDF", () => {
+  it("reports a failed modal render without inventing a route or PDF", () => {
     const f = fixture();
     f.cleanup();
     f.root.children = f.root.children.filter(child => child !== f.dialog);
@@ -268,7 +277,7 @@ describe("Classic reference flow plans controls", () => {
     expect(clicked.preventDefault).toHaveBeenCalled();
     expect(f.context.navigate).not.toHaveBeenCalled();
     expect(f.context.onNotice).toHaveBeenCalledWith(
-      expect.stringContaining("لم يُستعادا بعد")
+      expect.stringContaining("تعذّر عرض")
     );
     cleanup();
   });
@@ -307,5 +316,55 @@ describe("Classic reference flow plans controls", () => {
     cleanupAgain();
     cleanup();
     expect(f.root.listeners.get("click")?.size).toBe(0);
+  });
+  it("uses the source Embla options, keeps every slide measurable, syncs drag selection and destroys the engine", () => {
+    const f = fixture("en");
+    f.cleanup();
+    const viewport = f.root.append(
+      new TestElement({ class: "ds-carousel__viewport" })
+    );
+    const callbacks = new Map<string, () => void>();
+    let selected = 0;
+    const api = {
+      on: vi.fn((event: string, callback: () => void) => {
+        callbacks.set(event, callback);
+        return api;
+      }),
+      off: vi.fn(),
+      destroy: vi.fn(),
+      selectedScrollSnap: () => selected,
+      scrollTo: vi.fn((index: number) => {
+        selected = index;
+        callbacks.get("select")?.();
+      }),
+    };
+    vi.mocked(EmblaCarousel).mockReturnValue(
+      api as unknown as ReturnType<typeof EmblaCarousel>
+    );
+    const cleanup = installLifeClassicFlowPlansControls(
+      f.root as unknown as HTMLElement,
+      f.context
+    );
+    expect(EmblaCarousel).toHaveBeenCalledWith(viewport, {
+      duration: 20,
+      direction: "ltr",
+      slidesToScroll: 1,
+      loop: false,
+    });
+    expect(f.slides.every(slide => !slide.hasAttribute("hidden"))).toBe(true);
+    selected = 2;
+    callbacks.get("select")?.();
+    expect(f.dots[2].getAttribute("data-active")).toBe("true");
+    expect(f.dots[2].getAttribute("class")).toContain(
+      "ds-pagination-dots__dot--active"
+    );
+    dispatch(f.root, "click", f.dots[1]);
+    expect(api.scrollTo).toHaveBeenCalledWith(1);
+    expect(f.slides[1].getAttribute("aria-hidden")).toBe("false");
+    expect(f.context.navigate).not.toHaveBeenCalled();
+    cleanup();
+    expect(api.off).toHaveBeenCalledTimes(2);
+    expect(api.destroy).toHaveBeenCalledTimes(1);
+    expect(f.slides[1].hasAttribute("hidden")).toBe(true);
   });
 });

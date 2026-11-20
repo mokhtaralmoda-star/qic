@@ -202,6 +202,11 @@
   max-height: min(400px, 65vh);
   overflow-y: auto;
 }
+.qic-original-flow-reference-prices {
+  margin: 0 0 3px;
+  font-size: 11px;
+  line-height: 1.45;
+}
 .qic-original-flow-stage-index p {
   margin: 8px 0 4px;
 }

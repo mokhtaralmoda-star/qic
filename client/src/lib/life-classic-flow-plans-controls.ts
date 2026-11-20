@@ -1,3 +1,6 @@
+import EmblaCarousel, { type EmblaCarouselType } from "embla-carousel";
+import { lifeClassicCoverageMarkup } from "./life-classic-coverage-markup";
+
 export interface LifeClassicFlowPlansContext {
   locale: "ar" | "en";
   route: string;
@@ -16,7 +19,7 @@ export function isLifeClassicFlowPlansRoute(route: string): boolean {
 
 const installed = new WeakMap<HTMLElement, () => void>();
 
-/** Local reference presentation only. No lead, identity, underwriting or purchase. */
+/** Public UI only. Does not create a lead, quote, policy, payment or identity record. */
 export function installLifeClassicFlowPlansControls(
   root: HTMLElement,
   context: LifeClassicFlowPlansContext
@@ -59,29 +62,74 @@ export function installLifeClassicFlowPlansControls(
   const dots = Array.from(
     scope.querySelectorAll<HTMLElement>("[data-local-review-index]")
   );
+  const viewport = scope.querySelector<HTMLElement>(".ds-carousel__viewport");
+  let carousel: EmblaCarouselType | null = null;
+  if (viewport && slides.length) {
+    // CarouselQC renders all slides in its flex track. Hidden slides would break
+    // both Embla's measurements and the source track's intrinsic height.
+    slides.forEach(slide => attribute(slide, "hidden", null));
+    carousel = EmblaCarousel(viewport, {
+      duration: 20,
+      direction: context.locale === "ar" ? "rtl" : "ltr",
+      slidesToScroll: 1,
+      loop: false,
+    });
+  }
   let activeIndex = 0;
-  const showReview = (index: number) => {
-    if (!Number.isInteger(index) || index < 0 || index >= slides.length) return;
+  const renderReview = (index: number) => {
     activeIndex = index;
     slides.forEach((slide, position) => {
-      attribute(slide, "hidden", position === index ? null : "");
+      if (!carousel) attribute(slide, "hidden", position === index ? null : "");
       attribute(slide, "aria-hidden", String(position !== index));
     });
     dots.forEach((dot, position) => {
-      attribute(dot, "aria-current", position === index ? "true" : "false");
-      attribute(dot, "aria-pressed", String(position === index));
-      attribute(dot, "data-active", String(position === index));
+      const active = position === index;
+      attribute(dot, "aria-current", active ? "true" : "false");
+      attribute(dot, "aria-pressed", String(active));
+      attribute(dot, "data-active", String(active));
+      const classes = (dot.getAttribute("class") ?? "")
+        .split(/\s+/)
+        .filter(name => name && name !== "ds-pagination-dots__dot--active");
+      if (active) classes.push("ds-pagination-dots__dot--active");
+      attribute(dot, "class", classes.join(" "));
     });
   };
-  if (slides.length) showReview(0);
-  const dialog = scope.querySelector<HTMLElement>(
-    "[data-local-coverage-dialog]"
-  );
+  const showReview = (index: number) => {
+    if (!Number.isInteger(index) || index < 0 || index >= slides.length) return;
+    if (carousel) carousel.scrollTo(index);
+    renderReview(index);
+  };
+  const syncReview = () => {
+    if (carousel) renderReview(carousel.selectedScrollSnap());
+  };
+  if (carousel) carousel.on("select", syncReview).on("reInit", syncReview);
+  if (slides.length) renderReview(0);
+
+  let dialog = scope.querySelector<HTMLElement>("[data-local-coverage-dialog]");
+  let generatedDialog: HTMLElement | null = null;
+  if (!dialog && typeof scope.ownerDocument.createElement === "function") {
+    const template = scope.ownerDocument.createElement("template");
+    template.innerHTML = lifeClassicCoverageMarkup(context.locale);
+    generatedDialog = template.content.firstElementChild as HTMLElement | null;
+    if (generatedDialog) {
+      scope.append(generatedDialog);
+      dialog = generatedDialog;
+    }
+  }
   let returnFocus: HTMLElement | null = null;
+  let previousOverflow: string | null = null;
+  const unlockBody = () => {
+    const style = scope.ownerDocument.body?.style;
+    if (previousOverflow !== null && style) {
+      style.overflow = previousOverflow;
+      previousOverflow = null;
+    }
+  };
   const closeCoverage = () => {
     if (!dialog) return;
     attribute(dialog, "hidden", "");
     attribute(dialog, "aria-hidden", "true");
+    unlockBody();
     returnFocus?.focus();
     returnFocus = null;
   };
@@ -130,25 +178,29 @@ export function installLifeClassicFlowPlansControls(
     if (open) {
       stop(event);
       if (!dialog) {
-        // No source lazy modal or working public wording PDF was recovered.
-        // Show the public coverage list, without inventing a route or wording.
-        scope
-          .querySelector<HTMLElement>(".select-plan-card__covers")
-          ?.scrollIntoView({ behavior: "smooth", block: "center" });
         context.onNotice(
           context.locale === "ar"
-            ? "التغطيات المرجعية ظاهرة في بطاقتي بلس وكلاسيك. نافذة تفاصيل التغطية الأصلية ونص الوثيقة لم يُستعادا بعد؛ لا تتوفر وثيقة أو تغطية حية هنا."
-            : "Reference coverages are shown in the Plus and Classic cards. The original coverage-details modal and policy wording have not yet been recovered; no live policy or coverage is available here."
+            ? "تعذّر عرض نافذة التغطية المحلية. لم يُفتح طلب أو تُرسل بيانات."
+            : "The local coverage panel could not be displayed. No application was opened or data sent."
         );
         return;
       }
       returnFocus = open;
       attribute(dialog, "hidden", null);
       attribute(dialog, "aria-hidden", "false");
+      const bodyStyle = scope.ownerDocument.body?.style;
+      if (bodyStyle && previousOverflow === null) {
+        previousOverflow = bodyStyle.overflow;
+        bodyStyle.overflow = "hidden";
+      }
       dialog.querySelector<HTMLElement>("[data-local-coverage-close]")?.focus();
       return;
     }
-    if (target.closest("[data-local-coverage-close]") || target === dialog) {
+    if (
+      target.closest("[data-local-coverage-close]") ||
+      target.closest("[data-local-coverage-backdrop]") ||
+      target === dialog
+    ) {
       stop(event);
       closeCoverage();
     }
@@ -164,7 +216,9 @@ export function installLifeClassicFlowPlansControls(
         dialog.querySelectorAll<HTMLElement>('button, a[href], [tabindex="0"]')
       ).filter(
         element =>
-          !element.hasAttribute("hidden") && !element.hasAttribute("disabled")
+          !element.hasAttribute("hidden") &&
+          !element.hasAttribute("disabled") &&
+          !element.closest('[aria-hidden="true"]')
       );
       if (controls.length) {
         const current = controls.indexOf(
@@ -185,15 +239,17 @@ export function installLifeClassicFlowPlansControls(
     }
     if (
       !(event.target instanceof Element) ||
-      !event.target.closest("[data-local-review-index]")
+      !event.target.closest("[data-local-review-index]") ||
+      !slides.length
     )
       return;
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     stop(event);
     const forward =
       event.key === (context.locale === "ar" ? "ArrowLeft" : "ArrowRight");
+    // The source carousel is not infinite: never jump from last to first.
     showReview(
-      (activeIndex + (forward ? 1 : -1) + slides.length) % slides.length
+      Math.max(0, Math.min(slides.length - 1, activeIndex + (forward ? 1 : -1)))
     );
     dots[activeIndex]?.focus();
   };
@@ -205,7 +261,12 @@ export function installLifeClassicFlowPlansControls(
     cleaned = true;
     root.removeEventListener("click", click, true);
     root.removeEventListener("keydown", keydown);
+    carousel?.off("select", syncReview);
+    carousel?.off("reInit", syncReview);
+    carousel?.destroy();
+    unlockBody();
     for (let i = restores.length - 1; i >= 0; i--) restores[i]();
+    generatedDialog?.remove();
     installed.delete(root);
   };
   installed.set(root, cleanup);

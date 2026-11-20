@@ -675,6 +675,16 @@ export default function OriginalFlowPage({
         dangerouslySetInnerHTML={markupPayload}
       />
       <aside className="qic-original-flow-badge" role="note">
+        {capture.route === "life-classic/flow/plans" ? (
+          <p
+            className="qic-original-flow-reference-prices"
+            data-local-reference-price-note
+          >
+            {locale === "ar"
+              ? "أسعار الصورة مرجعية وليست عرض سعر حي"
+              : "Screenshot prices are reference-only, not a live quote"}
+          </p>
+        ) : null}
         <details>
           <summary>
             <strong>
@@ -689,6 +699,52 @@ export default function OriginalFlowPage({
             <span>
               {blockerLabel[locale]} {capture.blocker}
             </span>
+          ) : null}
+          {capture.route === "life-classic/flow/plans" ? (
+            <nav
+              className="qic-original-flow-stage-index"
+              aria-label={
+                locale === "ar"
+                  ? "أدوات المعاينة المحلية"
+                  : "Local preview controls"
+              }
+            >
+              <a
+                href={`/${locale}/life-classic`}
+                onClick={event => {
+                  if (
+                    event.ctrlKey ||
+                    event.metaKey ||
+                    event.shiftKey ||
+                    event.button !== 0
+                  )
+                    return;
+                  event.preventDefault();
+                  navigate(`/${locale}/life-classic`);
+                }}
+              >
+                {locale === "ar" ? "العودة إلى كلاسيك" : "Back to Classic"}
+              </a>
+              <span aria-hidden="true"> · </span>
+              <a
+                href={`/${locale === "ar" ? "en" : "ar"}/life-classic/flow/plans`}
+                onClick={event => {
+                  if (
+                    event.ctrlKey ||
+                    event.metaKey ||
+                    event.shiftKey ||
+                    event.button !== 0
+                  )
+                    return;
+                  event.preventDefault();
+                  navigate(
+                    `/${locale === "ar" ? "en" : "ar"}/life-classic/flow/plans`
+                  );
+                }}
+              >
+                {locale === "ar" ? "English" : "العربية"}
+              </a>
+            </nav>
           ) : null}
           {pathCapture?.variantKey && pathCapture.variants?.length ? (
             <div
