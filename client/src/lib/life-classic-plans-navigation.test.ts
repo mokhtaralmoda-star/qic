@@ -90,7 +90,7 @@ describe("Classic landing to local reference plans navigation", () => {
       expect(capture.locale).toBe(locale);
       expect(capture.provenance).toBe("public-template");
       expect(capture.styleHref).toBe(
-        `/qic-pages/life-classic-flow-work-info-${locale}.css?v=work-v17-r1`
+        `/qic-pages/life-classic-flow-work-info-${locale}.css?v=work-v18-covers-r1`
       );
       expect(productForPath(path)?.id).toBe("life-health");
       expect(previousCapturedPath(capture, "life-health-protection")).toBe(

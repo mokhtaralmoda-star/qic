@@ -1,4 +1,11 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import { useLocation, useSearch } from "wouter";
 import Home from "./Home";
 import ProviderQuoteLauncher from "@/components/ProviderQuoteDialog";
@@ -157,8 +164,32 @@ export default function OriginalFlowPage({
     : `uncaptured:${product.id}:${locale}:${path}`;
   const [loadedFlow, setLoadedFlow] = useState<LoadedFlow | null>(null);
   const [statusNote, setStatusNote] = useState<string | null>(null);
+  const [workBadgeHeight, setWorkBadgeHeight] = useState(0);
+  const workBadge = useRef<HTMLElement>(null);
+  const workStatus = useRef<HTMLElement>(null);
   const localPhones = useRef(new Map<string, string>());
   const captureRoot = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (capture?.route !== "life-classic/flow/work-info") return;
+    const badge = workBadge.current;
+    if (!badge) return;
+    const updateHeight = () =>
+      setWorkBadgeHeight(Math.ceil(badge.getBoundingClientRect().height));
+    updateHeight();
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(badge);
+    return () => observer.disconnect();
+  }, [capture?.route, locale]);
+  useEffect(() => {
+    if (
+      capture?.route !== "life-classic/flow/work-info" ||
+      !statusNote ||
+      !workStatus.current
+    )
+      return;
+    if (getComputedStyle(workStatus.current).position === "static")
+      workStatus.current.scrollIntoView({ block: "nearest" });
+  }, [capture?.route, statusNote]);
   const pendingLocalNotice = useRef<{ path: string; text: string } | null>(
     null
   );
@@ -682,7 +713,12 @@ export default function OriginalFlowPage({
         className="qic-original-flow-capture-root"
         dangerouslySetInnerHTML={markupPayload}
       />
-      <aside className="qic-original-flow-badge" role="note">
+      <aside
+        ref={workBadge}
+        className={`qic-original-flow-badge${isWorkInfo ? " qic-original-flow-badge--work-info" : ""}`}
+        dir={isWorkInfo ? (locale === "ar" ? "rtl" : "ltr") : undefined}
+        role="note"
+      >
         {hasClassicReferenceTools ? (
           <p
             className="qic-original-flow-reference-prices"
@@ -703,6 +739,16 @@ export default function OriginalFlowPage({
                   : capture.route === "life-classic/flow/limits"
                     ? "Plus screenshot figures only; not Classic pricing or a live quote"
                     : "Screenshot prices are reference-only, not a live quote"}
+          </p>
+        ) : null}
+        {isWorkInfo ? (
+          <p
+            className="qic-original-flow-reference-prices"
+            data-local-work-cover-copy-note
+          >
+            {locale === "ar"
+              ? "أوصاف التغطيات مرجع بلس موثق من QIC، وليست تفاصيل عرض مخصص أو حدود تغطية محسوبة."
+              : "Cover descriptions are source-backed QIC Plus reference copy, not personalized quote details or calculated limits."}
           </p>
         ) : null}
         <details>
@@ -892,7 +938,16 @@ export default function OriginalFlowPage({
       </aside>
       {statusNote ? (
         <aside
-          className="qic-original-flow-status"
+          ref={workStatus}
+          className={`qic-original-flow-status${isWorkInfo ? " qic-original-flow-status--work-info" : ""}`}
+          dir={isWorkInfo ? (locale === "ar" ? "rtl" : "ltr") : undefined}
+          style={
+            isWorkInfo
+              ? ({
+                  "--qic-work-badge-height": `${workBadgeHeight}px`,
+                } as CSSProperties)
+              : undefined
+          }
           role="status"
           aria-live="polite"
         >

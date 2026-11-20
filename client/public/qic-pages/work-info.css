@@ -1131,3 +1131,46 @@ main[data-product-id="life-classic-flow-work-info"] .work-info__mobile-summary {
     margin: 12px 16px 148px;
   }
 }
+
+/* Local reference UI stays on the form side, never over the coverage summary. */
+.qic-original-flow-badge.qic-original-flow-badge--work-info[dir="rtl"] {
+  left: auto;
+  right: 16px;
+  direction: rtl;
+  text-align: right;
+}
+.qic-original-flow-badge.qic-original-flow-badge--work-info[dir="ltr"] {
+  left: 16px;
+  right: auto;
+}
+.qic-original-flow-status.qic-original-flow-status--work-info[dir] {
+  bottom: calc(var(--qic-work-badge-height, 120px) + 24px);
+}
+.qic-original-flow-status.qic-original-flow-status--work-info[dir="rtl"] {
+  left: auto;
+  right: 20px;
+}
+.qic-original-flow-status.qic-original-flow-status--work-info[dir="ltr"] {
+  left: 20px;
+  right: auto;
+}
+@media (width <= 1087px) {
+  .qic-original-flow-badge.qic-original-flow-badge--work-info[dir],
+  .qic-original-flow-status.qic-original-flow-status--work-info[dir] {
+    position: static;
+    inset: auto;
+    margin: 12px 16px 148px;
+    width: auto;
+    max-width: none;
+  }
+}
+@media (width <= 767px) {
+  .qic-original-flow-status.qic-original-flow-status--work-info[dir] {
+    position: fixed;
+    inset-inline: 16px;
+    top: auto;
+    bottom: 144px;
+    margin: 0;
+    width: auto;
+  }
+}

@@ -1,4 +1,5 @@
 import type { LifeClassicFlowPlansContext } from "./life-classic-flow-plans-controls";
+import { lifeClassicCoverageCopy } from "./life-classic-coverage-markup";
 import {
   workInfoOptions,
   type WorkInfoKind,
@@ -42,6 +43,15 @@ type TextKind = (typeof textKinds)[number];
 type FieldKind = (typeof fieldKinds)[number];
 type CoverKey = (typeof coverKeys)[number];
 type TextControl = HTMLInputElement | HTMLTextAreaElement;
+
+// Plus More-reference order differs from the landing dictionary's row order.
+const publicCoverCopyIndex: Record<CoverKey, number> = {
+  sudden: 0,
+  repatriation: 2,
+  disability: 3,
+  natural: 1,
+  transport: 4,
+};
 
 type LocalElement = HTMLElement & {
   value?: string;
@@ -501,6 +511,17 @@ export function installLifeClassicWorkInfoControls(
   covers.forEach(cover => {
     const key = cover.dataset.localWorkCover;
     if (!isCoverKey(key)) return;
+    scope
+      .querySelectorAll<HTMLElement>(
+        `[data-local-work-cover-description="${key}"]`
+      )
+      .forEach(description => {
+        rememberText(description);
+        description.textContent =
+          lifeClassicCoverageCopy[context.locale].rows[
+            publicCoverCopyIndex[key]
+          ].description;
+      });
     rememberAttribute(cover, "aria-expanded");
     cover.setAttribute("aria-expanded", "false");
     scope
