@@ -136,8 +136,16 @@ export default function Home({
     [locale]
   );
   const shell = useMemo(() => homepageShell(baseMarkup), [baseMarkup]);
+  const demoNotice =
+    product?.id === "visitors"
+      ? locale === "ar"
+        ? "نسخة واجهة غير رسمية — اختيارات النموذج للمعاينة داخل المتصفح فقط، بلا حفظ أو إرسال أو شراء تأمين."
+        : "Unofficial interface recreation — form choices stay in this browser only; not saved, sent, or used to buy insurance."
+      : locale === "ar"
+        ? "نسخة واجهة غير رسمية — الهاتف للمعاينة داخل المتصفح فقط، بلا حفظ أو إرسال."
+        : "Unofficial interface recreation — phone entry stays in this browser only; not saved or sent.";
   const notice = showDemoNotice
-    ? `<div class="qic-local-notice" role="note">${locale === "ar" ? "نسخة واجهة غير رسمية — الهاتف للمعاينة داخل المتصفح فقط، بلا حفظ أو إرسال." : "Unofficial interface recreation — phone entry stays in this browser only; not saved or sent."}</div>`
+    ? `<div class="qic-local-notice" role="note">${demoNotice}</div>`
     : "";
   const markup =
     mainHtml !== undefined

@@ -7,33 +7,62 @@ const readHero = (locale: string) =>
     "utf8"
   );
 
-describe("observed visitor prefill hero", () => {
+describe("source normal OCR visitor landing", () => {
+  it("positions only dropdown panels, never the form state marker", () => {
+    const css = readFileSync(
+      new URL("../../public/qic-pages/visitors-normal.css", import.meta.url),
+      "utf8"
+    );
+    expect(css).toContain(".ds-base-dropdown[data-local-dropdown]");
+    expect(css).not.toMatch(/visitors"\]\s+\[data-local-dropdown\]\s*\{/);
+  });
   for (const locale of ["ar", "en"]) {
-    it(`${locale}: keeps native DS button/input scopes and source main mobile rules`, () => {
+    it(`${locale}: uses normal source scopes and form targets, not the prefill variant`, () => {
       const html = readHero(locale);
       expect(html).toContain('data-v-0fe42313=""');
-      expect(html).toContain('data-v-94fa2a1c=""');
-      expect(html).toContain('data-v-aef2441b=""');
-      expect(html).toContain('data-v-67421d45=""');
-      expect(html).toContain('class="ds-base-button__content"');
-      expect(html).toContain('class="ds-country-select-arrow"');
-      expect(html).toContain('data-local-action="preview-only"');
-      expect(html).not.toMatch(/data-manus/);
-      expect(html).not.toMatch(/<form|<script|<iframe/);
+      expect(html).toContain('data-v-f4af1941=""');
+      expect(html).toContain('data-source-state="normal-ocr"');
+      expect(html).toContain("data-local-visitor-hero-target");
+      expect(html).toContain("data-local-visitor-sticky-target");
+      expect(html).not.toMatch(
+        /offer-visitors-prefill|main--prefill|main__hero--pending|main__wrapper--single/
+      );
+      expect(html).not.toMatch(/data-manus|<form|<script|<iframe/);
       expect(html).not.toMatch(/<input[^>]+value=/);
     });
 
-    it(`${locale}: still has Ooredoo and locally served responsive source images`, () => {
+    it(`${locale}: retains the normal source section order, not prefill cover cards`, () => {
       const html = readHero(locale);
-      expect(html).toContain("offer-visitors-prefill__badge");
-      expect(html).toContain("Ooredoo");
-      expect(html).toContain("(max-width: 767px)");
+      const sections = [
+        "ooredoo-banner",
+        "slider-visitors",
+        "landing-includes--visitors",
+        "benefit",
+        "feedback",
+        "landing-download",
+        'class="faq ',
+      ];
+      const positions = sections.map(section => html.indexOf(section));
+      expect(positions.every(position => position >= 0)).toBe(true);
+      expect(positions).toEqual([...positions].sort((a, b) => a - b));
+      expect(html.match(/class="landing-includes__item"/g)).toHaveLength(5);
+      expect(html).not.toMatch(/covercards|mvhi/);
+      expect(html).toContain("/pdf/visitors/policy-wording.pdf");
+      expect(html).toContain("/pdf/visitors/visitors-tob.pdf");
+      expect(html.match(/data-local-visitor-slide=/g)).toHaveLength(3);
+    });
+
+    it(`${locale}: serves all hero/section artwork locally`, () => {
+      const html = readHero(locale);
+      expect(html).toContain("offer-visitors__image");
+      expect(html).toMatch(/viewbox="0 0 104 32"/i);
       const imageRefs = [
         ...html.matchAll(
           /(?:src|srcset)="(\/qic-(?:product-)?assets\/[^" ]+)"/g
         ),
       ];
       expect(imageRefs.length).toBeGreaterThan(3);
+      expect(html).not.toMatch(/(?:src|srcset)="https?:/);
       for (const [, ref] of imageRefs) {
         expect(existsSync(new URL(`../../public${ref}`, import.meta.url))).toBe(
           true

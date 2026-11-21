@@ -3,7 +3,9 @@ import {
   isCompleteProductPhone,
 } from "../source-phone-rules";
 import { qatarPhoneDigits } from "../local-phone";
+import { installVisitorPhoneFocus } from "../visitor-phone-focus";
 import { installVisitorPhoneCountries } from "../visitor-phone-countries";
+import { installVisitorNormalLanding } from "../visitor-normal-landing";
 
 export type VisitorLocale = "ar" | "en";
 
@@ -744,6 +746,11 @@ export function installVisitorControls(
 
   const main = mainFor(root);
   if (!main) return coverageCleanup;
+  const normalCleanup = installVisitorNormalLanding(main, context);
+  const sharedCleanup = () => {
+    normalCleanup();
+    coverageCleanup();
+  };
 
   const form = main.querySelector<HTMLElement>(".offer-visitors-prefill__form");
   const field = main.querySelector<HTMLElement>(
@@ -753,7 +760,14 @@ export function installVisitorControls(
   const submit = form?.querySelector<HTMLButtonElement>(
     '[data-local-field="submit-preview"], .offer-visitors-prefill__button'
   );
-  if (!form || !field || !input || !submit) return coverageCleanup;
+  if (!form || !field || !input || !submit) {
+    const cleanup = () => {
+      sharedCleanup();
+      installedRoots.delete(root);
+    };
+    installedRoots.set(root, cleanup);
+    return cleanup;
+  }
 
   const attributeSnapshot = new Map<string, string | null>();
   for (const name of [
@@ -819,6 +833,7 @@ export function installVisitorControls(
   input
     .closest(".ds-base-input__wrapper")
     ?.classList.remove("ds-base-input__wrapper--loading-overlay");
+  const phoneFocusCleanup = installVisitorPhoneFocus(input, wrapper);
   submit.type = "button";
   submit.setAttribute("data-private", "true");
 
@@ -919,6 +934,7 @@ export function installVisitorControls(
   const cleanup = () => {
     if (cleaned) return;
     cleaned = true;
+    phoneFocusCleanup();
     countryPicker.cleanup();
     corporateLink?.removeEventListener("click", onCorporate, true);
     submit.removeEventListener("click", onSubmit, true);
@@ -966,7 +982,7 @@ export function installVisitorControls(
     else submit.dataset.localAction = initialAction;
     if (initialPrivate === null) submit.removeAttribute("data-private");
     else submit.setAttribute("data-private", initialPrivate);
-    coverageCleanup();
+    sharedCleanup();
     installedRoots.delete(root);
   };
 
