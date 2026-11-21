@@ -1107,13 +1107,15 @@
       ],
       "missingRuntime": [
         "Public BeneficiaryInfo component, source styles, generic reference catalogs, and supplied empty Arabic screenshot; not a submitted beneficiary application.",
-        "Gender, relationship, name, date, QID, residence, nationality, phone, and email stay DOM-only and clear on departure/locale change. Catalogs are anonymous snapshots and contain no person lookup.",
         "Source relationship choices are not gender-filtered; Qatar ID is unconditional and phone country is locked to QA. No invented foreign passport or relationship branches.",
         "The independent Plus 3,523.00 total and dates remain screenshot references; generic public cover copy is not a personalized quote payload.",
-        "No original analytics, saveLead, identity check, beneficiary submission, payment, or insurance issuance. Valid Continue only explains the local boundary; no fabricated next-stage UI.",
-        "Literal beneficiary QID/email translation keys are absent from captured public dictionaries; labels use verified shared QIC copies, not claimed as source-confirmed values for those keys.",
-        "Source date window is today minus 100 calendar years through today, default January 1991. Native public helper renders 194 nationalities from 197 raw rows, preserves repeated nonblank codes; no invented empty-code options."
-      ]
+        "Source date window is today minus 100 calendar years through today, default January 1991. Native public helper renders 194 nationalities from 197 raw rows, preserves repeated nonblank codes; no invented empty-code options.",
+        "Valid adult Continue (DOB <= today minus 18 calendar years) opens local Checkout; a non-adult requires the unimplemented Guardian screen and stops with a local boundary notice. No guardian condition is bypassed.",
+        "Current beneficiary values hand off once in volatile module memory with a 30-second abandoned-handoff TTL; no URL, storage, API, KYC answers, documents or earlier owner/work data are transferred. DOM values clear on departure.",
+        "Literal QID/email labels are now verified against the current public index dictionary; existing verified shared copies already match."
+      ],
+      "nextRoute": "life-classic/flow/check-out",
+      "nextRouteCondition": "beneficiary-adult"
     },
     {
       "productId": "life-health",
@@ -1134,12 +1136,72 @@
       ],
       "missingRuntime": [
         "Public BeneficiaryInfo component, source styles, generic reference catalogs, and supplied empty Arabic screenshot; not a submitted beneficiary application.",
-        "Gender, relationship, name, date, QID, residence, nationality, phone, and email stay DOM-only and clear on departure/locale change. Catalogs are anonymous snapshots and contain no person lookup.",
         "Source relationship choices are not gender-filtered; Qatar ID is unconditional and phone country is locked to QA. No invented foreign passport or relationship branches.",
         "The independent Plus 3,523.00 total and dates remain screenshot references; generic public cover copy is not a personalized quote payload.",
-        "No original analytics, saveLead, identity check, beneficiary submission, payment, or insurance issuance. Valid Continue only explains the local boundary; no fabricated next-stage UI.",
-        "Literal beneficiary QID/email translation keys are absent from captured public dictionaries; labels use verified shared QIC copies, not claimed as source-confirmed values for those keys.",
-        "Source date window is today minus 100 calendar years through today, default January 1991. Native public helper renders 194 nationalities from 197 raw rows, preserves repeated nonblank codes; no invented empty-code options."
+        "Source date window is today minus 100 calendar years through today, default January 1991. Native public helper renders 194 nationalities from 197 raw rows, preserves repeated nonblank codes; no invented empty-code options.",
+        "Valid adult Continue (DOB <= today minus 18 calendar years) opens local Checkout; a non-adult requires the unimplemented Guardian screen and stops with a local boundary notice. No guardian condition is bypassed.",
+        "Current beneficiary values hand off once in volatile module memory with a 30-second abandoned-handoff TTL; no URL, storage, API, KYC answers, documents or earlier owner/work data are transferred. DOM values clear on departure.",
+        "Literal QID/email labels are now verified against the current public index dictionary; existing verified shared copies already match."
+      ],
+      "nextRoute": "life-classic/flow/check-out",
+      "nextRouteCondition": "beneficiary-adult"
+    },
+    {
+      "productId": "life-health",
+      "locale": "ar",
+      "route": "life-classic/flow/check-out",
+      "entryRoute": "life-health-protection/flow",
+      "title": "تأكيد وإتمام الدفع | تأمين كلاسيك",
+      "htmlKey": "life-health/ar-check-out.html",
+      "styleHref": "/qic-pages/life-classic-flow-check-out-ar.css?v=checkout-v21-r1",
+      "sourceUrl": "https://qic.online/ar/life-classic/flow/check-out",
+      "blocker": "واجهة غير رسمية محلية بلا دفع أو إصدار تأمين؛ السعر والفترة مرجعان ثابتان، وقيم صاحب الوثيقة غير محفوظة. تحرير الملخص ووثيقة شروط التأمين غير متصلين.",
+      "provenance": "public-template",
+      "previousRoute": "life-classic/flow/beneficiary-info",
+      "entry": false,
+      "sourceUrls": [
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/checkOut-nWGSep_g.js",
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/checkOut-BxieDFZt.css",
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/policySummary-D0__vaE-.css",
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/index-BgGe1-Z2.js"
+      ],
+      "missingRuntime": [
+        "Public source title, ordered policyholder/beneficiary sections, source CSS and native local controls; no original runtime bundle or original flow was executed.",
+        "Policyholder is open only on desktop; mobile cards are closed and edit arrows respond with an explicit local boundary, not a fake saved update. Source service-backed edit dialogs remain unavailable.",
+        "Current beneficiary preview is consumed once for the matching locale and cleared on departure/back/language. Earlier owner/work values remain empty; no personal values are recovered from attachments.",
+        "Five cover descriptions and 3,523.00 QAR/dates remain independent reference copy, not a live or personalized quote.",
+        "DC/NAPS and CC/Visa/Mastercard only. Initial method null/terms false; DC consent shows a local boundary button, CC consent shows only an empty SDK mount container and disables the checkbox as source. No card inputs, SDK, payment token, redirect, submission, quote, analytics or insurance issuance.",
+        "Source static payment_terms_popup.text is available in a local side dialog. Insurance wordings require the excluded original service and remain unavailable.",
+        "Adult beneficiary only; the original non-adult Guardian branch is not registered or bypassed. No payment result screen is fabricated."
+      ]
+    },
+    {
+      "productId": "life-health",
+      "locale": "en",
+      "route": "life-classic/flow/check-out",
+      "entryRoute": "life-health-protection/flow",
+      "title": "Confirm and pay | Life Classic",
+      "htmlKey": "life-health/en-check-out.html",
+      "styleHref": "/qic-pages/life-classic-flow-check-out-en.css?v=checkout-v21-r1",
+      "sourceUrl": "https://qic.online/en/life-classic/flow/check-out",
+      "blocker": "Unofficial local UI with no payment or insurance issuance; price and dates are static references, policyholder values are not retained. Summary editing and insurance wordings are not connected.",
+      "provenance": "public-template",
+      "previousRoute": "life-classic/flow/beneficiary-info",
+      "entry": false,
+      "sourceUrls": [
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/checkOut-nWGSep_g.js",
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/checkOut-BxieDFZt.css",
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/policySummary-D0__vaE-.css",
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/index-BgGe1-Z2.js"
+      ],
+      "missingRuntime": [
+        "Public source title, ordered policyholder/beneficiary sections, source CSS and native local controls; no original runtime bundle or original flow was executed.",
+        "Policyholder is open only on desktop; mobile cards are closed and edit arrows respond with an explicit local boundary, not a fake saved update. Source service-backed edit dialogs remain unavailable.",
+        "Current beneficiary preview is consumed once for the matching locale and cleared on departure/back/language. Earlier owner/work values remain empty; no personal values are recovered from attachments.",
+        "Five cover descriptions and 3,523.00 QAR/dates remain independent reference copy, not a live or personalized quote.",
+        "DC/NAPS and CC/Visa/Mastercard only. Initial method null/terms false; DC consent shows a local boundary button, CC consent shows only an empty SDK mount container and disables the checkbox as source. No card inputs, SDK, payment token, redirect, submission, quote, analytics or insurance issuance.",
+        "Source static payment_terms_popup.text is available in a local side dialog. Insurance wordings require the excluded original service and remain unavailable.",
+        "Adult beneficiary only; the original non-adult Guardian branch is not registered or bypassed. No payment result screen is fabricated."
       ]
     }
   ]

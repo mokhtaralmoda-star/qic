@@ -173,7 +173,8 @@ export default function OriginalFlowPage({
     if (
       capture?.route !== "life-classic/flow/work-info" &&
       capture?.route !== "life-classic/flow/kyc-info" &&
-      capture?.route !== "life-classic/flow/beneficiary-info"
+      capture?.route !== "life-classic/flow/beneficiary-info" &&
+      capture?.route !== "life-classic/flow/check-out"
     )
       return;
     const badge = workBadge.current;
@@ -189,7 +190,8 @@ export default function OriginalFlowPage({
     if (
       (capture?.route !== "life-classic/flow/work-info" &&
         capture?.route !== "life-classic/flow/kyc-info" &&
-        capture?.route !== "life-classic/flow/beneficiary-info") ||
+        capture?.route !== "life-classic/flow/beneficiary-info" &&
+        capture?.route !== "life-classic/flow/check-out") ||
       !statusNote ||
       !workStatus.current
     )
@@ -686,12 +688,16 @@ export default function OriginalFlowPage({
   const isKycInfo = capture?.route === "life-classic/flow/kyc-info";
   const isBeneficiaryInfo =
     capture?.route === "life-classic/flow/beneficiary-info";
-  const hasOwnerFormReference = isWorkInfo || isKycInfo || isBeneficiaryInfo;
+  const isCheckOut = capture?.route === "life-classic/flow/check-out";
+  const hasOwnerFormReference =
+    isWorkInfo || isKycInfo || isBeneficiaryInfo || isCheckOut;
   const ownerFormNoticeClass = isWorkInfo
     ? "work-info"
     : isKycInfo
       ? "kyc-info"
-      : "beneficiary-info";
+      : isBeneficiaryInfo
+        ? "beneficiary-info"
+        : "check-out";
   const hasClassicReferenceTools =
     isPersonalDetails ||
     hasOwnerFormReference ||
@@ -750,10 +756,12 @@ export default function OriginalFlowPage({
                   : isKycInfo
                     ? "مبلغ3,523.00ر.ق والتواريخ مرجع الصورة؛ إجابات النموذج محلية ومؤقتة، بلا إرسال أو حفظ"
                     : isBeneficiaryInfo
-                      ? "مبلغ3,523.00ر.ق والتواريخ مرجع الصورة؛ حقول المستفيد محلية ومؤقتة، بلا إرسال أو حفظ"
-                      : capture.route === "life-classic/flow/limits"
-                        ? "أرقام لقطة بلس مرجعية؛ ليست تسعير كلاسيك أو عرضاً حياً"
-                        : "أسعار الصورة مرجعية وليست عرض سعر حي"
+                      ? "مبلغ3,523.00ر.ق والتواريخ مرجع الصورة؛ حقول المستفيد محلية ومؤقتة، بلا إرسال أو تخزين دائم"
+                      : isCheckOut
+                        ? "مبلغ3,523.00ر.ق والتواريخ مرجع الصورة؛ هذه واجهة تأكيد محلية بلا دفع أو إصدار تأمين"
+                        : capture.route === "life-classic/flow/limits"
+                          ? "أرقام لقطة بلس مرجعية؛ ليست تسعير كلاسيك أو عرضاً حياً"
+                          : "أسعار الصورة مرجعية وليست عرض سعر حي"
               : isPersonalDetails
                 ? "655.00 QAR is a screenshot reference; file selection is local and temporary, with no submission or server storage"
                 : isWorkInfo
@@ -761,10 +769,22 @@ export default function OriginalFlowPage({
                   : isKycInfo
                     ? "3,523.00 QAR and dates are screenshot references; form answers are local and temporary, with no submission or storage"
                     : isBeneficiaryInfo
-                      ? "3,523.00 QAR and dates are screenshot references; beneficiary fields are local and temporary, with no submission or storage"
-                      : capture.route === "life-classic/flow/limits"
-                        ? "Plus screenshot figures only; not Classic pricing or a live quote"
-                        : "Screenshot prices are reference-only, not a live quote"}
+                      ? "3,523.00 QAR and dates are screenshot references; beneficiary fields are local and temporary, with no submission or persistent storage"
+                      : isCheckOut
+                        ? "3,523.00 QAR and dates are screenshot references; local confirmation UI only, with no payment or insurance issuance"
+                        : capture.route === "life-classic/flow/limits"
+                          ? "Plus screenshot figures only; not Classic pricing or a live quote"
+                          : "Screenshot prices are reference-only, not a live quote"}
+          </p>
+        ) : null}
+        {isCheckOut ? (
+          <p
+            className="qic-original-flow-reference-prices"
+            data-local-checkout-preview-note
+          >
+            {locale === "ar"
+              ? "بيانات صاحب الوثيقة والعمل السابقة لا تُحفظ، لذلك تبقى قيم ملخصها فارغة. يُعرض المستفيد الحالي محلياً لمرة واحدة ويُمسح عند المغادرة أو تغيير اللغة."
+              : "Earlier policyholder and work details are not retained, so their summary values remain empty. The current local beneficiary is shown once and clears on departure or language change."}
           </p>
         ) : null}
         {hasOwnerFormReference ? (
@@ -833,13 +853,17 @@ export default function OriginalFlowPage({
                         ? locale === "ar"
                           ? "العودة إلى النموذج"
                           : "Back to the form"
-                        : capture.route === "life-classic/flow/limits"
+                        : isCheckOut
                           ? locale === "ar"
-                            ? "العودة إلى الخطط"
-                            : "Back to plans"
-                          : locale === "ar"
-                            ? "العودة إلى كلاسيك"
-                            : "Back to Classic"}
+                            ? "العودة إلى المستفيد"
+                            : "Back to beneficiary"
+                          : capture.route === "life-classic/flow/limits"
+                            ? locale === "ar"
+                              ? "العودة إلى الخطط"
+                              : "Back to plans"
+                            : locale === "ar"
+                              ? "العودة إلى كلاسيك"
+                              : "Back to Classic"}
               </a>
               <span aria-hidden="true"> · </span>
               <a

@@ -12,8 +12,13 @@ import {
 import { formatQatarPhone, qatarPhoneDigits } from "./local-phone";
 import {
   isLifeClassicBeneficiaryInfoRoute,
+  lifeClassicCheckOutPreviewPath,
   lifeClassicKycInfoPreviewPath,
 } from "./life-classic-reference-flow";
+import {
+  clearLifeClassicCheckOutPreview,
+  stageLifeClassicCheckOutPreview,
+} from "./life-classic-check-out-preview";
 
 export { isLifeClassicBeneficiaryInfoRoute } from "./life-classic-reference-flow";
 
@@ -121,6 +126,21 @@ export function parseLifeClassicBeneficiaryDob(value: string): Date | null {
 
 export function formatLifeClassicBeneficiaryDob(value: Date): string {
   return formatLifeClassicBirth(value);
+}
+
+/** Source dateAge boundary: the beneficiary's eighteenth birthday is inclusive. */
+export function isLifeClassicBeneficiaryAdult(
+  value: string,
+  today = new Date()
+): boolean {
+  const dob = parseLifeClassicBeneficiaryDob(value);
+  if (!dob) return false;
+  const threshold = new Date(
+    today.getFullYear() - 18,
+    today.getMonth(),
+    today.getDate()
+  );
+  return dob.getTime() <= threshold.getTime();
 }
 
 export function isValidLifeClassicBeneficiaryDob(
@@ -738,12 +758,35 @@ export function installLifeClassicBeneficiaryInfoControls(
     focusFirstInvalid(invalid);
     return invalid.length === 0;
   };
-  const localOnlyNotice = (): void => {
-    context.onNotice(
-      context.locale === "ar"
-        ? "تم التحقق محلياً فقط؛ لم تُرسل بيانات ولم يُنشأ طلب تأمين."
-        : "Validated locally only; no data was sent and no insurance application was created."
-    );
+  let handingOff = false;
+  const continueLocally = (): void => {
+    if (!validate()) return;
+    if (!isLifeClassicBeneficiaryAdult(fieldValue("dob"))) {
+      clearLifeClassicCheckOutPreview();
+      context.onNotice(
+        context.locale === "ar"
+          ? "المستفيد الذي اخترته أقل من 18 عاماً؛ يتطلب الأصل صفحة الوصي قبل التأكيد. هذه الصفحة لم تُنقل بعد، ولم تُرسل بيانات أو يُتجاوز هذا الشرط."
+          : "Your beneficiary is under 18; the original flow requires guardian details before checkout. That screen is not yet available locally; no data was sent and this condition was not bypassed."
+      );
+      return;
+    }
+    const label = (kind: MenuKind): string =>
+      scope.querySelector<HTMLElement>(
+        `[data-local-beneficiary-select-label="${kind}"]`
+      )?.textContent ?? "";
+    stageLifeClassicCheckOutPreview(context.locale, {
+      gender: genders.find(item => item.checked)?.value === "2" ? "2" : "1",
+      fullName: fieldValue("fullName"),
+      dob: fieldValue("dob"),
+      qid: fieldValue("qid"),
+      relation: label("relation"),
+      countryOfResidence: label("countryOfResidence"),
+      nationality: label("nationality"),
+      phone: fieldValue("phone"),
+      email: fieldValue("email"),
+    });
+    handingOff = true;
+    context.navigate(lifeClassicCheckOutPreviewPath(context.locale));
   };
 
   const click = (event: MouseEvent): void => {
@@ -758,7 +801,7 @@ export function installLifeClassicBeneficiaryInfoControls(
     const continueButton = target.closest("[data-local-beneficiary-continue]");
     if (continueButton) {
       stop(event);
-      if (validate()) localOnlyNotice();
+      continueLocally();
       return;
     }
     const help = target.closest("[data-local-beneficiary-help]");
@@ -998,7 +1041,7 @@ export function installLifeClassicBeneficiaryInfoControls(
     const target = asElement(event.target);
     if (!target || !scope.contains(target)) return;
     stop(event);
-    if (validate()) localOnlyNotice();
+    continueLocally();
   };
 
   function targetValue(target: HTMLElement): string {
@@ -1044,6 +1087,7 @@ export function installLifeClassicBeneficiaryInfoControls(
   const cleanup = (): void => {
     if (cleaned) return;
     cleaned = true;
+    if (!handingOff) clearLifeClassicCheckOutPreview();
     cleanupDatepicker();
     root.removeEventListener("click", click, true);
     root.removeEventListener("input", input, true);

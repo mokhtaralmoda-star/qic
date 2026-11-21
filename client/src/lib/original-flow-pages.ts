@@ -26,6 +26,8 @@ export interface OriginalFlowCapture {
   sourceUrls?: string[];
   previousRoute?: string;
   nextRoute?: string;
+  /** Conditional source edge; the product's local controller enforces it. */
+  nextRouteCondition?: "beneficiary-adult";
   missingRuntime?: string[];
   variantKey?: string;
   variantLabel?: string;

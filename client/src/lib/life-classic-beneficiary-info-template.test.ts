@@ -16,7 +16,7 @@ const normalize = (s: string) => s.replace(/\s+/g, " ").trim();
 
 describe("Life Classic local BeneficiaryInfo template", () => {
   it.each(["ar", "en"] as const)(
-    "registers %s KYC → Beneficiary → KYC without inventing checkout",
+    "registers %s KYC → Beneficiary → adult Checkout with a local back edge",
     locale => {
       const path = lifeClassicBeneficiaryInfoPreviewPath(locale);
       expect(isLifeClassicBeneficiaryInfoRoute(path)).toBe(true);
@@ -32,7 +32,13 @@ describe("Life Classic local BeneficiaryInfo template", () => {
       expect(previousCapturedPath(beneficiary, "life-classic")).toBe(
         `/${locale}/life-classic/flow/kyc-info`
       );
-      expect(nextCapturedPath(beneficiary)).toBeNull();
+      expect(nextCapturedPath(beneficiary)).toBe(
+        `/${locale}/life-classic/flow/check-out`
+      );
+      expect(beneficiary.nextRouteCondition).toBe("beneficiary-adult");
+      expect(
+        captureForPath(`/${locale}/life-classic/flow/guardian-info`)
+      ).toBeNull();
     }
   );
 

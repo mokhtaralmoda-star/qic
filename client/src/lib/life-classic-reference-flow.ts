@@ -92,6 +92,21 @@ export function isLifeClassicBeneficiaryInfoRoute(route: string): boolean {
   );
 }
 
-export function lifeClassicBeneficiaryInfoPreviewPath(locale: "ar" | "en"): string {
+export function lifeClassicBeneficiaryInfoPreviewPath(
+  locale: "ar" | "en"
+): string {
   return `/${locale}/life-classic/flow/beneficiary-info`;
+}
+
+export function isLifeClassicCheckOutRoute(route: string): boolean {
+  return (
+    route
+      .split(/[?#]/, 1)[0]
+      .replace(/^\/+|\/+$/g, "")
+      .replace(/^(ar|en)\//, "") === "life-classic/flow/check-out"
+  );
+}
+
+export function lifeClassicCheckOutPreviewPath(locale: "ar" | "en"): string {
+  return `/${locale}/life-classic/flow/check-out`;
 }

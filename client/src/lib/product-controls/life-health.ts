@@ -18,8 +18,10 @@ import { installLifeClassicPersonalDetailsControls } from "../life-classic-perso
 import { installLifeClassicWorkInfoControls } from "../life-classic-work-info-controls";
 import { installLifeClassicKycInfoControls } from "../life-classic-kyc-info-controls";
 import { installLifeClassicBeneficiaryInfoControls } from "../life-classic-beneficiary-info-controls";
+import { installLifeClassicCheckOutControls } from "../life-classic-check-out-controls";
 import {
   isLifeClassicBeneficiaryInfoRoute,
+  isLifeClassicCheckOutRoute,
   isLifeClassicFlowLimitsRoute,
   isLifeClassicKycInfoRoute,
   isLifeClassicPersonalDetailsRoute,
@@ -399,6 +401,8 @@ export function installLifeHealthControls(
 ): () => void {
   const previous = installedRoots.get(root);
   if (previous) previous();
+  if (isLifeClassicCheckOutRoute(context.route))
+    return installLifeClassicCheckOutControls(root, context);
   if (isLifeClassicBeneficiaryInfoRoute(context.route))
     return installLifeClassicBeneficiaryInfoControls(root, context);
   if (isLifeClassicKycInfoRoute(context.route))

@@ -6,6 +6,7 @@ import {
   filterLifeClassicBeneficiaryFullName,
   filterLifeClassicBeneficiaryEmail,
   isLifeClassicBeneficiaryEmail,
+  isLifeClassicBeneficiaryAdult,
   isValidLifeClassicBeneficiaryDob,
   isValidLifeClassicBeneficiaryPhone,
   lifeClassicBeneficiaryDobBounds,
@@ -64,6 +65,45 @@ describe("Classic local beneficiary-info controls", () => {
     expect(isValidLifeClassicBeneficiaryDob("21/11/1926", today)).toBe(true);
     expect(isValidLifeClassicBeneficiaryDob("22/11/2026", today)).toBe(false);
     expect(LIFE_CLASSIC_BENEFICIARY_DEFAULT_YEAR).toBe(1991);
+  });
+
+  it("routes only adults, including the eighteenth birthday, to checkout", () => {
+    expect(isLifeClassicBeneficiaryAdult("20/11/2008", today)).toBe(true);
+    expect(isLifeClassicBeneficiaryAdult("21/11/2008", today)).toBe(true);
+    expect(isLifeClassicBeneficiaryAdult("22/11/2008", today)).toBe(false);
+    expect(isLifeClassicBeneficiaryAdult("01/01/2015", today)).toBe(false);
+    expect(isLifeClassicBeneficiaryAdult("31/02/2000", today)).toBe(false);
+    // Source constructs new Date(year - 18, month, day), including rollover.
+    expect(
+      isLifeClassicBeneficiaryAdult("01/03/2006", new Date(2024, 1, 29))
+    ).toBe(true);
+    expect(
+      isLifeClassicBeneficiaryAdult("02/03/2006", new Date(2024, 1, 29))
+    ).toBe(false);
+    expect(
+      isLifeClassicBeneficiaryAdult("29/02/2008", new Date(2026, 1, 28))
+    ).toBe(false);
+    expect(
+      isLifeClassicBeneficiaryAdult("29/02/2008", new Date(2026, 2, 1))
+    ).toBe(true);
+  });
+
+  it("hands off only the current local beneficiary and leaves the guardian boundary intact", () => {
+    expect(controller).toContain(
+      'if (!isLifeClassicBeneficiaryAdult(fieldValue("dob")))'
+    );
+    expect(controller).toContain(
+      "stageLifeClassicCheckOutPreview(context.locale"
+    );
+    expect(controller).toContain(
+      "context.navigate(lifeClassicCheckOutPreviewPath(context.locale))"
+    );
+    expect(controller).toContain(
+      "if (!handingOff) clearLifeClassicCheckOutPreview()"
+    );
+    expect(controller).not.toMatch(
+      /stage.*(?:Owner|Work|Kyc)|localOnlyNotice\(\)/
+    );
   });
 
   it("matches source QID, phone, email, and full-name validation", () => {
