@@ -1909,7 +1909,7 @@ main[data-local-visitor-holder-info] .ds-wrapper{display:flex;}
 
 
 
-main[data-local-visitor-holder-info] [data-native-widget=birthDate] .ds-base-calendar,main[data-local-visitor-holder-info] [data-native-widget=passportExpiryDate] .ds-base-calendar{width:100%;}
+main[data-local-visitor-holder-info] [data-native-widget=birthDate] .ds-base-calendar:not(:has(>[data-local-datepicker])),main[data-local-visitor-holder-info] [data-native-widget=passportExpiryDate] .ds-base-calendar:not(:has(>[data-local-datepicker])){width:100%;}
 body:has(main[data-local-visitor-holder-info]) .ds-dropdown-option__inner{background-color:var(--colorBgSrfPrimary);cursor:pointer;box-sizing:border-box;width:100%;min-width:fit-content;min-height:48px;color:var(--colorTxtSrfPrimary);padding:var(--spacing-4) var(--spacing-5);align-items:center;gap:8px;transition:color .2s,background-color .2s;display:flex}
 body:has(main[data-local-visitor-holder-info]) .ds-dropdown-option__inner:hover,body:has(main[data-local-visitor-holder-info]) .ds-dropdown-option__inner:focus,body:has(main[data-local-visitor-holder-info]) .ds-dropdown-option__inner:active{background-color:var(--colorBgSrfSecondary)}
 body:has(main[data-local-visitor-holder-info]) .ds-dropdown-option--selected .ds-dropdown-option__inner{color:var(--colorTxtSrfAction)}
@@ -2295,3 +2295,9 @@ body:has(main[data-local-visitor-holder-info]) .text-regular[data-v-62d57172]{fo
 /* Native radio labels remain direct flex items despite local ownership wrappers. */
 main[data-local-visitor-holder-info] .radio-container>[data-native-widget]{display:contents;}
 main[data-local-visitor-holder-info] .need-help-button{appearance:none;background:none;border:0;padding-inline:0;padding-bottom:0;font:inherit;color:inherit;cursor:pointer;}
+
+/* Local accessible option roots: remove UA button chrome without altering source inner rows. */
+body:has(main[data-local-visitor-holder-info]) [data-local-holder-country]{appearance:none;-webkit-appearance:none;display:block;width:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;text-align:inherit;cursor:pointer}
+body:has(main[data-local-visitor-holder-info]) [data-local-holder-country]:not(:last-child){border-bottom:1px solid var(--colorBrdrSrfTertiary)}
+body:has(main[data-local-visitor-holder-info]) [data-local-holder-country]:focus-visible{outline:2px solid var(--colorBgSrfBrandPurple,currentColor);outline-offset:-2px}
+body:has(main[data-local-visitor-holder-info]) [data-local-holder-country]:focus-visible .ds-dropdown-option__inner{background-color:var(--colorBgSrfSecondary)}

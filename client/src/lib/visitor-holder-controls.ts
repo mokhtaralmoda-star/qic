@@ -448,7 +448,7 @@ function makeCountryOption(
 ): HTMLButtonElement {
   const option = document.createElement("button");
   option.type = "button";
-  option.className = `ds-base-dropdown__option ds-dropdown-option${selected ? " ds-dropdown-option--selected" : ""}`;
+  option.className = `ds-base-dropdown__option ds-dropdown-option text-small-medium${selected ? " ds-dropdown-option--selected" : ""}`;
   option.dataset.localHolderCountry = country.code;
   option.dataset.test = `visitor-holder-country-${index}`;
   option.setAttribute("role", "option");
@@ -485,6 +485,7 @@ function positionCountryDropdown(
       ? Math.max(16, (view?.innerWidth ?? rect.right) - rect.right)
       : Math.max(16, rect.left);
   dropdown.style.position = "fixed";
+  dropdown.style.zIndex = "10000";
   dropdown.style.top = `${top}px`;
   dropdown.style.width = `${width}px`;
   dropdown.style.maxHeight = `${COUNTRY_DROPDOWN_HEIGHT}px`;
@@ -707,7 +708,7 @@ export function installVisitorHolderControls(
     options.forEach((option, index) => {
       option.tabIndex = index === countryHighlightedIndex ? 0 : -1;
       option.classList.toggle(
-        "ds-dropdown-option--selected",
+        "ds-dropdown-option--highlighted",
         index === countryHighlightedIndex
       );
     });
@@ -1071,6 +1072,14 @@ export function installVisitorHolderControls(
   listen(document, "click", onCountryDocumentClick as EventListener);
   listen(document, "click", onCountryDropdownClick as EventListener, true);
   listen(document, "keydown", onCountryDocumentKeydown as EventListener, true);
+  const repositionCountryDropdown = () => {
+    if (countryDropdown)
+      positionCountryDropdown(countryDropdown, countryHost ?? country, locale);
+  };
+  if (document.defaultView) {
+    listen(document.defaultView, "scroll", repositionCountryDropdown, true);
+    listen(document.defaultView, "resize", repositionCountryDropdown, false);
+  }
 
   const onRadioChange = () => {
     syncVisitorHolderGenderRadio(male);
@@ -1186,6 +1195,7 @@ export function installVisitorHolderControls(
         parse: value => parseVisitorHolderDate(value),
         format: value => formatVisitorHolderDate(value),
         calendarLabel: dateLabel(locale, kind),
+        viewportBottom: () => document.defaultView?.innerHeight,
       }
     );
   datepickerCleanups.push(datePickerFor(birthDate, birthBounds, "birth"));
