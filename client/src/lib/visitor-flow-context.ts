@@ -39,8 +39,19 @@ export function clearVisitorFlowHandoff(): void {
 }
 
 /** Read and clear the in-memory handoff in one operation. */
-export function consumeVisitorFlowHandoff(): VisitorFlowHandoff | null {
+export function consumeVisitorFlowHandoff(
+  locale?: VisitorNormalLocale
+): VisitorFlowHandoff | null {
   const value = getVisitorFlowHandoff();
   clearVisitorFlowHandoff();
-  return value;
+  return locale && value?.locale !== locale ? null : value;
+}
+
+/** Only the immediate same-language landing → holder transition may retain it. */
+export function retainVisitorFlowHandoffForPath(path: string): void {
+  if (
+    visitorFlowHandoff &&
+    path !== `/${visitorFlowHandoff.locale}/visitors/holder-info`
+  )
+    clearVisitorFlowHandoff();
 }

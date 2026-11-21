@@ -1,14 +1,21 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
-import { Route, Switch } from "wouter";
+import { Route, Switch, useLocation } from "wouter";
+import { useLayoutEffect } from "react";
+import { retainVisitorQuoteForPath } from "./lib/visitor-quote-context";
+import { retainVisitorFlowHandoffForPath } from "./lib/visitor-flow-context";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import InnerPage from "./pages/InnerPage";
 
 function Router() {
-  // make sure to consider if you need authentication for certain routes
+  const [path] = useLocation();
+  useLayoutEffect(() => {
+    retainVisitorQuoteForPath(path);
+    retainVisitorFlowHandoffForPath(path);
+  }, [path]);
   return (
     <Switch>
       <Route path={"/"}>

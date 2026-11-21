@@ -968,7 +968,9 @@ export default function OriginalFlowPage({
               </ol>
             </nav>
           ) : null}
-          {(product.id === "car" || capture.route === "visitors/holder-info") &&
+          {(product.id === "car" ||
+            capture.route === "visitors/holder-info" ||
+            capture.route === "visitors/quote") &&
           captureForPath(
             `/${locale === "ar" ? "en" : "ar"}/${capture.route}`
           ) ? (

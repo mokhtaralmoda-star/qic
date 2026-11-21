@@ -8,6 +8,13 @@ import {
   clearVisitorFlowHandoff,
   consumeVisitorFlowHandoff,
 } from "./visitor-flow-context";
+import type { VisitorFlowHandoff } from "./visitor-flow-context";
+import {
+  getVisitorQuotePreview,
+  setVisitorQuoteHolder,
+  wipeLocalVisitor,
+  type LocalVisitorDetails,
+} from "./visitor-quote-context";
 import { isCompleteProductPhone } from "./source-phone-rules";
 import {
   installVisitorPhoneCountries,
@@ -44,6 +51,14 @@ export type VisitorHolderControlContext = {
   route: string;
   navigate: (path: string) => void;
   onNotice: (text: string) => void;
+  initialVisitor?: LocalVisitorDetails | null;
+  trip?: VisitorFlowHandoff | null;
+  onValid?: (visitor: LocalVisitorDetails) => void;
+  onBack?: () => void;
+  contactsSource?: () => Pick<
+    LocalVisitorDetails,
+    "email" | "phone" | "phoneISO"
+  > | null;
 };
 
 export type VisitorHolderCountry = {
@@ -566,14 +581,20 @@ export function installVisitorHolderControls(
   main: HTMLElement,
   context: VisitorHolderControlContext
 ): () => void {
-  const handoff = consumeVisitorFlowHandoff();
+  const handoff = consumeVisitorFlowHandoff(context.locale);
   holderInstalled.get(main)?.();
   const page = findMain(main);
   if (!page) return () => clearVisitorFlowHandoff();
   const holderPage = page as HTMLElement;
 
-  // The handoff is deliberately consumed but never copied into holder personal fields.
-  void handoff;
+  // Trip choices stay public; personal values only cross the authorized local flow.
+  const previousPreview =
+    context.initialVisitor === undefined
+      ? getVisitorQuotePreview(context.locale)
+      : null;
+  const initialVisitor =
+    context.initialVisitor ?? previousPreview?.visitors[0] ?? null;
+  const localTrip = context.trip ?? handoff ?? previousPreview?.trip ?? null;
 
   const fields = new Map<HolderFieldName, HolderField>();
   for (const name of HOLDER_FIELD_NAMES) {
@@ -1103,7 +1124,8 @@ export function installVisitorHolderControls(
     if (backTarget && page.contains(backTarget)) {
       stopOwned(event);
       closeCountryDropdown();
-      context.navigate(`/${locale}/visitors`);
+      if (context.onBack) context.onBack();
+      else context.navigate(`/${locale}/visitors`);
       return;
     }
     if (countryHost?.contains(target)) {
@@ -1174,7 +1196,8 @@ export function installVisitorHolderControls(
     page,
     locale,
     phone,
-    phoneSelectChanged
+    phoneSelectChanged,
+    initialVisitor?.phoneISO
   );
   if (phoneHost) phoneFocusCleanup = installVisitorPhoneFocus(phone, phoneHost);
 
@@ -1276,10 +1299,15 @@ export function installVisitorHolderControls(
       email.value.trim() ? localizedInvalid(locale, "email") : fill,
       "email"
     );
-    const selectedPhone = phonePicker?.selected().iso ?? "qa";
+    const sharedContacts = context.contactsSource?.();
+    const selectedPhone =
+      sharedContacts?.phoneISO ?? phonePicker?.selected().iso ?? "qa";
     check(
       phone,
-      isValidVisitorHolderPhone(phone.value, selectedPhone),
+      isValidVisitorHolderPhone(
+        sharedContacts?.phone ?? phone.value,
+        selectedPhone
+      ),
       messageForField(phone),
       "phone"
     );
@@ -1287,10 +1315,59 @@ export function installVisitorHolderControls(
       focusFirstInvalid(firstInvalid);
       return;
     }
-    // v25 intentionally stops on the holder screen; no onward personal query or quote is invented.
-    context.onNotice(visitorHolderLocalNotice(locale));
+    const visitor: LocalVisitorDetails = {
+      firstName: firstName.value.trim(),
+      lastName: lastName.value.trim(),
+      birthDate: isoDate(parseVisitorHolderDate(birthDate.value)!),
+      gender: female!.checked ? "female" : "male",
+      passport: passport.value.trim(),
+      passportExpiryDate: isoDate(
+        parseVisitorHolderDate(passportExpiryDate.value)!
+      ),
+      countryCode: selectedCountryCode ?? "",
+      countryName: country.value,
+      nationalityCode:
+        initialVisitor?.nationalityCode ??
+        localTrip?.nationalityCountryCode ??
+        "",
+      nationalityName:
+        initialVisitor?.nationalityName ?? localTrip?.nationalityName ?? "",
+      email: email.value.trim(),
+      phone: phone.value,
+      phoneISO: selectedPhone,
+      relationshipCode: initialVisitor?.relationshipCode ?? "",
+      relationshipName: initialVisitor?.relationshipName ?? "",
+    };
+    if (context.onValid) context.onValid(visitor);
+    else {
+      setVisitorQuoteHolder(locale, localTrip, visitor);
+      context.navigate(`/${locale}/visitors/quote`);
+    }
+    wipeLocalVisitor(visitor);
   }
 
+  if (initialVisitor) {
+    firstName.value = initialVisitor.firstName;
+    lastName.value = initialVisitor.lastName;
+    for (const [field, raw] of [
+      [birthDate, initialVisitor.birthDate],
+      [passportExpiryDate, initialVisitor.passportExpiryDate],
+    ] as const) {
+      const date = parseVisitorHolderDate(raw);
+      field.value = date ? formatVisitorHolderDateDisplay(date, locale) : "";
+    }
+    passport.value = initialVisitor.passport;
+    email.value = initialVisitor.email;
+    setCountryValue(
+      countries.find(item => item.code === initialVisitor.countryCode) ?? null
+    );
+    phone.value = formatVisitorHolderPhone(
+      initialVisitor.phone,
+      initialVisitor.phoneISO
+    );
+    male.checked = initialVisitor.gender === "male";
+    female.checked = initialVisitor.gender === "female";
+  }
   for (const field of fields.values()) updateFieldState(field);
   onRadioChange();
   holderInstalled.set(page, cleanup);
@@ -1320,6 +1397,8 @@ export function installVisitorHolderControls(
       )
       .forEach(element => element.remove());
     shownErrors.clear();
+    previousPreview?.visitors.forEach(wipeLocalVisitor);
+    if (initialVisitor) wipeLocalVisitor(initialVisitor);
     if (countryHost) {
       if (originalCountryOpen === null)
         countryHost.removeAttribute("data-local-dropdown-open");
@@ -1347,6 +1426,11 @@ export function installVisitorHolderControls(
 
   return cleanup;
 }
+
+export {
+  updateCountryOptions as renderVisitorHolderCountryOptions,
+  positionCountryDropdown as positionVisitorHolderCountryDropdown,
+};
 
 export const __visitorHolderControlsTest = {
   digitsOnly,

@@ -455,6 +455,14 @@
     {
       "path": "/en/visitors/holder-info",
       "title": "Personal details — Visitors"
+    },
+    {
+      "path": "/ar/visitors/quote",
+      "title": "عرض سعرك — الزائرين"
+    },
+    {
+      "path": "/en/visitors/quote",
+      "title": "Your quote — Visitors"
     }
   ]
 }

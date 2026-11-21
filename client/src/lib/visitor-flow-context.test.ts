@@ -5,6 +5,7 @@ import {
   consumeVisitorFlowHandoff,
   getVisitorFlowHandoff,
   setVisitorFlowHandoff,
+  retainVisitorFlowHandoffForPath,
   type VisitorFlowHandoff,
 } from "./visitor-flow-context";
 
@@ -70,6 +71,30 @@ describe("Visitors holder-info flow context", () => {
     expect(consumeVisitorFlowHandoff()).toEqual(selection);
     expect(getVisitorFlowHandoff()).toBeNull();
     expect(consumeVisitorFlowHandoff()).toBeNull();
+  });
+
+  it("retains only the immediate same-locale holder transition", () => {
+    setVisitorFlowHandoff(selection);
+    retainVisitorFlowHandoffForPath("/en/visitors/holder-info");
+    expect(consumeVisitorFlowHandoff("en")).toEqual(selection);
+  });
+
+  it.each([
+    "/ar/visitors/holder-info",
+    "/en",
+    "/en/car",
+    "/en/visitors",
+    "/en/visitors/quote",
+  ])("clears a pending handoff on departure: %s", path => {
+    setVisitorFlowHandoff(selection);
+    retainVisitorFlowHandoffForPath(path);
+    expect(getVisitorFlowHandoff()).toBeNull();
+  });
+
+  it("rejects a locale-mismatched consume and still clears it", () => {
+    setVisitorFlowHandoff(selection);
+    expect(consumeVisitorFlowHandoff("ar")).toBeNull();
+    expect(getVisitorFlowHandoff()).toBeNull();
   });
 
   it("clears the current handoff without persistence", () => {

@@ -239,7 +239,9 @@
           "styleHref": "/qic-pages/car-quote-load-error-ar.css",
           "provenance": "observed",
           "blocker": "حالة خطأ المصدر المرصودة؛ لا إعادة تسعير أو سجلات خطأ أو تواصل من النسخة.",
-          "sourceUrls": ["https://qic.online/ar/car-insurance/flow/quote"],
+          "sourceUrls": [
+            "https://qic.online/ar/car-insurance/flow/quote"
+          ],
           "missingRuntime": [
             "Actual source returned error before summary loading; details and quote retries were not opened or submitted.",
             "English labels derive from public i18n, not a live English quote reload.",
@@ -486,7 +488,9 @@
           "styleHref": "/qic-pages/car-quote-load-error-en.css",
           "provenance": "public-template",
           "blocker": "Observed Arabic error structure with public English source copy; no quote retry, error logs or contact from this preview.",
-          "sourceUrls": ["https://qic.online/ar/car-insurance/flow/quote"],
+          "sourceUrls": [
+            "https://qic.online/ar/car-insurance/flow/quote"
+          ],
           "missingRuntime": [
             "Actual source returned error before summary loading; details and quote retries were not opened or submitted.",
             "English labels derive from public i18n, not a live English quote reload.",
@@ -1209,7 +1213,7 @@
       "htmlKey": "visitors/ar-holder-info.html",
       "styleHref": "/qic-pages/visitors-holder-info.css?v=holder-v27-r1",
       "sourceUrl": "https://qic.online/ar/visitors/holder-info",
-      "blocker": "واجهة محلية مؤقتة فقط، بلا إرسال بيانات أو طلب شراء أو تسعير. الخطوة اللاحقة غير مستعادة في هذه الدفعة.",
+      "blocker": "نموذج محلي ثم عرض الزائرين محلي؛ لا إرسال بيانات أو تسعير حي أو شراء.",
       "entry": false,
       "provenance": "public-template",
       "previousRoute": "visitors",
@@ -1221,8 +1225,8 @@
       ],
       "missingRuntime": [
         "Source manual OCR field order and pure native DS widget DOM; no insurance runtime bundle, OCR, upload, authentication, analytics or original API executed.",
-        "Personal data stays only in current-page volatile state; only public landing choices cross the preceding route.",
-        "Privacy is source paragraph/link, not a checkbox or submit requirement. No fabricated quote or next-stage screen."
+        "Personal input may cross only the authorized same-language holder/quote flow in whitelisted volatile memory; wiped on flow departure/language/reload. No storage, URL, backend or original API.",
+        "Privacy is source paragraph/link, not a checkbox. Valid Proceed navigates to the local quote template with the current user-entered visitor, not a fabricated quote response."
       ]
     },
     {
@@ -1234,7 +1238,7 @@
       "htmlKey": "visitors/en-holder-info.html",
       "styleHref": "/qic-pages/visitors-holder-info.css?v=holder-v27-r1",
       "sourceUrl": "https://qic.online/en/visitors/holder-info",
-      "blocker": "Temporary local UI only; no data submission, quote or purchase. The following stage is not restored in this batch.",
+      "blocker": "Local form followed by local visitors quote UI; no data submission, live pricing or purchase.",
       "entry": false,
       "provenance": "public-template",
       "previousRoute": "visitors",
@@ -1246,8 +1250,72 @@
       ],
       "missingRuntime": [
         "Source manual OCR field order and pure native DS widget DOM; no insurance runtime bundle, OCR, upload, authentication, analytics or original API executed.",
-        "Personal data stays only in current-page volatile state; only public landing choices cross the preceding route.",
-        "Privacy is source paragraph/link, not a checkbox or submit requirement. No fabricated quote or next-stage screen."
+        "Personal input may cross only the authorized same-language holder/quote flow in whitelisted volatile memory; wiped on flow departure/language/reload. No storage, URL, backend or original API.",
+        "Privacy is source paragraph/link, not a checkbox. Valid Proceed navigates to the local quote template with the current user-entered visitor, not a fabricated quote response."
+      ]
+    },
+    {
+      "productId": "visitors",
+      "locale": "ar",
+      "route": "visitors/quote",
+      "entryRoute": "visitors/quote",
+      "title": "عرض سعرك",
+      "htmlKey": "visitors/ar-quote.html",
+      "styleHref": "/qic-pages/visitors-quote.css?v=quote-v28-r2",
+      "sourceUrl": "https://qic.online/ar/visitors/quote",
+      "blocker": "عروض وتغطيات المصدر محلياً فقط؛ السعر الفعلي والدفع غير مرتبطين.",
+      "entry": false,
+      "provenance": "public-template",
+      "previousRoute": "visitors/holder-info",
+      "sourceUrls": [
+        "https://static.qic.online/apps/visitors/60e8c233/assets/index-CwT7Dj8M.js",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/index-BTInlkNA.css",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/ui-vendor-4b7MoPlm.js",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/ui-vendor-CVmlnkLN.css",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/HealthCoverage-DUrGj7Vq.js",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/ProductCard-DQ0BWPLL.js",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/InboundAddon-Cbdiyj3T.js",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/HealthModal-C18FxhFG.js",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/InboundModal-BwQOhpeR.js",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/InfoCardModal-OxRudWFu.js"
+      ],
+      "missingRuntime": [
+        "Public QuoteSection/QuoteInsuredList and HealthCoverage/InboundAddon native templates, source CSS, public cover names/limits and native More modals; original executable application excluded.",
+        "Name and detail rows come only from current local holder inputs, not attachment identities. Policy dates come only from public trip selections. Direct entry has no fabricated visitor or period. Volatile module scope is limited to same-language holder/quote; no persistence or personal URL/query/network.",
+        "Health and Belongings and trip are the source branch represented by the user reference; QuoteInclusive is an alternative feature-flag branch, not a third invented offer. No unverified Ooredoo promotion.",
+        "singleQuotePrice, inboundPrice, totalPrice, quote number and available payment methods are original-service fields. Unknown premiums remain em dashes, not zero/example rates. No actual quote calculation, record save, analytics, checkout SDK, payment or insurance issuance."
+      ]
+    },
+    {
+      "productId": "visitors",
+      "locale": "en",
+      "route": "visitors/quote",
+      "entryRoute": "visitors/quote",
+      "title": "Your quote",
+      "htmlKey": "visitors/en-quote.html",
+      "styleHref": "/qic-pages/visitors-quote.css?v=quote-v28-r2",
+      "sourceUrl": "https://qic.online/en/visitors/quote",
+      "blocker": "Local source offers and coverage only; live premium and payment are not connected.",
+      "entry": false,
+      "provenance": "public-template",
+      "previousRoute": "visitors/holder-info",
+      "sourceUrls": [
+        "https://static.qic.online/apps/visitors/60e8c233/assets/index-CwT7Dj8M.js",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/index-BTInlkNA.css",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/ui-vendor-4b7MoPlm.js",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/ui-vendor-CVmlnkLN.css",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/HealthCoverage-DUrGj7Vq.js",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/ProductCard-DQ0BWPLL.js",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/InboundAddon-Cbdiyj3T.js",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/HealthModal-C18FxhFG.js",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/InboundModal-BwQOhpeR.js",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/InfoCardModal-OxRudWFu.js"
+      ],
+      "missingRuntime": [
+        "Public QuoteSection/QuoteInsuredList and HealthCoverage/InboundAddon native templates, source CSS, public cover names/limits and native More modals; original executable application excluded.",
+        "Name and detail rows come only from current local holder inputs, not attachment identities. Policy dates come only from public trip selections. Direct entry has no fabricated visitor or period. Volatile module scope is limited to same-language holder/quote; no persistence or personal URL/query/network.",
+        "Health and Belongings and trip are the source branch represented by the user reference; QuoteInclusive is an alternative feature-flag branch, not a third invented offer. No unverified Ooredoo promotion.",
+        "singleQuotePrice, inboundPrice, totalPrice, quote number and available payment methods are original-service fields. Unknown premiums remain em dashes, not zero/example rates. No actual quote calculation, record save, analytics, checkout SDK, payment or insurance issuance."
       ]
     }
   ]

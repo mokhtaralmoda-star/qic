@@ -55,7 +55,10 @@ export function installVisitorHolderSupport(
       return;
     }
     if (
-      event.target.closest(".ds-modal__backdrop, [data-local-support-close]")
+      dialog.contains(event.target) &&
+      event.target.closest(
+        ".ds-modal__backdrop, [data-local-support-close], .ds-modal__close-btn"
+      )
     ) {
       event.preventDefault();
       close();

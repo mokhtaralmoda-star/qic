@@ -14,6 +14,7 @@ export type VisitorPhoneCountryPicker = {
   cleanup: () => void;
   selected: () => { iso: string; callingCode: string };
   format: (value: string) => string;
+  setCountry: (iso: string, value: string) => void;
 };
 
 /**
@@ -34,6 +35,20 @@ let dropdownId = 0;
 
 const installedByMain = new WeakMap<HTMLElement, () => void>();
 const selectedByMain = new WeakMap<HTMLElement, VisitorPhoneCountry>();
+const pickersByMain = new WeakMap<HTMLElement, VisitorPhoneCountryPicker>();
+
+export function getVisitorPhoneCountryISO(main: HTMLElement): string {
+  return selectedByMain.get(main)?.iso ?? DEFAULT_ISO;
+}
+
+/** Local same-contact toggle; synchronizes the source flag, formatter and value. */
+export function syncVisitorPhoneCountry(
+  main: HTMLElement,
+  iso: string,
+  value: string
+): void {
+  pickersByMain.get(main)?.setCountry(iso, value);
+}
 
 function normalizeDigits(value: string): string {
   return value
@@ -284,7 +299,8 @@ export function installVisitorPhoneCountries(
   main: HTMLElement,
   locale: VisitorPhoneLocale,
   input: HTMLInputElement,
-  onSelect: () => void
+  onSelect: () => void,
+  initialISO?: string
 ): VisitorPhoneCountryPicker {
   installedByMain.get(main)?.();
 
@@ -296,7 +312,9 @@ export function installVisitorPhoneCountries(
       ".offer-visitors-prefill__phone .ds-country-select"
     );
 
-  let selectedCountry = selectedByMain.get(main) ?? findCountry(DEFAULT_ISO);
+  let selectedCountry = initialISO
+    ? findCountry(initialISO.toLowerCase())
+    : (selectedByMain.get(main) ?? findCountry(DEFAULT_ISO));
   selectedByMain.set(main, selectedCountry);
 
   const noOp: VisitorPhoneCountryPicker = {
@@ -306,6 +324,7 @@ export function installVisitorPhoneCountries(
       callingCode: selectedCountry.callingCode,
     }),
     format: value => formatVisitorPhoneForCountry(selectedCountry, value),
+    setCountry: () => {},
   };
 
   if (!trigger) return noOp;
@@ -370,7 +389,7 @@ export function installVisitorPhoneCountries(
   };
 
   const openDropdown = () => {
-    if (cleaned || open) return;
+    if (cleaned || open || input.disabled) return;
     const menu = element(
       document,
       "div",
@@ -497,6 +516,7 @@ export function installVisitorPhoneCountries(
     restoreAttributes(trigger, attributeSnapshot);
     trigger.tabIndex = triggerTabIndex;
     installedByMain.delete(main);
+    pickersByMain.delete(main);
   };
 
   const api: VisitorPhoneCountryPicker = {
@@ -506,7 +526,18 @@ export function installVisitorPhoneCountries(
       callingCode: selectedCountry.callingCode,
     }),
     format: value => formatVisitorPhoneForCountry(selectedCountry, value),
+    setCountry: (iso, value) => {
+      selectedCountry = findCountry(iso.toLowerCase());
+      selectedByMain.set(main, selectedCountry);
+      updateTrigger(trigger, selectedCountry, locale);
+      updatePlaceholderTemplate(input, selectedCountry);
+      close();
+      onSelect();
+      input.value = formatVisitorPhoneForCountry(selectedCountry, value);
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    },
   };
   installedByMain.set(main, cleanup);
+  pickersByMain.set(main, api);
   return api;
 }

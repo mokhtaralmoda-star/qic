@@ -8,6 +8,7 @@ import { installVisitorPhoneCountries } from "../visitor-phone-countries";
 import { installVisitorNormalLanding } from "../visitor-normal-landing";
 import { installVisitorHolderControls } from "../visitor-holder-controls";
 import { installVisitorHolderSupport } from "../visitor-holder-support";
+import { installVisitorQuoteControls } from "../visitor-quote-controls";
 import { installVisitorCoverageControls as installNativeVisitorCoverageControls } from "../visitor-coverage-controls";
 
 export type VisitorLocale = "ar" | "en";
@@ -747,6 +748,15 @@ export function installVisitorControls(
   installedRoots.get(root)?.();
   const main = mainFor(root);
   if (!main) return () => {};
+  if (main.hasAttribute("data-local-visitor-quote")) {
+    const quoteCleanup = installVisitorQuoteControls(main, context);
+    const cleanup = () => {
+      quoteCleanup();
+      installedRoots.delete(root);
+    };
+    installedRoots.set(root, cleanup);
+    return cleanup;
+  }
   if (main.hasAttribute("data-local-visitor-holder-info")) {
     const holderCleanup = installVisitorHolderControls(main, context);
     const supportCleanup = installVisitorHolderSupport(
