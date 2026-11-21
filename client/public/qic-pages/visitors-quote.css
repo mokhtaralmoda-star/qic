@@ -2481,3 +2481,7 @@ body:has(main[data-local-visitor-quote]) [data-local-quote-select-option]:focus-
 :is(main[data-local-visitor-quote],body:has(main[data-local-visitor-quote])) .quote-icon--tertiary{color:var(--colorIcnSrfTertiary)}
 :is(main[data-local-visitor-quote],body:has(main[data-local-visitor-quote])) .quote-icon--secondary{color:var(--colorIcnSrfSecondary)}
 :is(main[data-local-visitor-quote],body:has(main[data-local-visitor-quote])) .quote-icon--small{width:16px;height:16px}
+/* Fieldset preserves the inert local boundary; native selector/radio declarations above remain unchanged. */
+main[data-local-visitor-quote] fieldset.quote-payment-boundary{border:0;min-width:0;margin:0;padding:0}
+:is(main[data-local-visitor-quote],body:has(main[data-local-visitor-quote])) .quote-icon--payment{width:40px;height:24px;color:var(--colorIcnSrfGhost)}
+main[data-local-visitor-quote] .quote-icon--payment svg{display:block;width:100%;height:100%}

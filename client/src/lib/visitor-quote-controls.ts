@@ -151,6 +151,25 @@ export function installVisitorQuoteControls(
     formIndex = null;
     main.removeAttribute("data-local-visitor-holder-info");
     main.innerHTML = quoteMarkup;
+    // Generic template hydration unlocks controls and removes disabled classes.
+    // This service-unavailable preview must retain both native disabled styling
+    // and effective inertness on initial render and after Add/Edit returns.
+    const paymentBoundary = main.querySelector<HTMLFieldSetElement>(
+      "[data-local-quote-payment-boundary]"
+    );
+    if (paymentBoundary) {
+      paymentBoundary.disabled = true;
+      paymentBoundary
+        .querySelectorAll<HTMLInputElement>('input[type="radio"]')
+        .forEach(radio => {
+          radio.disabled = true;
+          radio.checked = false;
+          const label = radio.closest("label");
+          label?.classList.add("ds-base-radio-button--disabled");
+          label?.classList.remove("ds-base-radio-button--checked");
+          label?.setAttribute("aria-disabled", "true");
+        });
+    }
     const list = main.querySelector<HTMLElement>("[data-local-quote-visitors]");
     const template = main.querySelector<HTMLTemplateElement>(
       "[data-local-quote-visitor-template]"
