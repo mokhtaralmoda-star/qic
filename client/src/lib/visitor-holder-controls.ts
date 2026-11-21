@@ -1199,7 +1199,13 @@ export function installVisitorHolderControls(
     phoneSelectChanged,
     initialVisitor?.phoneISO
   );
-  if (phoneHost) phoneFocusCleanup = installVisitorPhoneFocus(phone, phoneHost);
+  if (phoneHost)
+    phoneFocusCleanup = installVisitorPhoneFocus(
+      phone,
+      phoneHost,
+      () =>
+        getVisitorHolderPhonePrefix(phonePicker?.selected().iso ?? "qa").length
+    );
 
   const datePickerFor = (
     field: HolderField,

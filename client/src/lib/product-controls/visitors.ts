@@ -4,6 +4,7 @@ import {
 } from "../source-phone-rules";
 import { qatarPhoneDigits } from "../local-phone";
 import { installVisitorPhoneFocus } from "../visitor-phone-focus";
+import { getVisitorHolderPhonePrefix } from "../visitor-holder-phone";
 import { installVisitorPhoneCountries } from "../visitor-phone-countries";
 import { installVisitorNormalLanding } from "../visitor-normal-landing";
 import { installVisitorHolderControls } from "../visitor-holder-controls";
@@ -863,7 +864,6 @@ export function installVisitorControls(
   input
     .closest(".ds-base-input__wrapper")
     ?.classList.remove("ds-base-input__wrapper--loading-overlay");
-  const phoneFocusCleanup = installVisitorPhoneFocus(input, wrapper);
   submit.type = "button";
   submit.setAttribute("data-private", "true");
 
@@ -907,6 +907,11 @@ export function installVisitorControls(
       synchronizeMask();
       clearValidation();
     }
+  );
+  const phoneFocusCleanup = installVisitorPhoneFocus(
+    input,
+    wrapper,
+    () => getVisitorHolderPhonePrefix(countryPicker.selected().iso).length
   );
   if (placeholderMask) {
     input.placeholder = " ";
