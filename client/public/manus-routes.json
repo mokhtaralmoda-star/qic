@@ -447,6 +447,14 @@
     {
       "path": "/en/claims/:type",
       "title": "Claim — service not connected"
+    },
+    {
+      "path": "/ar/visitors/holder-info",
+      "title": "أدخل المعلومات الشخصية — الزائرين"
+    },
+    {
+      "path": "/en/visitors/holder-info",
+      "title": "Personal details — Visitors"
     }
   ]
 }

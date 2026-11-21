@@ -12,10 +12,12 @@ import {
   type VisitorNormalNationality,
 } from "./visitor-normal-form";
 import { installLifeClassicDatepicker } from "./life-classic-datepicker";
+import { setVisitorFlowHandoff } from "./visitor-flow-context";
 
 export type VisitorNormalControlContext = {
   locale: VisitorNormalLocale;
   onNotice: (text: string) => void;
+  navigate?: (path: string) => void;
 };
 
 type VisitorNormalRoot = HTMLElement;
@@ -650,6 +652,22 @@ export function installVisitorNormalControls(
       firstInvalid.focus({ preventScroll: true });
       return;
     }
+    if (context.navigate) {
+      const duration = durationByCode(durations, state.durationCode);
+      const nationality = state.nationality;
+      const startDate = state.startDate;
+      if (!duration || !nationality || !startDate) return;
+      setVisitorFlowHandoff({
+        locale,
+        startDateISO: isoDate(startDate),
+        durationCode: duration.code,
+        durationDays: duration.duration,
+        nationalityCountryCode: nationality.countryCode,
+        nationalityName: nationality.name,
+      });
+      context.navigate(`/${locale}/visitors/holder-info`);
+      return;
+    }
     context.onNotice(visitorNormalLocalNotice(locale));
   };
 
@@ -669,7 +687,10 @@ export function installVisitorNormalControls(
   nationalityInput.setAttribute("data-private", "true");
   nationalityInput.setAttribute("data-hj-suppress", "");
   buyButton.type = "button";
-  buyButton.setAttribute("data-local-action", "preview-only");
+  buyButton.setAttribute(
+    "data-local-action",
+    context.navigate ? "visitor-holder-info" : "preview-only"
+  );
   applyDate(form, dateInput, today, locale, state, today);
   chooseDuration(state.durationCode);
   renderNationalityOptions(form, nationalities, null);

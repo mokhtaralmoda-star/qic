@@ -25,6 +25,24 @@ describe("Visitors normal local controls", () => {
     expect(visitorNormalB2bNotice("ar")).toContain("لا نفتح منتجاً مختلفاً");
   });
 
+  it("hands off the public landing selection only when navigation is provided", () => {
+    expect(source).toContain("navigate?: (path: string) => void");
+    expect(source).toContain("setVisitorFlowHandoff({");
+    expect(source).toContain("startDateISO: isoDate(startDate)");
+    expect(source).toContain("durationDays: duration.duration");
+    expect(source).toContain("nationalityCountryCode: nationality.countryCode");
+    expect(source).toContain("nationalityName: nationality.name");
+    expect(source).toContain(
+      "context.navigate(`/${locale}/visitors/holder-info`)"
+    );
+    expect(source).toContain('"visitor-holder-info"');
+    expect(source).toContain('"preview-only"');
+    expect(source).not.toContain("clearVisitorFlowHandoff");
+    expect(source).not.toMatch(
+      /localStorage|sessionStorage|fetch\s*\(|XMLHttpRequest|history\.|sendBeacon/
+    );
+  });
+
   it("reads the calendar's newly formatted date before stale ISO attributes", () => {
     const field = {
       value: "25 November 2026",

@@ -1199,6 +1199,56 @@
         "Source static payment_terms_popup.text is available in a local side dialog. Insurance wordings require the excluded original service and remain unavailable.",
         "Adult beneficiary only; the original non-adult Guardian branch is not registered or bypassed. No payment result screen is fabricated."
       ]
+    },
+    {
+      "productId": "visitors",
+      "locale": "ar",
+      "route": "visitors/holder-info",
+      "entryRoute": "visitors/holder-info",
+      "title": "أدخل المعلومات الشخصية",
+      "htmlKey": "visitors/ar-holder-info.html",
+      "styleHref": "/qic-pages/visitors-holder-info.css?v=holder-v25-r1",
+      "sourceUrl": "https://qic.online/ar/visitors/holder-info",
+      "blocker": "واجهة محلية مؤقتة فقط، بلا إرسال بيانات أو طلب شراء أو تسعير. الخطوة اللاحقة غير مستعادة في هذه الدفعة.",
+      "entry": false,
+      "provenance": "public-template",
+      "previousRoute": "visitors",
+      "sourceUrls": [
+        "https://static.qic.online/apps/visitors/60e8c233/assets/index-CwT7Dj8M.js",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/index-BTInlkNA.css",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/ui-vendor-4b7MoPlm.js",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/ui-vendor-CVmlnkLN.css"
+      ],
+      "missingRuntime": [
+        "Source manual OCR field order and pure native DS widget DOM; no insurance runtime bundle, OCR, upload, authentication, analytics or original API executed.",
+        "Personal data stays only in current-page volatile state; only public landing choices cross the preceding route.",
+        "Privacy is source paragraph/link, not a checkbox or submit requirement. No fabricated quote or next-stage screen."
+      ]
+    },
+    {
+      "productId": "visitors",
+      "locale": "en",
+      "route": "visitors/holder-info",
+      "entryRoute": "visitors/holder-info",
+      "title": "Fill in personal details",
+      "htmlKey": "visitors/en-holder-info.html",
+      "styleHref": "/qic-pages/visitors-holder-info.css?v=holder-v25-r1",
+      "sourceUrl": "https://qic.online/en/visitors/holder-info",
+      "blocker": "Temporary local UI only; no data submission, quote or purchase. The following stage is not restored in this batch.",
+      "entry": false,
+      "provenance": "public-template",
+      "previousRoute": "visitors",
+      "sourceUrls": [
+        "https://static.qic.online/apps/visitors/60e8c233/assets/index-CwT7Dj8M.js",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/index-BTInlkNA.css",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/ui-vendor-4b7MoPlm.js",
+        "https://static.qic.online/apps/visitors/60e8c233/assets/ui-vendor-CVmlnkLN.css"
+      ],
+      "missingRuntime": [
+        "Source manual OCR field order and pure native DS widget DOM; no insurance runtime bundle, OCR, upload, authentication, analytics or original API executed.",
+        "Personal data stays only in current-page volatile state; only public landing choices cross the preceding route.",
+        "Privacy is source paragraph/link, not a checkbox or submit requirement. No fabricated quote or next-stage screen."
+      ]
     }
   ]
 }
