@@ -6,6 +6,7 @@ import {
 } from "./life-classic-work-options";
 import {
   isLifeClassicWorkInfoRoute,
+  lifeClassicKycInfoPreviewPath,
   lifeClassicPersonalDetailsPreviewPath,
 } from "./life-classic-reference-flow";
 import {
@@ -500,11 +501,7 @@ export function installLifeClassicWorkInfoControls(
   const continueLocally = (event: Event): void => {
     stop(event);
     if (!validate()) return;
-    context.onNotice(
-      context.locale === "ar"
-        ? "تم التحقق من البيانات محلياً فقط. لم تُنقل إلى شاشة التحقق من الهوية التالية؛ بيانات المستفيد والدفع غير متاحة في هذه المعاينة المحلية. ولم يُفتح أي طلب أو يُرسل أو يُحفظ."
-        : "Your details were validated locally only. They were not transferred to the next identity-verification screen; beneficiary and payment details are not available in this local preview. No application was opened, submitted, or saved."
-    );
+    context.navigate(lifeClassicKycInfoPreviewPath(context.locale));
   };
 
   const covers = scope.querySelectorAll<HTMLElement>("[data-local-work-cover]");

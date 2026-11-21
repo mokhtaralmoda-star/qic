@@ -96,7 +96,9 @@ describe("Classic landing to local reference plans navigation", () => {
       expect(previousCapturedPath(capture, "life-health-protection")).toBe(
         `/${locale}/life-classic/flow/personal-details`
       );
-      expect(nextCapturedPath(capture)).toBeNull();
+      expect(nextCapturedPath(capture)).toBe(
+        `/${locale}/life-classic/flow/kyc-info`
+      );
       expect(path).not.toMatch(/[?#]/);
     }
   );

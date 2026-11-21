@@ -170,7 +170,11 @@ export default function OriginalFlowPage({
   const localPhones = useRef(new Map<string, string>());
   const captureRoot = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (capture?.route !== "life-classic/flow/work-info") return;
+    if (
+      capture?.route !== "life-classic/flow/work-info" &&
+      capture?.route !== "life-classic/flow/kyc-info"
+    )
+      return;
     const badge = workBadge.current;
     if (!badge) return;
     const updateHeight = () =>
@@ -182,7 +186,8 @@ export default function OriginalFlowPage({
   }, [capture?.route, locale]);
   useEffect(() => {
     if (
-      capture?.route !== "life-classic/flow/work-info" ||
+      (capture?.route !== "life-classic/flow/work-info" &&
+        capture?.route !== "life-classic/flow/kyc-info") ||
       !statusNote ||
       !workStatus.current
     )
@@ -676,9 +681,12 @@ export default function OriginalFlowPage({
   const isPersonalDetails =
     capture?.route === "life-classic/flow/personal-details";
   const isWorkInfo = capture?.route === "life-classic/flow/work-info";
+  const isKycInfo = capture?.route === "life-classic/flow/kyc-info";
+  const hasOwnerFormReference = isWorkInfo || isKycInfo;
+  const ownerFormNoticeClass = isWorkInfo ? "work-info" : "kyc-info";
   const hasClassicReferenceTools =
     isPersonalDetails ||
-    isWorkInfo ||
+    hasOwnerFormReference ||
     capture?.route === "life-classic/flow/plans" ||
     capture?.route === "life-classic/flow/limits";
   const uncapturedMain = `<main class="qic-original-flow-empty"><h1>${escapeHtml(product.title[locale])}</h1><p>${uncapturedCopy[locale]}</p><a href="${productHref}">${locale === "ar" ? "العودة إلى صفحة المنتج" : "Back to the product page"}</a></main>`;
@@ -715,8 +723,10 @@ export default function OriginalFlowPage({
       />
       <aside
         ref={workBadge}
-        className={`qic-original-flow-badge${isWorkInfo ? " qic-original-flow-badge--work-info" : ""}`}
-        dir={isWorkInfo ? (locale === "ar" ? "rtl" : "ltr") : undefined}
+        className={`qic-original-flow-badge${hasOwnerFormReference ? ` qic-original-flow-badge--${ownerFormNoticeClass}` : ""}`}
+        dir={
+          hasOwnerFormReference ? (locale === "ar" ? "rtl" : "ltr") : undefined
+        }
         role="note"
       >
         {hasClassicReferenceTools ? (
@@ -729,19 +739,23 @@ export default function OriginalFlowPage({
                 ? "مبلغ655.00ر.ق مرجع الصورة؛ اختيار الملفات محلي ومؤقت، بلا إرسال أو حفظ على خادم"
                 : isWorkInfo
                   ? "مبلغ3,523.00ر.ق والتواريخ مرجع الصورة؛ حقول العمل محلية ومؤقتة، بلا إرسال أو حفظ"
-                  : capture.route === "life-classic/flow/limits"
-                    ? "أرقام لقطة بلس مرجعية؛ ليست تسعير كلاسيك أو عرضاً حياً"
-                    : "أسعار الصورة مرجعية وليست عرض سعر حي"
+                  : isKycInfo
+                    ? "مبلغ3,523.00ر.ق والتواريخ مرجع الصورة؛ إجابات النموذج محلية ومؤقتة، بلا إرسال أو حفظ"
+                    : capture.route === "life-classic/flow/limits"
+                      ? "أرقام لقطة بلس مرجعية؛ ليست تسعير كلاسيك أو عرضاً حياً"
+                      : "أسعار الصورة مرجعية وليست عرض سعر حي"
               : isPersonalDetails
                 ? "655.00 QAR is a screenshot reference; file selection is local and temporary, with no submission or server storage"
                 : isWorkInfo
                   ? "3,523.00 QAR and dates are screenshot references; work fields are local and temporary, with no submission or storage"
-                  : capture.route === "life-classic/flow/limits"
-                    ? "Plus screenshot figures only; not Classic pricing or a live quote"
-                    : "Screenshot prices are reference-only, not a live quote"}
+                  : isKycInfo
+                    ? "3,523.00 QAR and dates are screenshot references; form answers are local and temporary, with no submission or storage"
+                    : capture.route === "life-classic/flow/limits"
+                      ? "Plus screenshot figures only; not Classic pricing or a live quote"
+                      : "Screenshot prices are reference-only, not a live quote"}
           </p>
         ) : null}
-        {isWorkInfo ? (
+        {hasOwnerFormReference ? (
           <p
             className="qic-original-flow-reference-prices"
             data-local-work-cover-copy-note
@@ -799,13 +813,17 @@ export default function OriginalFlowPage({
                     ? locale === "ar"
                       ? "العودة إلى البيانات الشخصية"
                       : "Back to personal details"
-                    : capture.route === "life-classic/flow/limits"
+                    : isKycInfo
                       ? locale === "ar"
-                        ? "العودة إلى الخطط"
-                        : "Back to plans"
-                      : locale === "ar"
-                        ? "العودة إلى كلاسيك"
-                        : "Back to Classic"}
+                        ? "العودة إلى العمل"
+                        : "Back to work information"
+                      : capture.route === "life-classic/flow/limits"
+                        ? locale === "ar"
+                          ? "العودة إلى الخطط"
+                          : "Back to plans"
+                        : locale === "ar"
+                          ? "العودة إلى كلاسيك"
+                          : "Back to Classic"}
               </a>
               <span aria-hidden="true"> · </span>
               <a
@@ -939,10 +957,16 @@ export default function OriginalFlowPage({
       {statusNote ? (
         <aside
           ref={workStatus}
-          className={`qic-original-flow-status${isWorkInfo ? " qic-original-flow-status--work-info" : ""}`}
-          dir={isWorkInfo ? (locale === "ar" ? "rtl" : "ltr") : undefined}
+          className={`qic-original-flow-status${hasOwnerFormReference ? ` qic-original-flow-status--${ownerFormNoticeClass}` : ""}`}
+          dir={
+            hasOwnerFormReference
+              ? locale === "ar"
+                ? "rtl"
+                : "ltr"
+              : undefined
+          }
           style={
-            isWorkInfo
+            hasOwnerFormReference
               ? ({
                   "--qic-work-badge-height": `${workBadgeHeight}px`,
                 } as CSSProperties)

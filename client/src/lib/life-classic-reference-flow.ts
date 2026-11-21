@@ -69,3 +69,16 @@ export function isLifeClassicWorkInfoRoute(route: string): boolean {
 export function lifeClassicWorkInfoPreviewPath(locale: "ar" | "en"): string {
   return `/${locale}/life-classic/flow/work-info`;
 }
+
+export function isLifeClassicKycInfoRoute(route: string): boolean {
+  return (
+    route
+      .split(/[?#]/, 1)[0]
+      .replace(/^\/+|\/+$/g, "")
+      .replace(/^(ar|en)\//, "") === "life-classic/flow/kyc-info"
+  );
+}
+
+export function lifeClassicKycInfoPreviewPath(locale: "ar" | "en"): string {
+  return `/${locale}/life-classic/flow/kyc-info`;
+}

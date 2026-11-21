@@ -174,7 +174,7 @@
     },
     {
       "path": "/ar/life-classic/flow/limits",
-      "title": "حدود التغطية — تأمين كلاسيك"
+      "title": "عدّل حدود تغطية التأمين | تأمين كلاسيك"
     },
     {
       "path": "/ar/life-classic/flow/personal-details",
@@ -183,6 +183,10 @@
     {
       "path": "/ar/life-classic/flow/work-info",
       "title": "أخبرنا عن عملك | تأمين كلاسيك"
+    },
+    {
+      "path": "/ar/life-classic/flow/kyc-info",
+      "title": "املأ النموذج | تأمين كلاسيك"
     },
     {
       "path": "/ar/school-fees/about",
@@ -374,7 +378,7 @@
     },
     {
       "path": "/en/life-classic/flow/limits",
-      "title": "Coverage limits — Life Classic"
+      "title": "Adjust your coverage limits | Life Classic"
     },
     {
       "path": "/en/life-classic/flow/personal-details",
@@ -383,6 +387,10 @@
     {
       "path": "/en/life-classic/flow/work-info",
       "title": "Tell us about your work | Life Classic"
+    },
+    {
+      "path": "/en/life-classic/flow/kyc-info",
+      "title": "Fill out the form | Life Classic"
     },
     {
       "path": "/en/school-fees/about",

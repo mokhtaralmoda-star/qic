@@ -42,11 +42,13 @@ describe("Classic local WorkInfo controls", () => {
     );
   });
 
-  it("validates Continue without transferring, navigating, or storing the WorkInfo", () => {
+  it("validates Continue and opens KYC without transferring or storing the WorkInfo", () => {
     expect(controller).toContain("continueLocally");
-    expect(controller).toContain("context.onNotice(");
-    expect(controller).toContain("beneficiary and payment");
-    expect(controller).toContain("next identity-verification screen");
+    expect(controller).toContain("if (!validate()) return;");
+    expect(controller).toContain(
+      "context.navigate(lifeClassicKycInfoPreviewPath(context.locale))"
+    );
+    expect(controller).not.toContain("next identity-verification screen");
     expect(controller).not.toMatch(
       /\b(fetch|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|saveLead|FormData)\b/
     );

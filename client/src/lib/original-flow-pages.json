@@ -904,7 +904,34 @@
         "Recovered public WorkInfo template with supplied Arabic layout reference; English strings are source-backed, not a verified English application state.",
         "Occupation/source-of-fund menus use a local anonymous public reference catalog snapshot; all values and work fields are cleared on departure.",
         "No personal fields or File references are carried from PersonalDetails; the independent 3,523.00 total and dates are screenshot-only, not computed from another stage.",
-        "Five cover descriptions use source-backed Plus reference copy: Arabic is supported by original More captures and public product copy; no quote-specific cover amounts or 3,523-QAR service payload is inferred. The source next KycInfo screen is not transferred; no provider work-details submission, lead, quote, identity verification, beneficiary/payment, or insurance issuance is called."
+        "Five cover descriptions use source-backed Plus reference copy: Arabic is supported by original More captures and public product copy; no quote-specific cover amounts or 3,523-QAR service payload is inferred. Continue opens local KycInfo and clears work fields, without submitting or transferring them. No provider lead, quote, identity verification, beneficiary/payment, or insurance issuance is called."
+      ],
+      "nextRoute": "life-classic/flow/kyc-info"
+    },
+    {
+      "productId": "life-health",
+      "locale": "ar",
+      "route": "life-classic/flow/kyc-info",
+      "entryRoute": "life-health-protection/flow",
+      "title": "املأ النموذج | تأمين كلاسيك",
+      "htmlKey": "life-health/ar-kyc-info.html",
+      "styleHref": "/qic-pages/life-classic-flow-kyc-info-ar.css?v=kyc-v19-r1",
+      "sourceUrl": "https://qic.online/ar/life-classic/flow/kyc-info",
+      "blocker": "واجهة غير رسمية؛ الإجابات محلية ومؤقتة دون إرسال أو حفظ، ولا تحقق KYC أو تصنيف طبي/مالي فعلي. مبلغ3,523.00ر.ق والتواريخ مرجع الصورة وليست سعراً حياً؛ المستفيد والدفع غير منقولين.",
+      "provenance": "public-template",
+      "previousRoute": "life-classic/flow/work-info",
+      "entry": false,
+      "sourceUrls": [
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/kycInfo-DvU6JQug.js",
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/kycInfo-CpFI9roZ.css",
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/taxInfo-DoqUdksG.js",
+        "https://qic.online/api/v2/life/kycquestions?productCode=qatarLifeClassic&schemeCode=1763"
+      ],
+      "missingRuntime": [
+        "Source-backed public KycInfo template, exact Arabic/English catalog questions, and supplied empty Arabic screenshot; not a submitted application.",
+        "Yes/No answers, comments, declaration, and source tax-residence fields remain DOM-only and are cleared on departure or locale change. Country choices are an anonymous public reference snapshot, not personal lookup.",
+        "The independent Plus 3,523.00 total and dates remain screenshot references; cover descriptions are generic verified Plus copy, not a personalized 3,523-QAR service payload.",
+        "The second tax-residence title is an untranslated source key absent from the public dictionary; no new translation is invented. No medical/financial acceptance, original analytics, provider saveLead, KYC/identity submission, beneficiary, payment, or insurance issuance is called."
       ]
     },
     {
@@ -951,7 +978,34 @@
         "Recovered public WorkInfo template with supplied Arabic layout reference; English strings are source-backed, not a verified English application state.",
         "Occupation/source-of-fund menus use a local anonymous public reference catalog snapshot; all values and work fields are cleared on departure.",
         "No personal fields or File references are carried from PersonalDetails; the independent 3,523.00 total and dates are screenshot-only, not computed from another stage.",
-        "Five cover descriptions use exact public QIC English Plus-reference translations, not a live English More or quotation response. No quote-specific cover amounts or 3,523-QAR service payload is inferred. The source next KycInfo screen is not transferred; no provider work-details submission, lead, quote, identity verification, beneficiary/payment, or insurance issuance is called."
+        "Five cover descriptions use exact public QIC English Plus-reference translations, not a live English More or quotation response. No quote-specific cover amounts or 3,523-QAR service payload is inferred. Continue opens local KycInfo and clears work fields, without submitting or transferring them. No provider lead, quote, identity verification, beneficiary/payment, or insurance issuance is called."
+      ],
+      "nextRoute": "life-classic/flow/kyc-info"
+    },
+    {
+      "productId": "life-health",
+      "locale": "en",
+      "route": "life-classic/flow/kyc-info",
+      "entryRoute": "life-health-protection/flow",
+      "title": "Fill out the form | Life Classic",
+      "htmlKey": "life-health/en-kyc-info.html",
+      "styleHref": "/qic-pages/life-classic-flow-kyc-info-en.css?v=kyc-v19-r1",
+      "sourceUrl": "https://qic.online/en/life-classic/flow/kyc-info",
+      "blocker": "Unofficial UI; answers are local and temporary, with no submission or storage and no actual KYC or medical/financial classification. 3,523.00 QAR and dates are screenshot references, not live pricing. Beneficiary/payment are not transferred.",
+      "provenance": "public-template",
+      "previousRoute": "life-classic/flow/work-info",
+      "entry": false,
+      "sourceUrls": [
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/kycInfo-DvU6JQug.js",
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/kycInfo-CpFI9roZ.css",
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/taxInfo-DoqUdksG.js",
+        "https://qic.online/api/v2/life/kycquestions?productCode=qatarLifeClassic&schemeCode=1763"
+      ],
+      "missingRuntime": [
+        "Source-backed public KycInfo template and exact English catalog translations, not a live English application state.",
+        "Yes/No answers, comments, declaration, and source tax-residence fields remain DOM-only and are cleared on departure or locale change. Country choices are an anonymous public reference snapshot, not personal lookup.",
+        "The independent Plus 3,523.00 total and dates remain screenshot references; cover descriptions are generic verified Plus copy, not a personalized 3,523-QAR service payload.",
+        "The second tax-residence title is an untranslated source key absent from the public dictionary; no new translation is invented. No medical/financial acceptance, original analytics, provider saveLead, KYC/identity submission, beneficiary, payment, or insurance issuance is called."
       ]
     },
     {
