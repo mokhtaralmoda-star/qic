@@ -12,6 +12,7 @@ import {
   normalizeVisitorHolderPassport,
   visitorHolderBirthBounds,
   visitorHolderLocalNotice,
+  visitorHolderPhoneError,
   visitorHolderPassportExpiryBounds,
 } from "./visitor-holder-controls";
 
@@ -68,8 +69,8 @@ describe("v25 visitor holder pure rules", () => {
     expect(isValidVisitorHolderEmail("holder.example.test")).toBe(false);
     expect(isValidVisitorHolderPhone("+974 3123 4567", "qa")).toBe(true);
     expect(isValidVisitorHolderPhone("+974 2123 4567", "qa")).toBe(false);
-    // No length is invented for a non-Qatar picker country.
-    expect(isValidVisitorHolderPhone("+93 1", "af")).toBe(true);
+    // Source ISO mask completion is required; no international range is invented.
+    expect(isValidVisitorHolderPhone("+93 1", "af")).toBe(false);
     expect(isValidVisitorHolderPhone("", "af")).toBe(false);
   });
 });
@@ -135,4 +136,67 @@ describe("v25 visitor holder controller contract", () => {
     );
     expect(visitorHolderLocalNotice("ar")).toContain("معاينة محلية");
   });
+});
+
+it("uses source search-string matches first and falls back to descriptions only when empty", () => {
+  const rows = [
+    {
+      code: "1",
+      desc: "Fallback match",
+      iso: "aa",
+      searchString: "other",
+      popularCountry: 0,
+    },
+    {
+      code: "2",
+      desc: "Second",
+      iso: "bb",
+      searchString: "primary match",
+      popularCountry: 0,
+    },
+  ];
+  expect(
+    filterVisitorHolderCountries(rows, "match", "en").map(x => x.code)
+  ).toEqual(["2"]);
+  expect(
+    filterVisitorHolderCountries(rows, "Fallback", "en").map(x => x.code)
+  ).toEqual(["1"]);
+});
+
+it("uses the first native Visitors phone validation message in the source order", () => {
+  expect(visitorHolderPhoneError("+974 ", "QA", "en")).toBe(
+    "Fill in the field"
+  );
+  expect(visitorHolderPhoneError("+974 51", "QA", "en")).toBe(
+    "It has to consist of 11 digits"
+  );
+  expect(visitorHolderPhoneError("+974 2123 4567", "QA", "en")).toBe(
+    "Qatar phone number must be start with 3, 5, 6, 7"
+  );
+  expect(visitorHolderPhoneError("+974 5123 4567", "QA", "en")).toBeNull();
+  expect(visitorHolderPhoneError("+93 1", "AF", "ar")).toBe(
+    "رقم الجوال غير صحيح"
+  );
+});
+
+it("uses native error DOM and has no invented gender heading or footer language row", () => {
+  expect(source).toContain(
+    'list.className = "ds-errors-list text-small-regular"'
+  );
+  expect(source).toContain('item.dataset.test = "ErrorsListItem"');
+  for (const locale of ["ar", "en"]) {
+    const template = readFileSync(
+      new URL(
+        `./original-flows/visitors/${locale}-holder-info.html`,
+        import.meta.url
+      ),
+      "utf8"
+    );
+    expect(template).toContain(
+      locale === "ar" ? 'class="flow rtl"' : 'class="flow"'
+    );
+    expect(template).not.toMatch(/<p[^>]*>\s*(?:الجنس|Gender)\s*<\/p>/);
+    expect(template).not.toContain("data-local-visitor-holder-language");
+    expect(template).toContain('value="+974 "');
+  }
 });

@@ -18,7 +18,24 @@ import {
   parseVisitorHolderDate,
   formatVisitorHolderDate,
   visitorHolderDefaultBirthDate,
+  formatVisitorHolderDateEdit,
+  parseVisitorHolderManualDate,
+  formatVisitorHolderDateDisplay,
 } from "./visitor-holder-date";
+import {
+  resetVisitorHolderGender,
+  syncVisitorHolderGenderRadio,
+  syncVisitorHolderInputFocus,
+  syncVisitorHolderInputValid,
+} from "./visitor-holder-native-state";
+import {
+  formatVisitorHolderPhone,
+  formatVisitorHolderPhoneEdit,
+  getVisitorHolderPhonePlaceholder,
+  getVisitorHolderPhonePrefix,
+  getVisitorHolderPhoneMask,
+  isCompleteVisitorHolderPhone,
+} from "./visitor-holder-phone";
 
 export type VisitorHolderLocale = VisitorNormalLocale;
 
@@ -95,6 +112,11 @@ const snapshotAttributes = [
   "dir",
   "placeholder",
   "aria-invalid",
+  "aria-checked",
+  "role",
+  "aria-haspopup",
+  "aria-expanded",
+  "aria-controls",
 ] as const;
 const COUNTRY_DROPDOWN_HEIGHT = 284;
 const COUNTRY_DROPDOWN_WIDTH = 360;
@@ -148,18 +170,20 @@ export function filterVisitorHolderCountries(
   query: string,
   locale: VisitorHolderLocale
 ): VisitorHolderCountry[] {
+  void locale;
   const available = values.filter(
     country => !excludedCountryCodes.has(country.code)
   );
-  const needle = query.trim().toLocaleLowerCase(locale);
+  const needle = query.toLowerCase();
   if (!needle) return available.map(country => ({ ...country }));
-  return available
-    .filter(country => {
-      const search =
-        `${country.searchString} ${country.desc}`.toLocaleLowerCase(locale);
-      return search.includes(needle);
-    })
-    .map(country => ({ ...country }));
+  const matches = available.filter(country =>
+    country.searchString.toLowerCase().includes(needle)
+  );
+  return (
+    matches.length
+      ? matches
+      : available.filter(country => country.desc.toLowerCase().includes(needle))
+  ).map(country => ({ ...country }));
 }
 
 function startOfDay(value: Date): Date {
@@ -245,14 +269,14 @@ function digitsOnly(value: string): string {
     .replace(/\D/g, "");
 }
 
-/** Qatar uses the exposed Visitors validator; other picker countries do not gain an invented length rule. */
+/** Qatar uses the Visitors validator; other countries require only source mask completion. */
 export function isValidVisitorHolderPhone(
   value: string,
   countryIso = "qa"
 ): boolean {
   if (countryIso.toLowerCase() === "qa")
     return isCompleteProductPhone("visitors", value);
-  return digitsOnly(value).length > 0;
+  return isCompleteVisitorHolderPhone(value, countryIso);
 }
 
 export function visitorHolderLocalNotice(locale: VisitorHolderLocale): string {
@@ -323,10 +347,7 @@ function setFilled(field: HolderField, filled: boolean): void {
 }
 
 function setFocused(field: HolderField, focused: boolean): void {
-  sourceInputWrapper(field)?.classList.toggle(
-    "ds-base-input__wrapper--focus",
-    focused
-  );
+  syncVisitorHolderInputFocus(field, focused);
 }
 
 function setError(
@@ -336,15 +357,26 @@ function setError(
   errorKey: string,
   errorHost?: HTMLElement | null
 ): void {
+  const gender = errorKey === "gender";
   const wrapper = errorHost ?? sourceInputWrapper(field);
-  wrapper?.classList.toggle("ds-base-input__wrapper--error", Boolean(message));
-  sourceInputLabel(field)?.classList.toggle(
-    "ds-base-input__label--error",
-    Boolean(message)
-  );
+  if (gender) {
+    main
+      .querySelectorAll<HTMLElement>(".radio-container .ds-base-radio-button")
+      .forEach(label =>
+        label.classList.toggle("ds-base-radio-button--error", Boolean(message))
+      );
+  } else {
+    wrapper?.classList.toggle(
+      "ds-base-input__wrapper--error",
+      Boolean(message)
+    );
+    sourceInputLabel(field)?.classList.toggle(
+      "ds-base-input__label--error",
+      Boolean(message)
+    );
+  }
   if (message) field.setAttribute("aria-invalid", "true");
   else field.removeAttribute("aria-invalid");
-
   const current = main.querySelector<HTMLElement>(
     `[data-local-visitor-holder-error-for="${errorKey}"]`
   );
@@ -355,15 +387,27 @@ function setError(
   const error =
     current ??
     (() => {
-      const element = main.ownerDocument.createElement("p");
-      element.className = "ds-error text-small-regular";
-      element.dataset.localVisitorHolderErrorFor = errorKey;
-      (field.closest<HTMLElement>(".ds-base-input") ?? wrapper ?? main).append(
-        element
-      );
-      return element;
+      const list = main.ownerDocument.createElement("ul");
+      list.className = "ds-errors-list text-small-regular";
+      list.setAttribute("data-v-71767c25", "");
+      list.setAttribute("data-v-aef2441b", "");
+      list.dataset.localVisitorHolderErrorFor = errorKey;
+      const item = main.ownerDocument.createElement("li");
+      item.className = "ds-errors-list__item";
+      item.setAttribute("data-v-71767c25", "");
+      item.dataset.test = "ErrorsListItem";
+      list.append(item);
+      if (gender) main.querySelector(".radio-container")?.after(list);
+      else
+        (
+          field.closest<HTMLElement>(".ds-base-input") ??
+          wrapper ??
+          main
+        ).append(list);
+      return list;
     })();
-  error.textContent = message;
+  const item = error.querySelector(".ds-errors-list__item");
+  if (item) item.textContent = message;
 }
 
 function snapshotField(field: HolderField): FieldSnapshot {
@@ -481,29 +525,42 @@ function localizedFill(locale: VisitorHolderLocale): string {
 }
 
 function localizedInvalid(locale: VisitorHolderLocale, kind: string): string {
-  if (locale === "ar") {
-    return (
-      {
-        date: "أدخل تاريخاً صحيحاً",
-        passport: "أدخل رقم جواز سفر صحيحاً",
-        country: "حدد بلد الإقامة",
-        email: "أدخل بريداً إلكترونياً صحيحاً",
-        phone: "تحقق من صيغة رقم الهاتف",
-      }[kind] ?? "تحقق من الحقل"
-    );
-  }
-  return (
-    {
-      date: "Enter a valid date",
-      passport: "Enter a valid passport number",
-      country: "Select a country of residence",
-      email: "Enter a valid email address",
-      phone: "Check the phone number format",
-    }[kind] ?? "Check this field"
-  );
+  if (kind === "country")
+    return locale === "ar" ? "حدد بلد الإقامة" : "Select country of residence";
+  if (kind === "expired")
+    return locale === "ar"
+      ? "جواز سفرك منتهي الصلاحية"
+      : "Your passport expired";
+  return locale === "ar" ? "تنسيق غير صالح" : "Invalid format";
 }
 
-/** Install the local-only v25 Visitors holder controls on an already captured source page. */
+/** VisitorsPhoneInput renders only the first source validator error. */
+export function visitorHolderPhoneError(
+  value: string,
+  iso: string,
+  locale: VisitorHolderLocale
+): string | null {
+  const mask = getVisitorHolderPhoneMask(iso);
+  const digits = digitsOnly(value);
+  if (!digits || (mask.prefixDigits && digits === mask.prefixDigits))
+    return localizedFill(locale);
+  if (iso.toLowerCase() === "qa" && digits.length !== 11)
+    return locale === "ar"
+      ? "يجب أن يتكون من 11 رقم"
+      : "It has to consist of 11 digits";
+  if (!isCompleteVisitorHolderPhone(value, iso))
+    return locale === "ar" ? "رقم الجوال غير صحيح" : "Invalid phone number";
+  if (
+    iso.toLowerCase() === "qa" &&
+    !/^\+974[3,5,6,7]/.test(value.replace(/\s/g, ""))
+  )
+    return locale === "ar"
+      ? "يجب أن يبدأ رقم الجوال القطري بالرقم 3 ، 5 ، 6 ، 7"
+      : "Qatar phone number must be start with 3, 5, 6, 7";
+  return null;
+}
+
+/** Install the local-only Visitors holder controls on an already captured source page. */
 export function installVisitorHolderControls(
   main: HTMLElement,
   context: VisitorHolderControlContext
@@ -551,6 +608,11 @@ export function installVisitorHolderControls(
   ].filter((element): element is HTMLElement => Boolean(element));
   for (const host of allHosts)
     visualSnapshots.push({ element: host, className: host.className });
+  for (const radio of [male, female]) {
+    const label = radio.closest<HTMLElement>(".ds-base-radio-button");
+    if (label)
+      visualSnapshots.push({ element: label, className: label.className });
+  }
   for (const field of [...fields.values(), male, female]) {
     const wrapper = sourceInputWrapper(field);
     if (
@@ -570,12 +632,23 @@ export function installVisitorHolderControls(
   let countryDropdown: HTMLDivElement | null = null;
   let countryHighlightedIndex = 0;
   let cleaned = false;
+  const shownErrors = new Set<string>();
   let phonePicker: VisitorPhoneCountryPicker | null = null;
   let phoneFocusCleanup = () => {};
   const datepickerCleanups: Array<() => void> = [];
 
   const countryHost = fieldHost(page, "country");
   const phoneHost = fieldHost(page, "phone");
+  const originalCountryOpen =
+    countryHost?.getAttribute("data-local-dropdown-open") ?? null;
+  const phoneFlag = phoneHost?.querySelector<HTMLImageElement>(
+    ".ds-country-flag__icon"
+  );
+  const originalPhoneFlag = phoneFlag?.getAttribute("src") ?? null;
+  const phonePlaceholder = phoneHost?.querySelector<HTMLElement>(
+    ".ds-base-input__input-placeholder"
+  );
+  const originalPhonePlaceholder = phonePlaceholder?.innerHTML ?? "";
   if (phoneHost) phoneHost.classList.add("offer-visitors-prefill__phone");
 
   const setCountryValue = (value: VisitorHolderCountry | null) => {
@@ -594,11 +667,21 @@ export function installVisitorHolderControls(
   };
 
   const closeCountryDropdown = (restoreFocus = false) => {
+    countryHost
+      ?.querySelector(".ds-base-select__arrow")
+      ?.classList.remove("ds-base-select__arrow--active");
     if (!countryDropdown) return;
     countryDropdown.remove();
     countryDropdown = null;
     countryHost?.setAttribute("data-local-dropdown-open", "false");
     country.setAttribute("aria-expanded", "false");
+    if (shownErrors.has("country"))
+      setError(
+        holderPage,
+        country,
+        selectedCountryCode ? null : localizedInvalid(locale, "country"),
+        "country"
+      );
     if (restoreFocus) country.focus({ preventScroll: true });
   };
 
@@ -637,6 +720,10 @@ export function installVisitorHolderControls(
       return;
     }
     closeCountryDropdown();
+    countryHost
+      ?.querySelector(".ds-base-select__arrow")
+      ?.classList.add("ds-base-select__arrow--active");
+    setError(holderPage, country, null, "country");
     countryDropdown = document.createElement("div");
     countryDropdown.className = `ds-base-dropdown ds-base-dropdown--with-scroll ds-base-select__dropdown${locale === "ar" ? " ds-base-dropdown--rtl" : ""}`;
     countryDropdown.dataset.localHolderCountryDropdown = "true";
@@ -758,32 +845,115 @@ export function installVisitorHolderControls(
     closeCountryDropdown();
   };
 
+  const validForField = (field: HolderField): boolean => {
+    switch (field.name) {
+      case "firstName":
+      case "lastName":
+        return isValidVisitorHolderName(field.value);
+      case "birthDate":
+        return isValidVisitorHolderDate(
+          field.value,
+          visitorHolderBirthBounds()
+        );
+      case "passport":
+        return isValidVisitorHolderPassport(field.value);
+      case "passportExpiryDate":
+        return isValidVisitorHolderDate(
+          field.value,
+          visitorHolderPassportExpiryBounds()
+        );
+      // Source pi receives the pristine-only country validity flag; local selections are not pristine.
+      case "country":
+        return false;
+      case "email":
+        return isValidVisitorHolderEmail(field.value);
+      case "phone":
+        return isValidVisitorHolderPhone(
+          field.value,
+          phonePicker?.selected().iso ?? "qa"
+        );
+      default:
+        return false;
+    }
+  };
+
+  const messageForField = (field: HolderField): string => {
+    if (field === phone)
+      return (
+        visitorHolderPhoneError(
+          field.value,
+          phonePicker?.selected().iso ?? "qa",
+          locale
+        ) ?? ""
+      );
+    if (field === country) return localizedInvalid(locale, "country");
+    if (!field.value.trim()) return localizedFill(locale);
+    if (field === passportExpiryDate) {
+      const date = parseVisitorHolderDate(field.value);
+      if (date && date < visitorHolderPassportExpiryBounds().min)
+        return localizedInvalid(locale, "expired");
+    }
+    return localizedInvalid(locale, "format");
+  };
+
   const updateFieldState = (field: HolderField) => {
-    setFilled(field, Boolean(field.value));
-    if (field !== phone) return;
+    const isPhone = field === phone;
+    const iso = phonePicker?.selected().iso ?? "qa";
+    const prefix = getVisitorHolderPhonePrefix(iso);
+    setFilled(
+      field,
+      isPhone ? field.value.trim() !== prefix.trim() : Boolean(field.value)
+    );
+    const valid =
+      field === country ? Boolean(selectedCountryCode) : validForField(field);
+    if (shownErrors.has(field.name) && !(field === country && countryDropdown))
+      setError(
+        holderPage,
+        field,
+        valid ? null : messageForField(field),
+        field.name
+      );
+    syncVisitorHolderInputValid(
+      field,
+      isPhone
+        ? isCompleteVisitorHolderPhone(field.value, iso)
+        : valid && field !== country
+    );
+    if (!isPhone) return;
     const wrapper = sourceInputWrapper(phone);
     const mask = wrapper?.querySelector<HTMLElement>(
       ".ds-base-input__input-placeholder"
     );
     if (!mask) return;
     phone.placeholder = " ";
-    phone.type = "tel";
+    phone.type = "text";
+    phone.inputMode = "numeric";
     phone.dir = "ltr";
-    const prefix =
-      phonePicker?.selected().callingCode.replace(/\D/g, "") ?? "974";
-    const digits = phone.value.replace(/\D/g, "");
+    const display = getVisitorHolderPhonePlaceholder(iso);
+    const codeLength = getVisitorHolderPhoneMask(iso).callingCode.length;
+    if (mask.dataset.localHolderPhoneMask !== display) {
+      mask.replaceChildren();
+      for (const character of display) {
+        const letter = document.createElement("span");
+        letter.className = `ds-base-input__input-placeholder-letter ds-base-phone-input__code-${codeLength}`;
+        letter.setAttribute("data-v-aef2441b", "");
+        letter.textContent = character;
+        mask.append(letter);
+      }
+      mask.dataset.localHolderPhoneMask = display;
+    }
     phone.classList.toggle(
       "ds-base-input__field--only-placeholder",
-      !digits || digits === prefix
+      field.value.trim() === prefix.trim()
     );
     mask
       .querySelectorAll<HTMLElement>(".ds-base-input__input-placeholder-letter")
-      .forEach((letter, index) => {
+      .forEach((letter, index) =>
         letter.classList.toggle(
           "ds-base-input__input-placeholder-letter--hidden",
           index < phone.value.length
-        );
-      });
+        )
+      );
   };
 
   const onInput = (field: HolderFieldName) => {
@@ -794,16 +964,35 @@ export function installVisitorHolderControls(
     } else if (field === "passport") {
       input.value = normalizeVisitorHolderPassport(input.value);
     } else if (field === "birthDate" || field === "passportExpiryDate") {
-      const parsed = parseVisitorHolderDate(input.value);
-      if (parsed) {
-        input.dataset.localDateIso = isoDate(parsed);
-        input.value = formatVisitorHolderDate(parsed);
-      } else {
-        delete input.dataset.localDateIso;
+      const existingDate = parseVisitorHolderDate(input.value);
+      const editing = sourceInputWrapper(input)?.classList.contains(
+        "ds-base-input__wrapper--focus"
+      );
+      if (editing && existingDate && /[A-Za-z\u0600-\u06ff]/.test(input.value))
+        input.value = formatVisitorHolderDate(existingDate);
+      if (editing || !existingDate) {
+        const edit = formatVisitorHolderDateEdit(
+          input.value,
+          input.selectionStart ?? input.value.length,
+          input.selectionEnd ?? input.value.length
+        );
+        input.value = edit.value;
+        input.setSelectionRange(edit.start, edit.end);
       }
-    } else if (field === "phone" && phonePicker) {
-      const formatted = phonePicker.format(input.value);
-      if (formatted && formatted !== input.value) input.value = formatted;
+      const parsed =
+        parseVisitorHolderManualDate(input.value) ??
+        (!editing ? parseVisitorHolderDate(input.value) : null);
+      if (parsed) input.dataset.localDateIso = isoDate(parsed);
+      else delete input.dataset.localDateIso;
+    } else if (field === "phone") {
+      const edit = formatVisitorHolderPhoneEdit(
+        input.value,
+        phonePicker?.selected().iso ?? "qa",
+        input.selectionStart ?? input.value.length,
+        input.selectionEnd ?? input.value.length
+      );
+      input.value = edit.value;
+      input.setSelectionRange(edit.start, edit.end);
     }
     updateFieldState(input);
   };
@@ -813,6 +1002,15 @@ export function installVisitorHolderControls(
     if (!input) return;
     if (field === "firstName" || field === "lastName")
       input.value = visitorHolderNameOnBlur(input.value).slice(0, 60);
+    if (field === "birthDate" || field === "passportExpiryDate") {
+      const date = parseVisitorHolderDate(input.value);
+      if (date) input.value = formatVisitorHolderDateDisplay(date, locale);
+      input.placeholder = " ";
+      if (input.value && !date) {
+        shownErrors.add(field);
+        setError(holderPage, input, localizedInvalid(locale, "date"), field);
+      }
+    }
     updateFieldState(input);
   };
 
@@ -836,12 +1034,38 @@ export function installVisitorHolderControls(
     const field = fields.get(name) as HolderField;
     listen(field, "input", () => onInput(name));
     listen(field, "change", () => onInput(name));
-    listen(field, "focus", () => setFocused(field, true));
+    listen(field, "focus", () => {
+      setFocused(field, true);
+      if (name === "phone") {
+        shownErrors.delete("phone");
+        setError(holderPage, field, null, "phone");
+      }
+      if (name === "birthDate" || name === "passportExpiryDate") {
+        const date = parseVisitorHolderDate(field.value);
+        if (date) field.value = formatVisitorHolderDate(date);
+        field.placeholder = "DD/MM/YYYY";
+      }
+      updateFieldState(field);
+    });
     listen(field, "blur", () => {
-      onBlur(name);
       setFocused(field, false);
+      onBlur(name);
     });
   }
+  listen(phone, "keydown", ((event: KeyboardEvent) => {
+    const prefix = getVisitorHolderPhonePrefix(
+      phonePicker?.selected().iso ?? "qa"
+    ).length;
+    const start = phone.selectionStart ?? prefix;
+    const end = phone.selectionEnd ?? start;
+    if (
+      (event.key === "Backspace" && start <= prefix && end <= prefix) ||
+      (event.key === "Delete" && start < prefix && end <= prefix)
+    ) {
+      event.preventDefault();
+      phone.setSelectionRange(prefix, prefix);
+    }
+  }) as EventListener);
   listen(country, "keydown", onCountryKeydown as EventListener);
   listen(country, "input", onCountryInput);
   listen(document, "click", onCountryDocumentClick as EventListener);
@@ -849,15 +1073,10 @@ export function installVisitorHolderControls(
   listen(document, "keydown", onCountryDocumentKeydown as EventListener, true);
 
   const onRadioChange = () => {
-    for (const [radio, widget] of [
-      [male, "male"],
-      [female, "female"],
-    ] as const) {
-      const host = fieldHost(page, widget);
-      host?.classList.toggle("ds-radio--checked", radio.checked);
-      host?.classList.toggle("ds-base-radio--checked", radio.checked);
-      radio.setAttribute("aria-checked", String(radio.checked));
-    }
+    syncVisitorHolderGenderRadio(male);
+    syncVisitorHolderGenderRadio(female);
+    if (male.checked || female.checked)
+      setError(holderPage, male, null, "gender");
   };
   listen(male, "change", onRadioChange);
   listen(female, "change", onRadioChange);
@@ -909,6 +1128,16 @@ export function installVisitorHolderControls(
   prepareField(phone);
   prepareField(male);
   prepareField(female);
+  resetVisitorHolderGender(male, female);
+  const syncTitle = () => {
+    const mobile = (document.defaultView?.innerWidth ?? 1280) <= 568;
+    const title = holderPage.querySelector(".base-card__title");
+    title?.classList.toggle("heading-2", !mobile);
+    title?.classList.toggle("heading-3", mobile);
+  };
+  syncTitle();
+  if (document.defaultView)
+    listen(document.defaultView, "resize", syncTitle, false);
   firstName.maxLength = 60;
   lastName.maxLength = 60;
   passport.maxLength = 20;
@@ -924,9 +1153,12 @@ export function installVisitorHolderControls(
     setCountryValue(null);
 
   const initialPhone = phone.value;
-  if (!initialPhone) phone.value = "+974";
+  phone.value = formatVisitorHolderPhone(initialPhone, "qa");
 
   const phoneSelectChanged = () => {
+    phone.value = getVisitorHolderPhonePrefix(
+      phonePicker?.selected().iso ?? "qa"
+    );
     updateFieldState(phone);
   };
   phonePicker = installVisitorPhoneCountries(
@@ -975,7 +1207,18 @@ export function installVisitorHolderControls(
       key: string,
       errorHost?: HTMLElement | null
     ) => {
+      shownErrors.add(key);
       setError(holderPage, field, valid ? null : message, key, errorHost);
+      if (field.type !== "radio")
+        syncVisitorHolderInputValid(
+          field,
+          field === phone
+            ? isCompleteVisitorHolderPhone(
+                field.value,
+                phonePicker?.selected().iso ?? "qa"
+              )
+            : valid && field !== country
+        );
       if (!valid && !firstInvalid) firstInvalid = field;
     };
 
@@ -989,23 +1232,23 @@ export function installVisitorHolderControls(
     check(
       birthDate,
       isValidVisitorHolderDate(birthDate.value, birthBounds),
-      localizedInvalid(locale, "date"),
+      messageForField(birthDate),
       "birthDate"
     );
     const genderHost =
-      fieldHost(holderPage, "male") ?? fieldHost(holderPage, "female");
+      holderPage.querySelector<HTMLElement>(".radio-container");
     const hasGender = male!.checked || female!.checked;
     check(male!, hasGender, fill, "gender", genderHost);
     check(
       passport,
       isValidVisitorHolderPassport(passport.value),
-      localizedInvalid(locale, "passport"),
+      messageForField(passport),
       "passport"
     );
     check(
       passportExpiryDate,
       isValidVisitorHolderDate(passportExpiryDate.value, expiryBounds),
-      localizedInvalid(locale, "date"),
+      messageForField(passportExpiryDate),
       "passportExpiryDate"
     );
     check(
@@ -1027,7 +1270,7 @@ export function installVisitorHolderControls(
     check(
       phone,
       isValidVisitorHolderPhone(phone.value, selectedPhone),
-      phone.value.trim() ? localizedInvalid(locale, "phone") : fill,
+      messageForField(phone),
       "phone"
     );
     if (firstInvalid) {
@@ -1061,6 +1304,29 @@ export function installVisitorHolderControls(
     }
     for (const snapshot of visualSnapshots)
       snapshot.element.className = snapshot.className;
+    holderPage
+      .querySelectorAll(
+        "[data-local-holder-valid-icon], [data-local-holder-valid-slot]"
+      )
+      .forEach(element => element.remove());
+    shownErrors.clear();
+    if (countryHost) {
+      if (originalCountryOpen === null)
+        countryHost.removeAttribute("data-local-dropdown-open");
+      else
+        countryHost.setAttribute(
+          "data-local-dropdown-open",
+          originalCountryOpen
+        );
+    }
+    if (phoneFlag) {
+      if (originalPhoneFlag === null) phoneFlag.removeAttribute("src");
+      else phoneFlag.setAttribute("src", originalPhoneFlag);
+    }
+    if (phonePlaceholder) {
+      phonePlaceholder.innerHTML = originalPhonePlaceholder;
+      delete phonePlaceholder.dataset.localHolderPhoneMask;
+    }
     holderPage
       .querySelectorAll<HTMLElement>("[data-local-visitor-holder-error-for]")
       .forEach(error => error.remove());

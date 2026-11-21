@@ -1896,18 +1896,18 @@ main[data-local-visitor-holder-info] .back-button-qc[data-v-132a5fe0]:hover .bac
 main[data-local-visitor-holder-info] .flow-card-skeleton[data-v-8cbe1bc9]{min-height:492px}
 main[data-local-visitor-holder-info] .flow-card-skeleton__content[data-v-8cbe1bc9]{flex-direction:column;align-items:center;display:flex}
 @media (width<=550px){main[data-local-visitor-holder-info] .flow-card-skeleton[data-v-8cbe1bc9]{min-height:456px}}
-main[data-local-visitor-holder-info]{font-family:var(--font-family-main);box-sizing:border-box;min-height:100vh;}
+main[data-local-visitor-holder-info]{font-family:var(--font-family-main);box-sizing:border-box;min-height:100vh;margin:0;overflow:visible!important;}
 main[data-local-visitor-holder-info][dir=rtl]{--font-family-main:var(--font-family-rtl);font-family:var(--font-family-rtl);}
 main[data-local-visitor-holder-info] .flow{min-height:100vh;}
-main[data-local-visitor-holder-info] .flow__container{width:544px;min-width:0;max-width:100%;}
+main[data-local-visitor-holder-info] .flow__container{width:544px;max-width:100%;}
 main[data-local-visitor-holder-info] .header-flow__arrow{background:none;border:0;padding:0;display:flex;color:var(--colorIcnSrfTertiary);}
 main[data-local-visitor-holder-info] .ds-wrapper{display:flex;}
-main[data-local-visitor-holder-info] .visitor-holder-help{display:flex;align-items:center;gap:8px;background:none;border:0;color:var(--colorTxtSrfSecondary);padding:0;cursor:pointer;}
-main[data-local-visitor-holder-info] .visitor-holder-language{margin-top:var(--spacing-4);color:var(--colorTxtSrfSecondary);}
-main[data-local-visitor-holder-info] .privacy-policy-doc{text-align:center;color:var(--colorTxtSrfSecondary);}
-main[data-local-visitor-holder-info] .ds-base-link{color:var(--colorTxtSrfAction);text-decoration:underline;}
-main[data-local-visitor-holder-info] :focus-visible{outline:2px solid var(--colorBrdrInputFocus)!important;outline-offset:3px;}
-@media(max-width:768px){main[data-local-visitor-holder-info] .flow__container{width:100%;}main[data-local-visitor-holder-info] .visitor-form__main-annotation{font-size:14px;line-height:20px;} }
+
+
+
+
+
+
 
 main[data-local-visitor-holder-info] [data-native-widget=birthDate] .ds-base-calendar,main[data-local-visitor-holder-info] [data-native-widget=passportExpiryDate] .ds-base-calendar{width:100%;}
 body:has(main[data-local-visitor-holder-info]) .ds-dropdown-option__inner{background-color:var(--colorBgSrfPrimary);cursor:pointer;box-sizing:border-box;width:100%;min-width:fit-content;min-height:48px;color:var(--colorTxtSrfPrimary);padding:var(--spacing-4) var(--spacing-5);align-items:center;gap:8px;transition:color .2s,background-color .2s;display:flex}
@@ -2288,6 +2288,10 @@ body:has(main[data-local-visitor-holder-info]) .text-medium[data-v-62d57172]{fon
 body:has(main[data-local-visitor-holder-info]) .text-medium-cond[data-v-62d57172]{font-family:var(--font-family-main);text-transform:uppercase;letter-spacing:.8px;font-size:16px;font-weight:500;line-height:24px}
 body:has(main[data-local-visitor-holder-info]) .text-regular[data-v-62d57172]{font-family:var(--font-family-main);font-size:16px;font-weight:400;line-height:24px}
 
-@media(max-width:568px){main[data-local-visitor-holder-info] .base-card__title{}}
 
-@media(max-width:568px){main[data-local-visitor-holder-info] .base-card__title{font-family:var(--font-family-main);font-size:28px;font-weight:600;line-height:32px}}
+
+
+
+/* Native radio labels remain direct flex items despite local ownership wrappers. */
+main[data-local-visitor-holder-info] .radio-container>[data-native-widget]{display:contents;}
+main[data-local-visitor-holder-info] .need-help-button{appearance:none;background:none;border:0;padding-inline:0;padding-bottom:0;font:inherit;color:inherit;cursor:pointer;}
