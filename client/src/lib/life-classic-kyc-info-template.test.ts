@@ -48,7 +48,9 @@ describe("Life Classic local KYC reference screen", () => {
       expect(previousCapturedPath(kyc, "life-classic")).toBe(
         `/${locale}/life-classic/flow/work-info`
       );
-      expect(nextCapturedPath(kyc)).toBeNull();
+      expect(nextCapturedPath(kyc)).toBe(
+        `/${locale}/life-classic/flow/beneficiary-info`
+      );
     }
   );
 

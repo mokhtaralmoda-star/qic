@@ -201,6 +201,10 @@
       "title": "قطر للتأمين | اشترِ تأمين السفر في دقيقتين🧳"
     },
     {
+      "path": "/ar/life-classic/flow/beneficiary-info",
+      "title": "من هو المستفيد؟ | تأمين كلاسيك"
+    },
+    {
       "path": "/ar/insurance-renewal",
       "title": "تجديد التأمين — خدمة غير مرتبطة"
     },
@@ -403,6 +407,10 @@
     {
       "path": "/en/travel-insurance/outbound/contacts",
       "title": "🧳 Buy Travel Insurance Policy in 2 Mins | QIC"
+    },
+    {
+      "path": "/en/life-classic/flow/beneficiary-info",
+      "title": "Who will be the beneficiary? | Life Classic"
     },
     {
       "path": "/en/insurance-renewal",

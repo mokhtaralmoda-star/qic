@@ -1,6 +1,7 @@
 import type { LifeClassicFlowPlansContext } from "./life-classic-flow-plans-controls";
 import {
   isLifeClassicKycInfoRoute,
+  lifeClassicBeneficiaryInfoPreviewPath,
   lifeClassicWorkInfoPreviewPath,
 } from "./life-classic-reference-flow";
 
@@ -117,15 +118,11 @@ const noticeCopy = {
     unavailable:
       "لم تتوفر خيارات الدول في المرجع العام؛ لم نستخدم خيارات تخمينية أو نرسل بيانات.",
     help: "طلب الدعم الأصلي غير مُرسل في النسخة المحلية؛ هذه رسالة مساعدة محلية آمنة فقط.",
-    complete:
-      "هذه معاينة محلية فقط؛ لم تُرسل بيانات ولم تتم الموافقة على أي قبول مالي أو طبي.",
   },
   en: {
     unavailable:
       "Country options are unavailable in the public reference; no guessed options or data were used.",
     help: "The original support request is not submitted in this local version; this is only a safe local help notice.",
-    complete:
-      "This is a local preview only; no data was submitted and no financial or medical acceptance was claimed.",
   },
 } as const;
 
@@ -662,7 +659,8 @@ export function installLifeClassicKycInfoControls(
   };
   const continueLocally = (event: Event): void => {
     stop(event);
-    if (validate()) context.onNotice(noticeCopy[context.locale].complete);
+    if (!validate()) return;
+    context.navigate(lifeClassicBeneficiaryInfoPreviewPath(context.locale));
   };
 
   covers.forEach(cover => {

@@ -172,7 +172,8 @@ export default function OriginalFlowPage({
   useEffect(() => {
     if (
       capture?.route !== "life-classic/flow/work-info" &&
-      capture?.route !== "life-classic/flow/kyc-info"
+      capture?.route !== "life-classic/flow/kyc-info" &&
+      capture?.route !== "life-classic/flow/beneficiary-info"
     )
       return;
     const badge = workBadge.current;
@@ -187,7 +188,8 @@ export default function OriginalFlowPage({
   useEffect(() => {
     if (
       (capture?.route !== "life-classic/flow/work-info" &&
-        capture?.route !== "life-classic/flow/kyc-info") ||
+        capture?.route !== "life-classic/flow/kyc-info" &&
+        capture?.route !== "life-classic/flow/beneficiary-info") ||
       !statusNote ||
       !workStatus.current
     )
@@ -682,8 +684,14 @@ export default function OriginalFlowPage({
     capture?.route === "life-classic/flow/personal-details";
   const isWorkInfo = capture?.route === "life-classic/flow/work-info";
   const isKycInfo = capture?.route === "life-classic/flow/kyc-info";
-  const hasOwnerFormReference = isWorkInfo || isKycInfo;
-  const ownerFormNoticeClass = isWorkInfo ? "work-info" : "kyc-info";
+  const isBeneficiaryInfo =
+    capture?.route === "life-classic/flow/beneficiary-info";
+  const hasOwnerFormReference = isWorkInfo || isKycInfo || isBeneficiaryInfo;
+  const ownerFormNoticeClass = isWorkInfo
+    ? "work-info"
+    : isKycInfo
+      ? "kyc-info"
+      : "beneficiary-info";
   const hasClassicReferenceTools =
     isPersonalDetails ||
     hasOwnerFormReference ||
@@ -741,18 +749,22 @@ export default function OriginalFlowPage({
                   ? "مبلغ3,523.00ر.ق والتواريخ مرجع الصورة؛ حقول العمل محلية ومؤقتة، بلا إرسال أو حفظ"
                   : isKycInfo
                     ? "مبلغ3,523.00ر.ق والتواريخ مرجع الصورة؛ إجابات النموذج محلية ومؤقتة، بلا إرسال أو حفظ"
-                    : capture.route === "life-classic/flow/limits"
-                      ? "أرقام لقطة بلس مرجعية؛ ليست تسعير كلاسيك أو عرضاً حياً"
-                      : "أسعار الصورة مرجعية وليست عرض سعر حي"
+                    : isBeneficiaryInfo
+                      ? "مبلغ3,523.00ر.ق والتواريخ مرجع الصورة؛ حقول المستفيد محلية ومؤقتة، بلا إرسال أو حفظ"
+                      : capture.route === "life-classic/flow/limits"
+                        ? "أرقام لقطة بلس مرجعية؛ ليست تسعير كلاسيك أو عرضاً حياً"
+                        : "أسعار الصورة مرجعية وليست عرض سعر حي"
               : isPersonalDetails
                 ? "655.00 QAR is a screenshot reference; file selection is local and temporary, with no submission or server storage"
                 : isWorkInfo
                   ? "3,523.00 QAR and dates are screenshot references; work fields are local and temporary, with no submission or storage"
                   : isKycInfo
                     ? "3,523.00 QAR and dates are screenshot references; form answers are local and temporary, with no submission or storage"
-                    : capture.route === "life-classic/flow/limits"
-                      ? "Plus screenshot figures only; not Classic pricing or a live quote"
-                      : "Screenshot prices are reference-only, not a live quote"}
+                    : isBeneficiaryInfo
+                      ? "3,523.00 QAR and dates are screenshot references; beneficiary fields are local and temporary, with no submission or storage"
+                      : capture.route === "life-classic/flow/limits"
+                        ? "Plus screenshot figures only; not Classic pricing or a live quote"
+                        : "Screenshot prices are reference-only, not a live quote"}
           </p>
         ) : null}
         {hasOwnerFormReference ? (
@@ -817,13 +829,17 @@ export default function OriginalFlowPage({
                       ? locale === "ar"
                         ? "العودة إلى العمل"
                         : "Back to work information"
-                      : capture.route === "life-classic/flow/limits"
+                      : isBeneficiaryInfo
                         ? locale === "ar"
-                          ? "العودة إلى الخطط"
-                          : "Back to plans"
-                        : locale === "ar"
-                          ? "العودة إلى كلاسيك"
-                          : "Back to Classic"}
+                          ? "العودة إلى النموذج"
+                          : "Back to the form"
+                        : capture.route === "life-classic/flow/limits"
+                          ? locale === "ar"
+                            ? "العودة إلى الخطط"
+                            : "Back to plans"
+                          : locale === "ar"
+                            ? "العودة إلى كلاسيك"
+                            : "Back to Classic"}
               </a>
               <span aria-hidden="true"> · </span>
               <a

@@ -494,7 +494,23 @@ function buildCalendarBody(
   body.append(calendar);
 }
 
-function anchorPortal(portal: HTMLElement, input: HTMLInputElement): void {
+function calendarTopWithinBoundary(
+  top: number,
+  height: number,
+  viewportBottom?: number
+): number {
+  const boundedTop =
+    typeof viewportBottom === "number" && Number.isFinite(viewportBottom)
+      ? Math.min(top, viewportBottom - height - 8)
+      : top;
+  return Math.max(8, Math.round(boundedTop));
+}
+
+function anchorPortal(
+  portal: HTMLElement,
+  input: HTMLInputElement,
+  viewportBottom?: () => number | undefined
+): void {
   const rect = input.getBoundingClientRect();
   const viewportWidth =
     window.innerWidth || document.documentElement.clientWidth || CALENDAR_WIDTH;
@@ -510,8 +526,10 @@ function anchorPortal(portal: HTMLElement, input: HTMLInputElement): void {
   if (top + estimatedHeight > viewportHeight - 8 && rect.top > estimatedHeight)
     top = rect.top - estimatedHeight - 8;
   left = Math.round(left);
-  top = Math.max(8, Math.round(top));
   portal.style.left = `${left}px`;
+  const height =
+    portal.firstElementChild?.getBoundingClientRect().height || estimatedHeight;
+  top = calendarTopWithinBoundary(top, height, viewportBottom?.());
   portal.style.top = `${top}px`;
 }
 
@@ -525,6 +543,8 @@ export type LifeClassicDatepickerOptions = {
   calendarLabel?: string;
   footerText?: () => string;
   relativeToDate?: Date;
+  /** Optional visible viewport boundary, e.g. the top of a fixed mobile footer. */
+  viewportBottom?: () => number | undefined;
 };
 
 /** Source-shaped local calendar. DOB defaults remain unchanged; policy dates use explicit bounds. */
@@ -605,6 +625,25 @@ export function installLifeClassicDatepicker(
       );
       active?.focus({ preventScroll: true });
     }
+    if (options.viewportBottom) {
+      anchorPortal(portal, input, options.viewportBottom);
+      if (overlay === "year") {
+        const list = outer.querySelector<HTMLElement>(
+          ".dp__overlay_container.dp__container_block"
+        );
+        const current = list?.querySelector<HTMLElement>(
+          '[data-local-overlay-year][aria-selected="true"]'
+        );
+        if (list && current) {
+          const itemRect = current.getBoundingClientRect();
+          const listRect = list.getBoundingClientRect();
+          list.scrollTop +=
+            itemRect.top -
+            listRect.top -
+            (list.clientHeight - itemRect.height) / 2;
+        }
+      }
+    }
   };
 
   const open = (focusMenu = false) => {
@@ -658,7 +697,7 @@ export function installLifeClassicDatepicker(
     portal.append(outer);
     main.append(portal);
     portal.addEventListener("click", onPortalClick);
-    anchorPortal(portal, input);
+    anchorPortal(portal, input, options.viewportBottom);
     render();
     if (focusMenu) outer.focus({ preventScroll: true });
     else input.focus({ preventScroll: true });
@@ -792,7 +831,7 @@ export function installLifeClassicDatepicker(
   document.addEventListener("keydown", onDocumentKeyDown, true);
 
   const onViewportChange = () => {
-    if (portal) anchorPortal(portal, input);
+    if (portal) anchorPortal(portal, input, options.viewportBottom);
   };
   window.addEventListener("resize", onViewportChange);
   window.addEventListener("scroll", onViewportChange, true);
@@ -816,6 +855,7 @@ export function installLifeClassicDatepicker(
 }
 
 export const __lifeClassicDatepickerTest = {
+  calendarTopWithinBoundary,
   inBounds,
   isoDate,
   monthContains,

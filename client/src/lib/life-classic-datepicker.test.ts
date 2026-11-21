@@ -5,6 +5,7 @@ import {
   lifeClassicBirthBounds,
 } from "./life-classic-date-rules";
 import {
+  __lifeClassicDatepickerTest,
   getLifeClassicCalendarCells,
   getLifeClassicMonthOverlay,
   getLifeClassicYearOverlay,
@@ -19,6 +20,26 @@ const source = readFileSync(
 );
 
 describe("Life Classic local DOB datepicker helpers", () => {
+  it("keeps the measured beneficiary calendar above a fixed footer", () => {
+    const place = __lifeClassicDatepickerTest.calendarTopWithinBoundary;
+    expect(place(426, 334, 680)).toBe(338);
+    expect(place(19, 334, 680)).toBe(19);
+    expect(place(426, 430, 680)).toBe(242);
+    expect(place(426, 334, 300)).toBe(8);
+  });
+
+  it("preserves default placement when no viewport boundary is supplied", () => {
+    const place = __lifeClassicDatepickerTest.calendarTopWithinBoundary;
+    expect(place(426, 334)).toBe(426);
+    expect(place(426, 334, Number.NaN)).toBe(426);
+    expect(place(-5, 334)).toBe(8);
+    expect(source).toContain("if (options.viewportBottom)");
+    expect(source).toContain(
+      "const itemRect = current.getBoundingClientRect()"
+    );
+    expect(source).toContain("list.scrollTop +=");
+  });
+
   it("reuses the source-backed default month and exact date bounds", () => {
     expect(LIFE_CLASSIC_DEFAULT_YEAR).toBe(1991);
     expect(bounds.min).toEqual(new Date(1956, 10, 20));

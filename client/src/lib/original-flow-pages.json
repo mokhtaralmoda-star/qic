@@ -917,7 +917,7 @@
       "htmlKey": "life-health/ar-kyc-info.html",
       "styleHref": "/qic-pages/life-classic-flow-kyc-info-ar.css?v=kyc-v19-r1",
       "sourceUrl": "https://qic.online/ar/life-classic/flow/kyc-info",
-      "blocker": "واجهة غير رسمية؛ الإجابات محلية ومؤقتة دون إرسال أو حفظ، ولا تحقق KYC أو تصنيف طبي/مالي فعلي. مبلغ3,523.00ر.ق والتواريخ مرجع الصورة وليست سعراً حياً؛ المستفيد والدفع غير منقولين.",
+      "blocker": "واجهة غير رسمية؛ الإجابات محلية ومؤقتة دون إرسال أو حفظ، ولا تحقق KYC أو تصنيف طبي/مالي فعلي. مبلغ3,523.00ر.ق والتواريخ مرجع الصورة وليست سعراً حياً؛ الدفع وما بعده غير منقول.",
       "provenance": "public-template",
       "previousRoute": "life-classic/flow/work-info",
       "entry": false,
@@ -931,8 +931,9 @@
         "Source-backed public KycInfo template, exact Arabic/English catalog questions, and supplied empty Arabic screenshot; not a submitted application.",
         "Yes/No answers, comments, declaration, and source tax-residence fields remain DOM-only and are cleared on departure or locale change. Country choices are an anonymous public reference snapshot, not personal lookup.",
         "The independent Plus 3,523.00 total and dates remain screenshot references; cover descriptions are generic verified Plus copy, not a personalized 3,523-QAR service payload.",
-        "The second tax-residence title is an untranslated source key absent from the public dictionary; no new translation is invented. No medical/financial acceptance, original analytics, provider saveLead, KYC/identity submission, beneficiary, payment, or insurance issuance is called."
-      ]
+        "The second tax-residence title is an untranslated source key absent from the public dictionary; no new translation is invented. No medical/financial acceptance, original analytics, provider saveLead, KYC/identity submission or payment, or insurance issuance is called."
+      ],
+      "nextRoute": "life-classic/flow/beneficiary-info"
     },
     {
       "productId": "life-health",
@@ -991,7 +992,7 @@
       "htmlKey": "life-health/en-kyc-info.html",
       "styleHref": "/qic-pages/life-classic-flow-kyc-info-en.css?v=kyc-v19-r1",
       "sourceUrl": "https://qic.online/en/life-classic/flow/kyc-info",
-      "blocker": "Unofficial UI; answers are local and temporary, with no submission or storage and no actual KYC or medical/financial classification. 3,523.00 QAR and dates are screenshot references, not live pricing. Beneficiary/payment are not transferred.",
+      "blocker": "Unofficial UI; answers are local and temporary, with no submission or storage and no actual KYC or medical/financial classification. 3,523.00 QAR and dates are screenshot references, not live pricing. Payment and later service stages are not transferred.",
       "provenance": "public-template",
       "previousRoute": "life-classic/flow/work-info",
       "entry": false,
@@ -1005,8 +1006,9 @@
         "Source-backed public KycInfo template and exact English catalog translations, not a live English application state.",
         "Yes/No answers, comments, declaration, and source tax-residence fields remain DOM-only and are cleared on departure or locale change. Country choices are an anonymous public reference snapshot, not personal lookup.",
         "The independent Plus 3,523.00 total and dates remain screenshot references; cover descriptions are generic verified Plus copy, not a personalized 3,523-QAR service payload.",
-        "The second tax-residence title is an untranslated source key absent from the public dictionary; no new translation is invented. No medical/financial acceptance, original analytics, provider saveLead, KYC/identity submission, beneficiary, payment, or insurance issuance is called."
-      ]
+        "The second tax-residence title is an untranslated source key absent from the public dictionary; no new translation is invented. No medical/financial acceptance, original analytics, provider saveLead, KYC/identity submission or payment, or insurance issuance is called."
+      ],
+      "nextRoute": "life-classic/flow/beneficiary-info"
     },
     {
       "productId": "school",
@@ -1085,6 +1087,60 @@
       "blocker": "Following screens are incomplete without additional reference; no data is sent.",
       "entry": true,
       "sourceFailures": []
+    },
+    {
+      "productId": "life-health",
+      "locale": "ar",
+      "route": "life-classic/flow/beneficiary-info",
+      "entryRoute": "life-health-protection/flow",
+      "title": "من هو المستفيد؟ | تأمين كلاسيك",
+      "htmlKey": "life-health/ar-beneficiary-info.html",
+      "styleHref": "/qic-pages/life-classic-flow-beneficiary-info-ar.css?v=beneficiary-v20-r1",
+      "sourceUrl": "https://qic.online/ar/life-classic/flow/beneficiary-info",
+      "blocker": "واجهة غير رسمية؛ حقول المستفيد محلية ومؤقتة بلا إرسال أو حفظ أو تقديم طلب تأمين. مبلغ3,523.00ر.ق والتواريخ مرجع الصورة وليس تسعيراً حياً؛ لا دفع أو قبول فعلي.",
+      "provenance": "public-template",
+      "previousRoute": "life-classic/flow/kyc-info",
+      "entry": false,
+      "sourceUrls": [
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/beneficiaryInfo-Bmm04M3Q.js",
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/beneficiaryInfo-CctQdHct.css"
+      ],
+      "missingRuntime": [
+        "Public BeneficiaryInfo component, source styles, generic reference catalogs, and supplied empty Arabic screenshot; not a submitted beneficiary application.",
+        "Gender, relationship, name, date, QID, residence, nationality, phone, and email stay DOM-only and clear on departure/locale change. Catalogs are anonymous snapshots and contain no person lookup.",
+        "Source relationship choices are not gender-filtered; Qatar ID is unconditional and phone country is locked to QA. No invented foreign passport or relationship branches.",
+        "The independent Plus 3,523.00 total and dates remain screenshot references; generic public cover copy is not a personalized quote payload.",
+        "No original analytics, saveLead, identity check, beneficiary submission, payment, or insurance issuance. Valid Continue only explains the local boundary; no fabricated next-stage UI.",
+        "Literal beneficiary QID/email translation keys are absent from captured public dictionaries; labels use verified shared QIC copies, not claimed as source-confirmed values for those keys.",
+        "Source date window is today minus 100 calendar years through today, default January 1991. Native public helper renders 194 nationalities from 197 raw rows, preserves repeated nonblank codes; no invented empty-code options."
+      ]
+    },
+    {
+      "productId": "life-health",
+      "locale": "en",
+      "route": "life-classic/flow/beneficiary-info",
+      "entryRoute": "life-health-protection/flow",
+      "title": "Who will be the beneficiary? | Life Classic",
+      "htmlKey": "life-health/en-beneficiary-info.html",
+      "styleHref": "/qic-pages/life-classic-flow-beneficiary-info-en.css?v=beneficiary-v20-r1",
+      "sourceUrl": "https://qic.online/en/life-classic/flow/beneficiary-info",
+      "blocker": "Unofficial UI; beneficiary fields are local and temporary with no submission, storage, or insurance application. 3,523.00 QAR and dates are screenshot references, not live pricing; no payment or actual acceptance.",
+      "provenance": "public-template",
+      "previousRoute": "life-classic/flow/kyc-info",
+      "entry": false,
+      "sourceUrls": [
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/beneficiaryInfo-Bmm04M3Q.js",
+        "https://static.qic.online/apps/life-sales-flow/b1797e0d/assets/beneficiaryInfo-CctQdHct.css"
+      ],
+      "missingRuntime": [
+        "Public BeneficiaryInfo component, source styles, generic reference catalogs, and supplied empty Arabic screenshot; not a submitted beneficiary application.",
+        "Gender, relationship, name, date, QID, residence, nationality, phone, and email stay DOM-only and clear on departure/locale change. Catalogs are anonymous snapshots and contain no person lookup.",
+        "Source relationship choices are not gender-filtered; Qatar ID is unconditional and phone country is locked to QA. No invented foreign passport or relationship branches.",
+        "The independent Plus 3,523.00 total and dates remain screenshot references; generic public cover copy is not a personalized quote payload.",
+        "No original analytics, saveLead, identity check, beneficiary submission, payment, or insurance issuance. Valid Continue only explains the local boundary; no fabricated next-stage UI.",
+        "Literal beneficiary QID/email translation keys are absent from captured public dictionaries; labels use verified shared QIC copies, not claimed as source-confirmed values for those keys.",
+        "Source date window is today minus 100 calendar years through today, default January 1991. Native public helper renders 194 nationalities from 197 raw rows, preserves repeated nonblank codes; no invented empty-code options."
+      ]
     }
   ]
 }
