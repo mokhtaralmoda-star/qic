@@ -16,6 +16,23 @@ describe("source normal OCR visitor landing", () => {
     expect(css).toContain(".ds-base-dropdown[data-local-dropdown]");
     expect(css).not.toMatch(/visitors"\]\s+\[data-local-dropdown\]\s*\{/);
   });
+  it("uses the registry as the sole native coverage owner", () => {
+    const home = readFileSync(
+      new URL("../pages/Home.tsx", import.meta.url),
+      "utf8"
+    );
+    const controller = readFileSync(
+      new URL("./product-controls/visitors.ts", import.meta.url),
+      "utf8"
+    );
+    expect(home).not.toContain("installVisitorCoverageControls");
+    expect(controller).toContain(
+      "const coverageCleanup = installNativeVisitorCoverageControls("
+    );
+    expect(controller).not.toContain(
+      "const coverageCleanup = installVisitorCoverageControls(root, context)"
+    );
+  });
   for (const locale of ["ar", "en"]) {
     it(`${locale}: uses normal source scopes and form targets, not the prefill variant`, () => {
       const html = readHero(locale);
@@ -31,7 +48,7 @@ describe("source normal OCR visitor landing", () => {
       expect(html).not.toMatch(/<input[^>]+value=/);
     });
 
-    it(`${locale}: retains the normal source section order, not prefill cover cards`, () => {
+    it(`${locale}: retains the normal hero with the reference inbound coverage cards`, () => {
       const html = readHero(locale);
       const sections = [
         "ooredoo-banner",
@@ -45,10 +62,32 @@ describe("source normal OCR visitor landing", () => {
       const positions = sections.map(section => html.indexOf(section));
       expect(positions.every(position => position >= 0)).toBe(true);
       expect(positions).toEqual([...positions].sort((a, b) => a - b));
-      expect(html.match(/class="landing-includes__item"/g)).toHaveLength(5);
-      expect(html).not.toMatch(/covercards|mvhi/);
-      expect(html).toContain("/pdf/visitors/policy-wording.pdf");
-      expect(html).toContain("/pdf/visitors/visitors-tob.pdf");
+      expect(html).not.toContain('class="landing-includes__item"');
+      expect(html).toContain("landing-includes__wrapper--visitors-inbound");
+      expect(
+        html.match(/class="visitors-covers-card visitors-covers-block__card"/g)
+      ).toHaveLength(2);
+      expect(
+        html.match(/class="visitors-covers-card__item-title"/g)
+      ).toHaveLength(8);
+      expect(html).toContain("visitors-mvhi-block");
+      const mvhiTags = html.match(
+        /<(?:div|p|img)\b[^>]*class="visitors-mvhi-block(?:__[^" ]*)?(?: [^"]*)?"[^>]*>/g
+      );
+      expect(mvhiTags).toHaveLength(5);
+      for (const tag of mvhiTags ?? []) {
+        expect(tag).toContain('data-v-2b053ccb=""');
+      }
+      expect(html).toContain(
+        locale === "ar" ? "تفاصيل التغطية" : "What’s covered"
+      );
+      expect(html).toContain("64290c0940a45eef993c.png");
+      expect(html).toContain("a42abe589f809a3a4cbf.png");
+      expect(html).toContain(`aria-controls="visitors-${locale}-health-modal"`);
+      expect(html).toContain(
+        `aria-controls="visitors-${locale}-belongings-modal"`
+      );
+      expect(html).not.toContain("data-local-modal-trigger");
       expect(html.match(/data-local-visitor-slide=/g)).toHaveLength(3);
     });
 

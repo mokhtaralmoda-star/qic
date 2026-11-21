@@ -6,6 +6,17 @@ const templates = import.meta.glob<string>(
 );
 const installedRoots = new WeakMap<HTMLElement, VisitorCoverageCleanup>();
 
+type ModalListeners = {
+  source: HTMLElement;
+  onClick: (event: Event) => void;
+  onKeydown: (event: KeyboardEvent) => void;
+};
+
+type OverflowSnapshot = {
+  value: string;
+  priority: string;
+};
+
 /** Bind the two exact public coverage dialogs, with the native localized shells. */
 export function installVisitorCoverageControls(
   root: HTMLElement,
@@ -21,20 +32,53 @@ export function installVisitorCoverageControls(
   ).slice(0, 2);
   let opened: HTMLElement | null = null;
   let trigger: HTMLElement | null = null;
-  let previousOverflow = "";
-  const close = () => {
-    if (!opened) return;
-    opened.remove();
-    opened = null;
-    document.body.style.overflow = previousOverflow;
+  let modalListeners: ModalListeners | null = null;
+  let overflowSnapshot: OverflowSnapshot | null = null;
+
+  const detachModalListeners = () => {
+    if (!modalListeners) return;
+    modalListeners.source.removeEventListener(
+      "click",
+      modalListeners.onClick,
+      true
+    );
+    modalListeners.source.removeEventListener(
+      "keydown",
+      modalListeners.onKeydown
+    );
+    modalListeners = null;
+  };
+
+  const restoreOverflow = () => {
+    if (!overflowSnapshot) return;
+    document.body.style.setProperty(
+      "overflow",
+      overflowSnapshot.value,
+      overflowSnapshot.priority
+    );
+    overflowSnapshot = null;
+  };
+
+  const close = (expectedSource?: HTMLElement) => {
+    if (expectedSource && expectedSource !== opened) return;
+    const current = opened;
+    if (current) {
+      detachModalListeners();
+      current.remove();
+      opened = null;
+    }
+    restoreOverflow();
     if (trigger?.isConnected) trigger.focus({ preventScroll: true });
     trigger = null;
   };
+
   const listeners = triggers.map((button, index) => {
     const kind = index === 0 ? "health" : "belongings";
+    const dialogId = `visitors-${locale}-${kind}-modal`;
     button.type = "button";
     button.dataset.localAction = "visitor-coverage";
     button.setAttribute("aria-haspopup", "dialog");
+    button.setAttribute("aria-controls", dialogId);
     const open = (event: Event) => {
       event.preventDefault();
       event.stopPropagation();
@@ -56,6 +100,7 @@ export function installVisitorCoverageControls(
       source.lang = locale;
       const dialog =
         source.querySelector<HTMLElement>(".ds-modal__root") ?? source;
+      dialog.id = dialogId;
       dialog.tabIndex = -1;
       dialog.setAttribute("role", "dialog");
       dialog.setAttribute("aria-modal", "true");
@@ -64,54 +109,61 @@ export function installVisitorCoverageControls(
         title.id = `visitors-${locale}-${kind}-title`;
         dialog.setAttribute("aria-labelledby", title.id);
       }
-      source.addEventListener(
-        "click",
-        e => {
-          const target = e.target;
-          if (
-            target instanceof Element &&
-            target.closest(
-              ".ds-modal__backdrop,.ds-modal__close-btn,.ds-modal__footer-close"
-            )
-          ) {
-            e.preventDefault();
-            e.stopPropagation();
-            close();
-          }
-        },
-        true
-      );
-      source.addEventListener("keydown", e => {
-        if (e.key === "Escape") {
-          e.preventDefault();
-          e.stopPropagation();
-          close();
+      const onClick = (event: Event) => {
+        if (source !== opened) return;
+        const target = event.target;
+        if (
+          target instanceof Element &&
+          target.closest(
+            ".ds-modal__backdrop,.ds-modal__close-btn,.ds-modal__footer-close"
+          )
+        ) {
+          event.preventDefault();
+          event.stopPropagation();
+          close(source);
+        }
+      };
+      const onKeydown = (event: KeyboardEvent) => {
+        if (source !== opened) return;
+        if (event.key === "Escape") {
+          event.preventDefault();
+          event.stopPropagation();
+          close(source);
           return;
         }
-        if (e.key !== "Tab") return;
+        if (event.key !== "Tab") return;
         const fields = Array.from(
           source.querySelectorAll<HTMLElement>(
             'a[href],button:not([disabled]),[tabindex="0"]'
           )
         ).filter(node => node.getClientRects().length);
         if (!fields.length) {
-          e.preventDefault();
+          event.preventDefault();
           return;
         }
         if (
-          e.shiftKey &&
+          event.shiftKey &&
           (document.activeElement === fields[0] ||
             document.activeElement === dialog)
         ) {
-          e.preventDefault();
+          event.preventDefault();
           fields.at(-1)?.focus();
-        } else if (!e.shiftKey && document.activeElement === fields.at(-1)) {
-          e.preventDefault();
+        } else if (
+          !event.shiftKey &&
+          document.activeElement === fields.at(-1)
+        ) {
+          event.preventDefault();
           fields[0].focus();
         }
-      });
-      previousOverflow = document.body.style.overflow;
-      document.body.style.overflow = "hidden";
+      };
+      modalListeners = { source, onClick, onKeydown };
+      source.addEventListener("click", onClick, true);
+      source.addEventListener("keydown", onKeydown);
+      overflowSnapshot = {
+        value: document.body.style.getPropertyValue("overflow"),
+        priority: document.body.style.getPropertyPriority("overflow"),
+      };
+      document.body.style.setProperty("overflow", "hidden");
       main.append(source);
       dialog.focus({ preventScroll: true });
     };

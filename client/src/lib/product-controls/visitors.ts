@@ -6,6 +6,7 @@ import { qatarPhoneDigits } from "../local-phone";
 import { installVisitorPhoneFocus } from "../visitor-phone-focus";
 import { installVisitorPhoneCountries } from "../visitor-phone-countries";
 import { installVisitorNormalLanding } from "../visitor-normal-landing";
+import { installVisitorCoverageControls as installNativeVisitorCoverageControls } from "../visitor-coverage-controls";
 
 export type VisitorLocale = "ar" | "en";
 
@@ -742,10 +743,12 @@ export function installVisitorControls(
   context: VisitorControlContext
 ): () => void {
   installedRoots.get(root)?.();
-  const coverageCleanup = installVisitorCoverageControls(root, context);
-
   const main = mainFor(root);
-  if (!main) return coverageCleanup;
+  if (!main) return () => {};
+  const coverageCleanup = installNativeVisitorCoverageControls(
+    root,
+    visitorLocaleForMain(main)
+  );
   const normalCleanup = installVisitorNormalLanding(main, context);
   const sharedCleanup = () => {
     normalCleanup();

@@ -23,7 +23,6 @@ import {
   sourcePhoneError,
 } from "@/lib/source-phone-rules";
 import { enableLocalPreviewControls } from "@/lib/local-form-controls";
-import { installVisitorCoverageControls } from "@/lib/visitor-coverage-controls";
 import { installSourceProductDialogs } from "@/lib/source-product-dialogs";
 import { installRegisteredProductControls } from "@/lib/product-controls";
 import { installFeedbackLayout } from "@/lib/feedback-layout";
@@ -231,8 +230,6 @@ export default function Home({
 
     if (product) {
       cleanups.push(enableLocalPreviewControls(element));
-      if (product.id === "visitors")
-        cleanups.push(installVisitorCoverageControls(element, locale));
       cleanups.push(installSourceProductDialogs(element, product.id, locale));
       element
         .querySelectorAll<HTMLInputElement>(
