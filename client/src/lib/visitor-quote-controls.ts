@@ -23,8 +23,8 @@ import {
   type VisitorQuotePreview,
 } from "./visitor-quote-context";
 import {
+  calculateVisitorNormalEndDate,
   getVisitorNormalNationalities,
-  getVisitorNormalPeriod,
   parseVisitorNormalDate,
 } from "./visitor-normal-form";
 import {
@@ -58,12 +58,10 @@ export function formatLocalVisitorQuotePeriod(
     data.trip.durationDays < 1
   )
     return "—";
-  const period = getVisitorNormalPeriod(
-    start,
-    data.trip.durationDays,
-    data.locale
-  );
-  return `${period.startText.trim()} - ${period.endText.trim()}`;
+  const end = calculateVisitorNormalEndDate(start, data.trip.durationDays);
+  // QuoteWidget uses Visitor.f/Ao (EN d MMM yyyy, AR RLM+d MMMM yyyy),
+  // not the long-month formatter used by the travel-date input.
+  return `${formatVisitorHolderDateDisplay(start, data.locale)} - ${formatVisitorHolderDateDisplay(end, data.locale)}`;
 }
 function nativeButton(
   document: Document,
@@ -233,6 +231,38 @@ export function installVisitorQuoteControls(
     main
       .querySelector(".inbound-addon")
       ?.classList.toggle("inbound-addon--selected", addonSelected);
+    main
+      .querySelector("[data-local-quote-selection]")
+      ?.classList.toggle("is-selected", addonSelected);
+    main
+      .querySelectorAll<HTMLElement>("[data-local-quote-row-icon]")
+      .forEach(icon => {
+        icon.classList.toggle("quote-icon--action", addonSelected);
+        icon.classList.toggle("quote-icon--tertiary", !addonSelected);
+        icon
+          .querySelectorAll<SVGElement>("[data-local-addon-row-symbol]")
+          .forEach(symbol => {
+            symbol.toggleAttribute(
+              "hidden",
+              symbol.dataset.localAddonRowSymbol !==
+                (addonSelected ? "on" : "off")
+            );
+          });
+      });
+    const summary = main.querySelector<HTMLElement>(
+      "[data-local-quote-addon-summary]"
+    );
+    if (summary) summary.hidden = !addonSelected;
+    const personCount = main.querySelector<HTMLElement>(
+      "[data-local-quote-person-count]"
+    );
+    if (personCount) {
+      personCount.hidden = data.visitors.length <= 1;
+      personCount.textContent = ` x${data.visitors.length}\u00a0\u00a0 `;
+    }
+    main
+      .querySelectorAll<HTMLElement>("[data-local-quote-per-person]")
+      .forEach(caption => (caption.hidden = data.visitors.length <= 1));
     const button = main.querySelector<HTMLButtonElement>(
       "[data-local-quote-action=inbound-toggle]"
     );
@@ -252,7 +282,7 @@ export function installVisitorQuoteControls(
       icon.dataset.localQuoteSelectedIcon = addonSelected
         ? "check"
         : "add-circle";
-      icon
+      button
         .querySelectorAll<SVGElement>("[data-local-addon-symbol]")
         .forEach(symbol => {
           symbol.toggleAttribute(

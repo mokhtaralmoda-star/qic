@@ -42,8 +42,7 @@ type LocalizedQuoteCopy = {
 const copy = quoteCopy as Record<Locale, LocalizedQuoteCopy>;
 const templatePath = (locale: Locale) =>
   new URL(`./original-flows/visitors/${locale}-quote.html`, import.meta.url);
-const template = (locale: Locale) =>
-  readFileSync(templatePath(locale), "utf8");
+const template = (locale: Locale) => readFileSync(templatePath(locale), "utf8");
 const controllerSource = readFileSync(
   new URL("./visitor-quote-controls.ts", import.meta.url),
   "utf8"
@@ -55,8 +54,7 @@ function countMatches(source: string, pattern: RegExp): number {
 
 function extractTemplate(source: string, kind: "health" | "inbound"): string {
   const start = source.indexOf(`<template data-local-quote-modal="${kind}">`);
-  if (start < 0)
-    throw new Error(`Missing ${kind} quote modal template`);
+  if (start < 0) throw new Error(`Missing ${kind} quote modal template`);
   const end = source.indexOf("</template>", start);
   if (end < 0) throw new Error(`Unclosed ${kind} quote modal template`);
   return source.slice(start, end + "</template>".length);
@@ -146,15 +144,13 @@ function renderedQuoteLabelStrings(locale: Locale): string[] {
 }
 
 function localAssetPaths(source: string): string[] {
-  return [
-    ...source.matchAll(/(?:src|href)="(\/qic-[^"?#]+)"/g),
-  ].map(match => match[1]);
+  return [...source.matchAll(/(?:src|href)="(\/qic-[^"?#]+)"/g)].map(
+    match => match[1]
+  );
 }
 
 function publicAssetPath(assetPath: string): string {
-  return fileURLToPath(
-    new URL(`../../public${assetPath}`, import.meta.url)
-  );
+  return fileURLToPath(new URL(`../../public${assetPath}`, import.meta.url));
 }
 
 describe("Visitors quote source contract", () => {
@@ -166,7 +162,7 @@ describe("Visitors quote source contract", () => {
         locale,
         route: "visitors/quote",
         htmlKey: `visitors/${locale}-quote.html`,
-        styleHref: "/qic-pages/visitors-quote.css?v=quote-v28-r2",
+        styleHref: "/qic-pages/visitors-quote.css?v=quote-v30-r1",
         provenance: "public-template",
       });
       expect(productForPath(path)?.id).toBe("visitors");
@@ -208,27 +204,17 @@ describe("Visitors quote source contract", () => {
         );
       }
 
-      expect(health).toContain(
-        localized.quote.mandatory_block.annotation_1
-      );
+      expect(health).toContain(localized.quote.mandatory_block.annotation_1);
       expect(
-        countMatches(
-          health,
-          /class="ds-cell product-card-content__row"/g
-        )
+        countMatches(health, /class="ds-cell product-card-content__row"/g)
       ).toBe(3);
       for (const limit of ["35,000", "50,000", "10,000"])
         expect(health).toContain(limit);
 
       expect(
-        countMatches(
-          inbound,
-          /class="ds-cell product-card-content__row"/g
-        )
+        countMatches(inbound, /class="ds-cell product-card-content__row"/g)
       ).toBe(5);
-      expect(inbound).toContain(
-        localized.quote.inbound_block.annotation
-      );
+      expect(inbound).toContain(localized.quote.inbound_block.annotation);
       expect(localized.quote.inbound_block.button).toEqual({
         off: locale === "ar" ? "إضافة" : "Add",
         on: locale === "ar" ? "تمت الإضافة" : "Added",
@@ -266,15 +252,24 @@ describe("Visitors quote source contract", () => {
 
       expect(healthSections).toHaveLength(2);
       expect(
-        countMatches(healthSections[0], /class="ds-cell info-card-popup__item"/g)
+        countMatches(
+          healthSections[0],
+          /class="ds-cell info-card-popup__item(?: ds-cell--border)?"/g
+        )
       ).toBe(5);
       expect(
-        countMatches(healthSections[1], /class="ds-cell info-card-popup__item"/g)
+        countMatches(
+          healthSections[1],
+          /class="ds-cell info-card-popup__item(?: ds-cell--border)?"/g
+        )
       ).toBe(2);
       expect(inboundSections).toHaveLength(3);
       expect(
         inboundSections.map(section =>
-          countMatches(section, /class="ds-cell info-card-popup__item"/g)
+          countMatches(
+            section,
+            /class="ds-cell info-card-popup__item(?: ds-cell--border)?"/g
+          )
         )
       ).toEqual([4, 3, 3]);
 
@@ -321,6 +316,90 @@ describe("Visitors quote source contract", () => {
     );
     expect(controllerSource).toContain(
       'quote.inbound_block.button.${addonSelected ? "on" : "off"}'
+    );
+  });
+
+  it("retains native child scopes and CellQC padding rather than approximate overrides", () => {
+    for (const locale of locales) {
+      const source = template(locale);
+      const tags = [...source.matchAll(/<[a-z][^>]*>/gi)].map(
+        match => match[0]
+      );
+      for (const [className, scope, minimum] of [
+        ["product-card-header__text", "f4559333", 2],
+        ["product-card-header__description", "f4559333", 2],
+        ["product-card-content__title", "42b257b0", 8],
+        ["health-coverage__footer", "ff275edc", 1],
+        ["health-coverage__learn-more", "ff275edc", 1],
+        ["inbound-addon__footer", "9ad201e0", 1],
+        ["inbound-addon__learn-more", "9ad201e0", 1],
+        ["modal-content__title", "d46d1cc3", 2],
+        ["modal-content__footer", "d46d1cc3", 2],
+        ["info-card-popup__header-cell", "794c3923", 5],
+        ["info-card-popup__item-wrapper", "794c3923", 17],
+        ["ds-cell__inner", "af5179a0", 30],
+        ["accordion-header", "a438a573", 1],
+        ["list-insured__bottom", "9e33ec65", 1],
+        ["list-insured__controls", "9e33ec65", 1],
+        ["quote__checkout", "204ce1f2", 1],
+        ["quote__checkout-list", "204ce1f2", 1],
+      ] as const) {
+        const owned = tags.filter(tag =>
+          tag
+            .match(/class="([^"]*)"/)?.[1]
+            .split(/\s+/)
+            .includes(className)
+        );
+        expect(owned.length, `${locale} ${className}`).toBeGreaterThanOrEqual(
+          minimum
+        );
+        for (const tag of owned) expect(tag).toContain(`data-v-${scope}=""`);
+      }
+      expect(source).toContain("--v5d53dc44:var(--spacing-2)");
+      expect(source).toContain("--v5d53dc44:var(--spacing-4)");
+      expect(source).toContain("--v5d53dc44:var(--spacing-6)");
+      expect(source).toContain('class="product-card__footer"');
+      expect(source).toContain('style="grid-column:span 2"');
+    }
+    const css = readFileSync(
+      new URL("../../public/qic-pages/visitors-quote.css", import.meta.url),
+      "utf8"
+    );
+    expect(css).toContain(
+      ":is(main[data-local-visitor-quote],body:has(main[data-local-visitor-quote])) .info-card-popup__item-wrapper[data-v-794c3923]"
+    );
+    expect(css).toContain("grid-template-columns:24px 1fr auto;display:grid");
+    expect(css).toMatch(
+      /@media\s+\(width<=568px\).*modal-content__title\[data-v-d46d1cc3\]\{font-size:20px;line-height:24px\}/
+    );
+    expect(css).toMatch(
+      /@media\s+\(width<=768px\).*modal-content__footer\[data-v-d46d1cc3\]\{padding:var\(--spacing-5\) 0;flex-direction:column\}/
+    );
+    expect(css).not.toContain(".product-card-content__title .quote-icon{");
+    expect(css).not.toContain(
+      "body:has(main[data-local-visitor-quote]) .modal-content__title{"
+    );
+  });
+
+  it("binds all five addon row symbols and the native selected-only summary to selection", () => {
+    for (const locale of locales) {
+      const source = template(locale);
+      expect(countMatches(source, /data-local-quote-row-icon=""/g)).toBe(5);
+      expect(countMatches(source, /data-local-addon-row-symbol="on"/g)).toBe(5);
+      expect(countMatches(source, /data-local-addon-row-symbol="off"/g)).toBe(
+        5
+      );
+      expect(source).toContain('data-local-quote-addon-summary=""');
+      expect(source).toContain('data-local-quote-person-count=""');
+      expect(source).toContain('data-local-quote-per-person=""');
+      expect(source).toContain('data-source-i18n-key="per_person"');
+      expect(source).toContain('class="quote__checkout-list-wrapper--inbound"');
+      expect(source).toContain('class="quote__checkout-list-item total-price"');
+    }
+    expect(controllerSource).toContain("summary.hidden = !addonSelected");
+    expect(controllerSource).toContain("symbol.dataset.localAddonRowSymbol");
+    expect(controllerSource).toContain(
+      "personCount.hidden = data.visitors.length <= 1"
     );
   });
 });
