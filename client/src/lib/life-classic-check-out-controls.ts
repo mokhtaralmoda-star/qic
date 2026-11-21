@@ -1,4 +1,10 @@
 import type { LifeClassicFlowPlansContext } from "./life-classic-flow-plans-controls";
+import { buildLifeClassicCheckOutEditMarkup } from "./life-classic-check-out-edit-markup";
+import {
+  installLifeClassicCheckOutEditControls,
+  type CheckoutEditField,
+  type CheckoutEditValues,
+} from "./life-classic-check-out-edit-controls";
 import {
   clearLifeClassicCheckOutPreview,
   consumeLifeClassicCheckOutPreview,
@@ -218,14 +224,14 @@ function genderLabel(locale: "ar" | "en", gender: string): string {
 
 function valueForPreview(
   locale: "ar" | "en",
-  preview: LifeClassicCheckOutBeneficiaryPreview | null,
+  preview: Partial<CheckoutEditValues> | null,
   field: LifeClassicCheckOutPreviewField
 ): string {
   if (!preview) return "";
-  if (field === "gender") return genderLabel(locale, preview.gender);
+  if (field === "gender") return genderLabel(locale, preview.gender ?? "");
   if (field === "dob")
     return formatLifeClassicCheckOutDate(locale, preview.dob);
-  return preview[field];
+  return preview[field] ?? "";
 }
 
 export function installLifeClassicCheckOutControls(
@@ -354,6 +360,12 @@ export function installLifeClassicCheckOutControls(
   let paymentUi: LifeClassicCheckOutPaymentUi = "idle";
   let currentPreview: LifeClassicCheckOutBeneficiaryPreview | null =
     consumeLifeClassicCheckOutPreview(context.locale);
+  let currentOwner: Partial<CheckoutEditValues> | null = null;
+  let currentBeneficiaryEdits: Partial<CheckoutEditValues> | null = null;
+  let editDialog: HTMLElement | null = null;
+  let editControls: ReturnType<
+    typeof installLifeClassicCheckOutEditControls
+  > | null = null;
   let cleaned = false;
   let mediaQuery: MatchMediaLike | null = null;
   let termsReturnFocus: HTMLElement | null = null;
@@ -371,25 +383,43 @@ export function installLifeClassicCheckOutControls(
   };
 
   const renderPreview = (): void => {
+    const beneficiary = currentBeneficiaryEdits ?? currentPreview;
     names.forEach(element => {
       const owner = element.dataset.localCheckoutName;
       setText(
         element,
-        owner === "beneficiary" ? (currentPreview?.fullName ?? "") : ""
+        owner === "beneficiary"
+          ? (beneficiary?.fullName ?? "")
+          : owner === "policyholder"
+            ? (currentOwner?.fullName ?? "")
+            : ""
       );
     });
     rowValues.forEach(element => {
       const raw = element.dataset.localCheckoutValue ?? "";
       const [owner, field] = raw.split(".");
-      const value =
+      let value = "";
+      if (
         owner === "beneficiary" &&
         previewFields.includes(field as LifeClassicCheckOutPreviewField)
-          ? valueForPreview(
-              context.locale,
-              currentPreview,
-              field as LifeClassicCheckOutPreviewField
-            )
-          : "";
+      )
+        value = valueForPreview(
+          context.locale,
+          beneficiary,
+          field as LifeClassicCheckOutPreviewField
+        );
+      else if (owner === "policyholder" && currentOwner) {
+        const ownerField = (
+          field === "profession" ? "occupation" : field
+        ) as CheckoutEditField;
+        const rawValue = currentOwner[ownerField] ?? "";
+        value =
+          field === "gender"
+            ? genderLabel(context.locale, rawValue)
+            : field === "dob" || field === "policyStartDate"
+              ? formatLifeClassicCheckOutDate(context.locale, rawValue)
+              : rawValue;
+      }
       setText(element, value);
     });
   };
@@ -517,9 +547,6 @@ export function installLifeClassicCheckOutControls(
     event.stopPropagation();
     event.stopImmediatePropagation();
   };
-  const requestEdit = (): void => {
-    context.onNotice(editBoundaryNotice(context.locale));
-  };
   const closeTerms = (): void => {
     if (!termsDialog) return;
     setHidden(termsDialog, true);
@@ -532,6 +559,7 @@ export function installLifeClassicCheckOutControls(
     termsReturnFocus = null;
   };
   const openPaymentTerms = (opener: HTMLElement): void => {
+    editControls?.close();
     if (!termsDialog) {
       context.onNotice(paymentTermsMissingNotice(context.locale));
       return;
@@ -548,6 +576,43 @@ export function installLifeClassicCheckOutControls(
     termsDialog
       .querySelector<HTMLElement>("button[data-local-checkout-close-terms]")
       ?.focus?.();
+  };
+  // The source templates contain no customer values; mount native local forms
+  // after the generic page classifier has finished processing static inputs.
+  if (typeof scope.ownerDocument.createElement === "function") {
+    const host = scope.ownerDocument.createElement("div");
+    host.innerHTML = buildLifeClassicCheckOutEditMarkup(context.locale);
+    editDialog = host.firstElementChild as HTMLElement | null;
+    if (editDialog) {
+      scope.appendChild(editDialog);
+      editControls = installLifeClassicCheckOutEditControls(scope, {
+        locale: context.locale,
+        getValues: party =>
+          party === "policyholder"
+            ? { ...currentOwner }
+            : { ...(currentBeneficiaryEdits ?? currentPreview) },
+        onSave: (party, values) => {
+          if (cleaned) return;
+          if (party === "policyholder") currentOwner = { ...values };
+          else currentBeneficiaryEdits = { ...values };
+          renderPreview();
+          context.onNotice(
+            context.locale === "ar"
+              ? "حُفظ التعديل مؤقتاً داخل هذه الصفحة فقط؛ لم تُرسل البيانات إلى خدمة التأمين ولم يتغير السعر المرجعي."
+              : "Edits saved temporarily on this page only; no data was sent to an insurance service and the reference price is unchanged."
+          );
+        },
+        onNotice: context.onNotice,
+      });
+    }
+  }
+  const requestEdit = (
+    party: LifeClassicCheckOutSection,
+    opener: HTMLElement
+  ): void => {
+    closeTerms();
+    if (editControls) editControls.open(party, opener);
+    else context.onNotice(editBoundaryNotice(context.locale));
   };
   const click = (event: MouseEvent): void => {
     const target = asElement(event.target);
@@ -566,7 +631,7 @@ export function installLifeClassicCheckOutControls(
       const section = edit.dataset.localCheckoutEdit;
       if (section === "policyholder" || section === "beneficiary") {
         stop(event);
-        requestEdit();
+        requestEdit(section, edit);
       }
       return;
     }
@@ -577,7 +642,7 @@ export function installLifeClassicCheckOutControls(
       if (section !== "policyholder" && section !== "beneficiary") return;
       stop(event);
       if (isMobileViewport(scope.ownerDocument)) {
-        requestEdit();
+        requestEdit(section, toggle);
       } else {
         expanded[section] = !expanded[section];
         renderSections();
@@ -747,6 +812,12 @@ export function installLifeClassicCheckOutControls(
     }
     // Never retain personally entered preview text after leaving or remounting.
     currentPreview = null;
+    currentOwner = null;
+    currentBeneficiaryEdits = null;
+    editControls?.cleanup();
+    editControls = null;
+    editDialog?.remove();
+    editDialog = null;
     clearLifeClassicCheckOutPreview();
     closeTerms();
     setError("terms", false);

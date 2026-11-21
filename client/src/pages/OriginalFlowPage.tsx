@@ -783,8 +783,8 @@ export default function OriginalFlowPage({
             data-local-checkout-preview-note
           >
             {locale === "ar"
-              ? "بيانات صاحب الوثيقة والعمل السابقة لا تُحفظ، لذلك تبقى قيم ملخصها فارغة. يُعرض المستفيد الحالي محلياً لمرة واحدة ويُمسح عند المغادرة أو تغيير اللغة."
-              : "Earlier policyholder and work details are not retained, so their summary values remain empty. The current local beneficiary is shown once and clears on departure or language change."}
+              ? "لا تُستعاد بيانات صاحب الوثيقة والعمل السابقة. يمكنك تعديل الملخص وحفظه مؤقتاً داخل هذه الصفحة فقط؛ تُمسح القيم عند المغادرة أو تغيير اللغة ولا تُرسل إلى خدمة التأمين."
+              : "Earlier policyholder and work details are not restored. You can edit and save the summary temporarily on this page only; values clear on departure or language change and are not sent to an insurance service."}
           </p>
         ) : null}
         {hasOwnerFormReference ? (

@@ -239,9 +239,7 @@
           "styleHref": "/qic-pages/car-quote-load-error-ar.css",
           "provenance": "observed",
           "blocker": "حالة خطأ المصدر المرصودة؛ لا إعادة تسعير أو سجلات خطأ أو تواصل من النسخة.",
-          "sourceUrls": [
-            "https://qic.online/ar/car-insurance/flow/quote"
-          ],
+          "sourceUrls": ["https://qic.online/ar/car-insurance/flow/quote"],
           "missingRuntime": [
             "Actual source returned error before summary loading; details and quote retries were not opened or submitted.",
             "English labels derive from public i18n, not a live English quote reload.",
@@ -488,9 +486,7 @@
           "styleHref": "/qic-pages/car-quote-load-error-en.css",
           "provenance": "public-template",
           "blocker": "Observed Arabic error structure with public English source copy; no quote retry, error logs or contact from this preview.",
-          "sourceUrls": [
-            "https://qic.online/ar/car-insurance/flow/quote"
-          ],
+          "sourceUrls": ["https://qic.online/ar/car-insurance/flow/quote"],
           "missingRuntime": [
             "Actual source returned error before summary loading; details and quote retries were not opened or submitted.",
             "English labels derive from public i18n, not a live English quote reload.",
@@ -1153,9 +1149,9 @@
       "entryRoute": "life-health-protection/flow",
       "title": "تأكيد وإتمام الدفع | تأمين كلاسيك",
       "htmlKey": "life-health/ar-check-out.html",
-      "styleHref": "/qic-pages/life-classic-flow-check-out-ar.css?v=checkout-v21-r1",
+      "styleHref": "/qic-pages/life-classic-flow-check-out-ar.css?v=checkout-v22-r1",
       "sourceUrl": "https://qic.online/ar/life-classic/flow/check-out",
-      "blocker": "واجهة غير رسمية محلية بلا دفع أو إصدار تأمين؛ السعر والفترة مرجعان ثابتان، وقيم صاحب الوثيقة غير محفوظة. تحرير الملخص ووثيقة شروط التأمين غير متصلين.",
+      "blocker": "واجهة غير رسمية محلية بلا دفع أو إصدار تأمين؛ السعر والفترة مرجعان ثابتان. التعديل والحفظ مؤقتان داخل الصفحة فقط، دون استعادة بيانات سابقة أو اتصال بخدمة التأمين؛ وثيقة شروط التأمين غير متاحة.",
       "provenance": "public-template",
       "previousRoute": "life-classic/flow/beneficiary-info",
       "entry": false,
@@ -1167,7 +1163,7 @@
       ],
       "missingRuntime": [
         "Public source title, ordered policyholder/beneficiary sections, source CSS and native local controls; no original runtime bundle or original flow was executed.",
-        "Policyholder is open only on desktop; mobile cards are closed and edit arrows respond with an explicit local boundary, not a fake saved update. Source service-backed edit dialogs remain unavailable.",
+        "Policyholder is expanded only on desktop. Edit buttons and mobile card headers open source-ordered AR/EN policyholder/beneficiary forms with searchable static lists, locked DOB, validation and leave confirmation. Save updates only current-page volatile summary values; saveLead/getQuote remain excluded.",
         "Current beneficiary preview is consumed once for the matching locale and cleared on departure/back/language. Earlier owner/work values remain empty; no personal values are recovered from attachments.",
         "Five cover descriptions and 3,523.00 QAR/dates remain independent reference copy, not a live or personalized quote.",
         "DC/NAPS and CC/Visa/Mastercard only. Initial method null/terms false; DC consent shows a local boundary button, CC consent shows only an empty SDK mount container and disables the checkbox as source. No card inputs, SDK, payment token, redirect, submission, quote, analytics or insurance issuance.",
@@ -1182,9 +1178,9 @@
       "entryRoute": "life-health-protection/flow",
       "title": "Confirm and pay | Life Classic",
       "htmlKey": "life-health/en-check-out.html",
-      "styleHref": "/qic-pages/life-classic-flow-check-out-en.css?v=checkout-v21-r1",
+      "styleHref": "/qic-pages/life-classic-flow-check-out-en.css?v=checkout-v22-r1",
       "sourceUrl": "https://qic.online/en/life-classic/flow/check-out",
-      "blocker": "Unofficial local UI with no payment or insurance issuance; price and dates are static references, policyholder values are not retained. Summary editing and insurance wordings are not connected.",
+      "blocker": "Unofficial local UI with no payment or insurance issuance; price and dates are static references. Editing and saving are temporary on this page only, without restoring earlier values or contacting an insurance service; insurance wordings are unavailable.",
       "provenance": "public-template",
       "previousRoute": "life-classic/flow/beneficiary-info",
       "entry": false,
@@ -1196,7 +1192,7 @@
       ],
       "missingRuntime": [
         "Public source title, ordered policyholder/beneficiary sections, source CSS and native local controls; no original runtime bundle or original flow was executed.",
-        "Policyholder is open only on desktop; mobile cards are closed and edit arrows respond with an explicit local boundary, not a fake saved update. Source service-backed edit dialogs remain unavailable.",
+        "Policyholder is expanded only on desktop. Edit buttons and mobile card headers open source-ordered AR/EN policyholder/beneficiary forms with searchable static lists, locked DOB, validation and leave confirmation. Save updates only current-page volatile summary values; saveLead/getQuote remain excluded.",
         "Current beneficiary preview is consumed once for the matching locale and cleared on departure/back/language. Earlier owner/work values remain empty; no personal values are recovered from attachments.",
         "Five cover descriptions and 3,523.00 QAR/dates remain independent reference copy, not a live or personalized quote.",
         "DC/NAPS and CC/Visa/Mastercard only. Initial method null/terms false; DC consent shows a local boundary button, CC consent shows only an empty SDK mount container and disables the checkbox as source. No card inputs, SDK, payment token, redirect, submission, quote, analytics or insurance issuance.",

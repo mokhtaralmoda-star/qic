@@ -23,7 +23,7 @@ describe("Source-backed local Life Classic Checkout", () => {
       const page = captureForPath(path)!;
       expect(page.productId).toBe("life-health");
       expect(page.provenance).toBe("public-template");
-      expect(page.styleHref).toContain("checkout-v21-r1");
+      expect(page.styleHref).toContain("checkout-v22-r1");
       expect(previousCapturedPath(page, "life-classic")).toBe(
         `/${locale}/life-classic/flow/beneficiary-info`
       );
