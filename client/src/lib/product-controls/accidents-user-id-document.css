@@ -1,0 +1,23 @@
+/* Public PAB document: LTR html/body and native thin root scrollbar (10px in
+   the comparison browser). Keep field RTL inside the captured main. The
+   surrounding app's 6px styled scrollbar must not alter this tall page.
+   These declarations release automatically when the QID main is removed. */
+:is(html, body):has(main[data-product-id="accidents-flow-user-id"]) {
+  direction: ltr;
+}
+/* Native chunk-vendors-eb885095.30ba6bda.css document rule. */
+html:has(main[data-product-id="accidents-flow-user-id"]) {
+  scrollbar-width: thin;
+  scrollbar-color: #b3c0c8 hsla(0, 0%, 92%, 0.2);
+}
+:is(html, body):has(
+    main[data-product-id="accidents-flow-user-id"]
+  )::-webkit-scrollbar,
+:is(html, body):has(
+    main[data-product-id="accidents-flow-user-id"]
+  )::-webkit-scrollbar-track,
+:is(html, body):has(
+    main[data-product-id="accidents-flow-user-id"]
+  )::-webkit-scrollbar-thumb {
+  all: revert;
+}

@@ -105,7 +105,9 @@ describe("native public PAB nationality contract", () => {
       expect(
         previousCapturedPath(nationality, "personal-accident-insurance")
       ).toBe(`/${locale}/personal-accident-insurance/user-gender`);
-      expect(nextCapturedPath(nationality)).toBeNull();
+      expect(nextCapturedPath(nationality)).toBe(
+        `/${locale}/personal-accident-insurance/user-id`
+      );
       expect(nationality.provenance).toBe("observed");
     }
   });

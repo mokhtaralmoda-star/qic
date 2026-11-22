@@ -970,7 +970,8 @@ export default function OriginalFlowPage({
           ) : null}
           {(product.id === "car" ||
             capture.route === "visitors/holder-info" ||
-            capture.route === "visitors/quote") &&
+            capture.route === "visitors/quote" ||
+            capture.route === "personal-accident-insurance/user-id") &&
           captureForPath(
             `/${locale === "ar" ? "en" : "ar"}/${capture.route}`
           ) ? (

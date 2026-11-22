@@ -139,14 +139,15 @@
         "https://qic.online/ar/personal-accident-insurance/user-nationality",
         "https://static.qic.online/apps/pabfront/efc64e06/js/5582.50ca8add.js"
       ],
-      "blocker": "الجنسية منقولة بقائمتها العامة؛ الاختيار محلي مؤقت ولا إرسال أو حفظ. المرحلة التالية غير منقولة ولا عرض تأمين أو دفع أو إصدار.",
+      "blocker": "متابعة الجنسية تفتح بيانات البطاقة المحلية دون تمرير أو حفظ أو إرسال الاختيار؛ لا تحقق هوية حي أو عرض أو دفع أو إصدار.",
       "entry": false,
       "provenance": "observed",
       "previousRoute": "personal-accident-insurance/user-gender",
+      "nextRoute": "personal-accident-insurance/user-id",
       "missingRuntime": [
         "Source public nationality options/codes/flags and locale-specific order, 75%/62% progress, search and validation are local frontend behavior only.",
         "No gender, nationality, name or birth date is carried in URLs, saved or submitted; source setNationalityCode/loadNextPage runtime is never executed.",
-        "Subsequent insurance-period, quote/payment/issuance stages are not transferred or claimed."
+        "Continuation opens the captured local QID page only; insurance-period, members, quote/payment/issuance stages remain untransferred."
       ]
     },
     {
@@ -162,14 +163,61 @@
         "https://qic.online/en/personal-accident-insurance/user-nationality",
         "https://static.qic.online/apps/pabfront/efc64e06/js/5582.50ca8add.js"
       ],
-      "blocker": "Nationality is captured with its public list; choices are temporary and local, with no submission or storage. The following stage is not transferred; no quote, payment or issuance.",
+      "blocker": "Nationality Proceed opens local QID details without carrying, saving or submitting the choice; no live identity verification, quote, payment or issuance.",
       "entry": false,
       "provenance": "observed",
       "previousRoute": "personal-accident-insurance/user-gender",
+      "nextRoute": "personal-accident-insurance/user-id",
       "missingRuntime": [
         "Source public nationality options/codes/flags and locale-specific order, 75%/62% progress, search and validation are local frontend behavior only.",
         "No gender, nationality, name or birth date is carried in URLs, saved or submitted; source setNationalityCode/loadNextPage runtime is never executed.",
-        "Subsequent insurance-period, quote/payment/issuance stages are not transferred or claimed."
+        "Continuation opens the captured local QID page only; insurance-period, members, quote/payment/issuance stages remain untransferred."
+      ]
+    },
+    {
+      "productId": "accidents",
+      "locale": "ar",
+      "route": "personal-accident-insurance/user-id",
+      "entryRoute": "personal-accident-insurance/flow",
+      "title": "أدخل بيانات البطاقة القطرية الخاصة بك",
+      "htmlKey": "accidents/ar-user-id.html",
+      "styleHref": "/qic-pages/accidents-flow-user-id.css",
+      "sourceUrl": "https://qic.online/ar/personal-accident-insurance/user-id",
+      "sourceUrls": [
+        "https://qic.online/ar/personal-accident-insurance/user-id",
+        "https://static.qic.online/apps/pabfront/efc64e06/js/4446.3a567deb.js"
+      ],
+      "blocker": "الرقم والصلاحية مؤقتان محلياً؛ التحقق من الصيغة فقط وليس الهوية. المرحلة التالية غير منقولة ولا إرسال بيانات أو عرض أو دفع أو إصدار.",
+      "entry": false,
+      "provenance": "observed",
+      "previousRoute": "personal-accident-insurance/user-nationality",
+      "missingRuntime": [
+        "Native public form, 87%/75% progress, QID11digits/start2or3, tomorrow..today+30years datepicker and expiry-help diagrams are local frontend behavior only.",
+        "No source getuserdatabycivilid, verification loader, setUserQid or next-service callback is executed; no QID/date is stored, carried in URLs or submitted.",
+        "Source user-startdate/members and subsequent quote/payment/issuance are not transferred or claimed."
+      ]
+    },
+    {
+      "productId": "accidents",
+      "locale": "en",
+      "route": "personal-accident-insurance/user-id",
+      "entryRoute": "personal-accident-insurance/flow",
+      "title": "Enter your QID details",
+      "htmlKey": "accidents/en-user-id.html",
+      "styleHref": "/qic-pages/accidents-flow-user-id.css",
+      "sourceUrl": "https://qic.online/en/personal-accident-insurance/user-id",
+      "sourceUrls": [
+        "https://qic.online/en/personal-accident-insurance/user-id",
+        "https://static.qic.online/apps/pabfront/efc64e06/js/4446.3a567deb.js"
+      ],
+      "blocker": "QID and expiry are temporary and local; syntax checks are not identity verification. The following stage is not transferred; no submission, quote, payment or issuance.",
+      "entry": false,
+      "provenance": "observed",
+      "previousRoute": "personal-accident-insurance/user-nationality",
+      "missingRuntime": [
+        "Native public form, 87%/75% progress, QID11digits/start2or3, tomorrow..today+30years datepicker and expiry-help diagrams are local frontend behavior only.",
+        "No source getuserdatabycivilid, verification loader, setUserQid or next-service callback is executed; no QID/date is stored, carried in URLs or submitted.",
+        "Source user-startdate/members and subsequent quote/payment/issuance are not transferred or claimed."
       ]
     },
     {

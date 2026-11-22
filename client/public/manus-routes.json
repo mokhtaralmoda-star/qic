@@ -129,6 +129,10 @@
       "title": "إختر جنسيتك | QIC"
     },
     {
+      "path": "/ar/personal-accident-insurance/user-id",
+      "title": "أدخل بيانات البطاقة القطرية الخاصة بك"
+    },
+    {
       "path": "/ar/car-insurance/flow/chassis-number",
       "title": "بيانات سيارتك"
     },
@@ -359,6 +363,10 @@
     {
       "path": "/en/personal-accident-insurance/user-nationality",
       "title": "Select Your Nationality | QIC"
+    },
+    {
+      "path": "/en/personal-accident-insurance/user-id",
+      "title": "Enter your QID details"
     },
     {
       "path": "/en/car-insurance/flow/chassis-number",

@@ -1,5 +1,6 @@
 import type { AccidentsControlContext, AccidentsLocale } from "./accidents";
 import catalog from "./accidents-nationalities.json";
+import { accidentsNationalityIdPath } from "./accidents-user-id";
 import {
   accidentsNationalityScrollTarget,
   installAccidentsNationalityScrollbar,
@@ -39,10 +40,6 @@ export function accidentsPhoneAgent(agent: string): boolean {
   );
 }
 const requiredCopy = { ar: "اختر الجنسية", en: "Select Nationality" };
-const boundaryCopy = {
-  ar: "المرحلة التالية للجنسية غير منقولة بعد؛ الاختيار محلي فقط ولم تُرسل بيانات أو يُطلب عرض تأمين.",
-  en: "The stage after nationality has not been transferred yet; this choice is local only, with no data submitted or insurance quote requested.",
-};
 
 type SelectView = {
   multiselect: HTMLElement;
@@ -304,8 +301,8 @@ export function installAccidentsNationalityControls(
       error(true);
       return;
     }
-    // Deliberate local boundary, not a quote or a source dispatch/loadNextPage.
-    context.onNotice(boundaryCopy[context.locale]);
+    // Locale-only continuation; no nationality or personal data is carried.
+    context.navigate(accidentsNationalityIdPath(context.locale));
   };
   const onMouseDown = (event: MouseEvent) => {
     const target = event.target;
