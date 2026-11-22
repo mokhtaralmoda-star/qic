@@ -1,5 +1,6 @@
 import landingArMarkup from "./accidents/landing-ar.html?raw";
 import landingEnMarkup from "./accidents/landing-en.html?raw";
+import { installAccidentsDobControls } from "./accidents-dob";
 
 export type AccidentsLocale = "ar" | "en";
 export type AccidentsProtectionChoice =
@@ -7,7 +8,7 @@ export type AccidentsProtectionChoice =
   | "family"
   | "worker"
   | "family-worker";
-export type AccidentsRouteKind = "landing" | "name-gate" | "unknown";
+export type AccidentsRouteKind = "landing" | "name-gate" | "dob" | "unknown";
 
 export type AccidentsControlContext = {
   locale: AccidentsLocale;
@@ -23,9 +24,9 @@ const installedRoots = new WeakMap<HTMLElement, () => void>();
 // into the local URL while preserving any future source-confirmed keys here.
 const SOURCE_QUERY_KEYS: readonly string[] = [];
 
-const boundaryCopy = {
-  ar: "توقفت النسخة المحلية قبل إدخال أو إرسال بيانات الاسم؛ لم تُرصد المرحلة العامة التالية.",
-  en: "The local preview stops before name data is entered or sent; the next public stage was not observed.",
+const nameValidationCopy = {
+  ar: { required: "املأ الحقل", invalid: "صيغة غير صالحة" },
+  en: { required: "Fill in the field", invalid: "Invalid format" },
 };
 
 const unobservedBranchCopy = {
@@ -45,9 +46,10 @@ function routePath(route: string): string {
     .replace(/^\/+|\/+$/g, "");
 }
 
-/** Classify only the two accidents routes backed by the saved captures. */
+/** Classify only accidents routes backed by the saved public captures. */
 export function accidentsRouteKind(route: string): AccidentsRouteKind {
   const path = routePath(route);
+  if (path === "personal-accident-insurance/user-dob") return "dob";
   if (path === "personal-accident-insurance/user-name") return "name-gate";
   if (
     path === "personal-accident-insurance" ||
@@ -92,6 +94,23 @@ export function accidentsContinuationPath(
 ): string | null {
   if (choice !== "individual" && choice !== "family") return null;
   return `/${locale}/personal-accident-insurance/user-name${sourceQuerySuffix(route)}`;
+}
+
+// Source UserNameForm: reject an invalid edit atomically, rather than stripping
+// individual characters. Names never leave the DOM or enter continuation URLs.
+const sourceNameCharacters = /^([a-zA-Z-\s']|[\u0621-\u064a])*$/;
+export function accidentsNameEdit(previous: string, next: string): string {
+  return sourceNameCharacters.test(next) ? next : previous;
+}
+export function accidentsNameValid(value: string): boolean {
+  return (
+    Boolean(value.trim()) &&
+    sourceNameCharacters.test(value) &&
+    !/^[\s-_]+$/.test(value)
+  );
+}
+export function accidentsNameDobPath(locale: AccidentsLocale): string {
+  return `/${locale}/personal-accident-insurance/user-dob`;
 }
 
 function landingMarkup(locale: AccidentsLocale): string {
@@ -279,11 +298,14 @@ function installNameGate(
     field,
     disabled: field.disabled,
     readOnly: field.readOnly,
-    value: field.value,
     attributes: new Map(
-      ["aria-disabled", "autocomplete", "data-private", "data-hj-suppress"].map(
-        name => [name, sourceAttributeSnapshot(field, name)] as const
-      )
+      [
+        "aria-disabled",
+        "aria-invalid",
+        "autocomplete",
+        "data-private",
+        "data-hj-suppress",
+      ].map(name => [name, sourceAttributeSnapshot(field, name)] as const)
     ),
   }));
   fieldStates.forEach(({ field }) => {
@@ -297,6 +319,37 @@ function installNameGate(
     field.setAttribute("data-private", "true");
     field.setAttribute("data-hj-suppress", "");
   });
+  const acceptedValues = new Map(fields.map(field => [field, ""]));
+  const onInput = (event: Event) => {
+    const field = event.target;
+    if (!(field instanceof HTMLInputElement) || !acceptedValues.has(field))
+      return;
+    field.value = accidentsNameEdit(
+      acceptedValues.get(field) ?? "",
+      field.value
+    );
+    acceptedValues.set(field, field.value);
+    field.setCustomValidity("");
+    field.removeAttribute("aria-invalid");
+  };
+  const advance = () => {
+    if (fields.length !== 2) return;
+    const invalid = fields.filter(field => !accidentsNameValid(field.value));
+    fields.forEach(field => {
+      const copy = nameValidationCopy[context.locale];
+      const valid = accidentsNameValid(field.value);
+      field.setCustomValidity(
+        valid ? "" : field.value.trim() ? copy.invalid : copy.required
+      );
+      field.setAttribute("aria-invalid", String(!valid));
+    });
+    if (invalid.length) {
+      invalid[0].focus();
+      invalid[0].reportValidity();
+      return;
+    }
+    context.navigate(accidentsNameDobPath(context.locale));
+  };
 
   const gateDisabled = gate?.disabled ?? false;
   const gateAttributes = gate
@@ -308,8 +361,8 @@ function installNameGate(
     : null;
   if (gate) {
     gate.disabled = false;
-    gate.setAttribute("aria-disabled", "true");
-    gate.setAttribute("data-local-action", "blocked-submit");
+    gate.setAttribute("aria-disabled", "false");
+    gate.setAttribute("data-local-action", "accidents-name-continue");
   }
 
   const onGateClick = (event: MouseEvent) => {
@@ -321,26 +374,46 @@ function installNameGate(
     if (!trigger || !scope.contains(trigger)) return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    context.onNotice(boundaryCopy[context.locale]);
+    advance();
   };
   const onSubmit = (event: SubmitEvent) => {
     const form = event.target;
-    if (!(form instanceof HTMLFormElement) || !scope.contains(form)) return;
+    if (
+      !(form instanceof HTMLFormElement) ||
+      !(form === scope || scope.contains(form))
+    )
+      return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    context.onNotice(boundaryCopy[context.locale]);
+    advance();
+  };
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (
+      event.key !== "Enter" ||
+      !fields.includes(event.target as HTMLInputElement)
+    )
+      return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    advance();
   };
 
+  root.addEventListener("input", onInput, true);
   root.addEventListener("click", onGateClick, true);
   root.addEventListener("submit", onSubmit, true);
+  root.addEventListener("keydown", onKeyDown, true);
   return () => {
+    root.removeEventListener("input", onInput, true);
     root.removeEventListener("click", onGateClick, true);
     root.removeEventListener("submit", onSubmit, true);
+    root.removeEventListener("keydown", onKeyDown, true);
+    acceptedValues.clear();
     fieldStates.forEach(({ field, disabled, readOnly, attributes }) => {
       field.disabled = disabled;
       field.readOnly = readOnly;
       // Never restore a captured or typed personal name into the DOM.
       field.value = "";
+      field.setCustomValidity("");
       attributes.forEach((snapshot, name) =>
         restoreAttribute(field, name, snapshot)
       );
@@ -367,21 +440,30 @@ export function installAccidentsControls(
   if (previous) previous();
 
   const kind = accidentsRouteKind(context.route);
-  const isNameGate =
-    kind === "name-gate" ||
+  const isDob =
+    kind === "dob" ||
     root.querySelector(
-      ".pab-user-name, [data-product-id='accidents-flow-user-name']"
+      ".pab-user-dob, [data-product-id='accidents-flow-user-dob']"
     ) !== null;
+  const isNameGate =
+    !isDob &&
+    (kind === "name-gate" ||
+      root.querySelector(
+        ".pab-user-name, [data-product-id='accidents-flow-user-name']"
+      ) !== null);
   const isLanding =
+    !isDob &&
     !isNameGate &&
     (kind === "landing" ||
       root.querySelector(".offer-pab__form, .offer-pab") !== null);
 
-  const cleanup = isNameGate
-    ? installNameGate(root, context)
-    : isLanding
-      ? installLanding(root, context)
-      : () => {};
+  const cleanup = isDob
+    ? installAccidentsDobControls(root, context)
+    : isNameGate
+      ? installNameGate(root, context)
+      : isLanding
+        ? installLanding(root, context)
+        : () => {};
   installedRoots.set(root, cleanup);
   return () => {
     const current = installedRoots.get(root);

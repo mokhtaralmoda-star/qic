@@ -9,7 +9,8 @@
       "htmlKey": "accidents/ar-user-name.html",
       "styleHref": "/qic-pages/accidents-flow-user-name-ar.css",
       "sourceUrl": "https://qic.online/ar/personal-accident-insurance/user-name",
-      "blocker": "الشاشات التالية غير مكتملة دون مرجع إضافي؛ لا إرسال بيانات.",
+      "blocker": "الاسم مدخل محلي فقط؛ متابعة تنقل إلى صفحة الميلاد المنقولة دون حفظ أو إرسال بيانات.",
+      "nextRoute": "personal-accident-insurance/user-dob",
       "entry": true,
       "sourceFailures": []
     },
@@ -22,9 +23,58 @@
       "htmlKey": "accidents/en-user-name.html",
       "styleHref": "/qic-pages/accidents-flow-user-name-en.css",
       "sourceUrl": "https://qic.online/en/personal-accident-insurance/user-name",
-      "blocker": "Following screens are incomplete without additional reference; no data is sent.",
+      "blocker": "Names are local-only inputs; Proceed opens the transferred birth-date page without saving or sending personal data.",
+      "nextRoute": "personal-accident-insurance/user-dob",
       "entry": true,
       "sourceFailures": []
+    },
+    {
+      "productId": "accidents",
+      "locale": "ar",
+      "route": "personal-accident-insurance/user-dob",
+      "entryRoute": "personal-accident-insurance/flow",
+      "title": "حدد تاريخ ميلادك | QIC",
+      "htmlKey": "accidents/ar-user-dob.html",
+      "styleHref": "/qic-pages/accidents-flow-user-dob.css",
+      "sourceUrl": "https://qic.online/ar/personal-accident-insurance/user-dob",
+      "sourceUrls": [
+        "https://qic.online/ar/personal-accident-insurance/user-dob",
+        "https://static.qic.online/apps/pabfront/efc64e06/js/8274.679a0c38.js",
+        "https://static.qic.online/apps/pabfront/efc64e06/js/chunk-vendors-eb8469a1.8524f60a.js"
+      ],
+      "blocker": "صفحة الميلاد عامة منقولة؛ الاختيارات محلية مؤقتة. المرحلة التالية غير منقولة، ولا إرسال تاريخ أو عرض تأمين.",
+      "entry": false,
+      "provenance": "observed",
+      "previousRoute": "personal-accident-insurance/user-name",
+      "missingRuntime": [
+        "No personal name or DOB is carried in URLs, saved across pages, or sent to QIC.",
+        "Native PAB date defaults, full-day 18–65 bounds, ordered lists and inline VCalendar are local frontend behavior only.",
+        "Source user-gender and later quote/payment/issuance stages are not transferred or claimed by this capture."
+      ]
+    },
+    {
+      "productId": "accidents",
+      "locale": "en",
+      "route": "personal-accident-insurance/user-dob",
+      "entryRoute": "personal-accident-insurance/flow",
+      "title": "Select Your Birth Date | QIC",
+      "htmlKey": "accidents/en-user-dob.html",
+      "styleHref": "/qic-pages/accidents-flow-user-dob.css",
+      "sourceUrl": "https://qic.online/en/personal-accident-insurance/user-dob",
+      "sourceUrls": [
+        "https://qic.online/en/personal-accident-insurance/user-dob",
+        "https://static.qic.online/apps/pabfront/efc64e06/js/8274.679a0c38.js",
+        "https://static.qic.online/apps/pabfront/efc64e06/js/chunk-vendors-eb8469a1.8524f60a.js"
+      ],
+      "blocker": "Transferred public birth-date page; choices are temporary and local. The next stage is not transferred; no date or insurance quote is submitted.",
+      "entry": false,
+      "provenance": "observed",
+      "previousRoute": "personal-accident-insurance/user-name",
+      "missingRuntime": [
+        "No personal name or DOB is carried in URLs, saved across pages, or sent to QIC.",
+        "Native PAB date defaults, full-day 18–65 bounds, ordered lists and inline VCalendar are local frontend behavior only.",
+        "Source user-gender and later quote/payment/issuance stages are not transferred or claimed by this capture."
+      ]
     },
     {
       "productId": "car",
@@ -239,9 +289,7 @@
           "styleHref": "/qic-pages/car-quote-load-error-ar.css",
           "provenance": "observed",
           "blocker": "حالة خطأ المصدر المرصودة؛ لا إعادة تسعير أو سجلات خطأ أو تواصل من النسخة.",
-          "sourceUrls": [
-            "https://qic.online/ar/car-insurance/flow/quote"
-          ],
+          "sourceUrls": ["https://qic.online/ar/car-insurance/flow/quote"],
           "missingRuntime": [
             "Actual source returned error before summary loading; details and quote retries were not opened or submitted.",
             "English labels derive from public i18n, not a live English quote reload.",
@@ -488,9 +536,7 @@
           "styleHref": "/qic-pages/car-quote-load-error-en.css",
           "provenance": "public-template",
           "blocker": "Observed Arabic error structure with public English source copy; no quote retry, error logs or contact from this preview.",
-          "sourceUrls": [
-            "https://qic.online/ar/car-insurance/flow/quote"
-          ],
+          "sourceUrls": ["https://qic.online/ar/car-insurance/flow/quote"],
           "missingRuntime": [
             "Actual source returned error before summary loading; details and quote retries were not opened or submitted.",
             "English labels derive from public i18n, not a live English quote reload.",

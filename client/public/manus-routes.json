@@ -117,6 +117,10 @@
       "title": "⛑️ اشترِ تأمين الحوادث الشخصية في دقيقتين | احصل على عرض سعر من QIC"
     },
     {
+      "path": "/ar/personal-accident-insurance/user-dob",
+      "title": "حدد تاريخ ميلادك | QIC"
+    },
+    {
       "path": "/ar/car-insurance/flow/chassis-number",
       "title": "بيانات سيارتك"
     },
@@ -335,6 +339,10 @@
     {
       "path": "/en/personal-accident-insurance/user-name",
       "title": "⛑️ Buy Personal Accident Benefit Insurance in 2 Mins | QIC"
+    },
+    {
+      "path": "/en/personal-accident-insurance/user-dob",
+      "title": "Select Your Birth Date | QIC"
     },
     {
       "path": "/en/car-insurance/flow/chassis-number",
