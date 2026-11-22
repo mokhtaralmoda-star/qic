@@ -50,7 +50,7 @@ const copy = {
     listHeader: "أضف أشخاص مؤمنين",
     addFirstFamily: "إضافة أول فرد من العائلة",
     addMoreFamily: "إضافة فرد من العائلة",
-    addDescription: "يمكنك إضافة أفراد أسرتك إلى وثيقتك حتى يتم تأمينهم أيضا",
+    addDescription: "يمكنك إضافة جميع أفراد أسرتك",
     addHeading: "أضف فرد الأسرة",
     editHeading: "تحديث المعلومات",
     proceed: "متابعة",
@@ -70,7 +70,7 @@ const copy = {
     listHeader: "Add Insured People",
     addFirstFamily: "Add Family Member",
     addMoreFamily: "Add Family Member",
-    addDescription: "You can add your household members to the insurance",
+    addDescription: "You can add all your family members",
     addHeading: "Add Household Member",
     editHeading: "Update Info",
     proceed: "Proceed",
@@ -138,11 +138,35 @@ function normalizeName(value: string): string {
   return value.replace(/[^A-Za-z '-]/g, "");
 }
 
-function actionText(node: HTMLElement, text: string, keepSvg = false): void {
+export function accidentsMembersAddIcon(hasMembers: boolean) {
+  return hasMembers
+    ? {
+        width: "25",
+        height: "24",
+        viewBox: "0 0 25 24",
+        path: "M13.5 5C13.5 4.44772 13.0523 4 12.5 4C11.9477 4 11.5 4.44772 11.5 5V11H5.5C4.94772 11 4.5 11.4477 4.5 12C4.5 12.5523 4.94772 13 5.5 13H11.5V19C11.5 19.5523 11.9477 20 12.5 20C13.0523 20 13.5 19.5523 13.5 19V13H19.5C20.0523 13 20.5 12.5523 20.5 12C20.5 11.4477 20.0523 11 19.5 11H13.5V5Z",
+        fill: "#5927FF",
+      }
+    : {
+        width: "24",
+        height: "25",
+        viewBox: "0 0 24 25",
+        path: "M13 5.5C13 4.94772 12.5523 4.5 12 4.5C11.4477 4.5 11 4.94772 11 5.5V11.5H5C4.44772 11.5 4 11.9477 4 12.5C4 13.0523 4.44772 13.5 5 13.5H11V19.5C11 20.0523 11.4477 20.5 12 20.5C12.5523 20.5 13 20.0523 13 19.5V13.5H19C19.5523 13.5 20 13.0523 20 12.5C20 11.9477 19.5523 11.5 19 11.5H13V5.5Z",
+        fill: "#F1F4F6",
+      };
+}
+
+function actionText(
+  node: HTMLElement,
+  text: string,
+  keepSvg = false,
+  iconFirst = true
+): void {
   const svg = keepSvg ? node.querySelector<SVGElement>("svg") : null;
   node.replaceChildren();
-  if (svg) node.append(svg);
+  if (svg && iconFirst) node.append(svg);
   node.append(node.ownerDocument.createTextNode(` ${text} `));
+  if (svg && !iconFirst) node.append(svg);
 }
 
 function setError(
@@ -551,14 +575,21 @@ export function installAccidentsMembersControls(
       members.length
         ? copy[context.locale].addMoreFamily
         : copy[context.locale].addFirstFamily,
-      true
+      true,
+      // The supplied family reference keeps + on the right in Arabic.
+      // English More uses the public render's text-then-SVG sequence.
+      members.length === 0 || context.locale === "ar"
     );
     const svg = add.querySelector<SVGElement>("svg");
-    svg
-      ?.querySelectorAll<SVGElement>("[fill]")
-      .forEach(path =>
-        path.setAttribute("fill", members.length ? "#5927FF" : "#F1F4F6")
-      );
+    const icon = accidentsMembersAddIcon(members.length > 0);
+    if (svg) {
+      svg.setAttribute("width", icon.width);
+      svg.setAttribute("height", icon.height);
+      svg.setAttribute("viewBox", icon.viewBox);
+      const path = svg.querySelector("path");
+      path?.setAttribute("d", icon.path);
+      path?.setAttribute("fill", icon.fill);
+    }
     add.classList.toggle("groupBtnMembers__btn_second", members.length > 0);
     const description = group.querySelector<HTMLElement>(
       ".groupBtnMembers__desc"

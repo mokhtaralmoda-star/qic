@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { accidentsMembersAddIcon } from "./accidents-members";
 import {
   accidentsMemberDateAllowed,
   accidentsMemberDateBounds,
@@ -52,10 +53,33 @@ describe("native accidents members local contract", () => {
     expect(controllerSource).toContain('value.replace(/[^A-Za-z \'-]/g, "")');
     expect(controllerSource).toContain("Add Insured People");
     expect(controllerSource).toContain("Add Household Member");
-    expect(controllerSource).toContain(
-      "You can add your household members to the insurance"
-    );
+    expect(controllerSource).toContain("You can add all your family members");
+    expect(controllerSource).toContain("يمكنك إضافة جميع أفراد أسرتك");
     expect(controllerSource).toContain("أضف فرد الأسرة");
+  });
+
+  it("switches the exact public first/More SVG, not only its fill", () => {
+    const first = accidentsMembersAddIcon(false);
+    const more = accidentsMembersAddIcon(true);
+    expect(first).toMatchObject({
+      width: "24",
+      height: "25",
+      viewBox: "0 0 24 25",
+      fill: "#F1F4F6",
+    });
+    expect(more).toMatchObject({
+      width: "25",
+      height: "24",
+      viewBox: "0 0 25 24",
+      fill: "#5927FF",
+    });
+    const publicRender = JSON.parse(
+      read("../../../../reference/v40-accidents-members/Members-rules.json")
+    ).render as string;
+    expect(publicRender).toContain(first.path);
+    expect(publicRender).toContain(more.path);
+    expect(more.path).not.toEqual(first.path);
+    expect(accidentsMembersAddIcon(false)).toEqual(first);
   });
 
   it("uses the native family-member QID syntax and member DOB bounds", () => {
