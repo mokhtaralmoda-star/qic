@@ -35,6 +35,10 @@ import {
   getVisitorPhoneCountryISO,
   syncVisitorPhoneCountry,
 } from "./visitor-phone-countries";
+import {
+  calculateVisitorMarketPrice,
+  formatVisitorMarketAmount,
+} from "./visitor-market-price";
 
 const installed = new WeakMap<HTMLElement, () => void>();
 const sourceCopy = copyData as Record<"ar" | "en", Record<string, unknown>>;
@@ -246,7 +250,61 @@ export function installVisitorQuoteControls(
       context.onNotice
     );
   };
+  const syncPrices = () => {
+    const price = calculateVisitorMarketPrice(
+      parseVisitorNormalDate(data.trip?.startDateISO) ? data.trip : null,
+      data.visitors.length,
+      addonSelected
+    );
+    const values: Record<string, number | null> = {
+      "health-premium": price.healthPerPerson,
+      "quote-premium": price.healthPerPerson,
+      "inbound-premium": price.addonPerPerson,
+      "addon-premium": price.addonTotal,
+      "total-premium": price.total,
+    };
+    main
+      .querySelectorAll<HTMLElement>("[data-local-price-kind]")
+      .forEach(host => {
+        const amount = values[host.dataset.localPriceKind ?? ""] ?? null;
+        const number = host.querySelector<HTMLElement>(
+          "[data-local-quote-price]"
+        );
+        if (number) number.textContent = formatVisitorMarketAmount(amount);
+        host.dataset.localValueState =
+          amount === null ? "unavailable" : "market-estimate";
+      });
+    let formula = main.querySelector<HTMLElement>(
+      "[data-local-market-formula]"
+    );
+    const summary = main.querySelector<HTMLElement>(
+      '[data-source-component="PriceSummary"]'
+    );
+    if (!formula && summary) {
+      formula = document.createElement("p");
+      formula.className = "quote-market-formula text-small-medium";
+      formula.dataset.localMarketFormula = "";
+      formula.setAttribute("aria-live", "polite");
+      summary.before(formula);
+    }
+    if (formula) {
+      formula.textContent =
+        price.months === null
+          ? locale === "ar"
+            ? "أكمل مدة التأمين وبيانات الزوار لحساب التقدير المحلي."
+            : "Complete the policy duration and visitors to calculate the local estimate."
+          : locale === "ar"
+            ? `تقدير الصحي: 50 ر.ق × ${price.months} شهر × ${data.visitors.length} زائر = ${formatVisitorMarketAmount(price.healthTotal)} ر.ق. دون رسوم أو خصومات مفترضة.`
+            : `Health estimate: QAR 50 × ${price.months} month(s) × ${data.visitors.length} visitor(s) = QAR ${formatVisitorMarketAmount(price.healthTotal)}. No assumed fees or discounts.`;
+      if (addonSelected && price.months !== null)
+        formula.textContent +=
+          locale === "ar"
+            ? ` تقدير الإضافة: 25 ر.ق × ${price.months} شهر × ${data.visitors.length} زائر = ${formatVisitorMarketAmount(price.addonTotal)} ر.ق (افتراض محلي، وليس تعرفة سوقية موثقة). الإجمالي مع الإضافة: ${formatVisitorMarketAmount(price.total)} ر.ق.`
+            : ` Add-on estimate: QAR 25 × ${price.months} month(s) × ${data.visitors.length} visitor(s) = QAR ${formatVisitorMarketAmount(price.addonTotal)} (a local assumption, not a verified market tariff). Total with add-on: QAR ${formatVisitorMarketAmount(price.total)}.`;
+    }
+  };
   const syncAddon = () => {
+    syncPrices();
     main
       .querySelector(".inbound-addon")
       ?.classList.toggle("inbound-addon--selected", addonSelected);

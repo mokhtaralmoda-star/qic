@@ -2485,3 +2485,8 @@ body:has(main[data-local-visitor-quote]) [data-local-quote-select-option]:focus-
 main[data-local-visitor-quote] fieldset.quote-payment-boundary{border:0;min-width:0;margin:0;padding:0}
 :is(main[data-local-visitor-quote],body:has(main[data-local-visitor-quote])) .quote-icon--payment{width:40px;height:24px;color:var(--colorIcnSrfGhost)}
 main[data-local-visitor-quote] .quote-icon--payment svg{display:block;width:100%;height:100%}
+/* Local market estimates are disclosed separately from the provider's native offer copy. */
+main[data-local-visitor-quote] .quote-market-notice,
+main[data-local-visitor-quote] .quote-market-formula{font-size:14px;line-height:20px;color:var(--colorTxtSrfSecondary);overflow-wrap:anywhere}
+main[data-local-visitor-quote] .quote-market-notice{margin:8px 0 0}
+main[data-local-visitor-quote] .quote-market-formula{margin:8px 0 12px}

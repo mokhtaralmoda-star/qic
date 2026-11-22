@@ -162,7 +162,7 @@ describe("Visitors quote source contract", () => {
         locale,
         route: "visitors/quote",
         htmlKey: `visitors/${locale}-quote.html`,
-        styleHref: "/qic-pages/visitors-quote.css?v=quote-v31-r1",
+        styleHref: "/qic-pages/visitors-quote.css?v=quote-v32-r1",
         provenance: "public-template",
       });
       expect(productForPath(path)?.id).toBe("visitors");
@@ -188,7 +188,7 @@ describe("Visitors quote source contract", () => {
     }
   });
 
-  it("keeps Health and Inbound as native source offers with exact copy, rows, and unknown prices", () => {
+  it("keeps Health and Inbound as native source offers with exact copy, rows, and empty initial price placeholders", () => {
     for (const locale of locales) {
       const source = template(locale);
       const localized = copy[locale];
@@ -323,6 +323,55 @@ describe("Visitors quote source contract", () => {
     expect(controllerSource).toContain(
       'quote.inbound_block.button.${addonSelected ? "on" : "off"}'
     );
+  });
+
+  it("discloses the local market estimator in both languages and updates every price slot without pretending an addon is free", () => {
+    for (const locale of locales) {
+      const source = template(locale);
+      expect(source).toContain('data-local-market-notice=""');
+      expect(source).toContain(
+        locale === "ar" ? "ليس عرض سعر من QIC" : "not a QIC quote"
+      );
+      expect(source).toContain(
+        locale === "ar"
+          ? "25 ر.ق لكل شهر ولكل زائر"
+          : "QAR 25 per month per visitor"
+      );
+      expect(source).toContain(
+        locale === "ar"
+          ? "افتراض محلي، وليس تعرفة سوقية موثقة"
+          : "a local assumption, not a verified market tariff"
+      );
+    }
+    expect(controllerSource).toContain("calculateVisitorMarketPrice(");
+    expect(controllerSource).toContain("syncPrices();");
+    expect(controllerSource).toContain(
+      '"health-premium": price.healthPerPerson'
+    );
+    expect(controllerSource).toContain(
+      '"quote-premium": price.healthPerPerson'
+    );
+    expect(controllerSource).toContain(
+      '"inbound-premium": price.addonPerPerson'
+    );
+    expect(controllerSource).toContain('"addon-premium": price.addonTotal');
+    expect(controllerSource).toContain('"total-premium": price.total');
+    expect(controllerSource).toContain('"market-estimate"');
+    expect(controllerSource).toContain("summary.before(formula)");
+  });
+
+  it("keeps the five fixed belongings and trip payout limits separate from premiums in both languages", () => {
+    for (const locale of locales) {
+      const source = template(locale);
+      const addon = source.slice(source.indexOf('class="inbound-addon'));
+      for (const limit of ["10,000", "1,500", "1,000", "5,000", "15,000"])
+        expect(renderedText(addon)).toContain(limit);
+      expect(source).toContain(
+        locale === "ar"
+          ? "حدود تعويض ثابتة، وليست تكلفة الإضافة"
+          : "fixed payout limits, not the add-on price"
+      );
+    }
   });
 
   it("retains native child scopes and CellQC padding rather than approximate overrides", () => {

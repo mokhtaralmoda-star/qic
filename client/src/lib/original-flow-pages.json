@@ -1261,9 +1261,9 @@
       "entryRoute": "visitors/quote",
       "title": "عرض سعرك",
       "htmlKey": "visitors/ar-quote.html",
-      "styleHref": "/qic-pages/visitors-quote.css?v=quote-v31-r1",
+      "styleHref": "/qic-pages/visitors-quote.css?v=quote-v32-r1",
       "sourceUrl": "https://qic.online/ar/visitors/quote",
-      "blocker": "عروض وتغطيات المصدر محلياً فقط؛ السعر الفعلي والدفع غير مرتبطين.",
+      "blocker": "حاسبة تقديرية محلية للصحي والإضافة؛ سعر QIC الفعلي والدفع غير مرتبطين.",
       "entry": false,
       "provenance": "public-template",
       "previousRoute": "visitors/holder-info",
@@ -1283,7 +1283,7 @@
         "Public QuoteSection/QuoteInsuredList and HealthCoverage/InboundAddon native templates, source CSS, public cover names/limits and native More modals; original executable application excluded.",
         "Name and detail rows come only from current local holder inputs, not attachment identities. Policy dates come only from public trip selections. Direct entry has no fabricated visitor or period. Volatile module scope is limited to same-language holder/quote; no persistence or personal URL/query/network.",
         "Health and Belongings and trip are the source branch represented by the user reference; QuoteInclusive is an alternative feature-flag branch, not a third invented offer. No unverified Ooredoo promotion.",
-        "singleQuotePrice, inboundPrice, totalPrice, quote number and available payment methods are original-service fields. Unknown premiums remain em dashes, not zero/example rates. No actual quote calculation, record save, analytics, checkout SDK, payment or insurance issuance."
+        "Original singleQuotePrice, inboundPrice, totalPrice, quote number and available payment methods remain unconnected service fields. The disclosed local health estimate is QAR50 times explicitly selected months times visitors, without assumed fees, discounts or age/nationality adjustments; V365 means12months. The user-approved belongings/trip add-on assumption is QAR25 per month per visitor, not a verified market or QIC tariff; selecting it adds its group cost to health, deselecting restores health only. Fixed coverage limits are not premiums. Invalid/missing inputs remain em dashes. No provider quote, record save, analytics, checkout SDK, payment or insurance issuance."
       ]
     },
     {
@@ -1293,9 +1293,9 @@
       "entryRoute": "visitors/quote",
       "title": "Your quote",
       "htmlKey": "visitors/en-quote.html",
-      "styleHref": "/qic-pages/visitors-quote.css?v=quote-v31-r1",
+      "styleHref": "/qic-pages/visitors-quote.css?v=quote-v32-r1",
       "sourceUrl": "https://qic.online/en/visitors/quote",
-      "blocker": "Local source offers and coverage only; live premium and payment are not connected.",
+      "blocker": "Local health and add-on estimates; live QIC premium and payment are not connected.",
       "entry": false,
       "provenance": "public-template",
       "previousRoute": "visitors/holder-info",
@@ -1315,7 +1315,7 @@
         "Public QuoteSection/QuoteInsuredList and HealthCoverage/InboundAddon native templates, source CSS, public cover names/limits and native More modals; original executable application excluded.",
         "Name and detail rows come only from current local holder inputs, not attachment identities. Policy dates come only from public trip selections. Direct entry has no fabricated visitor or period. Volatile module scope is limited to same-language holder/quote; no persistence or personal URL/query/network.",
         "Health and Belongings and trip are the source branch represented by the user reference; QuoteInclusive is an alternative feature-flag branch, not a third invented offer. No unverified Ooredoo promotion.",
-        "singleQuotePrice, inboundPrice, totalPrice, quote number and available payment methods are original-service fields. Unknown premiums remain em dashes, not zero/example rates. No actual quote calculation, record save, analytics, checkout SDK, payment or insurance issuance."
+        "Original singleQuotePrice, inboundPrice, totalPrice, quote number and available payment methods remain unconnected service fields. The disclosed local health estimate is QAR50 times explicitly selected months times visitors, without assumed fees, discounts or age/nationality adjustments; V365 means12months. The user-approved belongings/trip add-on assumption is QAR25 per month per visitor, not a verified market or QIC tariff; selecting it adds its group cost to health, deselecting restores health only. Fixed coverage limits are not premiums. Invalid/missing inputs remain em dashes. No provider quote, record save, analytics, checkout SDK, payment or insurance issuance."
       ]
     }
   ]
