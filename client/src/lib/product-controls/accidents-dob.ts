@@ -179,10 +179,13 @@ function label(date: Date, locale: AccidentsLocale): string {
     ? `${weekdays[date.getDay()]}، ${day} ${month} ${year}`
     : `${weekdays[date.getDay()]}, ${month} ${day}, ${year}`;
 }
-const boundaryCopy = {
-  ar: "المرحلة التالية لصفحة الميلاد غير منقولة بعد؛ لم يُرسل تاريخ الميلاد أو يُطلب عرض تأمين.",
-  en: "The stage after the birth-date page has not been transferred yet; no birth date was sent and no insurance quote was requested.",
+const invalidDateCopy = {
+  ar: "صيغة غير صالحة",
+  en: "Invalid format",
 };
+export function accidentsDobGenderPath(locale: AccidentsLocale): string {
+  return `/${locale}/personal-accident-insurance/user-gender`;
+}
 
 export function installAccidentsDobControls(
   root: HTMLElement,
@@ -201,6 +204,9 @@ export function installAccidentsDobControls(
   if (!calendar || !scope || !weeks || !monthInput || !yearInput)
     return () => {};
   const initialMarkup = calendar.innerHTML;
+  const gate = scope.querySelector<HTMLButtonElement>("button.mainBtn");
+  const gateAction = gate?.getAttribute("data-local-action") ?? null;
+  if (gate) gate.setAttribute("data-local-action", "accidents-dob-continue");
   const bounds = accidentsDobBounds();
   const years = accidentsDobYears(bounds);
   const highlightPrototype = weeks
@@ -411,6 +417,16 @@ export function installAccidentsDobControls(
   });
   updateFields();
 
+  const advance = () => {
+    closeMenus();
+    if (!accidentsDobAllowed(selected, bounds)) {
+      context.onNotice(invalidDateCopy[context.locale]);
+      return;
+    }
+    // No birth date is passed to the path, another page, storage or a request.
+    context.navigate(accidentsDobGenderPath(context.locale));
+  };
+
   const onMouseDown = (event: MouseEvent) => {
     const target = event.target;
     if (!(target instanceof Element)) return;
@@ -459,8 +475,7 @@ export function installAccidentsDobControls(
     } else if (gate && scope.contains(gate)) {
       event.preventDefault();
       event.stopImmediatePropagation();
-      closeMenus();
-      context.onNotice(boundaryCopy[context.locale]);
+      advance();
     }
   };
   const onKeyDown = (event: KeyboardEvent) => {
@@ -551,7 +566,7 @@ export function installAccidentsDobControls(
       return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    context.onNotice(boundaryCopy[context.locale]);
+    advance();
   };
   root.addEventListener("mousedown", onMouseDown, true);
   root.addEventListener("click", onClick, true);
@@ -569,5 +584,9 @@ export function installAccidentsDobControls(
     document.removeEventListener("mousedown", onOutside);
     calendar.innerHTML = initialMarkup;
     selected = accidentsDobDefault();
+    if (gate) {
+      if (gateAction === null) gate.removeAttribute("data-local-action");
+      else gate.setAttribute("data-local-action", gateAction);
+    }
   };
 }

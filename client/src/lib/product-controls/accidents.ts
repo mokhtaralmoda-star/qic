@@ -1,6 +1,7 @@
 import landingArMarkup from "./accidents/landing-ar.html?raw";
 import landingEnMarkup from "./accidents/landing-en.html?raw";
 import { installAccidentsDobControls } from "./accidents-dob";
+import { installAccidentsGenderControls } from "./accidents-gender";
 
 export type AccidentsLocale = "ar" | "en";
 export type AccidentsProtectionChoice =
@@ -8,7 +9,12 @@ export type AccidentsProtectionChoice =
   | "family"
   | "worker"
   | "family-worker";
-export type AccidentsRouteKind = "landing" | "name-gate" | "dob" | "unknown";
+export type AccidentsRouteKind =
+  | "landing"
+  | "name-gate"
+  | "dob"
+  | "gender"
+  | "unknown";
 
 export type AccidentsControlContext = {
   locale: AccidentsLocale;
@@ -49,6 +55,7 @@ function routePath(route: string): string {
 /** Classify only accidents routes backed by the saved public captures. */
 export function accidentsRouteKind(route: string): AccidentsRouteKind {
   const path = routePath(route);
+  if (path === "personal-accident-insurance/user-gender") return "gender";
   if (path === "personal-accident-insurance/user-dob") return "dob";
   if (path === "personal-accident-insurance/user-name") return "name-gate";
   if (
@@ -440,30 +447,40 @@ export function installAccidentsControls(
   if (previous) previous();
 
   const kind = accidentsRouteKind(context.route);
-  const isDob =
-    kind === "dob" ||
+  const isGender =
+    kind === "gender" ||
     root.querySelector(
-      ".pab-user-dob, [data-product-id='accidents-flow-user-dob']"
+      ".pab-user-gender, [data-product-id='accidents-flow-user-gender']"
     ) !== null;
+  const isDob =
+    !isGender &&
+    (kind === "dob" ||
+      root.querySelector(
+        ".pab-user-dob, [data-product-id='accidents-flow-user-dob']"
+      ) !== null);
   const isNameGate =
+    !isGender &&
     !isDob &&
     (kind === "name-gate" ||
       root.querySelector(
         ".pab-user-name, [data-product-id='accidents-flow-user-name']"
       ) !== null);
   const isLanding =
+    !isGender &&
     !isDob &&
     !isNameGate &&
     (kind === "landing" ||
       root.querySelector(".offer-pab__form, .offer-pab") !== null);
 
-  const cleanup = isDob
-    ? installAccidentsDobControls(root, context)
-    : isNameGate
-      ? installNameGate(root, context)
-      : isLanding
-        ? installLanding(root, context)
-        : () => {};
+  const cleanup = isGender
+    ? installAccidentsGenderControls(root, context)
+    : isDob
+      ? installAccidentsDobControls(root, context)
+      : isNameGate
+        ? installNameGate(root, context)
+        : isLanding
+          ? installLanding(root, context)
+          : () => {};
   installedRoots.set(root, cleanup);
   return () => {
     const current = installedRoots.get(root);

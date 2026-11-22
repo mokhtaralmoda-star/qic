@@ -121,6 +121,10 @@
       "title": "حدد تاريخ ميلادك | QIC"
     },
     {
+      "path": "/ar/personal-accident-insurance/user-gender",
+      "title": "إختر الجنس | QIC"
+    },
+    {
       "path": "/ar/car-insurance/flow/chassis-number",
       "title": "بيانات سيارتك"
     },
@@ -343,6 +347,10 @@
     {
       "path": "/en/personal-accident-insurance/user-dob",
       "title": "Select Your Birth Date | QIC"
+    },
+    {
+      "path": "/en/personal-accident-insurance/user-gender",
+      "title": "Select Your Gender | QIC"
     },
     {
       "path": "/en/car-insurance/flow/chassis-number",

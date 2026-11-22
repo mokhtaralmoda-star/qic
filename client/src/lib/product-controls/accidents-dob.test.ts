@@ -161,7 +161,9 @@ describe("local name → DOB sequence and capture isolation", () => {
       expect(previousCapturedPath(dob, "personal-accident-insurance")).toBe(
         `/${locale}/personal-accident-insurance/user-name`
       );
-      expect(nextCapturedPath(dob)).toBeNull();
+      expect(nextCapturedPath(dob)).toBe(
+        `/${locale}/personal-accident-insurance/user-gender`
+      );
       expect(dob.styleHref).toBe("/qic-pages/accidents-flow-user-dob.css");
     }
   });
