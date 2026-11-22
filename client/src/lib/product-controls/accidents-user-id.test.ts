@@ -136,7 +136,10 @@ describe("native public PAB QID page contract", () => {
       'capture.route === "personal-accident-insurance/members" ||'
     );
     expect(source).toContain(
-      'capture.route === "personal-accident-insurance/user-contacts") &&'
+      'capture.route === "personal-accident-insurance/user-contacts" ||'
+    );
+    expect(source).toMatch(
+      /capture\.route\s*===\s*"personal-accident-insurance\/payment-select-plan"\s*\)\s*&&/
     );
     expect(source).toContain(
       'navigate(`/${locale === "ar" ? "en" : "ar"}/${capture.route}`)'

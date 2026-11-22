@@ -519,6 +519,14 @@
     {
       "path": "/en/personal-accident-insurance/user-contacts",
       "title": "Enter Your Contacts"
+    },
+    {
+      "path": "/ar/personal-accident-insurance/payment-select-plan",
+      "title": "اختر خطة التأمين"
+    },
+    {
+      "path": "/en/personal-accident-insurance/payment-select-plan",
+      "title": "Select Plan"
     }
   ]
 }

@@ -30,10 +30,9 @@ const fieldCopy = {
   en: { required: "Fill in the field", invalid: "Invalid format" },
 } as const;
 
-const boundaryCopy = {
-  ar: "صفحة اختيار الخطة التالية غير منقولة بعد؛ بيانات الاتصال هنا محلية فقط، دون إرسال أو عرض سعر أو إصدار تأمين.",
-  en: "The next plan-selection page is not transferred yet; contact details remain local, with no submission, quote or insurance issuance.",
-} as const;
+export function accidentsContactsPlansPath(locale: "ar" | "en"): string {
+  return `/${locale}/personal-accident-insurance/payment-select-plan`;
+}
 
 const promoBoundaryCopy = {
   ar: "لم يتم ربط التحقق من الرمز الترويجي؛ لم يحدث خصم أو انتقال.",
@@ -145,9 +144,10 @@ function contactsScope(root: HTMLElement): HTMLElement | null {
 }
 
 /**
- * Install only the v43 contacts DOM controller.  It owns the main phone
+ * Install only the v44 contacts DOM controller.  It owns the main phone
  * country selector, main phone/email/consent fields, the source promo subtree,
- * and the captured form/back controls.  No popup, body lock, URL payload,
+ * and the captured form/back controls.  A valid contact edge navigates to the
+ * local same-language plans path without a payload; no popup, body lock,
  * session field, storage, transport, or source service is used.
  */
 export function installAccidentsContactsControls(
@@ -495,8 +495,8 @@ export function installAccidentsContactsControls(
     const phoneValid = validatePhone();
     const emailValid = validateEmail();
     if (!phoneValid || !emailValid) return;
-    // No provider action, quote, payment, URL payload, or field persistence.
-    context.onNotice(boundaryCopy[context.locale]);
+    // Local-only continuation; consent is intentionally not a validation gate.
+    context.navigate(accidentsContactsPlansPath(context.locale));
   };
 
   const onClick = (event: MouseEvent): void => {

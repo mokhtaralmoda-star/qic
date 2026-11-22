@@ -742,7 +742,7 @@ export default function OriginalFlowPage({
       />
       <aside
         ref={workBadge}
-        className={`qic-original-flow-badge${hasOwnerFormReference ? ` qic-original-flow-badge--${ownerFormNoticeClass}` : ""}`}
+        className={`qic-original-flow-badge${hasOwnerFormReference ? ` qic-original-flow-badge--${ownerFormNoticeClass}` : ""}${capture.route === "personal-accident-insurance/payment-select-plan" ? " qic-original-flow-badge--accidents-plans" : ""}`}
         dir={
           hasOwnerFormReference ? (locale === "ar" ? "rtl" : "ltr") : undefined
         }
@@ -800,6 +800,16 @@ export default function OriginalFlowPage({
             {locale === "ar"
               ? "أوصاف التغطيات مرجع بلس موثق من QIC، وليست تفاصيل عرض مخصص أو حدود تغطية محسوبة."
               : "Cover descriptions are source-backed QIC Plus reference copy, not personalized quote details or calculated limits."}
+          </p>
+        ) : null}
+        {capture.route === "personal-accident-insurance/payment-select-plan" ? (
+          <p
+            className="qic-original-flow-reference-prices"
+            data-local-accidents-plan-reference
+          >
+            {locale === "ar"
+              ? "مبالغ 700/400/200 والحدود الدنيا الست للمجموعات في خيار 700 مرجع اللقطة؛ ليست تعرفة ثابتة أو عرض سعر محسوباً للمدخلات. تفاصيل 200/400 وبقية التغطيات غير ملتقطة."
+              : "700/400/200 and six 700 group minima are screenshot references, not fixed tariffs or prices calculated from your inputs. 200/400 limits and remaining covers are uncaptured."}
           </p>
         ) : null}
         <details>
@@ -979,7 +989,9 @@ export default function OriginalFlowPage({
             capture.route === "personal-accident-insurance/user-id" ||
             capture.route === "personal-accident-insurance/members" ||
             capture.route === "personal-accident-insurance/user-startdate" ||
-            capture.route === "personal-accident-insurance/user-contacts") &&
+            capture.route === "personal-accident-insurance/user-contacts" ||
+            capture.route ===
+              "personal-accident-insurance/payment-select-plan") &&
           captureForPath(
             `/${locale === "ar" ? "en" : "ar"}/${capture.route}`
           ) ? (

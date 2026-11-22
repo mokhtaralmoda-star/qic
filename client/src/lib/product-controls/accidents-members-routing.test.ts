@@ -31,12 +31,10 @@ describe("source-backed members routing", () => {
       ).toBe(path);
     }
   );
-  it("does not invent a plan-selection capture or worker continuation", () => {
-    expect(
-      captureForPath("/ar/personal-accident-insurance/payment-select-plan")
-    ).toBeNull();
-    expect(
-      accidentsRouteKind("/ar/personal-accident-insurance/payment-select-plan")
-    ).toBe("unknown");
+  it("does not invent a quote capture or worker continuation", () => {
+    expect(captureForPath("/ar/personal-accident-insurance/quote")).toBeNull();
+    expect(accidentsRouteKind("/ar/personal-accident-insurance/quote")).toBe(
+      "unknown"
+    );
   });
 });

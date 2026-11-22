@@ -241,3 +241,9 @@
   background: #efeeff;
   font-weight: 700;
 }
+
+/* Reference pricing must remain visible without covering the native PAB CTA. */
+.qic-original-flow-badge--accidents-plans {
+  position: static;
+  margin: 12px auto 24px;
+}

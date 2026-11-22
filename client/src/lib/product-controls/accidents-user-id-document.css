@@ -6,7 +6,8 @@
     [data-product-id="accidents-flow-user-id"],
     [data-product-id="accidents-flow-members"],
     [data-product-id="accidents-flow-user-startdate"],
-    [data-product-id="accidents-flow-user-contacts"]
+    [data-product-id="accidents-flow-user-contacts"],
+    [data-product-id="accidents-flow-payment-select-plan"]
   )
 ) {
   direction: ltr;
@@ -17,7 +18,8 @@ html:has(
     [data-product-id="accidents-flow-user-id"],
     [data-product-id="accidents-flow-members"],
     [data-product-id="accidents-flow-user-startdate"],
-    [data-product-id="accidents-flow-user-contacts"]
+    [data-product-id="accidents-flow-user-contacts"],
+    [data-product-id="accidents-flow-payment-select-plan"]
   )
 ) {
   scrollbar-width: thin;
@@ -28,7 +30,8 @@ html:has(
       [data-product-id="accidents-flow-user-id"],
       [data-product-id="accidents-flow-members"],
       [data-product-id="accidents-flow-user-startdate"],
-      [data-product-id="accidents-flow-user-contacts"]
+      [data-product-id="accidents-flow-user-contacts"],
+      [data-product-id="accidents-flow-payment-select-plan"]
     )
   )::-webkit-scrollbar,
 :is(html, body):has(
@@ -36,7 +39,8 @@ html:has(
       [data-product-id="accidents-flow-user-id"],
       [data-product-id="accidents-flow-members"],
       [data-product-id="accidents-flow-user-startdate"],
-      [data-product-id="accidents-flow-user-contacts"]
+      [data-product-id="accidents-flow-user-contacts"],
+      [data-product-id="accidents-flow-payment-select-plan"]
     )
   )::-webkit-scrollbar-track,
 :is(html, body):has(
@@ -44,7 +48,8 @@ html:has(
       [data-product-id="accidents-flow-user-id"],
       [data-product-id="accidents-flow-members"],
       [data-product-id="accidents-flow-user-startdate"],
-      [data-product-id="accidents-flow-user-contacts"]
+      [data-product-id="accidents-flow-user-contacts"],
+      [data-product-id="accidents-flow-payment-select-plan"]
     )
   )::-webkit-scrollbar-thumb {
   all: revert;

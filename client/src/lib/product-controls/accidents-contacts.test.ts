@@ -6,6 +6,7 @@ import {
   accidentsContactsPhoneEdit,
   accidentsContactsEmailEdit,
   accidentsContactsEmailValid,
+  accidentsContactsPlansPath,
   installAccidentsContactsControls,
 } from "./accidents-contacts";
 
@@ -160,6 +161,19 @@ describe("v43 contacts pure phone/country helpers", () => {
   });
 });
 
+describe("v44 contacts plans edge", () => {
+  it.each(["ar", "en"] as const)(
+    "returns the exact local %s payment-select-plan path without URL state",
+    locale => {
+      const path = accidentsContactsPlansPath(locale);
+      expect(path).toBe(
+        `/${locale}/personal-accident-insurance/payment-select-plan`
+      );
+      expect(path).not.toMatch(/[?#]/);
+    }
+  );
+});
+
 const domDescribe = typeof document === "undefined" ? describe.skip : describe;
 
 domDescribe("v43 contacts DOM controller", () => {
@@ -298,6 +312,61 @@ domDescribe("v43 contacts DOM controller", () => {
     );
     expect(onNotice).not.toHaveBeenCalled();
     dispose();
+    root.remove();
+  });
+
+  it("does not navigate or notice when phone or email is invalid", () => {
+    const root = fixture();
+    document.body.appendChild(root);
+    const navigate = vi.fn();
+    const onNotice = vi.fn();
+    const dispose = installAccidentsContactsControls(root, {
+      locale: "en",
+      route: "/en/personal-accident-insurance/user-contacts",
+      navigate,
+      onNotice,
+    });
+
+    click(root.querySelector<HTMLButtonElement>("button.mainBtn")!);
+
+    expect(navigate).not.toHaveBeenCalled();
+    expect(onNotice).not.toHaveBeenCalled();
+    dispose();
+    root.remove();
+  });
+
+  it("navigates locally for valid contacts even when consent is unchecked and wipes held refs", () => {
+    const root = fixture();
+    document.body.appendChild(root);
+    const navigate = vi.fn();
+    const onNotice = vi.fn();
+    const dispose = installAccidentsContactsControls(root, {
+      locale: "ar",
+      route: "/ar/personal-accident-insurance/user-contacts",
+      navigate,
+      onNotice,
+    });
+    const phone = root.querySelector<HTMLInputElement>("#InputTel")!;
+    const email = root.querySelector<HTMLInputElement>('input[name="email"]')!;
+    const consent = root.querySelector<HTMLInputElement>(
+      'input[name="acceptCheck"]'
+    )!;
+
+    input(phone, "12345678");
+    input(email, "private@example.test");
+    consent.checked = false;
+    click(root.querySelector<HTMLButtonElement>("button.mainBtn")!);
+
+    expect(navigate).toHaveBeenCalledOnce();
+    expect(navigate).toHaveBeenCalledWith(
+      "/ar/personal-accident-insurance/payment-select-plan"
+    );
+    expect(onNotice).not.toHaveBeenCalled();
+
+    dispose();
+    expect(phone.value).toBe("");
+    expect(email.value).toBe("");
+    expect(consent.checked).toBe(true);
     root.remove();
   });
 });

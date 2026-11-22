@@ -1622,15 +1622,16 @@
       "sourceUrls": [
         "https://qic.online/ar/personal-accident-insurance/user-contacts"
       ],
-      "blocker": "معلومات الاتصال والرمز والموافقة محلية فقط؛ اختيار الخطة التالي والخدمات والترويج والعروض والدفع غير متصلة.",
+      "blocker": "بيانات الاتصال والرمز والموافقة محلية فقط؛ اختيار الخطة مرجع واجهة محلي، دون خدمات تحقق أو عرض سعر أو دفع.",
       "entry": false,
       "provenance": "observed",
       "previousRoute": "personal-accident-insurance/user-startdate",
       "missingRuntime": [
         "Public native UserContacts phone/email/promo/consent UI; no identity, number, email or promo-code verification or subscription.",
         "Personal contact values remain page-local and are cleared on leaving/changing language. No URL/history/storage/transport/logging payload.",
-        "No user-contact provider dispatch, promo service, payment-select-plan, quote, payment or issuance; local continuation shows an explicit boundary."
-      ]
+        "No contact provider dispatch or promo service. Valid local continuation opens only the captured local payment-select-plan reference, without quote, payment or issuance."
+      ],
+      "nextRoute": "personal-accident-insurance/payment-select-plan"
     },
     {
       "productId": "accidents",
@@ -1644,14 +1645,65 @@
       "sourceUrls": [
         "https://qic.online/en/personal-accident-insurance/user-contacts"
       ],
-      "blocker": "Contact details, promo code and consent are local only; next plan selection, provider services, discounts, quotes and payment are not connected.",
+      "blocker": "Contact details, promo and consent are local only; plan selection is a local UI reference, without verification, quotes or payment.",
       "entry": false,
       "provenance": "observed",
       "previousRoute": "personal-accident-insurance/user-startdate",
       "missingRuntime": [
         "Public native UserContacts phone/email/promo/consent UI; no identity, number, email or promo-code verification or subscription.",
         "Personal contact values remain page-local and are cleared on leaving/changing language. No URL/history/storage/transport/logging payload.",
-        "No user-contact provider dispatch, promo service, payment-select-plan, quote, payment or issuance; local continuation shows an explicit boundary."
+        "No contact provider dispatch or promo service. Valid local continuation opens only the captured local payment-select-plan reference, without quote, payment or issuance."
+      ],
+      "nextRoute": "personal-accident-insurance/payment-select-plan"
+    },
+    {
+      "productId": "accidents",
+      "locale": "ar",
+      "route": "personal-accident-insurance/payment-select-plan",
+      "entryRoute": "personal-accident-insurance/flow",
+      "title": "اختر خطة التأمين",
+      "htmlKey": "accidents/ar-payment-select-plan.html",
+      "styleHref": "/qic-pages/accidents-flow-payment-select-plan.css",
+      "sourceUrl": "https://qic.online/ar/personal-accident-insurance/payment-select-plan",
+      "sourceUrls": [
+        "https://qic.online/ar/personal-accident-insurance/payment-select-plan",
+        "https://static.qic.online/apps/pabfront/efc64e06/js/8091.916929bd.js",
+        "https://static.qic.online/apps/pabfront/efc64e06/css/8091.8c82bdb2.css"
+      ],
+      "blocker": "أسعار700/400/200 والحدود الست الظاهرة لخيار700 مرجع اللقطة فقط، وليست تعرفة ثابتة أو عرض سعر. حدود200/400 وتفاصيل التوسيع وبقية التغطيات غير ملتقطة؛ نصوص المجموعات الإنجليزية ترجمة مرجعية. خدمات العروض والدفع غير متصلة.",
+      "entry": false,
+      "provenance": "public-template",
+      "previousRoute": "personal-accident-insurance/user-contacts",
+      "missingRuntime": [
+        "Native PaymentSelectPlan/module38091, BaseNewForm83845, BaseAccordion20491 and BaseButton97049 layout/local UI; progress disabled, three source-observed price labels, highest-price default and independent accordions.",
+        "Only six 700 group minima/order from the provided inline visual reference are known. No invented API benefit descriptions, remaining groups, 200/400 limits or public-policy-to-price mapping. English group names are local reference translations, not confirmed API copy.",
+        "Schemes and included arrays are returned by provider getPabQuote, which creates quoteNumber. That action is not called; prices are not calculated for age, family, term or promo. Local IDs are not provider schemecode.",
+        "No contact values, plan payload, URL/history/storage/network/logging persistence. The next source quote page is not transferred; local Proceed shows an explicit boundary with no quote, payment or insurance issuance."
+      ]
+    },
+    {
+      "productId": "accidents",
+      "locale": "en",
+      "route": "personal-accident-insurance/payment-select-plan",
+      "entryRoute": "personal-accident-insurance/flow",
+      "title": "Select Plan",
+      "htmlKey": "accidents/en-payment-select-plan.html",
+      "styleHref": "/qic-pages/accidents-flow-payment-select-plan.css",
+      "sourceUrl": "https://qic.online/en/personal-accident-insurance/payment-select-plan",
+      "sourceUrls": [
+        "https://qic.online/en/personal-accident-insurance/payment-select-plan",
+        "https://static.qic.online/apps/pabfront/efc64e06/js/8091.916929bd.js",
+        "https://static.qic.online/apps/pabfront/efc64e06/css/8091.8c82bdb2.css"
+      ],
+      "blocker": "700/400/200 prices and six visible 700 group minima are screenshot references only, not fixed tariffs or a quote. 200/400 limits, expanded benefit copy and remaining groups are uncaptured; English group names are reference translations. Quote and payment services are not connected.",
+      "entry": false,
+      "provenance": "public-template",
+      "previousRoute": "personal-accident-insurance/user-contacts",
+      "missingRuntime": [
+        "Native PaymentSelectPlan/module38091, BaseNewForm83845, BaseAccordion20491 and BaseButton97049 layout/local UI; progress disabled, three source-observed price labels, highest-price default and independent accordions.",
+        "Only six 700 group minima/order from the provided inline visual reference are known. No invented API benefit descriptions, remaining groups, 200/400 limits or public-policy-to-price mapping. English group names are local reference translations, not confirmed API copy.",
+        "Schemes and included arrays are returned by provider getPabQuote, which creates quoteNumber. That action is not called; prices are not calculated for age, family, term or promo. Local IDs are not provider schemecode.",
+        "No contact values, plan payload, URL/history/storage/network/logging persistence. The next source quote page is not transferred; local Proceed shows an explicit boundary with no quote, payment or insurance issuance."
       ]
     }
   ]
