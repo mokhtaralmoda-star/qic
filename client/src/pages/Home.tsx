@@ -236,6 +236,8 @@ export default function Home({
           'input[data-test*="phone"], .ds-base-phone-input input, .offer-visitors-prefill__field input, input[type="tel"]'
         )
         .forEach(phone => {
+          // Home owns both native hero/sidebar mask instances and caret state.
+          if (product.id === "home") return;
           if (
             product.id === "visitors" &&
             phone.closest(".offer-visitors-prefill")
@@ -447,7 +449,10 @@ export default function Home({
     const resizeObserver = new ResizeObserver(updateProductAlignment);
     if (productSwiper) resizeObserver.observe(productSwiper);
     cleanups.push(() => resizeObserver.disconnect());
-    const articleSwiper = element.querySelector<HTMLElement>(".rss .swiper");
+    const articleSwiper =
+      product?.id === "home"
+        ? null
+        : element.querySelector<HTMLElement>(".rss .swiper");
     const updateArticleBullets = () => {
       if (!articleSwiper) return;
       const maxScroll = articleSwiper.scrollWidth - articleSwiper.clientWidth;
@@ -494,9 +499,17 @@ export default function Home({
               : "Show more";
         return;
       }
-      const localAction = target.closest<HTMLElement>("[data-local-action]");
+      const localAction =
+        target.closest<HTMLElement>("[data-local-action]") ??
+        (product?.id === "home"
+          ? target.closest<HTMLElement>(
+              ".form-wrapper button.ds-base-button--primary"
+            )
+          : null);
       if (localAction && element.contains(localAction)) {
-        const action = localAction.dataset.localAction;
+        const action =
+          localAction.dataset.localAction ??
+          (product?.id === "home" ? "demo" : undefined);
         if (action === "accordion") {
           const answer = document.getElementById(
             localAction.dataset.localPanel ?? ""

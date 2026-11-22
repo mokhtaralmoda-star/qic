@@ -1,4 +1,12 @@
 import { formatQatarPhone, qatarPhoneDigits } from "../local-phone";
+import { sourcePhoneError } from "../source-phone-rules";
+import {
+  installHomePhoneInput,
+  isValidHomePhone,
+  type HomePhoneInput,
+} from "./home-phone-input";
+import { installHomeArticles } from "./home-articles";
+import { installHomeScrollHeader } from "./home-scroll-header";
 
 export type HomeProductControlContext = {
   locale: "ar" | "en";
@@ -10,15 +18,9 @@ export type HomeProductControlContext = {
 const HOME_ROOT_SELECTOR = 'main[data-product-id="home"]';
 const PHONE_SELECTOR =
   'input[data-test="PhoneQC-input"], input[data-local-field="phone"]';
-const PHONE_COMPONENT_SELECTOR = ".ds-base-phone-input";
-const PHONE_WRAPPER_SELECTOR = ".ds-base-input__wrapper";
-const PHONE_COUNTRY_SELECTOR = ".ds-base-phone-input__country-select";
 const COVERAGE_TABS_SELECTOR = ".landing-includes .ds-tab";
 const COVERAGE_PANELS_SELECTOR =
   ".landing-includes .landing-includes__wrapper[data-local-tab-panel]";
-
-const PHONE_PLACEHOLDER = "+974 0000 0000";
-const PHONE_MAX_LENGTH = 14;
 
 const copy = {
   ar: "أدخل رقم جوالك",
@@ -72,174 +74,6 @@ export function homeCoveragePanelId(
   index: number
 ): string {
   return `home-${locale}-tab-${index}`;
-}
-
-function findHomePhone(root: HTMLElement): HTMLInputElement | null {
-  const main = within<HTMLElement>(root, HOME_ROOT_SELECTOR) ?? root;
-  return main.querySelector<HTMLInputElement>(PHONE_SELECTOR);
-}
-
-type HomePhoneController = {
-  showBlankError: () => void;
-  cleanup: () => void;
-};
-
-function installHomePhone(
-  root: HTMLElement,
-  phone: HTMLInputElement,
-  locale: "ar" | "en"
-): HomePhoneController {
-  const phoneComponent = phone.closest<HTMLElement>(PHONE_COMPONENT_SELECTOR);
-  const inputRoot = phone.closest<HTMLElement>(".ds-base-input");
-  const inputWrapper = phone.closest<HTMLElement>(PHONE_WRAPPER_SELECTOR);
-  const countrySelect = phone
-    .closest<HTMLElement>(PHONE_COMPONENT_SELECTOR)
-    ?.querySelector<HTMLElement>(PHONE_COUNTRY_SELECTOR);
-
-  const originalPhoneAttributes = captureAttributes(phone, [
-    "data-local-field",
-    "aria-disabled",
-    "aria-invalid",
-    "autocomplete",
-    "dir",
-    "inputmode",
-    "maxlength",
-    "placeholder",
-    "required",
-    "data-private",
-    "data-hj-suppress",
-    "data-country-lock",
-  ]);
-  const originalType = phone.type;
-  const originalDisabled = phone.disabled;
-  const originalReadOnly = phone.readOnly;
-  const originalValue = phone.value;
-
-  const originalCountryAttributes = countrySelect
-    ? captureAttributes(countrySelect, [
-        "aria-disabled",
-        "tabindex",
-        "data-country-lock",
-      ])
-    : null;
-
-  phone.setAttribute("data-local-field", "phone");
-  phone.type = "text";
-  phone.inputMode = "numeric";
-  phone.placeholder = PHONE_PLACEHOLDER;
-  phone.maxLength = PHONE_MAX_LENGTH;
-  phone.required = true;
-  phone.autocomplete = "off";
-  phone.dir = "ltr";
-  phone.disabled = false;
-  phone.readOnly = false;
-  phone.removeAttribute("aria-disabled");
-  phone.setAttribute("data-private", "true");
-  phone.setAttribute("data-hj-suppress", "");
-  phone.removeAttribute("aria-invalid");
-  phone.setCustomValidity("");
-
-  // The source country control is a locked Qatar selector, not a local
-  // country dropdown. Keep its original DS classes and make its lock explicit
-  // without adding any invented options.
-  if (countrySelect) {
-    countrySelect.setAttribute("aria-disabled", "true");
-    countrySelect.tabIndex = -1;
-    countrySelect.setAttribute("data-country-lock", "");
-  }
-
-  let errorList: HTMLUListElement | null = null;
-  let createdErrorList = false;
-  const existingErrorList =
-    phoneComponent?.querySelector<HTMLUListElement>("ul.ds-errors-list") ??
-    null;
-  const existingErrorText = existingErrorList?.textContent ?? null;
-  const existingErrorHidden = existingErrorList?.hidden ?? false;
-  const originalPhoneClass = phoneComponent?.className ?? null;
-  const originalWrapperClass = inputWrapper?.className ?? null;
-  const originalCountryClass = countrySelect?.className ?? null;
-
-  const clearError = () => {
-    phoneComponent?.classList.remove("ds-base-phone-input--error");
-    inputWrapper?.classList.remove("ds-base-input__wrapper--error");
-    countrySelect?.classList.remove(
-      "ds-base-phone-input__country-select--error"
-    );
-    phone.removeAttribute("aria-invalid");
-    phone.setCustomValidity("");
-    if (createdErrorList && errorList) {
-      errorList.remove();
-      errorList = null;
-    } else if (existingErrorList) {
-      existingErrorList.hidden = existingErrorHidden;
-      existingErrorList.textContent = existingErrorText;
-    }
-  };
-
-  const showBlankError = () => {
-    phoneComponent?.classList.add("ds-base-phone-input--error");
-    inputWrapper?.classList.add("ds-base-input__wrapper--error");
-    countrySelect?.classList.add("ds-base-phone-input__country-select--error");
-    phone.setAttribute("aria-invalid", "true");
-    phone.setCustomValidity(homePhoneError(locale));
-
-    errorList = errorList ?? existingErrorList;
-    if (!errorList) {
-      errorList = phone.ownerDocument.createElement("ul");
-      errorList.className = "ds-errors-list text-small-regular";
-      errorList.setAttribute("data-v-71767c25", "");
-      errorList.setAttribute("data-v-aef2441b", "");
-      errorList.setAttribute("data-local-home-phone-error", "");
-      const errorItem = phone.ownerDocument.createElement("li");
-      errorItem.className = "ds-errors-list__item";
-      errorItem.setAttribute("data-v-71767c25", "");
-      errorItem.setAttribute("data-test", "ErrorsListItem");
-      errorList.append(errorItem);
-      if (inputRoot) inputRoot.insertAdjacentElement("afterend", errorList);
-      else phoneComponent?.append(errorList);
-      createdErrorList = true;
-    }
-    const errorItem = errorList.querySelector<HTMLElement>(
-      '[data-test="ErrorsListItem"]'
-    );
-    if (errorItem) errorItem.textContent = homePhoneError(locale);
-    else errorList.textContent = homePhoneError(locale);
-    errorList.hidden = false;
-  };
-
-  const onInput = () => {
-    phone.value = formatHomePhone(phone.value);
-    clearError();
-  };
-  const onBlur = () => {
-    phone.value = formatHomePhone(phone.value);
-  };
-
-  phone.addEventListener("input", onInput);
-  phone.addEventListener("blur", onBlur);
-
-  return {
-    showBlankError,
-    cleanup: () => {
-      phone.removeEventListener("input", onInput);
-      phone.removeEventListener("blur", onBlur);
-      clearError();
-      if (errorList && createdErrorList) errorList.remove();
-      if (phoneComponent && originalPhoneClass !== null)
-        phoneComponent.className = originalPhoneClass;
-      if (inputWrapper && originalWrapperClass !== null)
-        inputWrapper.className = originalWrapperClass;
-      if (countrySelect && originalCountryClass !== null)
-        countrySelect.className = originalCountryClass;
-      if (countrySelect && originalCountryAttributes)
-        restoreAttributes(countrySelect, originalCountryAttributes);
-      restoreAttributes(phone, originalPhoneAttributes);
-      phone.type = originalType;
-      phone.disabled = originalDisabled;
-      phone.readOnly = originalReadOnly;
-      phone.value = originalValue;
-    },
-  };
 }
 
 type TabSnapshot = {
@@ -366,11 +200,18 @@ export function installHomeControls(
   const homeRoot = within<HTMLElement>(root, HOME_ROOT_SELECTOR);
   if (!homeRoot) return () => {};
 
-  const phone = findHomePhone(homeRoot);
-  const phoneController = phone
-    ? installHomePhone(homeRoot, phone, context.locale)
-    : null;
+  const phones: HomePhoneInput[] = [];
+  const syncPhones = (value: string, origin: HTMLInputElement) => {
+    phones.forEach(controller => {
+      if (controller.phone !== origin) controller.setValue(value);
+    });
+  };
+  homeRoot.querySelectorAll<HTMLInputElement>(PHONE_SELECTOR).forEach(phone => {
+    phones.push(installHomePhoneInput(phone, context.locale, syncPhones));
+  });
+  const cleanupArticles = installHomeArticles(homeRoot, context.locale);
   const tabs = installCoverageTabs(homeRoot, context.locale);
+  const cleanupHeader = installHomeScrollHeader(root, homeRoot, context.locale);
 
   const onClick = (event: MouseEvent) => {
     const target = event.target;
@@ -385,22 +226,30 @@ export function installHomeControls(
     }
 
     const cta = target.closest<HTMLElement>(
-      '.offer-home__form [data-local-action="demo"], .offer-home__form button.ds-base-button--primary'
+      '.form-wrapper [data-local-action="demo"], .form-wrapper button.ds-base-button--primary'
     );
-    if (!cta || !homeRoot.contains(cta) || !phone) return;
-    if (normalizeHomePhone(phone.value).length > 0) return;
+    if (!cta || !homeRoot.contains(cta)) return;
+    const form = cta.closest(".form-wrapper");
+    const controller = phones.find(candidate =>
+      form?.contains(candidate.phone)
+    );
+    if (!controller || isValidHomePhone(controller.phone.value)) return;
 
     event.preventDefault();
     event.stopImmediatePropagation();
-    phoneController?.showBlankError();
-    phone.focus();
+    controller.showError(
+      sourcePhoneError("home", context.locale, controller.phone.value)
+    );
+    controller.phone.focus({ preventScroll: true });
   };
 
   homeRoot.addEventListener("click", onClick, true);
 
   return () => {
     homeRoot.removeEventListener("click", onClick, true);
-    phoneController?.cleanup();
+    phones.forEach(controller => controller.cleanup());
+    cleanupHeader();
     tabs.cleanup();
+    cleanupArticles();
   };
 }
