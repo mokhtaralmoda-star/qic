@@ -4,7 +4,8 @@
 :is(html, body):has(
   main:is(
     [data-product-id="accidents-flow-user-id"],
-    [data-product-id="accidents-flow-members"]
+    [data-product-id="accidents-flow-members"],
+    [data-product-id="accidents-flow-user-startdate"]
   )
 ) {
   direction: ltr;
@@ -13,7 +14,8 @@
 html:has(
   main:is(
     [data-product-id="accidents-flow-user-id"],
-    [data-product-id="accidents-flow-members"]
+    [data-product-id="accidents-flow-members"],
+    [data-product-id="accidents-flow-user-startdate"]
   )
 ) {
   scrollbar-width: thin;
@@ -22,19 +24,22 @@ html:has(
 :is(html, body):has(
     main:is(
       [data-product-id="accidents-flow-user-id"],
-      [data-product-id="accidents-flow-members"]
+      [data-product-id="accidents-flow-members"],
+    [data-product-id="accidents-flow-user-startdate"]
     )
   )::-webkit-scrollbar,
 :is(html, body):has(
     main:is(
       [data-product-id="accidents-flow-user-id"],
-      [data-product-id="accidents-flow-members"]
+      [data-product-id="accidents-flow-members"],
+    [data-product-id="accidents-flow-user-startdate"]
     )
   )::-webkit-scrollbar-track,
 :is(html, body):has(
     main:is(
       [data-product-id="accidents-flow-user-id"],
-      [data-product-id="accidents-flow-members"]
+      [data-product-id="accidents-flow-members"],
+    [data-product-id="accidents-flow-user-startdate"]
     )
   )::-webkit-scrollbar-thumb {
   all: revert;

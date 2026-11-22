@@ -1,5 +1,6 @@
 import type { AccidentsControlContext, AccidentsLocale } from "./accidents";
 import { getAccidentsPrimary } from "./accidents-flow-session";
+import { accidentsStartDatePath } from "./accidents-startdate";
 import {
   accidentsMemberDateAllowed,
   accidentsMemberDateBounds,
@@ -862,7 +863,7 @@ export function installAccidentsMembersControls(
         '[data-local-action="accidents-member-proceed"],button.mainBtn'
       )
     ) {
-      context.onNotice(copy[context.locale].boundary);
+      context.navigate(accidentsStartDatePath(context.locale));
       return true;
     }
     if (view !== "check" && currentForm && currentForm.contains(target)) {

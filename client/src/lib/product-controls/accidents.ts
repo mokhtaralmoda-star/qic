@@ -5,6 +5,7 @@ import { installAccidentsGenderControls } from "./accidents-gender";
 import { installAccidentsNationalityControls } from "./accidents-nationality";
 import { installAccidentsUserIdControls } from "./accidents-user-id";
 import { installAccidentsMembersControls } from "./accidents-members";
+import { installAccidentsStartDateControls } from "./accidents-startdate";
 import {
   beginAccidentsFlow,
   saveAccidentsName,
@@ -24,6 +25,7 @@ export type AccidentsRouteKind =
   | "nationality"
   | "user-id"
   | "members"
+  | "startdate"
   | "unknown";
 
 export type AccidentsControlContext = {
@@ -65,6 +67,7 @@ function routePath(route: string): string {
 /** Classify only accidents routes backed by the saved public captures. */
 export function accidentsRouteKind(route: string): AccidentsRouteKind {
   const path = routePath(route);
+  if (path === "personal-accident-insurance/user-startdate") return "startdate";
   if (path === "personal-accident-insurance/members") return "members";
   if (path === "personal-accident-insurance/user-id") return "user-id";
   if (path === "personal-accident-insurance/user-nationality")
@@ -519,21 +522,24 @@ export function installAccidentsControls(
     (kind === "landing" ||
       root.querySelector(".offer-pab__form, .offer-pab") !== null);
 
-  const cleanup = isMembers
-    ? installAccidentsMembersControls(root, context)
-    : isUserId
-      ? installAccidentsUserIdControls(root, context)
-      : isNationality
-        ? installAccidentsNationalityControls(root, context)
-        : isGender
-          ? installAccidentsGenderControls(root, context)
-          : isDob
-            ? installAccidentsDobControls(root, context)
-            : isNameGate
-              ? installNameGate(root, context)
-              : isLanding
-                ? installLanding(root, context)
-                : () => {};
+  const cleanup =
+    kind === "startdate"
+      ? installAccidentsStartDateControls(root, context)
+      : isMembers
+        ? installAccidentsMembersControls(root, context)
+        : isUserId
+          ? installAccidentsUserIdControls(root, context)
+          : isNationality
+            ? installAccidentsNationalityControls(root, context)
+            : isGender
+              ? installAccidentsGenderControls(root, context)
+              : isDob
+                ? installAccidentsDobControls(root, context)
+                : isNameGate
+                  ? installNameGate(root, context)
+                  : isLanding
+                    ? installLanding(root, context)
+                    : () => {};
   installedRoots.set(root, cleanup);
   return () => {
     const current = installedRoots.get(root);

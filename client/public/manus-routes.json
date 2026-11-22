@@ -503,6 +503,14 @@
     {
       "path": "/en/personal-accident-insurance/members",
       "title": "Add Insured People"
+    },
+    {
+      "path": "/ar/personal-accident-insurance/user-startdate",
+      "title": "فترة التأمين"
+    },
+    {
+      "path": "/en/personal-accident-insurance/user-startdate",
+      "title": "Insurance Period"
     }
   ]
 }

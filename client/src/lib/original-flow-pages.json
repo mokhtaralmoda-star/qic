@@ -187,14 +187,14 @@
         "https://qic.online/ar/personal-accident-insurance/user-id",
         "https://static.qic.online/apps/pabfront/efc64e06/js/4446.3a567deb.js"
       ],
-      "blocker": "الحقول محلية مؤقتة؛ الصيغة ليست تحقق هوية. متابعة الفرع العائلي والمرجع الحالي تفتح الأعضاء؛ تاريخ بداية الفرع الفردي والمرحلة بعد الأعضاء غير منقولين. لا إرسال أو عرض أو دفع أو إصدار.",
+      "blocker": "تحقق صيغة محلي فقط؛ العائلة تفتح الأعضاء والفردي يفتح فترة التأمين المنقولة. لا خدمة هوية أو إرسال أو عروض/دفع/إصدار.",
       "entry": false,
       "provenance": "observed",
       "previousRoute": "personal-accident-insurance/user-nationality",
       "missingRuntime": [
         "Native QID syntax/date/help controls remain local only. Accepted primary fields are cloned into same-language temporary RAM for the members summary, never URLs/history/storage/logging/transport.",
-        "No source getuserdatabycivilid, verification loader, setUserQid or service callback is executed. An explicitly selected individual branch stays at the untransferred start-date boundary.",
-        "Family members check/add/edit/inline-delete UI is local; start-date, quote, payment and issuance remain untransferred."
+        "No source getuserdatabycivilid, verification loader, setUserQid or service callback is executed. An explicitly selected individual branch opens the captured local start-date page; family/current-reference opens members.",
+        "Family members check/add/edit/inline-delete UI is local; contact-details, quote, payment and issuance remain untransferred."
       ],
       "nextRoute": "personal-accident-insurance/members"
     },
@@ -211,14 +211,14 @@
         "https://qic.online/en/personal-accident-insurance/user-id",
         "https://static.qic.online/apps/pabfront/efc64e06/js/4446.3a567deb.js"
       ],
-      "blocker": "Temporary local fields and syntax checks only, not identity verification. Family/current-reference continuation opens members; the individual start-date branch and the stage after members are not transferred. No submission, quote, payment or issuance.",
+      "blocker": "Local syntax only; family opens members and individual opens captured Insurance Period. No identity service, submission, quote, payment or issuance.",
       "entry": false,
       "provenance": "observed",
       "previousRoute": "personal-accident-insurance/user-nationality",
       "missingRuntime": [
         "Native QID syntax/date/help controls remain local only. Accepted primary fields are cloned into same-language temporary RAM for the members summary, never URLs/history/storage/logging/transport.",
-        "No source getuserdatabycivilid, verification loader, setUserQid or service callback is executed. An explicitly selected individual branch stays at the untransferred start-date boundary.",
-        "Family members check/add/edit/inline-delete UI is local; start-date, quote, payment and issuance remain untransferred."
+        "No source getuserdatabycivilid, verification loader, setUserQid or service callback is executed. An explicitly selected individual branch opens the captured local start-date page; family/current-reference opens members.",
+        "Family members check/add/edit/inline-delete UI is local; contact-details, quote, payment and issuance remain untransferred."
       ],
       "nextRoute": "personal-accident-insurance/members"
     },
@@ -1528,7 +1528,7 @@
         "https://static.qic.online/apps/pabfront/efc64e06/js/2475.33c82e09.js",
         "https://static.qic.online/apps/pabfront/efc64e06/css/2475.d93959d2.css"
       ],
-      "blocker": "ملخص البيانات المحلية فقط، والإضافة والتعديل والحذف داخل الصفحة مؤقتة؛ لا إرسال أو تحقق هوية. المرحلة التالية غير منقولة.",
+      "blocker": "ملخص محلي مؤقت؛ المتابعة تفتح فترة التأمين المحلية دون إرسال أو تحقق هوية.",
       "entry": false,
       "provenance": "observed",
       "previousRoute": "personal-accident-insurance/user-id",
@@ -1536,8 +1536,9 @@
         "Native public list/add/edit/inline-delete layout, 100%/87% progress, ten family relations, two genders, 256 public nationalities, required fields, native name filter and QID mask are local frontend only.",
         "Family DOB today-65years..today inclusive, blank today anchor, ascending years and desktop-only calendar at all widths are source-backed local UI.",
         "Primary summary reads accepted same-language local inputs only from temporary RAM; direct entry is empty. Children live only in controller RAM and clear on disposal. No source holder data or services are read or called.",
-        "No getUserInfo/getInsurendMembers/addInsuredMember/deleteInsuredMember/quote/identity lookup/payment/issuance or unobserved following stage is implemented."
-      ]
+        "No source holder/member services, identity lookup, contact-details, quote, payment or issuance. Members Skip/Proceed opens only the captured local start-date page."
+      ],
+      "nextRoute": "personal-accident-insurance/user-startdate"
     },
     {
       "productId": "accidents",
@@ -1553,7 +1554,7 @@
         "https://static.qic.online/apps/pabfront/efc64e06/js/2475.33c82e09.js",
         "https://static.qic.online/apps/pabfront/efc64e06/css/2475.d93959d2.css"
       ],
-      "blocker": "Local-input summary and temporary in-page add/edit/delete only; no submission or identity verification. The following stage is not transferred.",
+      "blocker": "Temporary local summary; continuation opens local Insurance Period without submission or identity verification.",
       "entry": false,
       "provenance": "observed",
       "previousRoute": "personal-accident-insurance/user-id",
@@ -1561,7 +1562,54 @@
         "Native public list/add/edit/inline-delete layout, 100%/87% progress, ten family relations, two genders, 256 public nationalities, required fields, native name filter and QID mask are local frontend only.",
         "Family DOB today-65years..today inclusive, blank today anchor, ascending years and desktop-only calendar at all widths are source-backed local UI.",
         "Primary summary reads accepted same-language local inputs only from temporary RAM; direct entry is empty. Children live only in controller RAM and clear on disposal. No source holder data or services are read or called.",
-        "No getUserInfo/getInsurendMembers/addInsuredMember/deleteInsuredMember/quote/identity lookup/payment/issuance or unobserved following stage is implemented."
+        "No source holder/member services, identity lookup, contact-details, quote, payment or issuance. Members Skip/Proceed opens only the captured local start-date page."
+      ],
+      "nextRoute": "personal-accident-insurance/user-startdate"
+    },
+    {
+      "productId": "accidents",
+      "locale": "ar",
+      "route": "personal-accident-insurance/user-startdate",
+      "entryRoute": "personal-accident-insurance/flow",
+      "title": "فترة التأمين",
+      "htmlKey": "accidents/ar-user-startdate.html",
+      "styleHref": "/qic-pages/accidents-flow-user-startdate.css",
+      "sourceUrl": "https://qic.online/ar/personal-accident-insurance/user-startdate",
+      "sourceUrls": [
+        "https://qic.online/ar/personal-accident-insurance/user-startdate",
+        "https://static.qic.online/apps/pabfront/efc64e06/js/8281.ec0d3aee.js"
+      ],
+      "blocker": "الفترة والتاريخ اختيارات محلية فقط؛ بيانات التواصل التالية والخدمات والعروض والدفع غير منقولة.",
+      "entry": false,
+      "provenance": "observed",
+      "previousRoute": "personal-accident-insurance/members",
+      "missingRuntime": [
+        "Native public UserInsuredPeriod layout, period1/2 default1, selected local today, today..today+4years inclusive, five ascending years and desktop-only calendar are local UI.",
+        "Individual previous is user-id; family/current-reference previous is members. No personal inputs are passed through URLs/history/storage/transport.",
+        "No setPolicyStartDate provider dispatch, user-contacts stage, quote, payment or issuance. Local start-date Proceed shows the explicit next-stage boundary."
+      ]
+    },
+    {
+      "productId": "accidents",
+      "locale": "en",
+      "route": "personal-accident-insurance/user-startdate",
+      "entryRoute": "personal-accident-insurance/flow",
+      "title": "Insurance Period",
+      "htmlKey": "accidents/en-user-startdate.html",
+      "styleHref": "/qic-pages/accidents-flow-user-startdate.css",
+      "sourceUrl": "https://qic.online/en/personal-accident-insurance/user-startdate",
+      "sourceUrls": [
+        "https://qic.online/en/personal-accident-insurance/user-startdate",
+        "https://static.qic.online/apps/pabfront/efc64e06/js/8281.ec0d3aee.js"
+      ],
+      "blocker": "Period and date are local choices only; the following contact-details and services/quotes/payment are not transferred.",
+      "entry": false,
+      "provenance": "observed",
+      "previousRoute": "personal-accident-insurance/members",
+      "missingRuntime": [
+        "Native public UserInsuredPeriod layout, period1/2 default1, selected local today, today..today+4years inclusive, five ascending years and desktop-only calendar are local UI.",
+        "Individual previous is user-id; family/current-reference previous is members. No personal inputs are passed through URLs/history/storage/transport.",
+        "No setPolicyStartDate provider dispatch, user-contacts stage, quote, payment or issuance. Local start-date Proceed shows the explicit next-stage boundary."
       ]
     }
   ]

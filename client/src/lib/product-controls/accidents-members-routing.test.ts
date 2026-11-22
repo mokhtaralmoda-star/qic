@@ -21,7 +21,9 @@ describe("source-backed members routing", () => {
       expect(previousCapturedPath(members, "personal-accident-insurance")).toBe(
         `/${locale}/personal-accident-insurance/user-id`
       );
-      expect(nextCapturedPath(members)).toBeNull();
+      expect(nextCapturedPath(members)).toBe(
+        `/${locale}/personal-accident-insurance/user-startdate`
+      );
       expect(
         nextCapturedPath(
           captureForPath(`/${locale}/personal-accident-insurance/user-id`)!
@@ -29,12 +31,12 @@ describe("source-backed members routing", () => {
       ).toBe(path);
     }
   );
-  it("does not invent a start-date capture or worker continuation", () => {
+  it("does not invent a contact-details capture or worker continuation", () => {
     expect(
-      captureForPath("/ar/personal-accident-insurance/user-startdate")
+      captureForPath("/ar/personal-accident-insurance/user-contacts")
     ).toBeNull();
     expect(
-      accidentsRouteKind("/ar/personal-accident-insurance/user-startdate")
+      accidentsRouteKind("/ar/personal-accident-insurance/user-contacts")
     ).toBe("unknown");
   });
 });

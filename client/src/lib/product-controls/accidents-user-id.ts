@@ -1,5 +1,6 @@
 import type { AccidentsControlContext, AccidentsLocale } from "./accidents";
 import { installAccidentsIdDateControls } from "./accidents-id-date";
+import { accidentsStartDatePath } from "./accidents-startdate";
 import {
   getAccidentsFlowChoice,
   saveAccidentsQid,
@@ -23,10 +24,6 @@ export function accidentsIdMembersPath(locale: AccidentsLocale): string {
 const fieldCopy = {
   ar: { required: "املأ الحقل", invalid: "صيغة غير صالحة" },
   en: { required: "Fill in the field", invalid: "Invalid format" },
-};
-const boundaryCopy = {
-  ar: "مرحلة تاريخ البداية للفرع الفردي غير منقولة بعد. التحقق هنا من صيغة الحقول فقط؛ لم تُتحقق الهوية أو تُرسل بيانات أو يُطلب عرض تأمين.",
-  en: "The individual branch start-date stage has not been transferred yet. Only field syntax is checked here; no identity verification, data submission or insurance quote request has occurred.",
 };
 
 export function installAccidentsUserIdControls(
@@ -178,12 +175,12 @@ export function installAccidentsUserIdControls(
     const selectedDate = date.getValue();
     setError(expiry, selectedDate ? null : fieldCopy[context.locale].required);
     if (!numberValid || !selectedDate) return;
-    if (getAccidentsFlowChoice(context.locale) === "individual") {
-      context.onNotice(boundaryCopy[context.locale]);
-      return;
-    }
     saveAccidentsQid(context.locale, qid.value, selectedDate);
-    context.navigate(accidentsIdMembersPath(context.locale));
+    context.navigate(
+      getAccidentsFlowChoice(context.locale) === "individual"
+        ? accidentsStartDatePath(context.locale)
+        : accidentsIdMembersPath(context.locale)
+    );
   };
   const onInput = (event: Event) => {
     if (event.target !== qid) return;

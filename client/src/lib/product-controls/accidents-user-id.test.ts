@@ -57,7 +57,7 @@ describe("native public PAB QID page contract", () => {
       expect(capture.provenance).toBe("observed");
       expect(
         captureForPath(`/${locale}/personal-accident-insurance/user-startdate`)
-      ).toBeNull();
+      ).toMatchObject({ provenance: "observed", productId: "accidents" });
     }
   });
   it("keeps source order, exact copy, progress, number and expiry help diagrams", () => {
@@ -133,7 +133,10 @@ describe("native public PAB QID page contract", () => {
       'capture.route === "personal-accident-insurance/user-id" ||'
     );
     expect(source).toContain(
-      'capture.route === "personal-accident-insurance/members") &&'
+      'capture.route === "personal-accident-insurance/members" ||'
+    );
+    expect(source).toContain(
+      'capture.route === "personal-accident-insurance/user-startdate") &&'
     );
     expect(source).toContain(
       'navigate(`/${locale === "ar" ? "en" : "ar"}/${capture.route}`)'

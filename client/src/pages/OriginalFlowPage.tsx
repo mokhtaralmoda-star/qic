@@ -977,7 +977,8 @@ export default function OriginalFlowPage({
             capture.route === "visitors/holder-info" ||
             capture.route === "visitors/quote" ||
             capture.route === "personal-accident-insurance/user-id" ||
-            capture.route === "personal-accident-insurance/members") &&
+            capture.route === "personal-accident-insurance/members" ||
+            capture.route === "personal-accident-insurance/user-startdate") &&
           captureForPath(
             `/${locale === "ar" ? "en" : "ar"}/${capture.route}`
           ) ? (

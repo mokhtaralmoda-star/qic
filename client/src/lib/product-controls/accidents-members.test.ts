@@ -100,15 +100,15 @@ describe("native accidents members local contract", () => {
     expect(accidentsQidValid("11234567890")).toBe(false);
   });
 
-  it("keeps navigation local and makes skip/proceed an explicit untransferred-stage notice", () => {
+  it("keeps navigation local and sends skip/proceed to the captured insurance period", () => {
     expect(controllerSource).toContain("personal-accident-insurance/user-id");
     expect(controllerSource).toContain(
-      "context.onNotice(copy[context.locale].boundary)"
+      "context.navigate(accidentsStartDatePath(context.locale))"
     );
     expect(controllerSource).toContain("renderCheck()");
-    expect(controllerSource).not.toContain("user-startdate");
-    expect(controllerSource).toContain(
-      "no identity, quote, or issuance request was made"
+    expect(controllerSource).toContain('from "./accidents-startdate"');
+    expect(controllerSource).not.toContain(
+      "context.onNotice(copy[context.locale].boundary)"
     );
   });
 
