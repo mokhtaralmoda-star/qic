@@ -511,6 +511,14 @@
     {
       "path": "/en/personal-accident-insurance/user-startdate",
       "title": "Insurance Period"
+    },
+    {
+      "path": "/ar/personal-accident-insurance/user-contacts",
+      "title": "أدخل معلومات الاتصال بك"
+    },
+    {
+      "path": "/en/personal-accident-insurance/user-contacts",
+      "title": "Enter Your Contacts"
     }
   ]
 }

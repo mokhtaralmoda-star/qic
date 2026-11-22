@@ -34,10 +34,6 @@ export function accidentsStartDateBackPath(
 export function accidentsPeriodValid(value: string): value is "1" | "2" {
   return value === "1" || value === "2";
 }
-const boundary = {
-  ar: "المرحلة التالية لبيانات التواصل غير منقولة بعد؛ الفترة والتاريخ هنا اختيارات محلية فقط، دون إرسال أو تسعير أو إصدار تأمين.",
-  en: "The following contact-details stage is not transferred yet; period and date are local choices only, with no submission, quote, or insurance issuance.",
-};
 const required = { ar: "املأ الحقل", en: "Fill in the field" };
 
 /** Source desktop-only DatePicker, including on phones; no provider callbacks. */
@@ -123,7 +119,9 @@ export function installAccidentsStartDateControls(
       field.focus();
       return;
     }
-    context.onNotice(boundary[context.locale]);
+    context.navigate(
+      `/${context.locale}/personal-accident-insurance/user-contacts`
+    );
   };
   const onChange = (event: Event) => {
     const target = event.target;

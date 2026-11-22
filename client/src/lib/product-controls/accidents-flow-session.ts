@@ -48,7 +48,7 @@ export function beginAccidentsFlow(
 export function syncAccidentsFlowRoute(route: string): void {
   const path = route.split(/[?#]/, 1)[0] ?? "";
   const match = path.match(
-    /^\/(ar|en)\/personal-accident-insurance\/(?:user-name|user-dob|user-gender|user-nationality|user-id|members|user-startdate)\/?$/
+    /^\/(ar|en)\/personal-accident-insurance\/(?:user-name|user-dob|user-gender|user-nationality|user-id|members|user-startdate|user-contacts)\/?$/
   );
   if (!match || (session && session.locale !== match[1]))
     clearAccidentsFlowSession();

@@ -35,6 +35,8 @@ describe("temporary same-language accidents summary", () => {
     syncAccidentsFlowRoute("/en/personal-accident-insurance/user-startdate");
     expect(getAccidentsFlowChoice("en")).toBe("family");
     expect(getAccidentsPrimary("en").firstName).toBe("Example");
+    syncAccidentsFlowRoute("/en/personal-accident-insurance/user-contacts");
+    expect(getAccidentsFlowChoice("en")).toBe("family");
   });
   it("clones input and returned dates", () => {
     const date = new Date(1991, 0, 1),
@@ -57,7 +59,7 @@ describe("temporary same-language accidents summary", () => {
     "/ar",
     "/ar/travel-insurance",
     "/ar/personal-accident-insurance",
-    "/ar/personal-accident-insurance/user-contacts",
+    "/ar/personal-accident-insurance/payment-select-plan",
     "/en/personal-accident-insurance/members",
   ])("clears on leaving or changing language: %s", route => {
     saveAccidentsName("ar", "Example", "Synthetic");

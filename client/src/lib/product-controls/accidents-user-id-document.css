@@ -5,7 +5,8 @@
   main:is(
     [data-product-id="accidents-flow-user-id"],
     [data-product-id="accidents-flow-members"],
-    [data-product-id="accidents-flow-user-startdate"]
+    [data-product-id="accidents-flow-user-startdate"],
+    [data-product-id="accidents-flow-user-contacts"]
   )
 ) {
   direction: ltr;
@@ -15,7 +16,8 @@ html:has(
   main:is(
     [data-product-id="accidents-flow-user-id"],
     [data-product-id="accidents-flow-members"],
-    [data-product-id="accidents-flow-user-startdate"]
+    [data-product-id="accidents-flow-user-startdate"],
+    [data-product-id="accidents-flow-user-contacts"]
   )
 ) {
   scrollbar-width: thin;
@@ -25,21 +27,24 @@ html:has(
     main:is(
       [data-product-id="accidents-flow-user-id"],
       [data-product-id="accidents-flow-members"],
-    [data-product-id="accidents-flow-user-startdate"]
+      [data-product-id="accidents-flow-user-startdate"],
+      [data-product-id="accidents-flow-user-contacts"]
     )
   )::-webkit-scrollbar,
 :is(html, body):has(
     main:is(
       [data-product-id="accidents-flow-user-id"],
       [data-product-id="accidents-flow-members"],
-    [data-product-id="accidents-flow-user-startdate"]
+      [data-product-id="accidents-flow-user-startdate"],
+      [data-product-id="accidents-flow-user-contacts"]
     )
   )::-webkit-scrollbar-track,
 :is(html, body):has(
     main:is(
       [data-product-id="accidents-flow-user-id"],
       [data-product-id="accidents-flow-members"],
-    [data-product-id="accidents-flow-user-startdate"]
+      [data-product-id="accidents-flow-user-startdate"],
+      [data-product-id="accidents-flow-user-contacts"]
     )
   )::-webkit-scrollbar-thumb {
   all: revert;

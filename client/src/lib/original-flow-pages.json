@@ -435,9 +435,7 @@
           "styleHref": "/qic-pages/car-quote-load-error-ar.css",
           "provenance": "observed",
           "blocker": "حالة خطأ المصدر المرصودة؛ لا إعادة تسعير أو سجلات خطأ أو تواصل من النسخة.",
-          "sourceUrls": [
-            "https://qic.online/ar/car-insurance/flow/quote"
-          ],
+          "sourceUrls": ["https://qic.online/ar/car-insurance/flow/quote"],
           "missingRuntime": [
             "Actual source returned error before summary loading; details and quote retries were not opened or submitted.",
             "English labels derive from public i18n, not a live English quote reload.",
@@ -684,9 +682,7 @@
           "styleHref": "/qic-pages/car-quote-load-error-en.css",
           "provenance": "public-template",
           "blocker": "Observed Arabic error structure with public English source copy; no quote retry, error logs or contact from this preview.",
-          "sourceUrls": [
-            "https://qic.online/ar/car-insurance/flow/quote"
-          ],
+          "sourceUrls": ["https://qic.online/ar/car-insurance/flow/quote"],
           "missingRuntime": [
             "Actual source returned error before summary loading; details and quote retries were not opened or submitted.",
             "English labels derive from public i18n, not a live English quote reload.",
@@ -1579,15 +1575,16 @@
         "https://qic.online/ar/personal-accident-insurance/user-startdate",
         "https://static.qic.online/apps/pabfront/efc64e06/js/8281.ec0d3aee.js"
       ],
-      "blocker": "الفترة والتاريخ اختيارات محلية فقط؛ بيانات التواصل التالية والخدمات والعروض والدفع غير منقولة.",
+      "blocker": "الفترة والتاريخ اختيارات محلية؛ المتابعة تفتح معلومات الاتصال المنقولة دون خدمة.",
       "entry": false,
       "provenance": "observed",
       "previousRoute": "personal-accident-insurance/members",
       "missingRuntime": [
         "Native public UserInsuredPeriod layout, period1/2 default1, selected local today, today..today+4years inclusive, five ascending years and desktop-only calendar are local UI.",
         "Individual previous is user-id; family/current-reference previous is members. No personal inputs are passed through URLs/history/storage/transport.",
-        "No setPolicyStartDate provider dispatch, user-contacts stage, quote, payment or issuance. Local start-date Proceed shows the explicit next-stage boundary."
-      ]
+        "No setPolicyStartDate provider dispatch, quote, payment or issuance. Local start-date Proceed opens only the captured local user-contacts page."
+      ],
+      "nextRoute": "personal-accident-insurance/user-contacts"
     },
     {
       "productId": "accidents",
@@ -1602,14 +1599,59 @@
         "https://qic.online/en/personal-accident-insurance/user-startdate",
         "https://static.qic.online/apps/pabfront/efc64e06/js/8281.ec0d3aee.js"
       ],
-      "blocker": "Period and date are local choices only; the following contact-details and services/quotes/payment are not transferred.",
+      "blocker": "Period and date are local choices; Proceed opens captured local contact details with no provider service.",
       "entry": false,
       "provenance": "observed",
       "previousRoute": "personal-accident-insurance/members",
       "missingRuntime": [
         "Native public UserInsuredPeriod layout, period1/2 default1, selected local today, today..today+4years inclusive, five ascending years and desktop-only calendar are local UI.",
         "Individual previous is user-id; family/current-reference previous is members. No personal inputs are passed through URLs/history/storage/transport.",
-        "No setPolicyStartDate provider dispatch, user-contacts stage, quote, payment or issuance. Local start-date Proceed shows the explicit next-stage boundary."
+        "No setPolicyStartDate provider dispatch, quote, payment or issuance. Local start-date Proceed opens only the captured local user-contacts page."
+      ],
+      "nextRoute": "personal-accident-insurance/user-contacts"
+    },
+    {
+      "productId": "accidents",
+      "locale": "ar",
+      "route": "personal-accident-insurance/user-contacts",
+      "entryRoute": "personal-accident-insurance/flow",
+      "title": "أدخل معلومات الاتصال بك",
+      "htmlKey": "accidents/ar-user-contacts.html",
+      "styleHref": "/qic-pages/accidents-flow-user-contacts.css",
+      "sourceUrl": "https://qic.online/ar/personal-accident-insurance/user-contacts",
+      "sourceUrls": [
+        "https://qic.online/ar/personal-accident-insurance/user-contacts"
+      ],
+      "blocker": "معلومات الاتصال والرمز والموافقة محلية فقط؛ اختيار الخطة التالي والخدمات والترويج والعروض والدفع غير متصلة.",
+      "entry": false,
+      "provenance": "observed",
+      "previousRoute": "personal-accident-insurance/user-startdate",
+      "missingRuntime": [
+        "Public native UserContacts phone/email/promo/consent UI; no identity, number, email or promo-code verification or subscription.",
+        "Personal contact values remain page-local and are cleared on leaving/changing language. No URL/history/storage/transport/logging payload.",
+        "No user-contact provider dispatch, promo service, payment-select-plan, quote, payment or issuance; local continuation shows an explicit boundary."
+      ]
+    },
+    {
+      "productId": "accidents",
+      "locale": "en",
+      "route": "personal-accident-insurance/user-contacts",
+      "entryRoute": "personal-accident-insurance/flow",
+      "title": "Enter Your Contacts",
+      "htmlKey": "accidents/en-user-contacts.html",
+      "styleHref": "/qic-pages/accidents-flow-user-contacts.css",
+      "sourceUrl": "https://qic.online/en/personal-accident-insurance/user-contacts",
+      "sourceUrls": [
+        "https://qic.online/en/personal-accident-insurance/user-contacts"
+      ],
+      "blocker": "Contact details, promo code and consent are local only; next plan selection, provider services, discounts, quotes and payment are not connected.",
+      "entry": false,
+      "provenance": "observed",
+      "previousRoute": "personal-accident-insurance/user-startdate",
+      "missingRuntime": [
+        "Public native UserContacts phone/email/promo/consent UI; no identity, number, email or promo-code verification or subscription.",
+        "Personal contact values remain page-local and are cleared on leaving/changing language. No URL/history/storage/transport/logging payload.",
+        "No user-contact provider dispatch, promo service, payment-select-plan, quote, payment or issuance; local continuation shows an explicit boundary."
       ]
     }
   ]

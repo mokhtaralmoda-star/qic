@@ -72,7 +72,9 @@ describe("native local insurance period", () => {
       expect(accidentsRouteKind(path)).toBe("startdate");
       const capture = captureForPath(path)!;
       expect(capture.productId).toBe("accidents");
-      expect(nextCapturedPath(capture)).toBeNull();
+      expect(nextCapturedPath(capture)).toBe(
+        `/${locale}/personal-accident-insurance/user-contacts`
+      );
       expect(previousCapturedPath(capture, "personal-accident-insurance")).toBe(
         `/${locale}/personal-accident-insurance/members`
       );
