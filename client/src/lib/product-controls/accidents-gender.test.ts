@@ -41,7 +41,9 @@ describe("native public PAB gender contract", () => {
       expect(previousCapturedPath(gender, "personal-accident-insurance")).toBe(
         `/${locale}/personal-accident-insurance/user-dob`
       );
-      expect(nextCapturedPath(gender)).toBeNull();
+      expect(nextCapturedPath(gender)).toBe(
+        `/${locale}/personal-accident-insurance/user-nationality`
+      );
       expect(gender.provenance).toBe("observed");
       expect(gender.styleHref).toBe(
         "/qic-pages/accidents-flow-user-gender.css"

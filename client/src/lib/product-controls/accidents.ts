@@ -2,6 +2,7 @@ import landingArMarkup from "./accidents/landing-ar.html?raw";
 import landingEnMarkup from "./accidents/landing-en.html?raw";
 import { installAccidentsDobControls } from "./accidents-dob";
 import { installAccidentsGenderControls } from "./accidents-gender";
+import { installAccidentsNationalityControls } from "./accidents-nationality";
 
 export type AccidentsLocale = "ar" | "en";
 export type AccidentsProtectionChoice =
@@ -14,6 +15,7 @@ export type AccidentsRouteKind =
   | "name-gate"
   | "dob"
   | "gender"
+  | "nationality"
   | "unknown";
 
 export type AccidentsControlContext = {
@@ -55,6 +57,8 @@ function routePath(route: string): string {
 /** Classify only accidents routes backed by the saved public captures. */
 export function accidentsRouteKind(route: string): AccidentsRouteKind {
   const path = routePath(route);
+  if (path === "personal-accident-insurance/user-nationality")
+    return "nationality";
   if (path === "personal-accident-insurance/user-gender") return "gender";
   if (path === "personal-accident-insurance/user-dob") return "dob";
   if (path === "personal-accident-insurance/user-name") return "name-gate";
@@ -447,18 +451,26 @@ export function installAccidentsControls(
   if (previous) previous();
 
   const kind = accidentsRouteKind(context.route);
-  const isGender =
-    kind === "gender" ||
+  const isNationality =
+    kind === "nationality" ||
     root.querySelector(
-      ".pab-user-gender, [data-product-id='accidents-flow-user-gender']"
+      ".pab-user-nationality, [data-product-id='accidents-flow-user-nationality']"
     ) !== null;
+  const isGender =
+    !isNationality &&
+    (kind === "gender" ||
+      root.querySelector(
+        ".pab-user-gender, [data-product-id='accidents-flow-user-gender']"
+      ) !== null);
   const isDob =
+    !isNationality &&
     !isGender &&
     (kind === "dob" ||
       root.querySelector(
         ".pab-user-dob, [data-product-id='accidents-flow-user-dob']"
       ) !== null);
   const isNameGate =
+    !isNationality &&
     !isGender &&
     !isDob &&
     (kind === "name-gate" ||
@@ -466,21 +478,24 @@ export function installAccidentsControls(
         ".pab-user-name, [data-product-id='accidents-flow-user-name']"
       ) !== null);
   const isLanding =
+    !isNationality &&
     !isGender &&
     !isDob &&
     !isNameGate &&
     (kind === "landing" ||
       root.querySelector(".offer-pab__form, .offer-pab") !== null);
 
-  const cleanup = isGender
-    ? installAccidentsGenderControls(root, context)
-    : isDob
-      ? installAccidentsDobControls(root, context)
-      : isNameGate
-        ? installNameGate(root, context)
-        : isLanding
-          ? installLanding(root, context)
-          : () => {};
+  const cleanup = isNationality
+    ? installAccidentsNationalityControls(root, context)
+    : isGender
+      ? installAccidentsGenderControls(root, context)
+      : isDob
+        ? installAccidentsDobControls(root, context)
+        : isNameGate
+          ? installNameGate(root, context)
+          : isLanding
+            ? installLanding(root, context)
+            : () => {};
   installedRoots.set(root, cleanup);
   return () => {
     const current = installedRoots.get(root);

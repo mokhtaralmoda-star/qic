@@ -50,7 +50,7 @@
       "missingRuntime": [
         "No personal name or DOB is carried in URLs, saved across pages, or sent to QIC.",
         "Native PAB date defaults, full-day 18–65 bounds, ordered lists and inline VCalendar are local frontend behavior only.",
-        "Continuation opens only the captured local gender page; nationality and later quote/payment/issuance stages are not transferred or claimed."
+        "Continuation opens the captured local gender page, followed by captured local nationality selection; subsequent quote/payment/issuance stages are not transferred or claimed."
       ]
     },
     {
@@ -75,7 +75,7 @@
       "missingRuntime": [
         "No personal name or DOB is carried in URLs, saved across pages, or sent to QIC.",
         "Native PAB date defaults, full-day 18–65 bounds, ordered lists and inline VCalendar are local frontend behavior only.",
-        "Continuation opens only the captured local gender page; nationality and later quote/payment/issuance stages are not transferred or claimed."
+        "Continuation opens the captured local gender page, followed by captured local nationality selection; subsequent quote/payment/issuance stages are not transferred or claimed."
       ]
     },
     {
@@ -91,15 +91,16 @@
         "https://qic.online/ar/personal-accident-insurance/user-gender",
         "https://static.qic.online/apps/pabfront/efc64e06/js/5504.01227661.js"
       ],
-      "blocker": "صفحة اختيار الجنس عامة منقولة؛ الاختيار محلي مؤقت. مرحلة الجنسية التالية غير منقولة ولا إرسال بيانات أو طلب عرض تأمين.",
+      "blocker": "اختيار ذكر أو أنثى يفتح الجنسية المحلية دون حفظ أو تمرير أو إرسال الاختيار.",
       "entry": false,
       "provenance": "observed",
       "previousRoute": "personal-accident-insurance/user-dob",
       "missingRuntime": [
         "Native male code1/female code2 chip order and 62%/50% progress are captured public frontend behavior.",
         "No gender, DOB or name is submitted, carried in URLs or stored; original setUserGender/loadNextPage runtime is not executed.",
-        "Source user-nationality and subsequent quote/payment/issuance stages are not transferred or claimed."
-      ]
+        "Continuation opens only the captured local nationality page; subsequent insurance-period, quote, payment and issuance stages are not transferred or claimed."
+      ],
+      "nextRoute": "personal-accident-insurance/user-nationality"
     },
     {
       "productId": "accidents",
@@ -114,14 +115,61 @@
         "https://qic.online/en/personal-accident-insurance/user-gender",
         "https://static.qic.online/apps/pabfront/efc64e06/js/5504.01227661.js"
       ],
-      "blocker": "Transferred public gender page; choices are temporary and local. The following nationality stage is not transferred; no data or insurance quote is submitted.",
+      "blocker": "Male or Female opens local nationality selection without saving, carrying or submitting the choice.",
       "entry": false,
       "provenance": "observed",
       "previousRoute": "personal-accident-insurance/user-dob",
       "missingRuntime": [
         "Native male code1/female code2 chip order and 62%/50% progress are captured public frontend behavior.",
         "No gender, DOB or name is submitted, carried in URLs or stored; original setUserGender/loadNextPage runtime is not executed.",
-        "Source user-nationality and subsequent quote/payment/issuance stages are not transferred or claimed."
+        "Continuation opens only the captured local nationality page; subsequent insurance-period, quote, payment and issuance stages are not transferred or claimed."
+      ],
+      "nextRoute": "personal-accident-insurance/user-nationality"
+    },
+    {
+      "productId": "accidents",
+      "locale": "ar",
+      "route": "personal-accident-insurance/user-nationality",
+      "entryRoute": "personal-accident-insurance/flow",
+      "title": "إختر جنسيتك | QIC",
+      "htmlKey": "accidents/ar-user-nationality.html",
+      "styleHref": "/qic-pages/accidents-flow-user-nationality.css",
+      "sourceUrl": "https://qic.online/ar/personal-accident-insurance/user-nationality",
+      "sourceUrls": [
+        "https://qic.online/ar/personal-accident-insurance/user-nationality",
+        "https://static.qic.online/apps/pabfront/efc64e06/js/5582.50ca8add.js"
+      ],
+      "blocker": "الجنسية منقولة بقائمتها العامة؛ الاختيار محلي مؤقت ولا إرسال أو حفظ. المرحلة التالية غير منقولة ولا عرض تأمين أو دفع أو إصدار.",
+      "entry": false,
+      "provenance": "observed",
+      "previousRoute": "personal-accident-insurance/user-gender",
+      "missingRuntime": [
+        "Source public nationality options/codes/flags and locale-specific order, 75%/62% progress, search and validation are local frontend behavior only.",
+        "No gender, nationality, name or birth date is carried in URLs, saved or submitted; source setNationalityCode/loadNextPage runtime is never executed.",
+        "Subsequent insurance-period, quote/payment/issuance stages are not transferred or claimed."
+      ]
+    },
+    {
+      "productId": "accidents",
+      "locale": "en",
+      "route": "personal-accident-insurance/user-nationality",
+      "entryRoute": "personal-accident-insurance/flow",
+      "title": "Select Your Nationality | QIC",
+      "htmlKey": "accidents/en-user-nationality.html",
+      "styleHref": "/qic-pages/accidents-flow-user-nationality.css",
+      "sourceUrl": "https://qic.online/en/personal-accident-insurance/user-nationality",
+      "sourceUrls": [
+        "https://qic.online/en/personal-accident-insurance/user-nationality",
+        "https://static.qic.online/apps/pabfront/efc64e06/js/5582.50ca8add.js"
+      ],
+      "blocker": "Nationality is captured with its public list; choices are temporary and local, with no submission or storage. The following stage is not transferred; no quote, payment or issuance.",
+      "entry": false,
+      "provenance": "observed",
+      "previousRoute": "personal-accident-insurance/user-gender",
+      "missingRuntime": [
+        "Source public nationality options/codes/flags and locale-specific order, 75%/62% progress, search and validation are local frontend behavior only.",
+        "No gender, nationality, name or birth date is carried in URLs, saved or submitted; source setNationalityCode/loadNextPage runtime is never executed.",
+        "Subsequent insurance-period, quote/payment/issuance stages are not transferred or claimed."
       ]
     },
     {

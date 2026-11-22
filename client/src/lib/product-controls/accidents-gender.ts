@@ -1,8 +1,8 @@
-import type { AccidentsControlContext } from "./accidents";
+import type { AccidentsControlContext, AccidentsLocale } from "./accidents";
 
 // Public UserGender 5504.01227661.js: native chip DOM order and payload codes.
-// Nationality is not transferred in this batch. Never simulate the QIC loader,
-// dispatch its store action, carry a DOB/name, or persist a local choice.
+// Open only the captured local nationality page. Never simulate the QIC loader,
+// dispatch its store action, carry a gender/DOB/name or persist a local choice.
 export const ACCIDENTS_GENDER_CHOICES = [
   { code: "1", ar: "ذكر", en: "Male" },
   { code: "2", ar: "أنثى", en: "Female" },
@@ -15,10 +15,11 @@ export function isAccidentsGenderChoice(
   return value === "1" || value === "2";
 }
 
-const boundaryCopy = {
-  ar: "المرحلة التالية لاختيار الجنس غير منقولة بعد؛ الاختيار محلي فقط ولم تُرسل بيانات أو يُطلب عرض تأمين.",
-  en: "The stage after gender selection has not been transferred yet; this choice is local only, with no data submitted or insurance quote requested.",
-};
+export function accidentsGenderNationalityPath(
+  locale: AccidentsLocale
+): string {
+  return `/${locale}/personal-accident-insurance/user-nationality`;
+}
 
 export function installAccidentsGenderControls(
   root: HTMLElement,
@@ -63,7 +64,7 @@ export function installAccidentsGenderControls(
     chips.forEach(item =>
       item.setAttribute("aria-pressed", String(item === chip))
     );
-    context.onNotice(boundaryCopy[context.locale]);
+    context.navigate(accidentsGenderNationalityPath(context.locale));
   };
   const onClick = (event: MouseEvent) => {
     const target = event.target;
