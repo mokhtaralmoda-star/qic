@@ -1,14 +1,21 @@
 import type { AccidentsControlContext, AccidentsLocale } from "./accidents";
 import {
-  ACCIDENTS_PLANS_COPY,
+  ACCIDENTS_PLAN_700_GROUPS,
+  ACCIDENTS_PLAN_DATA,
   ACCIDENTS_PLAN_OPTIONS,
+  ACCIDENTS_PLANS,
+  ACCIDENTS_PLANS_COPY,
+  accidentsPlanData,
   formatAccidentsPlanPrice,
+  type AccidentsPlanGroup,
   type AccidentsPlanPrice,
 } from "./accidents-plans-data";
 
 export {
   ACCIDENTS_PLAN_700_GROUPS,
+  ACCIDENTS_PLAN_DATA,
   ACCIDENTS_PLAN_OPTIONS,
+  ACCIDENTS_PLANS,
 } from "./accidents-plans-data";
 export {
   accidentsPlanCopy,
@@ -35,6 +42,8 @@ type AccordionRef = {
   item: HTMLElement;
   header: HTMLElement;
   arrow: HTMLElement;
+  title: HTMLElement;
+  price: HTMLElement;
   content: HTMLElement;
   timer: ReturnType<typeof setTimeout> | null;
 };
@@ -75,17 +84,63 @@ function pageScope(root: HTMLElement): HTMLElement | null {
 function selectedRadio(
   radios: readonly HTMLInputElement[]
 ): HTMLInputElement | null {
-  return radios.find(radio => radio.checked) ?? radios[0] ?? null;
+  return radios.find(radio => radio.checked) ?? null;
 }
 
 function renderPrice(value: number): string {
   return formatAccidentsPlanPrice(value);
 }
 
+const SOURCE_SCOPE_ATTRIBUTE = "data-v-5d23af8b";
+
+function sourceScoped<T extends HTMLElement>(element: T): T {
+  element.setAttribute(SOURCE_SCOPE_ATTRIBUTE, "");
+  return element;
+}
+
+function replaceAccordionContent(
+  ref: AccordionRef,
+  group: AccidentsPlanGroup,
+  locale: AccidentsLocale,
+  copy: { insuranceLimitLabel: string }
+): void {
+  const document = ref.content.ownerDocument;
+  const subcover = sourceScoped(document.createElement("div"));
+  subcover.className = "quote__subcover";
+
+  group.benefits.forEach(benefit => {
+    const item = sourceScoped(document.createElement("div"));
+    item.className = "quote__subcover-item";
+
+    const description = sourceScoped(document.createElement("div"));
+    description.className = "quote__subcover-describe";
+    description.textContent = benefit.names[locale];
+    item.appendChild(description);
+
+    if (benefit.limit !== null) {
+      const limit = sourceScoped(document.createElement("div"));
+      limit.className = "quote__subcover-price";
+      const label = sourceScoped(document.createElement("span"));
+      label.textContent = copy.insuranceLimitLabel;
+      limit.appendChild(label);
+      const suffix =
+        locale === "ar"
+          ? ` ر.ق‎ ${renderPrice(benefit.limit)}`
+          : ` QAR ${renderPrice(benefit.limit)}`;
+      limit.appendChild(document.createTextNode(suffix));
+      item.appendChild(limit);
+    }
+
+    subcover.appendChild(item);
+  });
+
+  ref.content.replaceChildren(subcover);
+}
+
 /**
  * Install the safe local adapter for the captured payment-select-plan screen.
- * It does not dispatch a quote action, use storage, persist a scheme code, or
- * navigate to the known-but-untransferred quote route.
+ * It renders the complete captured plan catalog locally, without quote calls,
+ * storage, provider identifiers, or navigation to an unobserved quote route.
  */
 export function installAccidentsPlansControls(
   root: HTMLElement,
@@ -94,9 +149,6 @@ export function installAccidentsPlansControls(
   const scope = pageScope(root);
   const form = scope?.querySelector<HTMLFormElement>("form.boxForm_step5");
   const groups = form?.querySelector<HTMLElement>(".selectPlan_pab");
-  const unavailable = form?.querySelector<HTMLElement>(
-    "[data-plan-unavailable]"
-  );
   const radios = Array.from(
     form?.querySelectorAll<HTMLInputElement>(
       'input[type="radio"][name="policyPrice"]'
@@ -106,23 +158,12 @@ export function installAccidentsPlansControls(
     '[data-local-action="accidents-plans-continue"], button.mainBtn'
   );
   const back = scope?.querySelector<HTMLElement>(".return_rr");
+  const help = scope?.querySelector<HTMLAnchorElement>(".conctactUs a");
 
-  if (
-    !scope ||
-    !form ||
-    !groups ||
-    !unavailable ||
-    radios.length !== 3 ||
-    !proceed
-  )
+  if (!scope || !form || !groups || radios.length !== 3 || !proceed)
     return () => {};
 
   const initialMarkup = form.innerHTML;
-  const initialRadioState = radios.map(radio => ({
-    radio,
-    checked: radio.checked,
-    defaultChecked: radio.defaultChecked,
-  }));
   const backSnapshot = back
     ? {
         tabIndex: back.tabIndex,
@@ -134,11 +175,29 @@ export function installAccidentsPlansControls(
     item => {
       const header = item.querySelector<HTMLElement>(".accordion-header");
       const arrow = item.querySelector<HTMLElement>(".icon");
+      const title = item.querySelector<HTMLElement>(
+        ".selectPlan-accordion__title"
+      );
+      const price = item.querySelector<HTMLElement>(
+        ".selectPlan-accordion__price"
+      );
       const content = item.querySelector<HTMLElement>(".accordion-content");
-      if (header && arrow && content)
-        accordionRefs.push({ item, header, arrow, content, timer: null });
+      if (header && arrow && title && price && content)
+        accordionRefs.push({
+          item,
+          header,
+          arrow,
+          title,
+          price,
+          content,
+          timer: null,
+        });
     }
   );
+
+  if (accordionRefs.length !== ACCIDENTS_PLAN_700_GROUPS.length)
+    return () => {};
+
   let selected: AccidentsPlanPrice =
     planPrice(selectedRadio(radios)?.dataset.planPrice) ?? 700;
   let activeContext: AccidentsControlContext | null = context;
@@ -182,26 +241,28 @@ export function installAccidentsPlansControls(
     ref.content.style.removeProperty("display");
   };
 
-  const resetAccordions = (): void => {
-    accordionRefs.forEach(closeAccordion);
-  };
-
   const renderSelectedPlan = (price: AccidentsPlanPrice): void => {
     selected = price;
     radios.forEach(radio => {
       radio.checked = planPrice(radio.dataset.planPrice) === selected;
     });
-    groups.dataset.selectedPlan = String(selected);
-    groups.setAttribute("aria-hidden", String(selected !== 700));
-    unavailable.setAttribute("aria-hidden", String(selected === 700));
-    if (selected === 700) {
-      groups.style.removeProperty("display");
-      unavailable.style.display = "none";
-    } else {
-      resetAccordions();
-      groups.style.display = "none";
-      unavailable.style.removeProperty("display");
-    }
+
+    const plan = accidentsPlanData(selected);
+    plan.groups.forEach((group, index) => {
+      const ref = accordionRefs[index];
+      if (!ref) return;
+      const expanded = ref.header.getAttribute("aria-expanded") === "true";
+      ref.title.textContent = group.names[context.locale];
+      ref.price.textContent = group.minimumText[context.locale];
+      replaceAccordionContent(
+        ref,
+        group,
+        context.locale,
+        ACCIDENTS_PLANS_COPY[context.locale]
+      );
+      if (expanded) ref.content.style.removeProperty("display");
+      else ref.content.style.display = "none";
+    });
   };
 
   const goBack = (): void => {
@@ -213,10 +274,7 @@ export function installAccidentsPlansControls(
   const submitBoundary = (): void => {
     const current = activeContext;
     if (!current) return;
-    const copy = ACCIDENTS_PLANS_COPY[current.locale];
-    current.onNotice(
-      selected === 700 ? copy.quoteBoundary : copy.quoteBoundaryUnavailable
-    );
+    current.onNotice(ACCIDENTS_PLANS_COPY[current.locale].quoteBoundary);
   };
 
   const onClick = (event: MouseEvent): void => {
@@ -238,8 +296,6 @@ export function installAccidentsPlansControls(
       'input[type="radio"][name="policyPrice"]'
     );
     if (radio && radios.includes(radio)) {
-      // Let the native radio default action run; the change handler owns the
-      // resulting plan state and blocks generic flow listeners.
       event.stopImmediatePropagation();
       return;
     }
@@ -247,6 +303,15 @@ export function installAccidentsPlansControls(
     const label = target.closest<HTMLLabelElement>("label[for]");
     if (label && form.contains(label)) {
       event.stopImmediatePropagation();
+      return;
+    }
+
+    if (help?.contains(target)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      const current = activeContext;
+      if (current)
+        current.onNotice(ACCIDENTS_PLANS_COPY[current.locale].helpBoundary);
       return;
     }
 
@@ -335,16 +400,6 @@ export function installAccidentsPlansControls(
     accordionRefs.forEach(ref => {
       if (ref.timer) clearTimeout(ref.timer);
       ref.timer = null;
-      setAccordionAttributes(ref, false);
-      ref.content.style.display = "none";
-      ref.header.removeAttribute("role");
-      ref.header.removeAttribute("tabindex");
-    });
-    initialRadioState.forEach(({ radio, checked, defaultChecked }) => {
-      radio.checked = false;
-      radio.defaultChecked = false;
-      radio.checked = checked;
-      radio.defaultChecked = defaultChecked;
     });
     if (back && backSnapshot) {
       back.tabIndex = backSnapshot.tabIndex;

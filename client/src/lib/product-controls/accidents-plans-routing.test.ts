@@ -25,14 +25,14 @@ describe("v44 local contacts-to-plans reference edge", () => {
       expect(plans).toMatchObject({
         locale,
         productId: "accidents",
-        provenance: "public-template",
+        provenance: "observed",
         entry: false,
       });
       expect(previousCapturedPath(plans, "personal-accident-insurance")).toBe(
         `/${locale}/personal-accident-insurance/user-contacts`
       );
       expect(plans.blocker).toMatch(
-        locale === "ar" ? /مرجع اللقطة/ : /screenshot references/
+        locale === "ar" ? /مرجع عرض المصدر/ : /source quote reference/
       );
       expect(nextCapturedPath(plans)).toBeNull();
       expect(

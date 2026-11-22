@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { ACCIDENTS_PLANS } from "./accidents-plans-data";
 
 const read = (locale: "ar" | "en") =>
   readFileSync(
@@ -13,33 +14,12 @@ const read = (locale: "ar" | "en") =>
 const tags = (html: string, name: string): string[] =>
   html.match(new RegExp(`<${name}\\b[^>]*>`, "g")) ?? [];
 
-const arrowPath =
-  "M3.29289 6.29289C3.68342 5.90237 4.31658 5.90237 4.70711 6.29289L10 11.5858L15.2929 6.29289C15.6834 5.90237 16.3166 5.90237 16.7071 6.29289C17.0976 6.68342 17.0976 7.31658 16.7071 7.70711L10.7071 13.7071C10.3166 14.0976 9.68342 14.0976 9.29289 13.7071L3.29289 7.70711C2.90237 7.31658 2.90237 6.68342 3.29289 6.29289Z";
 const nextPath =
   "M12.7071 4.79289C12.3166 4.40237 11.6834 4.40237 11.2929 4.79289C10.9024 5.18342 10.9024 5.81658 11.2929 6.20711L16.5858 11.5H5C4.44772 11.5 4 11.9477 4 12.5C4 13.0523 4.44772 13.5 5 13.5H16.5858L11.2929 18.7929C10.9024 19.1834 10.9024 19.8166 11.2929 20.2071C11.6834 20.5976 12.3166 20.5976 12.7071 20.2071L19.7071 13.2071C20.0976 12.8166 20.0976 12.1834 19.7071 11.7929L12.7071 4.79289Z";
 
-const groupCopy = {
-  ar: [
-    ["الوفاة جراء حادث", "500,000"],
-    ["الشلل", "250,000"],
-    ["العجز الكلي الدائم", "150,000"],
-    ["فقدان أعضاء الجسم / أجزاء من الجسم", "12,500"],
-    ["الحروق من الدرجة الثالثة", "30,000"],
-    ["الكسور وخلع الأطراف", "5,000"],
-  ],
-  en: [
-    ["Death due to an accident", "500,000"],
-    ["Paralysis", "250,000"],
-    ["Permanent total disability", "150,000"],
-    ["Loss of body organs / parts of the body", "12,500"],
-    ["Third-degree burns", "30,000"],
-    ["Fractures and dislocation of limbs", "5,000"],
-  ],
-} as const;
-
 describe("native accidents payment-select-plan templates", () => {
   it.each(["ar", "en"] as const)(
-    "keeps %s in the native shell with the exact source-style plan DOM",
+    "renders the complete %s native shell and source-scoped plan DOM",
     locale => {
       const html = read(locale);
       const main = tags(html, "main")[0] ?? "";
@@ -54,16 +34,20 @@ describe("native accidents payment-select-plan templates", () => {
       expect(page).toContain(
         `class="page-inbound${locale === "ar" ? " rtl" : ""} pab-payment-select-plan" locale="${locale}"`
       );
-      expect(html).toContain('class="boxForm paymentForm"');
-      expect(html).toContain('data-v-5d23af8b=""');
+      expect(html).toContain('class="boxForm"');
+      expect(html).not.toContain('class="boxForm paymentForm"');
+      expect(html).toContain('class="loader formLoader"');
+      expect(html).toContain('style=""');
+      expect(html).toMatch(/<div class="logo_add"><span>/);
       expect(html).toContain('class="boxForm_header"');
+      expect(html).not.toMatch(/class="boxForm_header"[^>]*data-v-5d23af8b/);
       expect(html).toContain('class="boxForm_step5"');
-      expect(html).toContain('data-safe-render-only=""');
       expect(html).not.toContain('class="progress"');
-      expect(html).not.toContain("scale-progress");
-      expect(html).toContain('class="conctactUs"');
-      expect(html).toContain('data-native-help-inert=""');
-      expect(html).toContain('inert=""');
+      expect(html).not.toContain("native-help-inert");
+      expect(html).toMatch(/<\/section>\s*<section class="conctactUs">/);
+      expect(html).toMatch(/<\/section><div><\/div>\s*<\/section>\s*<\/main>/);
+      expect(html).not.toContain("نحن هنا لنساعدك");
+      expect(html).not.toContain("We are here to help");
       expect(html).toContain(
         locale === "ar" ? "هل تحتاج مساعدة؟ اتصل بنا" : "Need Help? Contact Us"
       );
@@ -72,74 +56,86 @@ describe("native accidents payment-select-plan templates", () => {
   );
 
   it.each(["ar", "en"] as const)(
-    "keeps %s to the three local references and six observed 700 headings",
+    "renders all eight groups and all 28 default-700 rows in %s",
     locale => {
       const html = read(locale);
-      const radioInputs = tags(html, "input").filter(tag =>
-        tag.includes('name="policyPrice"')
+      const plan = ACCIDENTS_PLANS.find(value => value.price === 700)!;
+      expect(tags(html, "form")).toHaveLength(1);
+      expect(
+        tags(html, "input").filter(tag => tag.includes('name="policyPrice"'))
+      ).toHaveLength(3);
+      expect(html).toContain('id="0-scheme"');
+      expect(html).toContain('value="local-reference-200"');
+      expect(html).toContain('id="1-scheme"');
+      expect(html).toContain('value="local-reference-400"');
+      expect(html).toContain('id="2-scheme"');
+      expect(html).toContain('value="local-reference-700"');
+      expect(html).toMatch(/id="2-scheme"[^>]*checked="checked"/);
+      expect(html.match(/class="accordion-item"/g) ?? []).toHaveLength(8);
+      expect(html.match(/class="accordion-content"/g) ?? []).toHaveLength(8);
+      expect(
+        html.match(/class="quote__subcover-describe"/g) ?? []
+      ).toHaveLength(28);
+      expect(html.match(/class="quote__subcover-price"/g) ?? []).toHaveLength(
+        27
       );
-      expect(radioInputs).toHaveLength(3);
-      expect(radioInputs[0]).toContain('id="0-scheme"');
-      expect(radioInputs[0]).toContain('value="local-reference-700"');
-      expect(radioInputs[0]).toContain('checked="checked"');
-      expect(radioInputs[1]).toContain('id="1-scheme"');
-      expect(radioInputs[1]).toContain('value="local-reference-400"');
-      expect(radioInputs[2]).toContain('id="2-scheme"');
-      expect(radioInputs[2]).toContain('value="local-reference-200"');
+      expect(html).not.toContain("data-plan-unavailable");
+      expect(html).not.toContain("selectPlan__unavailable");
+      expect(html).not.toContain("details-unavailable");
+      expect(html).not.toContain("unavailable-plan");
       expect(html).not.toContain("schemecode");
       expect(html).not.toContain("getpabquote");
       expect(html).not.toContain("fullPrice");
-
-      for (const [heading, amount] of groupCopy[locale]) {
-        expect(html).toContain(heading);
-        expect(html).toContain(amount);
+      expect(html).not.toMatch(/class="accordion-header"[^>]*data-v-5d23af8b/);
+      expect(html).not.toMatch(/class="accordion-content"[^>]*data-v-5d23af8b/);
+      expect(html).toContain('class="accordion-header" aria-expanded="false"');
+      expect(html).toContain(
+        'class="accordion-content" style="display: none;"'
+      );
+      expect(html).toContain(
+        locale === "ar"
+          ? "الحد الأقصى لعدد جلسات العلاج لكل حادث: 15"
+          : "Maximum number of sessions per accident: 15"
+      );
+      for (const group of plan.groups) {
+        expect(html).toContain(group.names[locale].replaceAll("&", "&amp;"));
+        expect(html).toContain(group.minimumText[locale]);
+        for (const benefit of group.benefits) {
+          expect(html).toContain(benefit.names[locale]);
+          if (benefit.limit !== null) {
+            expect(html).toContain(
+              locale === "ar"
+                ? `ر.ق‎ ${benefit.limit.toLocaleString("en-US")}`
+                : `QAR ${benefit.limit.toLocaleString("en-US")}`
+            );
+          }
+        }
       }
-      expect(html.match(/class="accordion-item"/g) ?? []).toHaveLength(6);
-      expect(
-        html.match(
-          /data-local-translation="local-translation-not-api-verified"/g
-        ) ?? []
-      ).toHaveLength(6);
-      expect(html.match(/class="accordion-content"/g) ?? []).toHaveLength(6);
-      expect(html.match(/style="display: none;"/g) ?? []).toHaveLength(7);
-      expect(html).not.toMatch(
-        /class="accordion-content"[^>]*\bhidden(?:="hidden"|="")?/i
-      );
-      expect(html).toContain(
-        locale === "ar"
-          ? "لا نثبت حداً فردياً للتغطية هنا"
-          : "no individual coverage limit is asserted here"
-      );
-      expect(html).toContain(
-        locale === "ar"
-          ? "لا نعيد استخدام بيانات خطة 700 ولا ندّعي مطابقة ملف الوثيقة"
-          : "the 700 data is not reused and no policy-PDF mapping is asserted"
-      );
     }
   );
 
   it.each(["ar", "en"] as const)(
-    "keeps %s safe from source actions, private inputs, and non-native embeds",
+    "keeps %s free of source actions, private fields, and non-native embeds",
     locale => {
       const html = read(locale);
-      expect(html.match(/<form\b/gi) ?? []).toHaveLength(1);
-      expect(tags(html, "button")).toHaveLength(1);
       expect(html).not.toMatch(
         /<script|<noscript|<iframe|<object|\son\w+\s*=|\saction=|\sformaction=/i
       );
-      expect(html).not.toMatch(/\b(?:href|src)=["']https?:\/\//i);
       expect(html).not.toMatch(
         /\b(?:email|telephone|callingCode|acceptCheck|qid|passport|dateOfBirth)\b/i
+      );
+      expect(html).not.toMatch(
+        /\b(?:schemecode|getpabquote|fullPrice|discount)\b/i
       );
       expect(
         tags(html, "input").every(input => input.includes('type="radio"'))
       ).toBe(true);
-      expect(html).toContain('class="btn mainBtn" type="button"');
+      expect(html).toMatch(/<button[^>]*type="button"[^>]*class="btn mainBtn"/);
       expect(html).toContain('data-v-ed70c6f6=""');
       expect(html).toContain(`d="${nextPath}"`);
-      expect(html.split(`d="${arrowPath}"`)).toHaveLength(7);
-      expect(html).not.toContain("100%");
-      expect(html).not.toContain("discount");
+      expect(html.match(/class="icon"/g) ?? []).toHaveLength(8);
+      expect(html).not.toMatch(/\b(?:100%|provider|contactValue)\b/i);
+      expect(locale).toMatch(/^(ar|en)$/);
     }
   );
 });

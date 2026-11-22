@@ -808,8 +808,8 @@ export default function OriginalFlowPage({
             data-local-accidents-plan-reference
           >
             {locale === "ar"
-              ? "مبالغ 700/400/200 والحدود الدنيا الست للمجموعات في خيار 700 مرجع اللقطة؛ ليست تعرفة ثابتة أو عرض سعر محسوباً للمدخلات. تفاصيل 200/400 وبقية التغطيات غير ملتقطة."
-              : "700/400/200 and six 700 group minima are screenshot references, not fixed tariffs or prices calculated from your inputs. 200/400 limits and remaining covers are uncaptured."}
+              ? "محتوى عرض QIC مرجعي؛ الأسعار ليست تسعيراً حياً حسب مدخلاتك."
+              : "QIC quote content is a reference; prices are not calculated live from your inputs."}
           </p>
         ) : null}
         <details>

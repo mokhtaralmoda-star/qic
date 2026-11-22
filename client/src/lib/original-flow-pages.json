@@ -1670,15 +1670,15 @@
         "https://static.qic.online/apps/pabfront/efc64e06/js/8091.916929bd.js",
         "https://static.qic.online/apps/pabfront/efc64e06/css/8091.8c82bdb2.css"
       ],
-      "blocker": "أسعار700/400/200 والحدود الست الظاهرة لخيار700 مرجع اللقطة فقط، وليست تعرفة ثابتة أو عرض سعر. حدود200/400 وتفاصيل التوسيع وبقية التغطيات غير ملتقطة؛ نصوص المجموعات الإنجليزية ترجمة مرجعية. خدمات العروض والدفع غير متصلة.",
+      "blocker": "التغطيات والأسعار 200/400/700 مرجع عرض المصدر الذي فتحه المستخدم؛ لكل خطة ثماني مجموعات و28 بنداً بنصوصها وحدودها العربية والإنجليزية المرصودة، وليست تعرفة ثابتة أو تسعيراً حياً حسب المدخلات. عرض السعر التالي والدفع والإصدار غير متصلة محلياً.",
       "entry": false,
-      "provenance": "public-template",
+      "provenance": "observed",
       "previousRoute": "personal-accident-insurance/user-contacts",
       "missingRuntime": [
-        "Native PaymentSelectPlan/module38091, BaseNewForm83845, BaseAccordion20491 and BaseButton97049 layout/local UI; progress disabled, three source-observed price labels, highest-price default and independent accordions.",
-        "Only six 700 group minima/order from the provided inline visual reference are known. No invented API benefit descriptions, remaining groups, 200/400 limits or public-policy-to-price mapping. English group names are local reference translations, not confirmed API copy.",
-        "Schemes and included arrays are returned by provider getPabQuote, which creates quoteNumber. That action is not called; prices are not calculated for age, family, term or promo. Local IDs are not provider schemecode.",
-        "No contact values, plan payload, URL/history/storage/network/logging persistence. The next source quote page is not transferred; local Proceed shows an explicit boundary with no quote, payment or insurance issuance."
+        "Native Source container, loader wrapper, BaseNewForm header and form, BaseAccordion slot tags/scopes and BaseButton; no progress or invented help placeholder. Actual source API order 200/400/700 with highest-price default 700.",
+        "Source quote UI opened by the user and English page read with explicit consent: all eight groups and 28 benefits per plan, exact AR/EN copy, order and limits, including physiotherapy, hospitalization and session count in the name without a limit row. Static source-reference data, not a live tariff or policy-PDF mapping.",
+        "Independent accordions retain their open state by source index when changing plan; local controls update complete content with no provider scheme codes or quote requests. No input-specific pricing, promo verification or insurance service.",
+        "No personal fields, URL/history/storage/transport/logging payload. Same-language contacts back and cleanup remain local; the source quote page is not transferred and Proceed stops at an explicit quote boundary without payment or insurance issuance."
       ]
     },
     {
@@ -1695,15 +1695,15 @@
         "https://static.qic.online/apps/pabfront/efc64e06/js/8091.916929bd.js",
         "https://static.qic.online/apps/pabfront/efc64e06/css/8091.8c82bdb2.css"
       ],
-      "blocker": "700/400/200 prices and six visible 700 group minima are screenshot references only, not fixed tariffs or a quote. 200/400 limits, expanded benefit copy and remaining groups are uncaptured; English group names are reference translations. Quote and payment services are not connected.",
+      "blocker": "200/400/700 covers and prices are a source quote reference opened by the user: eight groups and 28 benefits per plan with observed AR/EN copy and limits, not fixed tariffs or live prices calculated from inputs. The next quote page, payment and issuance are not connected locally.",
       "entry": false,
-      "provenance": "public-template",
+      "provenance": "observed",
       "previousRoute": "personal-accident-insurance/user-contacts",
       "missingRuntime": [
-        "Native PaymentSelectPlan/module38091, BaseNewForm83845, BaseAccordion20491 and BaseButton97049 layout/local UI; progress disabled, three source-observed price labels, highest-price default and independent accordions.",
-        "Only six 700 group minima/order from the provided inline visual reference are known. No invented API benefit descriptions, remaining groups, 200/400 limits or public-policy-to-price mapping. English group names are local reference translations, not confirmed API copy.",
-        "Schemes and included arrays are returned by provider getPabQuote, which creates quoteNumber. That action is not called; prices are not calculated for age, family, term or promo. Local IDs are not provider schemecode.",
-        "No contact values, plan payload, URL/history/storage/network/logging persistence. The next source quote page is not transferred; local Proceed shows an explicit boundary with no quote, payment or insurance issuance."
+        "Native Source container, loader wrapper, BaseNewForm header and form, BaseAccordion slot tags/scopes and BaseButton; no progress or invented help placeholder. Actual source API order 200/400/700 with highest-price default 700.",
+        "Source quote UI opened by the user and English page read with explicit consent: all eight groups and 28 benefits per plan, exact AR/EN copy, order and limits, including physiotherapy, hospitalization and session count in the name without a limit row. Static source-reference data, not a live tariff or policy-PDF mapping.",
+        "Independent accordions retain their open state by source index when changing plan; local controls update complete content with no provider scheme codes or quote requests. No input-specific pricing, promo verification or insurance service.",
+        "No personal fields, URL/history/storage/transport/logging payload. Same-language contacts back and cleanup remain local; the source quote page is not transferred and Proceed stops at an explicit quote boundary without payment or insurance issuance."
       ]
     }
   ]

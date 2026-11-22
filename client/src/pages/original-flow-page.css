@@ -245,5 +245,17 @@
 /* Reference pricing must remain visible without covering the native PAB CTA. */
 .qic-original-flow-badge--accidents-plans {
   position: static;
-  margin: 12px auto 24px;
+  width: calc(100% - 32px);
+  max-width: 640px;
+  margin: 16px auto 24px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #687987;
+}
+
+.qic-original-flow-badge--accidents-plans strong {
+  color: inherit;
+  font-weight: 400;
 }
