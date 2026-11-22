@@ -85,3 +85,89 @@ describe("travel public controls", () => {
     expect(maximumTravelDays(null)).toBe(90);
   });
 });
+
+// Source contracts complement the finite AR/EN browser checks of the same DOM.
+describe("travel landing source contracts", () => {
+  it("retains exactly the four native destination shortcuts in both locales", async () => {
+    const { readFileSync } = await import("node:fs");
+    for (const locale of ["ar", "en"]) {
+      const html = readFileSync(
+        new URL(`../products/travel/${locale}.html`, import.meta.url),
+        "utf8"
+      );
+      const quickList = html.match(
+        /<ul\b[^>]*class="travel-form__options-list"[^>]*>[\s\S]*?<\/ul>/
+      )?.[0];
+      expect(quickList).toBeDefined();
+      expect(quickList?.match(/<li\b/g)).toHaveLength(4);
+      for (const label of locale === "ar"
+        ? ["دول الخليج", "جميع أنحاء العالم", "دول شنغن", "جورجيا"]
+        : ["GCC", "Worldwide", "Schengen", "Georgia"])
+        expect(quickList).toContain(label);
+      expect(quickList).not.toContain("hidden");
+      expect(quickList).not.toContain("data-local-travel-popup");
+    }
+  });
+
+  it("styles only the separate eight-option popup, not the persistent chips", async () => {
+    const { readFileSync } = await import("node:fs");
+    for (const locale of ["ar", "en"]) {
+      const css = readFileSync(
+        new URL(
+          `../../../public/qic-pages/travel-${locale}.css`,
+          import.meta.url
+        ),
+        "utf8"
+      );
+      expect(css).toContain(
+        '.local-travel-destination-popup[data-local-travel-popup="destination"]'
+      );
+      expect(css).not.toContain(
+        '.travel-form__options-list[data-local-travel-popup="destination"]'
+      );
+    }
+    const controller = readFileSync(
+      new URL("./travel.ts", import.meta.url),
+      "utf8"
+    );
+    expect(controller).toContain('scope.ownerDocument.createElement("ul")');
+    expect(controller).toContain("destination.appendChild(list)");
+    expect(controller).toContain("actions.push(() => list.remove())");
+    expect(controller).toContain('option.setAttribute("role", "button")');
+    expect(controller).toContain('event.key === "Enter" || event.key === " "');
+  });
+
+  it("bridges only date direction and preserves departure then return semantics", async () => {
+    const { readFileSync } = await import("node:fs");
+    const controller = readFileSync(
+      new URL("./travel.ts", import.meta.url),
+      "utf8"
+    );
+    expect(controller).toContain(
+      'dateRange.style.direction = locale === "ar" ? "rtl" : "ltr"'
+    );
+    expect(controller).toContain(
+      'rememberAttribute(dateRange, "style", actions)'
+    );
+    expect(controller).toContain(
+      'departure.setAttribute("data-local-field", "departure")'
+    );
+    expect(controller).toContain(
+      'returnInput.setAttribute("data-local-field", "return")'
+    );
+    expect(controller).toContain(
+      'locale === "ar" ? "خلال عام واحد" : "Within a year"'
+    );
+    expect(controller).not.toContain("خلال السنة");
+  });
+
+  it("invalidates travel styles without changing visitors or other products", async () => {
+    const { readFileSync } = await import("node:fs");
+    const loader = readFileSync(
+      new URL("../../pages/InnerPage.tsx", import.meta.url),
+      "utf8"
+    );
+    expect(loader).toContain('product.id === "visitors" ? "?v=23c"');
+    expect(loader).toContain('product.id === "travel" ? "?v=travel-v33-r1"');
+  });
+});

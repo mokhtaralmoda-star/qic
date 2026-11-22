@@ -456,44 +456,44 @@ function makeCalendar(
 }
 
 function prepareDestinationList(
-  list: HTMLElement,
+  scope: HTMLElement,
   locale: TravelLocale,
   actions: Cleanup[]
-): void {
-  rememberHtml(list, actions);
-  rememberClass(list, actions);
-  rememberAttribute(list, "hidden", actions);
-  rememberAttribute(list, "data-local-travel-popup", actions);
-  list.classList.add(
-    "ds-base-dropdown",
-    `ds-base-dropdown--${locale === "ar" ? "rtl" : "ltr"}`
+): HTMLElement | null {
+  const destination = scope.querySelector<HTMLElement>(
+    ".travel-form__destination"
   );
-  list.setAttribute("data-local-travel-popup", "destination");
-
-  const present = new Set<TravelDestination>();
-  Array.from(list.querySelectorAll<HTMLElement>(":scope > li")).forEach(
-    option => {
+  if (!destination) return null;
+  // The four source chips are persistent shortcuts, not the select popup.
+  destination
+    .querySelectorAll<HTMLElement>(".travel-form__options-list > li")
+    .forEach(option => {
       const key = destinationKeyFromLabel(locale, option.textContent ?? "");
       if (!key) return;
-      present.add(key);
-      option.classList.add("ds-dropdown-option__inner");
-      option.setAttribute("data-local-travel-destination", key);
-      option.setAttribute("role", "option");
-    }
-  );
-
+      for (const name of ["data-local-travel-destination", "role", "tabindex"])
+        rememberAttribute(option, name, actions);
+      option.dataset.localTravelDestination = key;
+      option.setAttribute("role", "button");
+      option.tabIndex = 0;
+    });
+  const list = scope.ownerDocument.createElement("ul");
+  list.className = `local-travel-destination-popup ds-base-dropdown ds-base-dropdown--${locale === "ar" ? "rtl" : "ltr"}`;
+  list.setAttribute("data-local-travel-popup", "destination");
+  list.setAttribute("role", "listbox");
   DESTINATIONS.forEach(item => {
-    if (present.has(item.key)) return;
     const option = list.ownerDocument.createElement("li");
     option.className = "travel-form__option ds-dropdown-option__inner";
     option.setAttribute("data-v-1d5c8edd", "");
     option.setAttribute("data-local-travel-destination", item.key);
     option.setAttribute("role", "option");
+    option.tabIndex = 0;
     option.textContent = item[locale];
     list.appendChild(option);
   });
-
   list.hidden = true;
+  destination.appendChild(list);
+  actions.push(() => list.remove());
+  return list;
 }
 
 function setInputEnabled(
@@ -677,6 +677,14 @@ function landingInputs(
   const departure = inputFor(scope, "departure");
   const returnInput = inputFor(scope, "return");
   const travelers = inputFor(scope, "travelers");
+  const dateRange = scope.querySelector<HTMLElement>(
+    ".ds-input-date__trigger-range"
+  );
+  if (dateRange) {
+    // The source range is RTL/row in Arabic, even inside Datepicker's LTR shell.
+    rememberAttribute(dateRange, "style", actions);
+    dateRange.style.direction = locale === "ar" ? "rtl" : "ltr";
+  }
   [destination, departure, returnInput, travelers].forEach(field => {
     if (field) setInputEnabled(field, actions, true);
   });
@@ -814,7 +822,7 @@ function updateTabClasses(
       actions
     );
     multiDescription.textContent =
-      locale === "ar" ? "خلال السنة" : "Within a year";
+      locale === "ar" ? "خلال عام واحد" : "Within a year";
   }
 }
 
@@ -847,9 +855,9 @@ export function installTravelControls(
     calendar = null;
     openCalendarField = null;
   };
-  const destinationList = scope.querySelector<HTMLElement>(
-    ".travel-form__destination .travel-form__options-list"
-  );
+  const destinationList = isTravelLandingRoute(context.route)
+    ? prepareDestinationList(scope, context.locale, actions)
+    : null;
   const destinationInput = inputFor(scope, "destination");
   const promoRoot = scope.querySelector<HTMLElement>(".contacts-promocode");
   const promoToggle =
@@ -932,9 +940,6 @@ export function installTravelControls(
       context.locale,
       state.destination
     );
-    if (destinationList) {
-      prepareDestinationList(destinationList, context.locale, actions);
-    }
     tabs.forEach(([type, selector]) => {
       const tab = scope.querySelector<HTMLElement>(selector);
       if (!tab) return;
@@ -1140,8 +1145,10 @@ export function installTravelControls(
       '.travel-form__destination, input[data-local-field="destination"]'
     );
     if (destinationTarget) {
-      const option = target.closest<HTMLElement>(".travel-form__option");
-      if (option && destinationList?.contains(option)) {
+      const option = target.closest<HTMLElement>(
+        "[data-local-travel-destination]"
+      );
+      if (option && destinationTarget.contains(option)) {
         event.preventDefault();
         event.stopImmediatePropagation();
         chooseDestination(option);
@@ -1230,6 +1237,15 @@ export function installTravelControls(
       event.preventDefault();
       event.stopImmediatePropagation();
       setPromoOpen(!promoOpen);
+      return;
+    }
+    if (
+      (event.key === "Enter" || event.key === " ") &&
+      target.matches("[data-local-travel-destination]")
+    ) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      chooseDestination(target as HTMLElement);
       return;
     }
     if (

@@ -314,8 +314,8 @@ main[data-original-flow-product="travel"] .travel-form__dates-wrapper {
   position: relative;
 }
 
-main[data-product-id="travel"] .travel-form__options-list[data-local-travel-popup="destination"],
-main[data-original-flow-product="travel"] .travel-form__options-list[data-local-travel-popup="destination"] {
+main[data-product-id="travel"] .local-travel-destination-popup[data-local-travel-popup="destination"],
+main[data-original-flow-product="travel"] .local-travel-destination-popup[data-local-travel-popup="destination"] {
   position: absolute;
   z-index: 30;
   inset-inline: 0;
@@ -331,8 +331,8 @@ main[data-original-flow-product="travel"] .travel-form__options-list[data-local-
   background: var(--colorBgSrfPrimary);
 }
 
-main[data-product-id="travel"] .travel-form__options-list[data-local-travel-popup="destination"] .travel-form__option,
-main[data-original-flow-product="travel"] .travel-form__options-list[data-local-travel-popup="destination"] .travel-form__option {
+main[data-product-id="travel"] .local-travel-destination-popup[data-local-travel-popup="destination"] .travel-form__option,
+main[data-original-flow-product="travel"] .local-travel-destination-popup[data-local-travel-popup="destination"] .travel-form__option {
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -352,15 +352,15 @@ main[data-original-flow-product="travel"] .travel-form__options-list[data-local-
   cursor: pointer;
 }
 
-main[data-product-id="travel"] .travel-form__options-list[data-local-travel-popup="destination"] .travel-form__option:last-child,
-main[data-original-flow-product="travel"] .travel-form__options-list[data-local-travel-popup="destination"] .travel-form__option:last-child {
+main[data-product-id="travel"] .local-travel-destination-popup[data-local-travel-popup="destination"] .travel-form__option:last-child,
+main[data-original-flow-product="travel"] .local-travel-destination-popup[data-local-travel-popup="destination"] .travel-form__option:last-child {
   border-bottom: 0;
 }
 
-main[data-product-id="travel"] .travel-form__options-list[data-local-travel-popup="destination"] .travel-form__option:hover,
-main[data-product-id="travel"] .travel-form__options-list[data-local-travel-popup="destination"] .travel-form__option:focus,
-main[data-original-flow-product="travel"] .travel-form__options-list[data-local-travel-popup="destination"] .travel-form__option:hover,
-main[data-original-flow-product="travel"] .travel-form__options-list[data-local-travel-popup="destination"] .travel-form__option:focus {
+main[data-product-id="travel"] .local-travel-destination-popup[data-local-travel-popup="destination"] .travel-form__option:hover,
+main[data-product-id="travel"] .local-travel-destination-popup[data-local-travel-popup="destination"] .travel-form__option:focus,
+main[data-original-flow-product="travel"] .local-travel-destination-popup[data-local-travel-popup="destination"] .travel-form__option:hover,
+main[data-original-flow-product="travel"] .local-travel-destination-popup[data-local-travel-popup="destination"] .travel-form__option:focus {
   color: var(--colorTxtSrfAction);
   background: var(--colorBgSrfSecondary);
 }
