@@ -1,3 +1,25 @@
+import {
+  currentTravelMonth,
+  fitTravelCalendar,
+  formatPublicTravelDate,
+  makeTravelCalendar,
+  normalizeTravelCalendarMonth,
+  validPublicTravelIso,
+} from "./travel-calendar";
+import {
+  installTravelScrollLayout,
+  syncTravelSidebarTabs,
+} from "./travel-scroll-layout";
+import { isTravelCalendarMobile } from "./travel-calendar-mobile";
+import {
+  changeTravelParty,
+  makeTravelersPopup,
+  syncTravelersPopup,
+  travelPartySummary,
+  validTravelersTotal,
+  type TravelParty,
+} from "./travel-travelers";
+
 export type TravelLocale = "ar" | "en";
 
 export type TravelControlsContext = {
@@ -22,7 +44,7 @@ export type TravelPublicState = {
   destination: TravelDestination | null;
   departure: string | null;
   returnDate: string | null;
-  travelers: 1;
+  travelers: number;
 };
 
 /** Only public source-form keys are carried. No contact or identity field is included. */
@@ -57,22 +79,6 @@ const DESTINATIONS: ReadonlyArray<{
   { key: "uk", ar: "المملكة المتحدة", en: "United Kingdom" },
 ];
 
-const MONTHS = {
-  ar: ["نوفمبر 2026", "ديسمبر 2026"],
-  en: ["November 2026", "December 2026"],
-} as const;
-const WEEKDAYS = {
-  ar: ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"],
-  en: [
-    "Sunday",
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday",
-    "Saturday",
-  ],
-} as const;
 const COPY = {
   ar: {
     destinationRequired: "اختر دولة",
@@ -97,6 +103,8 @@ const COPY = {
 } as const;
 
 const installedRoots = new WeakMap<HTMLElement, () => void>();
+// Public age-band counts stay in memory for the local contacts/back transition only.
+let lastTravelParty: { query: string; party: TravelParty } | null = null;
 type Cleanup = () => void;
 type TravelField = "destination" | "departure" | "return" | "travelers";
 type CalendarField = "departure" | "return";
@@ -219,20 +227,25 @@ function validDestination(value: string | null): TravelDestination | null {
 }
 
 function validIso(value: string | null): string | null {
-  return value &&
-    /^2026-(?:11-(?:1[89]|2\d|30)|12-(?:0[1-9]|[12]\d|3[01]))$/.test(value)
-    ? value
-    : null;
+  return validPublicTravelIso(value);
 }
 
 export function travelStateFromQuery(query: string): TravelPublicState {
   const params = new URLSearchParams(query.replace(/^\?/, ""));
+  const tripType = validTripType(params.get("tripType"));
+  const destination = validDestination(params.get("destination"));
+  const departure = validIso(params.get("departure"));
+  const returnDate = validIso(params.get("return"));
   return {
-    tripType: validTripType(params.get("tripType")),
-    destination: validDestination(params.get("destination")),
-    departure: validIso(params.get("departure")),
-    returnDate: validIso(params.get("return")),
-    travelers: 1,
+    tripType,
+    destination,
+    departure,
+    returnDate:
+      tripType !== "multi" &&
+      validTravelReturn(departure, returnDate, destination)
+        ? returnDate
+        : null,
+    travelers: validTravelersTotal(params.get("travelers")),
   };
 }
 
@@ -241,17 +254,14 @@ export function travelQueryFromState(state: TravelPublicState): string {
   params.set("tripType", state.tripType);
   if (state.destination) params.set("destination", state.destination);
   if (state.departure) params.set("departure", state.departure);
-  if (state.returnDate) params.set("return", state.returnDate);
-  params.set("travelers", "1");
+  if (state.tripType !== "multi" && state.returnDate)
+    params.set("return", state.returnDate);
+  params.set("travelers", String(validTravelersTotal(String(state.travelers))));
   return params.toString();
 }
 
 function labelForDate(locale: TravelLocale, iso: string): string {
-  const [, month, dayText] = iso.split("-");
-  const day = Number(dayText);
-  if (locale === "ar")
-    return month === "11" ? `${day} نوفمبر 2026` : `${day} ديسمبر 2026`;
-  return month === "11" ? `${day} November 2026` : `${day} December 2026`;
+  return formatPublicTravelDate(locale, iso);
 }
 
 export function formatTravelDate(
@@ -289,7 +299,7 @@ function publicStateFromDom(
     departure: selected.departure ?? departure?.dataset.localTravelIso ?? null,
     returnDate:
       selected.returnDate ?? returnInput?.dataset.localTravelIso ?? null,
-    travelers: 1,
+    travelers: selected.travelers,
   };
 }
 
@@ -340,119 +350,6 @@ function clearError(input: HTMLInputElement): void {
     ?.querySelector<HTMLElement>(".ds-base-input__label")
     ?.classList.remove("ds-base-input__label--error");
   base?.querySelector("ul.ds-errors-list")?.remove();
-}
-
-function makeCalendar(
-  document: Document,
-  locale: TravelLocale,
-  selectedDeparture: string | null,
-  activeField: CalendarField,
-  maximumDays: number
-): HTMLElement {
-  const menu = document.createElement("div");
-  menu.className = "dp__menu ds-base-calendar-menu ds-base-calendar-menu-multi";
-  menu.setAttribute("role", "dialog");
-  menu.setAttribute(
-    "aria-label",
-    locale === "ar" ? "اختيار تاريخ السفر" : "Choose travel date"
-  );
-  menu.setAttribute("data-test", "InputDateQC-calendar");
-  menu.setAttribute("data-local-travel-calendar", activeField);
-  menu.setAttribute("data-v-f0d0aab0", "");
-  menu.setAttribute("dir", locale === "ar" ? "rtl" : "ltr");
-  const inner = document.createElement("div");
-  inner.className = "dp__menu_inner";
-  const wrapper = document.createElement("div");
-  wrapper.className = "dp__menu_content_wrapper";
-  inner.appendChild(wrapper);
-  menu.appendChild(inner);
-
-  const monthData = [
-    { month: 11, days: 30 },
-    { month: 12, days: 31 },
-  ];
-  monthData.forEach(({ month, days }, monthIndex) => {
-    const calendar = document.createElement("div");
-    calendar.className = "dp__calendar dp__calendar_next";
-    calendar.setAttribute("data-local-travel-month", String(month));
-    const headerRow = document.createElement("div");
-    headerRow.className = "dp__month_year_row";
-    const monthWrap = document.createElement("div");
-    monthWrap.className = "dp__month_year_wrap";
-    const monthButton = document.createElement("div");
-    monthButton.className = "dp__month_year_select";
-    monthButton.textContent = MONTHS[locale][monthIndex];
-    monthWrap.appendChild(monthButton);
-    headerRow.appendChild(monthWrap);
-    calendar.appendChild(headerRow);
-    const weekdays = document.createElement("div");
-    weekdays.className = "dp__calendar_header";
-    WEEKDAYS[locale].forEach(day => {
-      const cell = document.createElement("div");
-      cell.className = "dp__calendar_header_item";
-      cell.setAttribute("aria-label", day);
-      cell.textContent = day;
-      weekdays.appendChild(cell);
-    });
-    calendar.appendChild(weekdays);
-
-    const firstDay = new Date(Date.UTC(2026, month - 1, 1)).getUTCDay();
-    let day = 1;
-    for (let rowIndex = 0; rowIndex < 6 && day <= days; rowIndex += 1) {
-      const row = document.createElement("div");
-      row.className = "dp__calendar_row";
-      for (let column = 0; column < 7; column += 1) {
-        const item = document.createElement("div");
-        item.className = "dp__calendar_item";
-        const empty = (rowIndex === 0 && column < firstDay) || day > days;
-        if (empty) {
-          item.appendChild(document.createElement("div")).className =
-            "dp__cell_inner";
-        } else {
-          const iso = `2026-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-          const button = document.createElement("button");
-          button.type = "button";
-          button.className = "dp__cell_inner";
-          button.textContent = String(day);
-          button.setAttribute("aria-label", labelForDate(locale, iso));
-          button.dataset.localTravelDate = iso;
-          button.dataset.localTravelField = activeField;
-          if (iso === selectedDeparture)
-            button.classList.add("dp__range_start");
-          if (iso === "2026-11-20" || iso === "2026-12-01")
-            button.setAttribute("data-observed-travel-date", "true");
-          const beforeObservedCapture = iso < "2026-11-18";
-          const beforeDeparture =
-            activeField === "return" && selectedDeparture
-              ? iso <= selectedDeparture
-              : false;
-          const beyondTripLimit =
-            activeField === "return" && selectedDeparture
-              ? Date.parse(`${iso}T00:00:00Z`) -
-                  Date.parse(`${selectedDeparture}T00:00:00Z`) >
-                maximumDays * 24 * 60 * 60 * 1000
-              : false;
-          if (beforeObservedCapture || beforeDeparture || beyondTripLimit) {
-            button.disabled = true;
-            button.classList.add("dp__cell_disabled");
-          }
-          item.appendChild(button);
-          day += 1;
-        }
-        row.appendChild(item);
-      }
-      calendar.appendChild(row);
-    }
-    wrapper.appendChild(calendar);
-  });
-  const hint = document.createElement("div");
-  hint.className = "ds-base-calendar-menu__hint";
-  hint.textContent =
-    locale === "ar"
-      ? `يمكن أن تصل مدة الرحلة إلى ${maximumDays} يومًا`
-      : `The trip can be up to ${maximumDays} days`;
-  inner.appendChild(hint);
-  return menu;
 }
 
 function prepareDestinationList(
@@ -686,7 +583,14 @@ function landingInputs(
     dateRange.style.direction = locale === "ar" ? "rtl" : "ltr";
   }
   [destination, departure, returnInput, travelers].forEach(field => {
-    if (field) setInputEnabled(field, actions, true);
+    if (field) {
+      setInputEnabled(field, actions, true);
+      rememberClass(field, actions);
+      const wrapper = fieldContainer(field)?.querySelector(
+        ".ds-base-input__wrapper"
+      );
+      if (wrapper) rememberClass(wrapper, actions);
+    }
   });
   if (destination) {
     rememberAttribute(destination, "data-local-field", actions);
@@ -725,8 +629,19 @@ function landingInputs(
       actions
     );
     travelers.setAttribute("data-local-field", "travelers");
-    travelers.value = COPY[locale].travelers;
+    travelers.value = travelPartySummary(locale, state.travelers);
+    rememberAttribute(travelers, "aria-expanded", actions);
+    rememberAttribute(travelers, "aria-haspopup", actions);
+    travelers.setAttribute("aria-expanded", "false");
+    travelers.setAttribute("aria-haspopup", "dialog");
+    const wrapper = fieldContainer(travelers)?.querySelector(
+      ".ds-base-input__wrapper"
+    );
+    if (wrapper) rememberClass(wrapper, actions);
   }
+  [destination, departure, returnInput, travelers].forEach(input => {
+    if (input) syncTravelInput(input);
+  });
 }
 
 function setInitialTravelValue(
@@ -746,6 +661,14 @@ function setInitialTravelValue(
   setInputValueWithoutSnapshot(locale, input, iso);
 }
 
+function syncTravelInput(input: HTMLInputElement): void {
+  const filled = Boolean(input.value);
+  input.classList.toggle("ds-base-input__field--filled", filled);
+  fieldContainer(input)
+    ?.querySelector(".ds-base-input__wrapper")
+    ?.classList.toggle("ds-base-input__wrapper--filled", filled);
+}
+
 function setInputValueWithoutSnapshot(
   locale: TravelLocale,
   input: HTMLInputElement,
@@ -754,6 +677,7 @@ function setInputValueWithoutSnapshot(
   input.value = formatTravelDate(locale, iso);
   if (iso) input.setAttribute("data-local-travel-iso", iso);
   else input.removeAttribute("data-local-travel-iso");
+  syncTravelInput(input);
 }
 
 export function maximumTravelDays(
@@ -767,6 +691,18 @@ export function maximumTravelDays(
     destination === "usa"
     ? 60
     : 90;
+}
+
+export function validTravelReturn(
+  departure: string | null,
+  returnDate: string | null,
+  destination: TravelDestination | null
+): boolean {
+  if (!validIso(departure) || !validIso(returnDate)) return false;
+  const duration =
+    Date.parse(`${returnDate}T00:00:00Z`) -
+    Date.parse(`${departure}T00:00:00Z`);
+  return duration > 0 && duration <= maximumTravelDays(destination) * 86400000;
 }
 
 function updateTabClasses(
@@ -824,6 +760,38 @@ function updateTabClasses(
     multiDescription.textContent =
       locale === "ar" ? "خلال عام واحد" : "Within a year";
   }
+  const form = scope.querySelector<HTMLElement>(".travel-form");
+  if (form) {
+    rememberAttribute(form, "data-local-travel-trip", actions);
+    form.dataset.localTravelTrip = selected;
+  }
+  const departure = inputFor(scope, "departure");
+  const returnInput = inputFor(scope, "return");
+  const returnBase = returnInput ? fieldContainer(returnInput) : null;
+  if (returnBase) {
+    rememberAttribute(returnBase, "hidden", actions);
+    returnBase.hidden = selected === "multi";
+  }
+  const label = departure
+    ? fieldContainer(departure)?.querySelector("label")
+    : null;
+  if (label) {
+    rememberHtml(label, actions);
+    label.textContent =
+      selected === "multi"
+        ? locale === "ar"
+          ? "تاريخ بداية التأمين"
+          : "Policy start date"
+        : locale === "ar"
+          ? "الانطلاق"
+          : "Departure";
+  }
+  syncTravelSidebarTabs(
+    scope,
+    locale,
+    selected,
+    maximumTravelDays(destination)
+  );
 }
 
 /** Install only the public travel landing controls and the observed contacts boundary. */
@@ -845,15 +813,53 @@ export function installTravelControls(
   const listeners: Cleanup[] = [];
   const queryState = travelStateFromQuery(parseQuery(context.route).toString());
   let state: TravelPublicState = queryState;
+  let party: TravelParty =
+    lastTravelParty?.query === travelQueryFromState(queryState)
+      ? { ...lastTravelParty.party }
+      : { adults: state.travelers, children: 0 };
+  let travelersPopup: HTMLElement | null = null;
+  let travelersOverlay: HTMLElement | null = null;
+  let calendarMonth = currentTravelMonth();
   let calendar: HTMLElement | null = null;
   let openCalendarField: CalendarField | null = null;
   let openDestination = false;
   let cleaned = false;
+  let restorePopupBody: (() => void) | null = null;
+  const lockPopupBody = () => {
+    if (!isTravelCalendarMobile(scope.ownerDocument) || restorePopupBody)
+      return;
+    const body = scope.ownerDocument.body;
+    const overflow = body.style.getPropertyValue("overflow");
+    const priority = body.style.getPropertyPriority("overflow");
+    const hadClass = body.classList.contains("ds-overflow-hidden");
+    body.classList.add("ds-overflow-hidden");
+    body.style.setProperty("overflow", "hidden");
+    restorePopupBody = () => {
+      if (overflow) body.style.setProperty("overflow", overflow, priority);
+      else body.style.removeProperty("overflow");
+      body.classList.toggle("ds-overflow-hidden", hadClass);
+      restorePopupBody = null;
+    };
+  };
 
   const closeCalendar = () => {
+    if (calendar) restorePopupBody?.();
     calendar?.remove();
     calendar = null;
     openCalendarField = null;
+  };
+  const closeTravelers = () => {
+    if (travelersPopup) restorePopupBody?.();
+    travelersPopup?.remove();
+    travelersOverlay?.remove();
+    travelersPopup = null;
+    travelersOverlay = null;
+    const input = inputFor(scope, "travelers");
+    input?.setAttribute("aria-expanded", "false");
+    if (input)
+      fieldContainer(input)
+        ?.querySelector(".ds-base-input__wrapper")
+        ?.classList.remove("ds-base-input__wrapper--focus");
   };
   const destinationList = isTravelLandingRoute(context.route)
     ? prepareDestinationList(scope, context.locale, actions)
@@ -962,6 +968,7 @@ export function installTravelControls(
   const showDestination = () => {
     if (!destinationList || !destinationInput) return;
     closeCalendar();
+    closeTravelers();
     destinationList.hidden = false;
     openDestination = true;
     destinationInput.setAttribute("aria-expanded", "true");
@@ -978,6 +985,15 @@ export function installTravelControls(
       destinationKeyFromLabel(context.locale, option.textContent ?? "");
     if (!key || !destinationInput) return;
     state = { ...state, destination: key };
+    if (
+      state.returnDate &&
+      !validTravelReturn(state.departure, state.returnDate, key)
+    ) {
+      state = { ...state, returnDate: null };
+      const returnInput = inputFor(scope, "return");
+      if (returnInput)
+        setInputValueWithoutSnapshot(context.locale, returnInput, null);
+    }
     destinationInput.value =
       DESTINATIONS.find(item => item.key === key)?.[context.locale] ?? "";
     updateTabClasses(
@@ -987,36 +1003,68 @@ export function installTravelControls(
       context.locale,
       state.destination
     );
+    syncTravelInput(destinationInput);
     clearError(destinationInput);
     hideDestination();
   };
   const openDate = (field: CalendarField) => {
     closeCalendar();
     hideDestination();
+    closeTravelers();
+    if (state.tripType === "multi" || (field === "return" && !state.departure))
+      field = "departure";
     const input = inputFor(scope, field);
     if (!input) return;
-    calendar = makeCalendar(
+    calendar = makeTravelCalendar(
       scope.ownerDocument,
       context.locale,
       state.departure,
       field,
-      maximumTravelDays(state.destination)
+      maximumTravelDays(state.destination),
+      calendarMonth,
+      state.tripType === "multi",
+      state.returnDate
     );
     const host =
       input.closest<HTMLElement>(".travel-form__dates-wrapper") ?? scope;
-    host.appendChild(calendar);
+    // Native phone modal is teleported out of the form, whose desktop menu
+    // border/width rules must not leak into the inline phone calendar.
+    (isTravelCalendarMobile(scope.ownerDocument) ? scope : host).appendChild(
+      calendar
+    );
+    lockPopupBody();
+    fitTravelCalendar(calendar, host, context.locale);
     openCalendarField = field;
   };
+  const openTravelers = () => {
+    closeCalendar();
+    hideDestination();
+    const host = scope.querySelector<HTMLElement>(
+      ".travellers-widget__container"
+    );
+    const input = inputFor(scope, "travelers");
+    if (!host || !input) return;
+    travelersPopup = makeTravelersPopup(scope.ownerDocument, context.locale);
+    syncTravelersPopup(travelersPopup, party);
+    travelersOverlay = scope.ownerDocument.createElement("div");
+    travelersOverlay.className = "travellers-widget__popup-overlay";
+    travelersOverlay.setAttribute("data-v-c7cd744c", "");
+    travelersOverlay.setAttribute("data-local-travel-travelers-close", "");
+    host.append(travelersOverlay, travelersPopup);
+    lockPopupBody();
+    input.setAttribute("aria-expanded", "true");
+    fieldContainer(input)
+      ?.querySelector(".ds-base-input__wrapper")
+      ?.classList.add("ds-base-input__wrapper--focus");
+  };
   const chooseDate = (iso: string) => {
-    if (!openCalendarField) return;
+    if (!openCalendarField || !validIso(iso)) return;
     const field = openCalendarField;
-    if (field === "return" && state.departure && iso <= state.departure) return;
-    if (field === "return" && state.departure) {
-      const start = Date.parse(`${state.departure}T00:00:00Z`);
-      const end = Date.parse(`${iso}T00:00:00Z`);
-      const maximumDays = maximumTravelDays(state.destination);
-      if (end - start > maximumDays * 24 * 60 * 60 * 1000) return;
-    }
+    if (
+      field === "return" &&
+      !validTravelReturn(state.departure, iso, state.destination)
+    )
+      return;
     state =
       field === "departure"
         ? { ...state, departure: iso, returnDate: null }
@@ -1025,23 +1073,39 @@ export function installTravelControls(
     if (input) setInputValueWithoutSnapshot(context.locale, input, iso);
     if (input) clearError(input);
     if (field === "departure") {
+      const returnInput = inputFor(scope, "return");
+      if (returnInput)
+        setInputValueWithoutSnapshot(context.locale, returnInput, null);
+      if (state.tripType === "multi") {
+        if (!isTravelCalendarMobile(scope.ownerDocument)) closeCalendar();
+        else openDate("departure");
+        return;
+      }
       openCalendarField = "return";
       if (calendar) {
-        const replacement = makeCalendar(
+        const replacement = makeTravelCalendar(
           scope.ownerDocument,
           context.locale,
           iso,
           "return",
-          maximumTravelDays(state.destination)
+          maximumTravelDays(state.destination),
+          calendarMonth,
+          false,
+          state.returnDate
         );
         calendar.replaceWith(replacement);
         calendar = replacement;
+        const host = input?.closest<HTMLElement>(".travel-form__dates-wrapper");
+        if (host) fitTravelCalendar(calendar, host, context.locale);
       }
-    } else closeCalendar();
+    } else if (isTravelCalendarMobile(scope.ownerDocument)) openDate("return");
+    else closeCalendar();
   };
   const landingQuery = () => {
     const current = publicStateFromDom(context.locale, state, scope);
-    return travelQueryFromState(current);
+    return travelQueryFromState(
+      current.tripType === "multi" ? { ...current, returnDate: null } : current
+    );
   };
   const validateLanding = (): boolean => {
     const current = publicStateFromDom(context.locale, state, scope);
@@ -1057,11 +1121,19 @@ export function installTravelControls(
       markError(destination, COPY[context.locale].destinationRequired, actions);
       valid = false;
     }
-    if (!current.departure && departure) {
+    if (!validIso(current.departure) && departure) {
       markError(departure, COPY[context.locale].dateRequired, actions);
       valid = false;
     }
-    if (!current.returnDate && returnInput) {
+    if (
+      current.tripType !== "multi" &&
+      !validTravelReturn(
+        current.departure,
+        current.returnDate,
+        current.destination
+      ) &&
+      returnInput
+    ) {
       markError(returnInput, COPY[context.locale].dateRequired, actions);
       valid = false;
     }
@@ -1074,6 +1146,7 @@ export function installTravelControls(
     if (!scope.contains(target)) {
       closeCalendar();
       hideDestination();
+      closeTravelers();
       return;
     }
     if (isTravelContactsRoute(context.route)) {
@@ -1123,20 +1196,29 @@ export function installTravelControls(
     );
     if (openDestination && !insideDestination) hideDestination();
     if (calendar && !insideDate) closeCalendar();
+    if (travelersPopup && !target.closest(".travellers-widget"))
+      closeTravelers();
 
     const tab = target.closest<HTMLElement>(
-      ".offer-travel__tab--single, .offer-travel__tab--multi, .offer-travel__tab--last"
+      ".offer-travel__tab--single, .offer-travel__tab--multi, .offer-travel__tab--last, [data-local-travel-trip-type], [data-local-travel-visit]"
     );
     if (tab) {
       event.preventDefault();
       event.stopImmediatePropagation();
-      const type: TravelTripType = tab.classList.contains(
-        "offer-travel__tab--multi"
-      )
-        ? "multi"
-        : tab.classList.contains("offer-travel__tab--last")
-          ? "visit"
-          : "single";
+      const type: TravelTripType =
+        tab.dataset.localTravelTripType === "multi" ||
+        tab.classList.contains("offer-travel__tab--multi")
+          ? "multi"
+          : tab.hasAttribute("data-local-travel-visit") ||
+              tab.classList.contains("offer-travel__tab--last")
+            ? "visit"
+            : "single";
+      if (type === "visit") {
+        context.navigate(`/${context.locale}/visitors`);
+        return;
+      }
+      closeCalendar();
+      closeTravelers();
       state = { ...state, tripType: type };
       updateTabClasses(scope, type, actions, context.locale, state.destination);
       return;
@@ -1163,10 +1245,53 @@ export function installTravelControls(
       }
       return;
     }
+    const calendarClose = target.closest("[data-local-travel-calendar-close]");
+    if (calendarClose && calendar?.contains(calendarClose)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      closeCalendar();
+      return;
+    }
+    const calendarField = target.closest<HTMLInputElement>(
+      "[data-local-travel-calendar-field]"
+    );
+    if (calendarField && calendar?.contains(calendarField)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      openDate(calendarField.dataset.localTravelCalendarField as CalendarField);
+      return;
+    }
+    const monthStep = target.closest<HTMLElement>(
+      "[data-local-travel-month-step]"
+    );
+    if (monthStep && calendar?.contains(monthStep) && openCalendarField) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      calendarMonth = normalizeTravelCalendarMonth(
+        calendarMonth + Number(monthStep.dataset.localTravelMonthStep),
+        state.tripType === "multi" ||
+          isTravelCalendarMobile(scope.ownerDocument)
+      );
+      const replacement = makeTravelCalendar(
+        scope.ownerDocument,
+        context.locale,
+        state.departure,
+        openCalendarField,
+        maximumTravelDays(state.destination),
+        calendarMonth,
+        state.tripType === "multi",
+        state.returnDate
+      );
+      const host = calendar.parentElement;
+      calendar.replaceWith(replacement);
+      calendar = replacement;
+      if (host) fitTravelCalendar(calendar, host, context.locale);
+      return;
+    }
     const dateTarget = target.closest<HTMLElement>(
       'input[data-local-field="departure"], input[data-local-field="return"], [data-test="InputDateQC"]'
     );
-    if (dateTarget) {
+    if (dateTarget && !calendar?.contains(target)) {
       const clickedInput = target.closest<HTMLInputElement>(
         'input[data-local-field="departure"], input[data-local-field="return"]'
       );
@@ -1191,16 +1316,48 @@ export function installTravelControls(
       chooseDate(day.dataset.localTravelDate ?? "");
       return;
     }
+    const partyButton = target.closest<HTMLButtonElement>(
+      "[data-local-travel-party-group]"
+    );
+    if (partyButton && travelersPopup?.contains(partyButton)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (partyButton.disabled) return;
+      const group = partyButton.dataset
+        .localTravelPartyGroup as keyof TravelParty;
+      party = changeTravelParty(
+        party,
+        group,
+        Number(partyButton.dataset.localTravelPartyDelta)
+      );
+      state = { ...state, travelers: party.adults + party.children };
+      const input = inputFor(scope, "travelers");
+      if (input) {
+        input.value = travelPartySummary(context.locale, state.travelers);
+        syncTravelInput(input);
+      }
+      syncTravelersPopup(travelersPopup, party);
+      return;
+    }
+    if (target.closest("[data-local-travel-travelers-close]")) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      closeTravelers();
+      return;
+    }
+    if (target.closest(".travellers-widget__link")) return;
     const travelers = target.closest<HTMLElement>(
       '.travellers-widget, input[data-local-field="travelers"]'
     );
     if (travelers) {
       event.preventDefault();
       event.stopImmediatePropagation();
+      if (!travelersPopup) openTravelers();
+      else if (!travelersPopup.contains(target)) closeTravelers();
       return;
     }
     const quote = target.closest<HTMLElement>(
-      '[data-local-action="demo"], .offer-travel__form button'
+      '[data-local-action="demo"], .travel-form > .grid-list-small > button.ds-base-button--primary'
     );
     if (
       quote &&
@@ -1210,8 +1367,10 @@ export function installTravelControls(
       event.preventDefault();
       event.stopImmediatePropagation();
       if (!validateLanding()) return;
+      const query = landingQuery();
+      lastTravelParty = { query, party: { ...party } };
       context.navigate(
-        `/${context.locale}/travel-insurance/outbound/contacts?${landingQuery()}`
+        `/${context.locale}/travel-insurance/outbound/contacts?${query}`
       );
     }
   };
@@ -1219,15 +1378,35 @@ export function installTravelControls(
   const handleKeydown = (event: KeyboardEvent) => {
     const target = event.target;
     if (event.key === "Escape") {
-      if (calendar || openDestination) {
+      if (calendar || openDestination || travelersPopup) {
         event.preventDefault();
         event.stopImmediatePropagation();
         closeCalendar();
         hideDestination();
+        closeTravelers();
       }
       return;
     }
     if (!(target instanceof Element) || !scope.contains(target)) return;
+    if (
+      (event.key === "Enter" || event.key === " ") &&
+      target.matches('.travellers-widget__popup-header-close[role="button"]')
+    ) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      closeTravelers();
+      return;
+    }
+    if (
+      (event.key === "Enter" || event.key === " ") &&
+      target.matches('input[data-local-field="travelers"]')
+    ) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (travelersPopup) closeTravelers();
+      else openTravelers();
+      return;
+    }
     if (
       isTravelContactsRoute(context.route) &&
       (event.key === "Enter" || event.key === " ") &&
@@ -1274,10 +1453,28 @@ export function installTravelControls(
   );
   listeners.push(() => root.removeEventListener("submit", handleSubmit, true));
 
+  if (isTravelLandingRoute(context.route)) {
+    actions.push(
+      installTravelScrollLayout(root, scope, context.locale, () => {
+        closeCalendar();
+        hideDestination();
+        closeTravelers();
+        syncTravelSidebarTabs(
+          scope,
+          context.locale,
+          state.tripType,
+          maximumTravelDays(state.destination)
+        );
+      })
+    );
+  }
+
   const cleanup = () => {
     if (cleaned) return;
     cleaned = true;
     closeCalendar();
+    closeTravelers();
+    restorePopupBody?.();
     listeners.forEach(remove => remove());
     for (let index = actions.length - 1; index >= 0; index -= 1)
       actions[index]();

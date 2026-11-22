@@ -40,7 +40,7 @@ function ProductLanding({
     }
     const assets = loadStyledPage(
       load,
-      `/qic-pages/${product.id}-${locale}.css${product.id === "visitors" ? "?v=23c" : product.id === "travel" ? "?v=travel-v33-r1" : ""}`,
+      `/qic-pages/${product.id}-${locale}.css${product.id === "visitors" ? "?v=23c" : product.id === "travel" ? "?v=travel-v34-r1" : ""}`,
       { "data-local-product-style": product.id }
     );
     assets.ready

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   formatTravelDate,
   isTravelContactsRoute,
@@ -8,6 +8,12 @@ import {
   travelStateFromQuery,
   TRAVEL_PUBLIC_QUERY_KEYS,
 } from "./travel";
+
+beforeEach(() => {
+  vi.useFakeTimers();
+  vi.setSystemTime(new Date("2026-11-22T09:00:00Z"));
+});
+afterEach(() => vi.useRealTimers());
 
 describe("travel public controls", () => {
   it("guards only the captured landing and contacts routes", () => {
@@ -44,15 +50,15 @@ describe("travel public controls", () => {
     expect(params.has("name")).toBe(false);
   });
 
-  it("accepts only the observed public date range and destination keys", () => {
+  it("accepts only future public dates and destination keys", () => {
     expect(
       travelStateFromQuery(
-        "tripType=single&destination=worldwide&departure=2026-11-20&return=2026-12-01&travelers=1&phone=%2B97400000000"
+        "tripType=single&destination=worldwide&departure=2026-11-22&return=2026-12-01&travelers=1&phone=ignored"
       )
     ).toEqual({
       tripType: "single",
       destination: "worldwide",
-      departure: "2026-11-20",
+      departure: "2026-11-22",
       returnDate: "2026-12-01",
       travelers: 1,
     });
@@ -168,6 +174,6 @@ describe("travel landing source contracts", () => {
       "utf8"
     );
     expect(loader).toContain('product.id === "visitors" ? "?v=23c"');
-    expect(loader).toContain('product.id === "travel" ? "?v=travel-v33-r1"');
+    expect(loader).toContain('product.id === "travel" ? "?v=travel-v34-r1"');
   });
 });

@@ -375,3 +375,152 @@ main[data-original-flow-product="travel"] .ds-base-calendar-menu[data-local-trav
   width: min(736px, calc(100vw - 32px));
   max-width: calc(100vw - 32px);
 }
+
+/* v34: source scroll state, calendar structure and public party controls only. */
+nav.navbar[data-local-travel-scroll-header].navbar--scroll .hidden {
+  display: none !important;
+}
+nav.navbar[data-local-travel-scroll-header] [data-local-travel-header-buy][hidden] {
+  display: none !important;
+}
+main[data-product-id="travel"] [data-local-travel-calendar] .dp__menu_inner {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  padding: 0;
+}
+main[data-product-id="travel"] [data-local-travel-calendar] .ds-base-calendar-menu__hint {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  text-align: center;
+}
+main[data-product-id="travel"] [data-local-travel-calendar] .dp__menu_content_wrapper {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+}
+main[data-product-id="travel"] [data-local-travel-calendar-count="1"] .dp__menu_content_wrapper {
+  grid-template-columns: minmax(0, 1fr);
+}
+main[data-product-id="travel"] [data-local-travel-calendar] .local-travel-calendar-heading {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 25px;
+}
+main[data-product-id="travel"] [data-local-travel-calendar] .local-travel-calendar-heading > .dp__month_year_wrap {
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+}
+main[data-product-id="travel"] [data-local-travel-calendar] .dp__month_year_select {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 22px;
+  pointer-events: none;
+}
+main[data-product-id="travel"] [data-local-travel-calendar] .dp--arrow-btn-nav {
+  flex: 0 0 25px;
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+main[data-product-id="travel"] [data-local-travel-calendar] .dp__calendar {
+  margin-top: 24px;
+}
+main[data-product-id="travel"] [data-local-travel-calendar] .dp__calendar_header {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+main[data-product-id="travel"] [data-local-travel-calendar] .dp__calendar_header_item {
+  min-width: 0;
+  width: auto;
+  white-space: nowrap;
+}
+main[data-product-id="travel"] [data-local-travel-calendar] .dp__calendar_row {
+  height: 36px;
+}
+main[data-product-id="travel"] [data-local-travel-calendar] .dp__cell_inner {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+main[data-product-id="travel"] [data-local-travel-calendar] .dp__range_start,
+main[data-product-id="travel"] [data-local-travel-calendar] .dp__range_end {
+  background: var(--colorBgSrfAccentBrand);
+  color: var(--colorTxtSrfContrastLight);
+}
+main[data-product-id="travel"] [data-local-travel-calendar] .dp__range_between {
+  background: var(--colorBgSrfNeutralGray);
+}
+main[data-product-id="travel"] [data-local-travel-calendar] .dp__cell_disabled,
+main[data-product-id="travel"] [data-local-travel-calendar] .dp__cell_offset {
+  color: var(--colorTxtSrfDisabled);
+}
+main[data-product-id="travel"] .travellers-widget__popup[data-local-travel-popup="travelers"] {
+  z-index: 30;
+}
+main[data-product-id="travel"] .travellers-widget__popup [data-local-travel-mobile] {
+  display: none;
+}
+@media (min-width: 1280px) {
+  main[data-product-id="travel"] .travel-form.position_top .travellers-widget__popup[dir="rtl"] {
+    transform: translateX(50%);
+  }
+}
+@media (min-width: 1170px) {
+  main[data-product-id="travel"] .travel-form.position_top[data-local-travel-trip="multi"] .grid-list-small {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  }
+  main[data-product-id="travel"] .travel-form.position_scroll .travellers-widget__popup[dir="rtl"] {
+    inset: -160px auto auto 100% !important;
+    transform: none;
+  }
+}
+@media (max-width: 768px) {
+  main[data-product-id="travel"] [data-local-travel-calendar] .dp__menu_content_wrapper {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  main[data-product-id="travel"] [data-local-travel-calendar] .dp__calendar_next {
+    margin-inline-start: 0;
+  }
+  main[data-product-id="travel"] .travellers-widget__popup-header[data-local-travel-mobile] {
+    display: flex;
+  }
+  main[data-product-id="travel"] .travellers-widget__button[data-local-travel-mobile] {
+    display: block;
+  }
+  main[data-product-id="travel"] .travellers-widget__popup-header-close {
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+}
+
+/* Native phone calendar is one inline month in the DSModal shell. */
+@media (max-width: 768px) {
+  main[data-product-id="travel"] [data-local-travel-calendar-mobile] .ds-base-calendar-menu-mobile {
+    position: relative;
+    inset: auto;
+    padding: 0;
+    border: 0;
+  }
+  main[data-product-id="travel"] [data-local-travel-calendar-mobile] .local-travel-calendar-heading {
+    position: relative;
+    height: 22px;
+  }
+  main[data-product-id="travel"] [data-local-travel-calendar-mobile] .dp__calendar_header_item {
+    font-size: 12px;
+  }
+}
