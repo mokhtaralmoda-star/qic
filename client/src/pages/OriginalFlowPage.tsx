@@ -26,6 +26,7 @@ import { installCarQuoteErrorControls } from "@/lib/car-quote-error-controls";
 import { carPreviewStageLinks } from "@/lib/car-preview-stage-links";
 import { clearCarPublicVehicleSelection } from "@/lib/car-vehicle-state";
 import { installRegisteredProductControls } from "@/lib/product-controls";
+import { syncAccidentsFlowRoute } from "@/lib/product-controls/accidents-flow-session";
 import { loadStyledPage } from "@/lib/styled-page-loader";
 import { installFeedbackLayout } from "@/lib/feedback-layout";
 import {
@@ -169,6 +170,10 @@ export default function OriginalFlowPage({
   const workStatus = useRef<HTMLElement>(null);
   const localPhones = useRef(new Map<string, string>());
   const captureRoot = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    syncAccidentsFlowRoute(`/${locale}/${capture?.route ?? ""}`);
+    return () => syncAccidentsFlowRoute(window.location.pathname);
+  }, [capture?.route, locale]);
   useEffect(() => {
     if (
       capture?.route !== "life-classic/flow/work-info" &&
@@ -971,7 +976,8 @@ export default function OriginalFlowPage({
           {(product.id === "car" ||
             capture.route === "visitors/holder-info" ||
             capture.route === "visitors/quote" ||
-            capture.route === "personal-accident-insurance/user-id") &&
+            capture.route === "personal-accident-insurance/user-id" ||
+            capture.route === "personal-accident-insurance/members") &&
           captureForPath(
             `/${locale === "ar" ? "en" : "ar"}/${capture.route}`
           ) ? (

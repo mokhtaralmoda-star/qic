@@ -189,9 +189,16 @@ function dateLabel(date: Date, locale: AccidentsLocale): string {
     : `${weekday}, ${month} ${date.getDate()}, ${date.getFullYear()}`;
 }
 
-function findDatePicker(root: HTMLElement): HTMLElement | null {
-  if (root.matches(".datepicker") && root.closest(".pab-user-id")) return root;
-  return root.querySelector<HTMLElement>(".pab-user-id .datepicker");
+function findDatePicker(
+  root: HTMLElement,
+  scopeSelector = ".pab-user-id",
+  fieldSelector = ".datepicker"
+): HTMLElement | null {
+  if (root.matches(fieldSelector) && root.closest(scopeSelector)) return root;
+  const scope = root.matches(scopeSelector)
+    ? root
+    : root.querySelector<HTMLElement>(scopeSelector);
+  return scope?.querySelector<HTMLElement>(fieldSelector) ?? null;
 }
 
 function getFieldSnapshot(field: HTMLInputElement): FieldSnapshot {
@@ -233,6 +240,16 @@ export type AccidentsIdDateControllerOptions = {
   locale: AccidentsLocale;
   onSelect: (date: Date | null) => boolean;
   onHelp: () => void;
+  /** Optional field scoping for another source form using this native renderer. */
+  scopeSelector?: string;
+  fieldSelector?: string;
+  /** Optional renderer bounds/anchor; omitted values preserve the QID defaults. */
+  bounds?: AccidentsIdDateBounds;
+  defaultDate?: Date | null;
+  initialValue?: Date | null;
+  /** QID uses the question/help affordance; native member DOB does not. */
+  questionHelp?: boolean;
+  idPrefix?: string;
 };
 
 export type AccidentsIdDateController = {
@@ -256,7 +273,11 @@ export function installAccidentsIdDateControls(
     reset: () => undefined,
     dispose: () => undefined,
   };
-  const host = findDatePicker(root);
+  const host = findDatePicker(
+    root,
+    options.scopeSelector,
+    options.fieldSelector
+  );
   if (!host) return noop;
 
   const expiryInput = host.querySelector<HTMLInputElement>(
@@ -299,9 +320,10 @@ export function installAccidentsIdDateControls(
     [monthInput, getFieldSnapshot(monthInput)],
     [yearInput, getFieldSnapshot(yearInput)],
   ]);
-  const helpButton = host.querySelector<HTMLButtonElement>(
-    ".datepicker-desktop__help-icon"
-  );
+  const helpButton =
+    options.questionHelp === false
+      ? null
+      : host.querySelector<HTMLButtonElement>(".datepicker-desktop__help-icon");
   const helpSnapshot = helpButton
     ? {
         className: helpButton.className,
@@ -312,23 +334,38 @@ export function installAccidentsIdDateControls(
     : null;
   const initialPopupStyle = popup.getAttribute("style");
 
-  const bounds = accidentsIdDateBounds();
+  const bounds = options.bounds ?? accidentsIdDateBounds();
   const years = accidentsIdDateYears(bounds);
   // DatePickerDesktop.created() falls back to maxDate when value_ and
-  // defaultDateToSet are empty; the captured blank screen is therefore on
-  // the max-date month/year, without a selected highlight.
+  // defaultDateToSet are empty; preserve that QID blank-screen default unless
+  // a source adapter supplies its own blank anchor (member DOB uses today).
+  const defaultDate =
+    validDate(options.defaultDate) &&
+    accidentsIdDatePageAllowed(options.defaultDate, bounds)
+      ? new Date(options.defaultDate)
+      : new Date(bounds.max);
+  const initialValue =
+    validDate(options.initialValue) &&
+    accidentsIdDateAllowed(options.initialValue, bounds)
+      ? new Date(options.initialValue)
+      : null;
   const initialView = new Date(
-    bounds.max.getFullYear(),
-    bounds.max.getMonth(),
+    (initialValue ?? defaultDate).getFullYear(),
+    (initialValue ?? defaultDate).getMonth(),
     1
   );
-  let selected: Date | null = null;
+  const blankView = new Date(
+    defaultDate.getFullYear(),
+    defaultDate.getMonth(),
+    1
+  );
+  let selected: Date | null = initialValue;
   let view = new Date(initialView);
   let cursor: AccidentsIdDateCursor = {
-    year: bounds.max.getFullYear(),
-    month: bounds.max.getMonth(),
+    year: (initialValue ?? defaultDate).getFullYear(),
+    month: (initialValue ?? defaultDate).getMonth(),
   };
-  let activeDate = new Date(bounds.max);
+  let activeDate = new Date(initialValue ?? defaultDate);
   let openMenu: "month" | "year" | null = null;
   let activeIndex = 0;
   let inputFocused = false;
@@ -354,7 +391,7 @@ export function installAccidentsIdDateControls(
   };
 
   const updateIcon = () => {
-    if (!helpButton) return;
+    if (!helpButton || options.questionHelp === false) return;
     const showingClear = inputFocused && Boolean(selected);
     helpButton.hidden = !showingClear && inputFocused;
     helpButton.classList.toggle("is-clear", showingClear);
@@ -597,9 +634,12 @@ export function installAccidentsIdDateControls(
   const resetState = (hide: boolean) => {
     selected = null;
     expiryInput.value = "";
-    view = new Date(initialView);
-    cursor = { year: bounds.max.getFullYear(), month: bounds.max.getMonth() };
-    activeDate = new Date(bounds.max);
+    view = new Date(blankView);
+    cursor = {
+      year: defaultDate.getFullYear(),
+      month: defaultDate.getMonth(),
+    };
+    activeDate = new Date(defaultDate);
     updateFields();
     render(activeDate);
     if (hide) closeCalendar();
@@ -660,7 +700,7 @@ export function installAccidentsIdDateControls(
     const help = target.closest<HTMLButtonElement>(
       ".datepicker-desktop__help-icon"
     );
-    if (help && host.contains(help)) {
+    if (help && host.contains(help) && options.questionHelp !== false) {
       event.preventDefault();
       event.stopImmediatePropagation();
       if (help.classList.contains("is-clear")) clearSelection();
@@ -824,13 +864,14 @@ export function installAccidentsIdDateControls(
     month: ACCIDENTS_DOB_MONTHS[options.locale],
     year: years,
   } as const;
+  const idPrefix = options.idPrefix ?? "accidents-id-date";
   (Object.keys(inputs) as Array<"month" | "year">).forEach(kind => {
     const field = inputs[kind];
     const list = lists[kind];
     setPrivateDateField(field);
     field.setAttribute("aria-haspopup", "listbox");
     field.setAttribute("aria-expanded", "false");
-    list.id = `accidents-id-date-${kind}-list`;
+    list.id = `${idPrefix}-${kind}-list`;
     list.setAttribute("role", "listbox");
     field.setAttribute("aria-controls", list.id);
     list.replaceChildren();
@@ -839,7 +880,7 @@ export function installAccidentsIdDateControls(
       option.textContent = ` ${value} `;
       option.dataset.accidentsIdOption = kind;
       option.dataset.accidentsIdIndex = String(index);
-      option.id = `accidents-id-date-${kind}-option-${index}`;
+      option.id = `${idPrefix}-${kind}-option-${index}`;
       option.setAttribute("role", "option");
       list.appendChild(option);
     });
@@ -847,9 +888,13 @@ export function installAccidentsIdDateControls(
   });
 
   setPrivateDateField(expiryInput);
-  expiryInput.value = "";
-  expiryInput.classList.add("hideInp");
-  expiryInput.classList.remove("acceptInp");
+  expiryInput.value = selected
+    ? accidentsIdDateFormat(selected, options.locale)
+    : "";
+  if (options.questionHelp !== false) {
+    expiryInput.classList.add("hideInp");
+    expiryInput.classList.remove("acceptInp");
+  }
   updateFields();
   setDisplay(popup, false);
   render(activeDate);

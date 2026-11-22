@@ -38,7 +38,7 @@ describe("native public PAB QID page contract", () => {
     ])
       expect(accidentsQidValid(value)).toBe(false);
   });
-  it("advances only by locale, registers QID back to nationality and no later route", () => {
+  it("advances only by locale, registers QID back to nationality and members next", () => {
     for (const locale of ["ar", "en"] as const) {
       const path = accidentsNationalityIdPath(locale);
       expect(path).toBe(`/${locale}/personal-accident-insurance/user-id`);
@@ -51,7 +51,9 @@ describe("native public PAB QID page contract", () => {
       expect(previousCapturedPath(capture, "personal-accident-insurance")).toBe(
         `/${locale}/personal-accident-insurance/user-nationality`
       );
-      expect(nextCapturedPath(capture)).toBeNull();
+      expect(nextCapturedPath(capture)).toBe(
+        `/${locale}/personal-accident-insurance/members`
+      );
       expect(capture.provenance).toBe("observed");
       expect(
         captureForPath(`/${locale}/personal-accident-insurance/user-startdate`)
@@ -112,9 +114,13 @@ describe("native public PAB QID page contract", () => {
       )
     );
   });
-  it("gates native LTR/thin document styling to the QID main only", () => {
+  it("gates native LTR/thin document styling to QID and members mains only", () => {
     const source = read("./accidents-user-id-document.css");
-    expect(source).toContain('main[data-product-id="accidents-flow-user-id"]');
+    expect(source).toContain('[data-product-id="accidents-flow-user-id"]');
+    expect(source).toContain('[data-product-id="accidents-flow-members"]');
+    expect(source).not.toMatch(
+      /accidents-flow-user-(?:name|dob|gender|nationality)/
+    );
     expect(source).toContain("direction: ltr;");
     expect(source).toContain("scrollbar-width: thin;");
     expect(source).toContain("scrollbar-color: #b3c0c8 hsla(0, 0%, 92%, 0.2);");
@@ -124,7 +130,10 @@ describe("native public PAB QID page contract", () => {
   it("includes QID in the existing captured-page locale control", () => {
     const source = read("../../pages/OriginalFlowPage.tsx");
     expect(source).toContain(
-      'capture.route === "personal-accident-insurance/user-id") &&'
+      'capture.route === "personal-accident-insurance/user-id" ||'
+    );
+    expect(source).toContain(
+      'capture.route === "personal-accident-insurance/members") &&'
     );
     expect(source).toContain(
       'navigate(`/${locale === "ar" ? "en" : "ar"}/${capture.route}`)'

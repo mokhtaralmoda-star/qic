@@ -4,6 +4,11 @@ import { installAccidentsDobControls } from "./accidents-dob";
 import { installAccidentsGenderControls } from "./accidents-gender";
 import { installAccidentsNationalityControls } from "./accidents-nationality";
 import { installAccidentsUserIdControls } from "./accidents-user-id";
+import { installAccidentsMembersControls } from "./accidents-members";
+import {
+  beginAccidentsFlow,
+  saveAccidentsName,
+} from "./accidents-flow-session";
 
 export type AccidentsLocale = "ar" | "en";
 export type AccidentsProtectionChoice =
@@ -18,6 +23,7 @@ export type AccidentsRouteKind =
   | "gender"
   | "nationality"
   | "user-id"
+  | "members"
   | "unknown";
 
 export type AccidentsControlContext = {
@@ -59,6 +65,7 @@ function routePath(route: string): string {
 /** Classify only accidents routes backed by the saved public captures. */
 export function accidentsRouteKind(route: string): AccidentsRouteKind {
   const path = routePath(route);
+  if (path === "personal-accident-insurance/members") return "members";
   if (path === "personal-accident-insurance/user-id") return "user-id";
   if (path === "personal-accident-insurance/user-nationality")
     return "nationality";
@@ -111,7 +118,8 @@ export function accidentsContinuationPath(
 }
 
 // Source UserNameForm: reject an invalid edit atomically, rather than stripping
-// individual characters. Names never leave the DOM or enter continuation URLs.
+// individual characters. Validated names may enter temporary same-flow RAM,
+// but never URLs, storage, history state, logging or a service request.
 const sourceNameCharacters = /^([a-zA-Z-\s']|[\u0621-\u064a])*$/;
 export function accidentsNameEdit(previous: string, next: string): string {
   return sourceNameCharacters.test(next) ? next : previous;
@@ -268,6 +276,7 @@ function installLanding(
       context.route
     );
     if (next) {
+      beginAccidentsFlow(context.locale, choice as AccidentsProtectionChoice);
       context.navigate(next);
       return;
     }
@@ -324,7 +333,7 @@ function installNameGate(
   }));
   fieldStates.forEach(({ field }) => {
     // Names are ordinary local preview inputs. They remain DOM-only and are
-    // never carried to a route or submitted to the observed gate.
+    // copied to temporary same-flow RAM only on validated continuation.
     field.disabled = false;
     field.readOnly = false;
     field.value = "";
@@ -362,6 +371,7 @@ function installNameGate(
       invalid[0].reportValidity();
       return;
     }
+    saveAccidentsName(context.locale, fields[0].value, fields[1].value);
     context.navigate(accidentsNameDobPath(context.locale));
   };
 
@@ -454,18 +464,26 @@ export function installAccidentsControls(
   if (previous) previous();
 
   const kind = accidentsRouteKind(context.route);
-  const isUserId =
-    kind === "user-id" ||
+  const isMembers =
+    kind === "members" ||
     root.querySelector(
-      ".pab-user-id, [data-product-id='accidents-flow-user-id']"
+      ".pab-members, [data-product-id='accidents-flow-members']"
     ) !== null;
+  const isUserId =
+    !isMembers &&
+    (kind === "user-id" ||
+      root.querySelector(
+        ".pab-user-id, [data-product-id='accidents-flow-user-id']"
+      ) !== null);
   const isNationality =
+    !isMembers &&
     !isUserId &&
     (kind === "nationality" ||
       root.querySelector(
         ".pab-user-nationality, [data-product-id='accidents-flow-user-nationality']"
       ) !== null);
   const isGender =
+    !isMembers &&
     !isUserId &&
     !isNationality &&
     (kind === "gender" ||
@@ -473,6 +491,7 @@ export function installAccidentsControls(
         ".pab-user-gender, [data-product-id='accidents-flow-user-gender']"
       ) !== null);
   const isDob =
+    !isMembers &&
     !isUserId &&
     !isNationality &&
     !isGender &&
@@ -481,6 +500,7 @@ export function installAccidentsControls(
         ".pab-user-dob, [data-product-id='accidents-flow-user-dob']"
       ) !== null);
   const isNameGate =
+    !isMembers &&
     !isUserId &&
     !isNationality &&
     !isGender &&
@@ -490,6 +510,7 @@ export function installAccidentsControls(
         ".pab-user-name, [data-product-id='accidents-flow-user-name']"
       ) !== null);
   const isLanding =
+    !isMembers &&
     !isUserId &&
     !isNationality &&
     !isGender &&
@@ -498,19 +519,21 @@ export function installAccidentsControls(
     (kind === "landing" ||
       root.querySelector(".offer-pab__form, .offer-pab") !== null);
 
-  const cleanup = isUserId
-    ? installAccidentsUserIdControls(root, context)
-    : isNationality
-      ? installAccidentsNationalityControls(root, context)
-      : isGender
-        ? installAccidentsGenderControls(root, context)
-        : isDob
-          ? installAccidentsDobControls(root, context)
-          : isNameGate
-            ? installNameGate(root, context)
-            : isLanding
-              ? installLanding(root, context)
-              : () => {};
+  const cleanup = isMembers
+    ? installAccidentsMembersControls(root, context)
+    : isUserId
+      ? installAccidentsUserIdControls(root, context)
+      : isNationality
+        ? installAccidentsNationalityControls(root, context)
+        : isGender
+          ? installAccidentsGenderControls(root, context)
+          : isDob
+            ? installAccidentsDobControls(root, context)
+            : isNameGate
+              ? installNameGate(root, context)
+              : isLanding
+                ? installLanding(root, context)
+                : () => {};
   installedRoots.set(root, cleanup);
   return () => {
     const current = installedRoots.get(root);

@@ -1,8 +1,10 @@
 import type { AccidentsControlContext, AccidentsLocale } from "./accidents";
+import { saveAccidentsDob } from "./accidents-flow-session";
 
 // Public PAB UserDob 8274.679a0c38.js and DatePickerDesktop
 // chunk-vendors-eb8469a1.8524f60a.js, observed 22 November 2026.
-// This adapter runs no QIC code, submits nothing and retains no cross-page DOB.
+// This adapter runs no QIC code and submits nothing; only an accepted DOB may
+// be cloned into temporary same-language flow RAM for the members summary.
 export const ACCIDENTS_DOB_MONTHS: Record<AccidentsLocale, readonly string[]> =
   {
     en: [
@@ -423,7 +425,8 @@ export function installAccidentsDobControls(
       context.onNotice(invalidDateCopy[context.locale]);
       return;
     }
-    // No birth date is passed to the path, another page, storage or a request.
+    saveAccidentsDob(context.locale, selected);
+    // No birth date is passed to the path, storage, history or a request.
     context.navigate(accidentsDobGenderPath(context.locale));
   };
 

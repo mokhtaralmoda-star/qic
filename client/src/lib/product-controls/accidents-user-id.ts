@@ -1,5 +1,9 @@
 import type { AccidentsControlContext, AccidentsLocale } from "./accidents";
 import { installAccidentsIdDateControls } from "./accidents-id-date";
+import {
+  getAccidentsFlowChoice,
+  saveAccidentsQid,
+} from "./accidents-flow-session";
 import "./accidents-user-id-document.css";
 
 // Public UserIdForm 4446.3a567deb.js: eleven numeric mask positions,
@@ -13,13 +17,16 @@ export function accidentsQidValid(value: string): boolean {
 export function accidentsNationalityIdPath(locale: AccidentsLocale): string {
   return `/${locale}/personal-accident-insurance/user-id`;
 }
+export function accidentsIdMembersPath(locale: AccidentsLocale): string {
+  return `/${locale}/personal-accident-insurance/members`;
+}
 const fieldCopy = {
   ar: { required: "املأ الحقل", invalid: "صيغة غير صالحة" },
   en: { required: "Fill in the field", invalid: "Invalid format" },
 };
 const boundaryCopy = {
-  ar: "المرحلة التالية لبيانات البطاقة القطرية غير منقولة بعد. التحقق هنا من صيغة الحقول فقط؛ لم تُتحقق الهوية أو تُرسل بيانات أو يُطلب عرض تأمين.",
-  en: "The stage after QID details has not been transferred yet. Only field syntax is checked here; no identity verification, data submission or insurance quote request has occurred.",
+  ar: "مرحلة تاريخ البداية للفرع الفردي غير منقولة بعد. التحقق هنا من صيغة الحقول فقط؛ لم تُتحقق الهوية أو تُرسل بيانات أو يُطلب عرض تأمين.",
+  en: "The individual branch start-date stage has not been transferred yet. Only field syntax is checked here; no identity verification, data submission or insurance quote request has occurred.",
 };
 
 export function installAccidentsUserIdControls(
@@ -171,7 +178,12 @@ export function installAccidentsUserIdControls(
     const selectedDate = date.getValue();
     setError(expiry, selectedDate ? null : fieldCopy[context.locale].required);
     if (!numberValid || !selectedDate) return;
-    context.onNotice(boundaryCopy[context.locale]);
+    if (getAccidentsFlowChoice(context.locale) === "individual") {
+      context.onNotice(boundaryCopy[context.locale]);
+      return;
+    }
+    saveAccidentsQid(context.locale, qid.value, selectedDate);
+    context.navigate(accidentsIdMembersPath(context.locale));
   };
   const onInput = (event: Event) => {
     if (event.target !== qid) return;

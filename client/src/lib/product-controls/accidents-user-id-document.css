@@ -1,23 +1,41 @@
-/* Public PAB document: LTR html/body and native thin root scrollbar (10px in
-   the comparison browser). Keep field RTL inside the captured main. The
-   surrounding app's 6px styled scrollbar must not alter this tall page.
-   These declarations release automatically when the QID main is removed. */
-:is(html, body):has(main[data-product-id="accidents-flow-user-id"]) {
+/* Public PAB document: LTR html/body and native thin root scrollbar. Keep
+   field RTL inside captured mains. Members list has no scrollbar naturally;
+   its taller form uses the same native gutter as QID. Rules release on exit. */
+:is(html, body):has(
+  main:is(
+    [data-product-id="accidents-flow-user-id"],
+    [data-product-id="accidents-flow-members"]
+  )
+) {
   direction: ltr;
 }
 /* Native chunk-vendors-eb885095.30ba6bda.css document rule. */
-html:has(main[data-product-id="accidents-flow-user-id"]) {
+html:has(
+  main:is(
+    [data-product-id="accidents-flow-user-id"],
+    [data-product-id="accidents-flow-members"]
+  )
+) {
   scrollbar-width: thin;
   scrollbar-color: #b3c0c8 hsla(0, 0%, 92%, 0.2);
 }
 :is(html, body):has(
-    main[data-product-id="accidents-flow-user-id"]
+    main:is(
+      [data-product-id="accidents-flow-user-id"],
+      [data-product-id="accidents-flow-members"]
+    )
   )::-webkit-scrollbar,
 :is(html, body):has(
-    main[data-product-id="accidents-flow-user-id"]
+    main:is(
+      [data-product-id="accidents-flow-user-id"],
+      [data-product-id="accidents-flow-members"]
+    )
   )::-webkit-scrollbar-track,
 :is(html, body):has(
-    main[data-product-id="accidents-flow-user-id"]
+    main:is(
+      [data-product-id="accidents-flow-user-id"],
+      [data-product-id="accidents-flow-members"]
+    )
   )::-webkit-scrollbar-thumb {
   all: revert;
 }

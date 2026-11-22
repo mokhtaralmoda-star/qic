@@ -1,0 +1,81 @@
+import { beforeEach, describe, expect, it } from "vitest";
+import {
+  beginAccidentsFlow,
+  clearAccidentsFlowSession,
+  getAccidentsFlowChoice,
+  getAccidentsPrimary,
+  saveAccidentsDob,
+  saveAccidentsName,
+  saveAccidentsQid,
+  syncAccidentsFlowRoute,
+} from "./accidents-flow-session";
+
+beforeEach(clearAccidentsFlowSession);
+
+describe("temporary same-language accidents summary", () => {
+  it("direct entry is empty and never supplies a captured person", () => {
+    expect(getAccidentsPrimary("ar")).toEqual({
+      firstName: "",
+      lastName: "",
+      dateOfBirth: null,
+      qid: "",
+      expiry: null,
+    });
+    expect(getAccidentsFlowChoice("ar")).toBeNull();
+  });
+  it("keeps only the locally accepted values across captured routes", () => {
+    beginAccidentsFlow("en", "family");
+    saveAccidentsName("en", "Example", "Synthetic");
+    saveAccidentsDob("en", new Date(1991, 0, 1));
+    saveAccidentsQid("en", "20000000000", new Date(2028, 0, 1));
+    syncAccidentsFlowRoute("/en/personal-accident-insurance/members");
+    expect(getAccidentsPrimary("en").firstName).toBe("Example");
+    expect(getAccidentsPrimary("en").qid).toBe("20000000000");
+    expect(getAccidentsFlowChoice("en")).toBe("family");
+  });
+  it("clones input and returned dates", () => {
+    const date = new Date(1991, 0, 1),
+      expiry = new Date(2028, 0, 1);
+    saveAccidentsDob("ar", date);
+    saveAccidentsQid("ar", "20000000000", expiry);
+    date.setFullYear(2000);
+    expiry.setFullYear(2030);
+    const copy = getAccidentsPrimary("ar");
+    expect(copy.dateOfBirth?.getFullYear()).toBe(1991);
+    expect(copy.expiry?.getFullYear()).toBe(2028);
+    copy.dateOfBirth?.setFullYear(2010);
+    copy.expiry?.setFullYear(2035);
+    copy.qid = "changed";
+    expect(getAccidentsPrimary("ar").dateOfBirth?.getFullYear()).toBe(1991);
+    expect(getAccidentsPrimary("ar").expiry?.getFullYear()).toBe(2028);
+    expect(getAccidentsPrimary("ar").qid).toBe("20000000000");
+  });
+  it.each([
+    "/ar",
+    "/ar/travel-insurance",
+    "/ar/personal-accident-insurance",
+    "/ar/personal-accident-insurance/user-startdate",
+    "/en/personal-accident-insurance/members",
+  ])("clears on leaving or changing language: %s", route => {
+    saveAccidentsName("ar", "Example", "Synthetic");
+    syncAccidentsFlowRoute(route);
+    expect(getAccidentsPrimary("ar").firstName).toBe("");
+  });
+  it("never exposes another language's values", () => {
+    saveAccidentsName("ar", "Example", "Synthetic");
+    expect(getAccidentsPrimary("en").firstName).toBe("");
+  });
+  it("a new accepted name clears downstream values", () => {
+    saveAccidentsDob("ar", new Date(1991, 0, 1));
+    saveAccidentsQid("ar", "20000000000", new Date(2028, 0, 1));
+    saveAccidentsName("ar", "Second", "Synthetic");
+    expect(getAccidentsPrimary("ar").dateOfBirth).toBeNull();
+    expect(getAccidentsPrimary("ar").qid).toBe("");
+  });
+  it("starting an individual branch does not invent its next page", () => {
+    beginAccidentsFlow("ar", "individual");
+    expect(getAccidentsFlowChoice("ar")).toBe("individual");
+    beginAccidentsFlow("ar", "family");
+    expect(getAccidentsPrimary("ar").firstName).toBe("");
+  });
+});
