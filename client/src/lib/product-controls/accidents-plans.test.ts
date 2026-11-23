@@ -1,6 +1,11 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { AccidentsControlContext } from "./accidents";
+import {
+  clearAccidentsQuoteContext,
+  getAccidentsQuoteContext,
+  saveAccidentsQuotePlan,
+} from "./accidents-quote-context";
 import {
   accidentsPlansBackPath,
   accidentsPlansPath,
@@ -171,6 +176,8 @@ describe("accident plan v45 source data", () => {
 const domDescribe = typeof document === "undefined" ? describe.skip : describe;
 
 domDescribe("accident plan native DOM controller", () => {
+  beforeEach(() => clearAccidentsQuoteContext());
+
   it("starts at 700 with all eight accordions collapsed and supports independent toggles", () => {
     const root = fixture();
     document.body.appendChild(root);
@@ -241,7 +248,29 @@ domDescribe("accident plan native DOM controller", () => {
     root.remove();
   });
 
-  it("guards the local quote boundary, navigates back, and restores default 700 markup", () => {
+  it("carries the selected 400 price into quote and restores it on a same-language return", () => {
+    saveAccidentsQuotePlan("ar", 400);
+    const root = fixture("ar");
+    document.body.appendChild(root);
+    const navigate = vi.fn();
+    const dispose = installAccidentsPlansControls(
+      root,
+      context("ar", navigate)
+    );
+    expect(root.querySelector<HTMLInputElement>("#1-scheme")?.checked).toBe(
+      true
+    );
+    click(root.querySelector<HTMLButtonElement>("button.mainBtn")!);
+    expect(navigate).toHaveBeenCalledWith(
+      "/ar/personal-accident-insurance/quote"
+    );
+    expect(getAccidentsQuoteContext("ar").planPrice).toBe(400);
+    dispose();
+    root.remove();
+    clearAccidentsQuoteContext();
+  });
+
+  it("opens the local quote, guards help, navigates back, and restores default 700 markup", () => {
     const root = fixture("ar");
     document.body.appendChild(root);
     const form = root.querySelector<HTMLFormElement>("form.boxForm_step5")!;
@@ -254,8 +283,10 @@ domDescribe("accident plan native DOM controller", () => {
     );
 
     click(root.querySelector<HTMLButtonElement>("button.mainBtn")!);
-    expect(navigate).not.toHaveBeenCalled();
-    expect(onNotice).toHaveBeenCalledWith(expect.stringContaining("عرض السعر"));
+    expect(navigate).toHaveBeenCalledWith(
+      "/ar/personal-accident-insurance/quote"
+    );
+    expect(onNotice).not.toHaveBeenCalled();
     const helpClick = new MouseEvent("click", {
       bubbles: true,
       cancelable: true,

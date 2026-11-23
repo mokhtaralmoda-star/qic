@@ -1,5 +1,9 @@
 import type { AccidentsControlContext, AccidentsLocale } from "./accidents";
 import {
+  getAccidentsQuoteContext,
+  saveAccidentsQuotePlan,
+} from "./accidents-quote-context";
+import {
   ACCIDENTS_PLAN_700_GROUPS,
   ACCIDENTS_PLAN_DATA,
   ACCIDENTS_PLAN_OPTIONS,
@@ -81,12 +85,6 @@ function pageScope(root: HTMLElement): HTMLElement | null {
   );
 }
 
-function selectedRadio(
-  radios: readonly HTMLInputElement[]
-): HTMLInputElement | null {
-  return radios.find(radio => radio.checked) ?? null;
-}
-
 function renderPrice(value: number): string {
   return formatAccidentsPlanPrice(value);
 }
@@ -140,7 +138,7 @@ function replaceAccordionContent(
 /**
  * Install the safe local adapter for the captured payment-select-plan screen.
  * It renders the complete captured plan catalog locally, without quote calls,
- * storage, provider identifiers, or navigation to an unobserved quote route.
+ * storage or provider identifiers, and advances to the registered local quote.
  */
 export function installAccidentsPlansControls(
   root: HTMLElement,
@@ -198,8 +196,9 @@ export function installAccidentsPlansControls(
   if (accordionRefs.length !== ACCIDENTS_PLAN_700_GROUPS.length)
     return () => {};
 
-  let selected: AccidentsPlanPrice =
-    planPrice(selectedRadio(radios)?.dataset.planPrice) ?? 700;
+  let selected: AccidentsPlanPrice = getAccidentsQuoteContext(
+    context.locale
+  ).planPrice;
   let activeContext: AccidentsControlContext | null = context;
   let disposed = false;
 
@@ -271,10 +270,11 @@ export function installAccidentsPlansControls(
     current.navigate(accidentsPlansBackPath(current.locale));
   };
 
-  const submitBoundary = (): void => {
+  const advanceToQuote = (): void => {
     const current = activeContext;
     if (!current) return;
-    current.onNotice(ACCIDENTS_PLANS_COPY[current.locale].quoteBoundary);
+    saveAccidentsQuotePlan(current.locale, selected);
+    current.navigate(`/${current.locale}/personal-accident-insurance/quote`);
   };
 
   const onClick = (event: MouseEvent): void => {
@@ -325,7 +325,7 @@ export function installAccidentsPlansControls(
     if (proceed.contains(target)) {
       event.preventDefault();
       event.stopImmediatePropagation();
-      submitBoundary();
+      advanceToQuote();
     }
   };
 
@@ -342,7 +342,7 @@ export function installAccidentsPlansControls(
     if (event.target !== form) return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    submitBoundary();
+    advanceToQuote();
   };
 
   const onKeyDown = (event: KeyboardEvent): void => {

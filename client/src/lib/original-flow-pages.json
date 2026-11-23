@@ -1670,16 +1670,15 @@
         "https://static.qic.online/apps/pabfront/efc64e06/js/8091.916929bd.js",
         "https://static.qic.online/apps/pabfront/efc64e06/css/8091.8c82bdb2.css"
       ],
-      "blocker": "التغطيات والأسعار 200/400/700 مرجع عرض المصدر الذي فتحه المستخدم؛ لكل خطة ثماني مجموعات و28 بنداً بنصوصها وحدودها العربية والإنجليزية المرصودة، وليست تعرفة ثابتة أو تسعيراً حياً حسب المدخلات. عرض السعر التالي والدفع والإصدار غير متصلة محلياً.",
+      "blocker": "التغطيات والأسعار200/400/700 مرجع عرض المصدر الذي فتحه المستخدم، وليست تعرفة ثابتة أو تسعيراً حياً. المتابعة تفتح عرض السعر المحلي دون بيانات شخصية أو رقم عرض QIC؛ الدفع والإصدار غير متصلين.",
       "entry": false,
       "provenance": "observed",
       "previousRoute": "personal-accident-insurance/user-contacts",
       "missingRuntime": [
-        "Native Source container, loader wrapper, BaseNewForm header and form, BaseAccordion slot tags/scopes and BaseButton; no progress or invented help placeholder. Actual source API order 200/400/700 with highest-price default 700.",
-        "Source quote UI opened by the user and English page read with explicit consent: all eight groups and 28 benefits per plan, exact AR/EN copy, order and limits, including physiotherapy, hospitalization and session count in the name without a limit row. Static source-reference data, not a live tariff or policy-PDF mapping.",
-        "Independent accordions retain their open state by source index when changing plan; local controls update complete content with no provider scheme codes or quote requests. No input-specific pricing, promo verification or insurance service.",
-        "No personal fields, URL/history/storage/transport/logging payload. Same-language contacts back and cleanup remain local; the source quote page is not transferred and Proceed stops at an explicit quote boundary without payment or insurance issuance."
-      ]
+        "Complete source-rendered AR/EN plan reference retained, with eight groups and28benefits per plan. Local continuation passes only accepted non-personal plan/period/person count through RAM.",
+        "No QIC quote, insured records, payment, price service or issuance is called; source quote number and live total are never invented."
+      ],
+      "nextRoute": "personal-accident-insurance/quote"
     },
     {
       "productId": "accidents",
@@ -1695,15 +1694,64 @@
         "https://static.qic.online/apps/pabfront/efc64e06/js/8091.916929bd.js",
         "https://static.qic.online/apps/pabfront/efc64e06/css/8091.8c82bdb2.css"
       ],
-      "blocker": "200/400/700 covers and prices are a source quote reference opened by the user: eight groups and 28 benefits per plan with observed AR/EN copy and limits, not fixed tariffs or live prices calculated from inputs. The next quote page, payment and issuance are not connected locally.",
+      "blocker": "The covers and prices200/400/700 are a source quote reference, not fixed tariffs or live pricing. Continue opens the local quote without personal data or a QIC quote number; payment and issuance remain unconnected.",
       "entry": false,
       "provenance": "observed",
       "previousRoute": "personal-accident-insurance/user-contacts",
       "missingRuntime": [
-        "Native Source container, loader wrapper, BaseNewForm header and form, BaseAccordion slot tags/scopes and BaseButton; no progress or invented help placeholder. Actual source API order 200/400/700 with highest-price default 700.",
-        "Source quote UI opened by the user and English page read with explicit consent: all eight groups and 28 benefits per plan, exact AR/EN copy, order and limits, including physiotherapy, hospitalization and session count in the name without a limit row. Static source-reference data, not a live tariff or policy-PDF mapping.",
-        "Independent accordions retain their open state by source index when changing plan; local controls update complete content with no provider scheme codes or quote requests. No input-specific pricing, promo verification or insurance service.",
-        "No personal fields, URL/history/storage/transport/logging payload. Same-language contacts back and cleanup remain local; the source quote page is not transferred and Proceed stops at an explicit quote boundary without payment or insurance issuance."
+        "Complete source-rendered AR/EN plan reference retained, with eight groups and28benefits per plan. Local continuation passes only accepted non-personal plan/period/person count through RAM.",
+        "No QIC quote, insured records, payment, price service or issuance is called; source quote number and live total are never invented."
+      ],
+      "nextRoute": "personal-accident-insurance/quote"
+    },
+    {
+      "productId": "accidents",
+      "locale": "ar",
+      "route": "personal-accident-insurance/quote",
+      "entryRoute": "personal-accident-insurance/quote",
+      "title": "عرض السعر",
+      "htmlKey": "accidents/ar-quote.html",
+      "styleHref": "/qic-pages/accidents-flow-quote.css",
+      "sourceUrl": "https://qic.online/ar/personal-accident-insurance/quote",
+      "sourceUrls": [
+        "https://qic.online/ar/personal-accident-insurance/quote",
+        "https://static.qic.online/apps/pabfront/efc64e06/js/240.02e91be8.js",
+        "https://static.qic.online/apps/pabfront/efc64e06/css/240.0a51af76.css"
+      ],
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "personal-accident-insurance/payment-select-plan",
+      "blocker": "واجهة عرض السعر مستعادة من بنية المصدر العامة مع الخطة والفترة والعدد المحليين فقط. سعر العرض والإجمالي المحلي يساويان الخطة المختارة200/400/700ر.قكماحددالمستخدم، دونضرببالأفرادأوالسنوات. رقم العرض وبيانات المؤمن عليهم غير متوفرة وتعرض—؛ طرق الدفع خيارات محلية بلا تسعير حي أو دفع أو إصدار أو طلب تواصل.",
+      "missingRuntime": [
+        "Native quote component240/module85880 plus shared QuoteInformation/Inclusive/PolicyOwner/InsuredList/Checkout and source AR/EN payment/help terms.",
+        "No Source quote route was opened: it requests pabinsured/getformdata/getpabprice/getpaymentoptions and router analytics. Source quote numbers, user records and provider identifiers are never copied.",
+        "Captured source plan benefit data is adapted to the quote component raw0227render behavior, not the plan-page null-limit rewrite. The user explicitly adopted selected plan price as local total, with no count/year multiplication, discount or claim of QIC live pricing.",
+        "Local Buy Now/copy/help submission stays at explicit service boundaries, without source transport, storage, payment link or issuance."
+      ]
+    },
+    {
+      "productId": "accidents",
+      "locale": "en",
+      "route": "personal-accident-insurance/quote",
+      "entryRoute": "personal-accident-insurance/quote",
+      "title": "Your Quote",
+      "htmlKey": "accidents/en-quote.html",
+      "styleHref": "/qic-pages/accidents-flow-quote.css",
+      "sourceUrl": "https://qic.online/en/personal-accident-insurance/quote",
+      "sourceUrls": [
+        "https://qic.online/en/personal-accident-insurance/quote",
+        "https://static.qic.online/apps/pabfront/efc64e06/js/240.02e91be8.js",
+        "https://static.qic.online/apps/pabfront/efc64e06/css/240.0a51af76.css"
+      ],
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "personal-accident-insurance/payment-select-plan",
+      "blocker": "The quote UI is recovered from the public source template using local plan, period and count selections only. Quote price and local total equal the selected200/400/700QAR plan per the user, without multiplication by people or years. Quote number and insured details are unavailable and shown as—; payment controls are local UI previews, not live pricing, payment, issuance or contact submission.",
+      "missingRuntime": [
+        "Native quote component240/module85880 plus shared QuoteInformation/Inclusive/PolicyOwner/InsuredList/Checkout and source AR/EN payment/help terms.",
+        "No Source quote route was opened: it requests pabinsured/getformdata/getpabprice/getpaymentoptions and router analytics. Source quote numbers, user records and provider identifiers are never copied.",
+        "Captured source plan benefit data is adapted to the quote component raw0227render behavior, not the plan-page null-limit rewrite. The user explicitly adopted selected plan price as local total, with no count/year multiplication, discount or claim of QIC live pricing.",
+        "Local Buy Now/copy/help submission stays at explicit service boundaries, without source transport, storage, payment link or issuance."
       ]
     }
   ]

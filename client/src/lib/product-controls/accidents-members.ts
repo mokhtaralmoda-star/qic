@@ -1,6 +1,7 @@
 import type { AccidentsControlContext, AccidentsLocale } from "./accidents";
 import { getAccidentsPrimary } from "./accidents-flow-session";
 import { accidentsStartDatePath } from "./accidents-startdate";
+import { saveAccidentsQuotePersonCount } from "./accidents-quote-context";
 import {
   accidentsMemberDateAllowed,
   accidentsMemberDateBounds,
@@ -863,6 +864,7 @@ export function installAccidentsMembersControls(
         '[data-local-action="accidents-member-proceed"],button.mainBtn'
       )
     ) {
+      saveAccidentsQuotePersonCount(context.locale, 1 + members.length);
       context.navigate(accidentsStartDatePath(context.locale));
       return true;
     }

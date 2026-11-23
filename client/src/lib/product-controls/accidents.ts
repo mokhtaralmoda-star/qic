@@ -8,6 +8,7 @@ import { installAccidentsMembersControls } from "./accidents-members";
 import { installAccidentsStartDateControls } from "./accidents-startdate";
 import { installAccidentsContactsControls } from "./accidents-contacts";
 import { installAccidentsPlansControls } from "./accidents-plans";
+import { installAccidentsQuoteControls } from "./accidents-quote";
 import {
   beginAccidentsFlow,
   saveAccidentsName,
@@ -30,6 +31,7 @@ export type AccidentsRouteKind =
   | "startdate"
   | "contacts"
   | "plans"
+  | "quote"
   | "unknown";
 
 export type AccidentsControlContext = {
@@ -71,6 +73,7 @@ function routePath(route: string): string {
 /** Classify only accidents routes backed by the saved public captures. */
 export function accidentsRouteKind(route: string): AccidentsRouteKind {
   const path = routePath(route);
+  if (path === "personal-accident-insurance/quote") return "quote";
   if (path === "personal-accident-insurance/payment-select-plan")
     return "plans";
   if (path === "personal-accident-insurance/user-contacts") return "contacts";
@@ -530,27 +533,29 @@ export function installAccidentsControls(
       root.querySelector(".offer-pab__form, .offer-pab") !== null);
 
   const cleanup =
-    kind === "plans"
-      ? installAccidentsPlansControls(root, context)
-      : kind === "contacts"
-        ? installAccidentsContactsControls(root, context)
-        : kind === "startdate"
-          ? installAccidentsStartDateControls(root, context)
-          : isMembers
-            ? installAccidentsMembersControls(root, context)
-            : isUserId
-              ? installAccidentsUserIdControls(root, context)
-              : isNationality
-                ? installAccidentsNationalityControls(root, context)
-                : isGender
-                  ? installAccidentsGenderControls(root, context)
-                  : isDob
-                    ? installAccidentsDobControls(root, context)
-                    : isNameGate
-                      ? installNameGate(root, context)
-                      : isLanding
-                        ? installLanding(root, context)
-                        : () => {};
+    kind === "quote"
+      ? installAccidentsQuoteControls(root, context)
+      : kind === "plans"
+        ? installAccidentsPlansControls(root, context)
+        : kind === "contacts"
+          ? installAccidentsContactsControls(root, context)
+          : kind === "startdate"
+            ? installAccidentsStartDateControls(root, context)
+            : isMembers
+              ? installAccidentsMembersControls(root, context)
+              : isUserId
+                ? installAccidentsUserIdControls(root, context)
+                : isNationality
+                  ? installAccidentsNationalityControls(root, context)
+                  : isGender
+                    ? installAccidentsGenderControls(root, context)
+                    : isDob
+                      ? installAccidentsDobControls(root, context)
+                      : isNameGate
+                        ? installNameGate(root, context)
+                        : isLanding
+                          ? installLanding(root, context)
+                          : () => {};
   installedRoots.set(root, cleanup);
   return () => {
     const current = installedRoots.get(root);

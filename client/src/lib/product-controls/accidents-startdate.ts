@@ -4,6 +4,7 @@ import type {
   AccidentsProtectionChoice,
 } from "./accidents";
 import { getAccidentsFlowChoice } from "./accidents-flow-session";
+import { saveAccidentsQuotePeriod } from "./accidents-quote-context";
 import {
   accidentsIdDateAllowed,
   accidentsIdDateFormat,
@@ -119,6 +120,7 @@ export function installAccidentsStartDateControls(
       field.focus();
       return;
     }
+    saveAccidentsQuotePeriod(context.locale, value!, Number(period) as 1 | 2);
     context.navigate(
       `/${context.locale}/personal-accident-insurance/user-contacts`
     );

@@ -20,7 +20,7 @@ describe("accidents source-backed route contract", () => {
       )
     ).toBe("name-gate");
     expect(accidentsRouteKind("/en/personal-accident-insurance/quote")).toBe(
-      "unknown"
+      "quote"
     );
   });
 

@@ -1,4 +1,5 @@
 import type { AccidentsLocale, AccidentsProtectionChoice } from "./accidents";
+import { clearAccidentsQuoteContext } from "./accidents-quote-context";
 
 export type AccidentsPrimary = {
   firstName: string;
@@ -41,6 +42,7 @@ export function beginAccidentsFlow(
   locale: AccidentsLocale,
   choice: AccidentsProtectionChoice
 ): void {
+  clearAccidentsQuoteContext();
   session = { locale, choice, primary: emptyPrimary() };
 }
 
@@ -68,6 +70,7 @@ export function saveAccidentsName(
   lastName: string
 ): void {
   const flow = current(locale);
+  clearAccidentsQuoteContext();
   flow.primary = { ...emptyPrimary(), firstName, lastName };
 }
 

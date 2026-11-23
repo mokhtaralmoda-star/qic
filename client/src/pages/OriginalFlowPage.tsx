@@ -27,6 +27,7 @@ import { carPreviewStageLinks } from "@/lib/car-preview-stage-links";
 import { clearCarPublicVehicleSelection } from "@/lib/car-vehicle-state";
 import { installRegisteredProductControls } from "@/lib/product-controls";
 import { syncAccidentsFlowRoute } from "@/lib/product-controls/accidents-flow-session";
+import { syncAccidentsQuoteRoute } from "@/lib/product-controls/accidents-quote-context";
 import { loadStyledPage } from "@/lib/styled-page-loader";
 import { installFeedbackLayout } from "@/lib/feedback-layout";
 import {
@@ -172,7 +173,11 @@ export default function OriginalFlowPage({
   const captureRoot = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     syncAccidentsFlowRoute(`/${locale}/${capture?.route ?? ""}`);
-    return () => syncAccidentsFlowRoute(window.location.pathname);
+    syncAccidentsQuoteRoute(`/${locale}/${capture?.route ?? ""}`);
+    return () => {
+      syncAccidentsFlowRoute(window.location.pathname);
+      syncAccidentsQuoteRoute(window.location.pathname);
+    };
   }, [capture?.route, locale]);
   useEffect(() => {
     if (
@@ -423,7 +428,7 @@ export default function OriginalFlowPage({
 
     const phones = Array.from(
       main.querySelectorAll<HTMLInputElement>(
-        'input[data-local-phone]:not([data-local-phone-owner="life-classic"])'
+        'input[data-local-phone]:not([data-local-phone-owner="life-classic"]):not([data-local-phone-owner="accidents-quote"])'
       )
     );
     const phoneListeners = phones.map((phone, index) => {
@@ -740,7 +745,8 @@ export default function OriginalFlowPage({
         className="qic-original-flow-capture-root"
         dangerouslySetInnerHTML={markupPayload}
       />
-      {capture.route === "personal-accident-insurance/payment-select-plan" ? (
+      {capture.route === "personal-accident-insurance/payment-select-plan" ||
+      capture.route === "personal-accident-insurance/quote" ? (
         <nav
           className="qic-original-flow-plans-language"
           aria-label={locale === "ar" ? "لغة الصفحة" : "Page language"}

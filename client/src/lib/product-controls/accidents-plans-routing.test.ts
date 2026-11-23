@@ -34,10 +34,15 @@ describe("v44 local contacts-to-plans reference edge", () => {
       expect(plans.blocker).toMatch(
         locale === "ar" ? /مرجع عرض المصدر/ : /source quote reference/
       );
-      expect(nextCapturedPath(plans)).toBeNull();
-      expect(
-        captureForPath(`/${locale}/personal-accident-insurance/quote`)
-      ).toBeNull();
+      const quotePath = `/${locale}/personal-accident-insurance/quote`;
+      expect(nextCapturedPath(plans)).toBe(quotePath);
+      expect(captureForPath(quotePath)).toMatchObject({
+        productId: "accidents",
+        locale,
+        previousRoute: "personal-accident-insurance/payment-select-plan",
+        provenance: "public-template",
+      });
+      expect(accidentsRouteKind(quotePath)).toBe("quote");
     }
   );
 });
