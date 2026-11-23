@@ -232,6 +232,11 @@ domDescribe("accidents quote native DOM controller", () => {
     );
     click(help.querySelector<HTMLElement>(".local-close-modal")!);
     expect(help.hidden).toBe(true);
+    expect(help.style.display).toBe("none");
+    expect(
+      root.querySelector<HTMLElement>("[data-local-help-backdrop]")?.style
+        .display
+    ).toBe("none");
     expect(phone.value).toBe("");
 
     dispose();

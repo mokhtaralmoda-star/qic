@@ -393,6 +393,9 @@ function buildTermsModal(
 function restoreHidden(element: HTMLElement, hidden: boolean): void {
   element.hidden = hidden;
   element.setAttribute("aria-hidden", String(hidden));
+  // Source v-show serializes display:none. The native bgPopup rule explicitly
+  // sets display:block, so the HTML hidden attribute alone is insufficient.
+  element.style.display = hidden ? "none" : "";
 }
 
 /**
