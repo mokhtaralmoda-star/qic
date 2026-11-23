@@ -1753,6 +1753,58 @@
         "Captured source plan benefit data is adapted to the quote component raw0227render behavior, not the plan-page null-limit rewrite. The user explicitly adopted selected plan price as local total, with no count/year multiplication, discount or claim of QIC live pricing.",
         "Local Buy Now/help submission stays at service boundaries without source transport, storage, payment link or issuance. Copy writes only the clearly LOCAL preview reference after a click; accepted policyholder fields stay in same-language volatile RAM and clear on flow/locale departure or reload. No passport field is collected or displayed."
       ]
+    },
+    {
+      "productId": "boat",
+      "locale": "ar",
+      "route": "boat-yacht-insurance/boat-marina",
+      "entryRoute": "boat-yacht-insurance",
+      "title": "إختر المارينا الخاصة بك",
+      "htmlKey": "boat/ar-boat-marina.html",
+      "styleHref": "/qic-pages/boat-flow-marina.css",
+      "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/boat-marina",
+      "sourceUrls": [
+        "https://qic.online/ar/boat-yacht-insurance/boat-marina",
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/318.a88dea0b.js",
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/641.b215df2c.js",
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/css/chunk-vendors.3816c325.css",
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/css/app.c172c707.css"
+      ],
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance",
+      "blocker": "The complete native marina shell is local only. Its nine public labels use their language-specific display order; provider marina codes are not copied. Phone validation opens this same-language screen without carrying or sending a phone. Choosing a marina stays local at the untransferred boat-material boundary; help does not send callback or chat requests.",
+      "missingRuntime": [
+        "BoatWizard6318/BoatMarina20641 plus native BaseFormLayout, BaseNewForm, Logo, ProgressBar, BaseChip and ContactUs/ContactUsPopup; static DOM/CSS/data only, never provider JS evaluation.",
+        "The live route mounts getMarinas and can submit stored boat_user phone, prefill authenticated user data and post router analytics; no Source browser/API/auth/storage/quote/OTP/payment was used or reproduced.",
+        "Marina choice and help phone/dropdown stay temporary in the current DOM, clear on departure, language change and reload, and never enter URLs/history/storage/backend. The source next edge boat-material is deliberately not registered until its screen is transferred."
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "en",
+      "route": "boat-yacht-insurance/boat-marina",
+      "entryRoute": "boat-yacht-insurance",
+      "title": "Select Your Marina",
+      "htmlKey": "boat/en-boat-marina.html",
+      "styleHref": "/qic-pages/boat-flow-marina.css",
+      "sourceUrl": "https://qic.online/en/boat-yacht-insurance/boat-marina",
+      "sourceUrls": [
+        "https://qic.online/en/boat-yacht-insurance/boat-marina",
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/318.a88dea0b.js",
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/641.b215df2c.js",
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/css/chunk-vendors.3816c325.css",
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/css/app.c172c707.css"
+      ],
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance",
+      "blocker": "The complete native marina shell is local only. Its nine public labels use their language-specific display order; provider marina codes are not copied. Phone validation opens this same-language screen without carrying or sending a phone. Choosing a marina stays local at the untransferred boat-material boundary; help does not send callback or chat requests.",
+      "missingRuntime": [
+        "BoatWizard6318/BoatMarina20641 plus native BaseFormLayout, BaseNewForm, Logo, ProgressBar, BaseChip and ContactUs/ContactUsPopup; static DOM/CSS/data only, never provider JS evaluation.",
+        "The live route mounts getMarinas and can submit stored boat_user phone, prefill authenticated user data and post router analytics; no Source browser/API/auth/storage/quote/OTP/payment was used or reproduced.",
+        "Marina choice and help phone/dropdown stay temporary in the current DOM, clear on departure, language change and reload, and never enter URLs/history/storage/backend. The source next edge boat-material is deliberately not registered until its screen is transferred."
+      ]
     }
   ]
 }

@@ -746,9 +746,10 @@ export default function OriginalFlowPage({
         dangerouslySetInnerHTML={markupPayload}
       />
       {capture.route === "personal-accident-insurance/payment-select-plan" ||
-      capture.route === "personal-accident-insurance/quote" ? (
+      capture.route === "personal-accident-insurance/quote" ||
+      capture.route === "boat-yacht-insurance/boat-marina" ? (
         <nav
-          className="qic-original-flow-plans-language"
+          className={`qic-original-flow-plans-language${capture.route === "boat-yacht-insurance/boat-marina" ? " qic-original-flow-plans-language--boat-marina" : ""}`}
           aria-label={locale === "ar" ? "لغة الصفحة" : "Page language"}
           dir={locale === "ar" ? "rtl" : "ltr"}
         >

@@ -1,6 +1,7 @@
 import { qatarPhoneDigits } from "../local-phone";
 import { sourcePhoneError } from "../source-phone-rules";
 import { installHomePhoneInput } from "./home-phone-input";
+import { boatMarinaPath, installBoatMarinaControls } from "./boat-marina";
 
 export type BoatLocale = "ar" | "en";
 export type BoatPlan = "comprehensive" | "third_party_liability";
@@ -16,11 +17,6 @@ export const BOAT_POLICY_WORDINGS: Record<BoatPlan, string> = {
   comprehensive: "https://qic.online/pdf/PleasureOwn_Wordings.pdf",
   third_party_liability: "https://qic.online/pdf/PleasureTP_Wordings.pdf",
 };
-
-const previewNotice = {
-  ar: "معاينة محلية — لم يتم إرسال طلب فعلي",
-  en: "Local preview — no request was sent",
-} as const;
 
 /**
  * Converts the public Qatar phone presentation to the canonical source digits.
@@ -47,10 +43,6 @@ export function boatPlanForTabIndex(index: number): BoatPlan {
 
 export function boatPolicyHref(plan: BoatPlan): string {
   return BOAT_POLICY_WORDINGS[plan];
-}
-
-function boatPreviewMessage(locale: BoatLocale): string {
-  return previewNotice[locale];
 }
 
 function tabPlan(tab: HTMLButtonElement): BoatPlan {
@@ -110,17 +102,22 @@ function selectBoatPlan(root: HTMLElement, tab: HTMLButtonElement): boolean {
 
 /**
  * Installs only the public boat landing interactions observed in the saved
- * source flow. It never submits, navigates to the protected boat-marina
- * continuation, persists a phone value, or creates a quote/payment result.
+ * source flow and delegates the local marina shell to its scoped owner.
+ * It never submits, persists a phone, or creates a quote/payment result.
  */
 export function installBoatProductControls(
   root: HTMLElement,
   context: BoatProductControlContext
 ): () => void {
+  if (
+    root.matches('main[data-product-id="boat-flow-marina"]') ||
+    root.querySelector('main[data-product-id="boat-flow-marina"]')
+  )
+    return installBoatMarinaControls(root, context);
   const main = root.matches('main[data-product-id="boat"]')
     ? root
     : root.querySelector<HTMLElement>('main[data-product-id="boat"]');
-  if (!main) return () => {};
+  if (!main || main.dataset.sourceTemplateRecovered === "true") return () => {};
 
   const phones = Array.from(
     main.querySelectorAll<HTMLInputElement>('input[data-test="PhoneQC-input"]')
@@ -196,7 +193,7 @@ export function installBoatProductControls(
       return;
     }
     controller.setValue(phone.value);
-    context.onNotice(boatPreviewMessage(context.locale));
+    context.navigate(boatMarinaPath(context.locale));
   };
   const onKeyDown = (event: KeyboardEvent) => {
     const phone = event.target;
@@ -217,7 +214,7 @@ export function installBoatProductControls(
   };
 
   // Capture is intentional: Home's generic quote/tab handler must not turn the
-  // protected source continuation into a local quote or invented route.
+  // local marina continuation into a generic quote or invented route.
   main.addEventListener("click", onClick, true);
   main.addEventListener("keydown", onKeyDown, true);
 

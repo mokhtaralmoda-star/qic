@@ -535,6 +535,14 @@
     {
       "path": "/en/personal-accident-insurance/quote",
       "title": "Your Quote"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance/boat-marina",
+      "title": "إختر المارينا الخاصة بك"
+    },
+    {
+      "path": "/en/boat-yacht-insurance/boat-marina",
+      "title": "Select Your Marina"
     }
   ]
 }

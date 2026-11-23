@@ -146,7 +146,7 @@ describe.skipIf(typeof document === "undefined")(
       root.remove();
     });
 
-    it("validates only the closest form and stays at the local no-submit boundary", () => {
+    it("validates only the closest form and opens the local marina without a phone payload", () => {
       const {
         root,
         phones: [phone, other],
@@ -173,11 +173,12 @@ describe.skipIf(typeof document === "undefined")(
       phone.dispatchEvent(
         new KeyboardEvent("keydown", { key: "Enter", bubbles: true })
       );
-      expect(notices).toEqual(["Local preview — no request was sent"]);
-      expect(routes).toHaveLength(0);
+      expect(notices).toHaveLength(0);
+      expect(routes).toEqual(["/en/boat-yacht-insurance/boat-marina"]);
       cleanup();
       cta(phone).click();
-      expect(notices).toHaveLength(1);
+      expect(notices).toHaveLength(0);
+      expect(routes).toHaveLength(1);
       root.remove();
     });
   }
