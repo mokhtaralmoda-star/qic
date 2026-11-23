@@ -1,0 +1,29 @@
+{
+  "oldHref": "/qic-pages/boat-flow-native.e6cdd2e8658a.css",
+  "oldBytes": 223521,
+  "oldSha256": "e6cdd2e8658aa811915b8bf2d5a72af00b83b138d59f146e1c855923152e769e",
+  "href": "/qic-pages/boat-flow-native.c18d42aa21b9.css",
+  "bytes": 224133,
+  "sha256": "c18d42aa21b9a447bb4eb2f7de73b7117a772dcf4e95e8af569dcb330f2851ef",
+  "immutablePrefixEqual": true,
+  "captures": 106,
+  "updatedStyleHrefs": 36,
+  "sourceFile": "reference/v50-boat-marina/assets/en-chunk-vendors.8b7ac95a.css",
+  "selectors": [".btnSecond", ".btnSecond:hover", ".btnSecond:active"],
+  "scope": "main[data-product-id=\"boat-flow-details\"] .boat-plan-select",
+  "templateChanges": [
+    {
+      "file": "client/src/lib/original-flows/boat/ar-plan-select.html",
+      "oldSha256": "cd2a22215216c76746223eb319b76e049a417270f1d59a9518bef03158f05c2c",
+      "newSha256": "3abe54075b52751e35727908c8a8cb14f49e2c19161aa4f865526341d0d3849d",
+      "deleted": "one excess closing div before boxForm"
+    },
+    {
+      "file": "client/src/lib/original-flows/boat/en-plan-select.html",
+      "oldSha256": "aa7e8dc4d8e8439c7929cae89633d58f467028febfd87b26fd1356a2f5cd1633",
+      "newSha256": "6adfa44e548f62f85ab88939611efeee2bab563be3f9eff7896482284e45926a",
+      "deleted": "one excess closing div before boxForm"
+    }
+  ],
+  "rationale": "Restore boxForm inside existing source containerMini704 and the missing native btnSecond base/hover/active. Existing component56px overrides stay stronger; no icon, pricing, routing or field changes."
+}

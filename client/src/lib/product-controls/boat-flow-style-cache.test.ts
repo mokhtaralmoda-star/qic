@@ -126,7 +126,7 @@ describe("native boat stylesheet cache identity", () => {
     // The exact extracted rules are a committed, bounded fixture;
     // the full audited vendor CSS is reference-only, not a CI dependency.
     expect(source.trim().split("\n")).toHaveLength(3);
-    const suffix = bytes.subarray(223252).toString();
+    const suffix = bytes.subarray(223252, 223521).toString();
     expect(suffix).toBe(
       "\n/* v56: user-requested field/Proceed spacing; native btnMrg value, scoped to boat field forms only. */\n" +
         'main[data-product-id="boat-flow-speed"] form.boxForm_step5 > .btn,main[data-product-id="boat-flow-details"] form[data-local-boat-field-form] > .btn{margin-top:40px}\n'
