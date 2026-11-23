@@ -238,6 +238,8 @@ export default function Home({
         .forEach(phone => {
           // Home owns both native hero/sidebar mask instances and caret state.
           if (product.id === "home") return;
+          // BoatForm likewise owns its native mask and independent form value.
+          if (product.id === "boat") return;
           if (
             product.id === "visitors" &&
             phone.closest(".offer-visitors-prefill")
