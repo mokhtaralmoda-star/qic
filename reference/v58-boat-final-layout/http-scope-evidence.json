@@ -1,0 +1,32 @@
+{
+  "/qic-pages/boat-flow-native.cfbc7f7e99e3.css": {
+    "status": 200,
+    "bytes": 224803,
+    "sha256": "cfbc7f7e99e3bbc830f69802a4666eb5e69ff10b5979c960f7aa917e262f193c",
+    "exactLocalBytes": true,
+    "contentType": "text/css"
+  },
+  "/qic-product-assets/51254fe20f3553f6655d.svg": {
+    "status": 200,
+    "bytes": 5721,
+    "sha256": "51254fe20f3553f6655dfb4c8975ff1ede14b04bba57c37efcd77a567ad28b36",
+    "exactLocalBytes": true,
+    "contentType": "image/svg+xml"
+  },
+  "/manus-routes.json": {
+    "status": 200,
+    "bytes": 19220,
+    "sha256": "1567ad170c9c5e553f2f39db407744fffd1ac498c692cb318bee72318f089079",
+    "exactLocalBytes": true,
+    "contentType": "application/json"
+  },
+  "scope": {
+    "captures": 106,
+    "nativeStyleHrefChangesOnly": 36,
+    "routes": 170,
+    "manifestByteIdentical": true,
+    "templateReceiptStillExactAfterRuntimeGlyphFix": true,
+    "c18PrefixByteIdentical": true,
+    "historicalDocsPrefixByteIdentical": true
+  }
+}

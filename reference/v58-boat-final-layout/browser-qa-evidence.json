@@ -1,0 +1,416 @@
+{
+  "layoutAr": [
+    {
+      "failed": [],
+      "locale": "ar",
+      "metrics": [
+        {
+          "box": 544,
+          "container": 544,
+          "heading": "40px/48px",
+          "marginTop": "72px",
+          "padding": "40px",
+          "route": "plan-tpl-commercialtype"
+        },
+        {
+          "box": 544,
+          "container": 544,
+          "heading": "40px/48px",
+          "marginTop": "72px",
+          "padding": "40px",
+          "route": "tpl-quote"
+        }
+      ],
+      "passed": 26,
+      "phase": "layout",
+      "total": 26,
+      "width": 1280
+    },
+    {
+      "failed": [],
+      "locale": "ar",
+      "metrics": [
+        {
+          "box": 375,
+          "container": 375,
+          "heading": "32px/40px",
+          "marginTop": "48px",
+          "padding": "32px 16px",
+          "route": "plan-tpl-commercialtype"
+        },
+        {
+          "box": 365,
+          "container": 365,
+          "heading": "32px/40px",
+          "marginTop": "48px",
+          "padding": "32px 16px",
+          "route": "tpl-quote"
+        }
+      ],
+      "passed": 26,
+      "phase": "layout",
+      "total": 26,
+      "width": 375
+    }
+  ],
+  "layoutEnAndMedium": [
+    {
+      "failed": [],
+      "locale": "en",
+      "metrics": [
+        {
+          "box": 544,
+          "container": 544,
+          "heading": "40px/48px",
+          "marginTop": "72px",
+          "padding": "40px",
+          "route": "plan-tpl-commercialtype"
+        },
+        {
+          "box": 544,
+          "container": 544,
+          "heading": "40px/48px",
+          "marginTop": "72px",
+          "padding": "40px",
+          "route": "tpl-quote"
+        }
+      ],
+      "passed": 26,
+      "phase": "layout",
+      "total": 26,
+      "width": 1280
+    },
+    {
+      "failed": [],
+      "locale": "en",
+      "metrics": [
+        {
+          "box": 375,
+          "container": 375,
+          "heading": "32px/40px",
+          "marginTop": "48px",
+          "padding": "32px 16px",
+          "route": "plan-tpl-commercialtype"
+        },
+        {
+          "box": 365,
+          "container": 365,
+          "heading": "32px/40px",
+          "marginTop": "48px",
+          "padding": "32px 16px",
+          "route": "tpl-quote"
+        }
+      ],
+      "passed": 26,
+      "phase": "layout",
+      "total": 26,
+      "width": 375
+    },
+    {
+      "failed": [],
+      "locale": "ar",
+      "metrics": [
+        {
+          "box": 544,
+          "container": 544,
+          "heading": "32px/40px",
+          "marginTop": "72px",
+          "padding": "32px 40px",
+          "route": "plan-tpl-commercialtype"
+        },
+        {
+          "box": 544,
+          "container": 544,
+          "heading": "32px/40px",
+          "marginTop": "72px",
+          "padding": "32px 40px",
+          "route": "tpl-quote"
+        }
+      ],
+      "passed": 26,
+      "phase": "layout",
+      "total": 26,
+      "width": 1150
+    }
+  ],
+  "interactions": [
+    {
+      "failed": [],
+      "locale": "ar",
+      "metrics": [],
+      "passed": 20,
+      "phase": "interaction",
+      "total": 20,
+      "width": 375
+    },
+    {
+      "failed": [],
+      "locale": "en",
+      "metrics": [],
+      "passed": 20,
+      "phase": "interaction",
+      "total": 20,
+      "width": 375
+    }
+  ],
+  "glyphs": [
+    {
+      "checks": [
+        {
+          "name": "three native chevrons, not duplicate",
+          "pass": true
+        },
+        {
+          "name": "chevron 0 exact Source viewport/path/fill",
+          "pass": true
+        },
+        {
+          "name": "chevron 0 actually drawable",
+          "pass": true
+        },
+        {
+          "name": "chevron 1 exact Source viewport/path/fill",
+          "pass": true
+        },
+        {
+          "name": "chevron 1 actually drawable",
+          "pass": true
+        },
+        {
+          "name": "chevron 2 exact Source viewport/path/fill",
+          "pass": true
+        },
+        {
+          "name": "chevron 2 actually drawable",
+          "pass": true
+        },
+        {
+          "name": "copy exact Source16 viewport and path",
+          "pass": true
+        },
+        {
+          "name": "copy actually drawable",
+          "pass": true
+        },
+        {
+          "name": "boat reference backed by local exact Source asset",
+          "pass": true
+        },
+        {
+          "detail": {
+            "height": 17,
+            "width": 20
+          },
+          "name": "boat actually drawable",
+          "pass": true
+        },
+        {
+          "name": "click SVG path toggles owning accordion without navigation",
+          "pass": true
+        },
+        {
+          "name": "native chevron rotates after opening",
+          "pass": true
+        },
+        {
+          "name": "accordion Enter closes and cleanup retains one glyph",
+          "pass": true
+        },
+        {
+          "detail": ["LOCAL-TPL-QUOTE", "LOCAL-TPL-QUOTE", "LOCAL-TPL-QUOTE"],
+          "name": "copy path/Enter/Space each copy only LOCAL reference to stub",
+          "pass": true
+        },
+        {
+          "name": "quote price/total qualification and Source shell unchanged",
+          "pass": true
+        },
+        {
+          "name": "install cycle0 creates only expected source glyphs",
+          "pass": true
+        },
+        {
+          "name": "cleanup cycle0 restores exact initial markup",
+          "pass": true
+        },
+        {
+          "name": "install cycle1 creates only expected source glyphs",
+          "pass": true
+        },
+        {
+          "name": "cleanup cycle1 restores exact initial markup",
+          "pass": true
+        },
+        {
+          "name": "no provider resource or body lock",
+          "pass": true
+        }
+      ],
+      "failed": [],
+      "locale": "ar",
+      "passed": 21,
+      "total": 21,
+      "width": 1280
+    },
+    {
+      "checks": [
+        {
+          "name": "three native chevrons, not duplicate",
+          "pass": true
+        },
+        {
+          "name": "chevron 0 exact Source viewport/path/fill",
+          "pass": true
+        },
+        {
+          "name": "chevron 0 actually drawable",
+          "pass": true
+        },
+        {
+          "name": "chevron 1 exact Source viewport/path/fill",
+          "pass": true
+        },
+        {
+          "name": "chevron 1 actually drawable",
+          "pass": true
+        },
+        {
+          "name": "chevron 2 exact Source viewport/path/fill",
+          "pass": true
+        },
+        {
+          "name": "chevron 2 actually drawable",
+          "pass": true
+        },
+        {
+          "name": "copy exact Source16 viewport and path",
+          "pass": true
+        },
+        {
+          "name": "copy actually drawable",
+          "pass": true
+        },
+        {
+          "name": "boat reference backed by local exact Source asset",
+          "pass": true
+        },
+        {
+          "detail": {
+            "height": 17,
+            "width": 20
+          },
+          "name": "boat actually drawable",
+          "pass": true
+        },
+        {
+          "name": "click SVG path toggles owning accordion without navigation",
+          "pass": true
+        },
+        {
+          "name": "native chevron rotates after opening",
+          "pass": true
+        },
+        {
+          "name": "accordion Enter closes and cleanup retains one glyph",
+          "pass": true
+        },
+        {
+          "detail": ["LOCAL-TPL-QUOTE", "LOCAL-TPL-QUOTE", "LOCAL-TPL-QUOTE"],
+          "name": "copy path/Enter/Space each copy only LOCAL reference to stub",
+          "pass": true
+        },
+        {
+          "name": "quote price/total qualification and Source shell unchanged",
+          "pass": true
+        },
+        {
+          "name": "install cycle0 creates only expected source glyphs",
+          "pass": true
+        },
+        {
+          "name": "cleanup cycle0 restores exact initial markup",
+          "pass": true
+        },
+        {
+          "name": "install cycle1 creates only expected source glyphs",
+          "pass": true
+        },
+        {
+          "name": "cleanup cycle1 restores exact initial markup",
+          "pass": true
+        },
+        {
+          "name": "no provider resource or body lock",
+          "pass": true
+        }
+      ],
+      "failed": [],
+      "locale": "en",
+      "passed": 21,
+      "total": 21,
+      "width": 375
+    }
+  ],
+  "totals": {
+    "layout": 130,
+    "interaction": 40,
+    "glyphs": 42,
+    "all": 212
+  },
+  "consoleReceipts": {
+    "layoutAr": "/home/ubuntu/console_outputs/exec_result_2026-11-23_23-06-07_416.txt",
+    "layoutEnAndMedium": "/home/ubuntu/console_outputs/exec_result_2026-11-23_23-07-09_963.txt",
+    "interactions": "/home/ubuntu/console_outputs/exec_result_2026-11-23_23-07-51_144.txt",
+    "glyphs": "/home/ubuntu/console_outputs/exec_result_2026-11-23_23-15-42_352.txt"
+  },
+  "initialNodeSummary": [
+    "\n Test Files  1 failed | 4 passed (5)",
+    "      Tests  3 failed | 30 passed | 7 skipped (40)"
+  ],
+  "finalNodeSummary": [
+    "\n Test Files  7 passed (7)",
+    "      Tests  37 passed | 8 skipped (45)"
+  ],
+  "quality": {
+    "typescriptExit": 0,
+    "prettierExit": 0,
+    "buildExit": 0,
+    "diffCheckExit": 0,
+    "existingChunkWarningRetained": true,
+    "skippedDomTestsNotCountedAsBrowserPasses": true,
+    "literalSourceCssAndHistoricalDocPrefixesExcludedFromFormatting": true
+  },
+  "initialQaIssues": [
+    "Initial focused Node run: three assertion failures. plan-select includes native compare-container; two class assertions were too strict. Prettier expanded the literal three-rule Source fixture. Corrected tests/fixture, not application markup.",
+    "Negative CSS assertion was narrowed to bare height so required line-height is not rejected. Historical v57 suffix proof is bounded at224133, retaining its exact three-rule verification after the v58 append.",
+    "HMR cleared window QA result variables during export; saved console receipts were retained rather than repeating layout/interaction passes.",
+    "First glyph browser attempt was interrupted by HMR while changed TS was formatted. Only glyph checks were rerun after stable navigation.",
+    "Initial inline HTTP scope verifier counted the registry object instead of its captures array; corrected verifier schema. HTTP resource equality checks had passed before that assertion. No app change for this QA error."
+  ],
+  "independentReview": {
+    "jobId": "job_iaEbCoXU",
+    "readOnly": true,
+    "layoutBlockers": [],
+    "confirmedGlyphGaps": [
+      "Three empty native accordion chevrons",
+      "Empty copy SVG",
+      "Unresolved boat symbol use"
+    ],
+    "resolution": "Exact recovered paths rendered by existing local quote owner; boat points to unchanged tracked local Source sprite. Actual glyph geometry, event delegation, local clipboard stub, and exact cleanup proved above.",
+    "commercialBranch": "Source commercial->plan-usage was noted as an existing branch difference. The previously accepted user-sent local sequence still sends both choices to tpl-quote; no untransferred Source branch was introduced by this visual correction."
+  },
+  "beforeObserved": {
+    "desktop": "Usage box1280 and quote box1270 were outside the544 native container.",
+    "mobile375": "Both target pages used40px padding and40/48 heading before restoring Source responsive cascade."
+  },
+  "boundaries": {
+    "noAttachmentsReopenedCopiedOrOcr": true,
+    "noSourceJsExecuted": true,
+    "noProviderSubmissionOtpPaymentPurchase": true,
+    "noServerDatabaseSecretsStorageChanges": true,
+    "local550AndLocalReferencePreserved": true,
+    "noPublicationRequestedOrPerformed": true,
+    "qaFramesRemovedInFinally": true,
+    "notAClaimOfFullProviderServiceOrTariffParity": true
+  }
+}

@@ -38,7 +38,8 @@ describe("native boat plan-select layout dependencies", () => {
     expect(rules[1]).toBe(".btnSecond:hover{opacity:.7}");
     expect(rules[2]).toBe(".btnSecond:active{transform:scale(.97);opacity:1}");
     const scope = 'main[data-product-id="boat-flow-details"] .boat-plan-select';
-    expect(now.subarray(old.length).toString()).toBe(
+    // Later immutable additions must not invalidate the exact v57 suffix proof.
+    expect(now.subarray(old.length, 224133).toString()).toBe(
       "\n/* v57: exact source secondary-button dependencies, limited to native plan-select. */\n" +
         rules.map(rule => `${scope} ${rule}`).join("\n") +
         "\n"

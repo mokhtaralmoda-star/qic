@@ -378,6 +378,15 @@ const BOAT_VALUE_DEFS = [
   suffix?: string;
 }>;
 
+/** Exact recovered Source glyphs; no provider runtime or global sprite injection. */
+export const BOAT_TPL_QUOTE_GLYPHS = Object.freeze({
+  chevronPath:
+    "M3.29289 6.29289C3.68342 5.90237 4.31658 5.90237 4.70711 6.29289L10 11.5858L15.2929 6.29289C15.6834 5.90237 16.3166 5.90237 16.7071 6.29289C17.0976 6.68342 17.0976 7.31658 16.7071 7.70711L10.7071 13.7071C10.3166 14.0976 9.68342 14.0976 9.29289 13.7071L3.29289 7.70711C2.90237 7.31658 2.90237 6.68342 3.29289 6.29289Z",
+  copyPath:
+    "M2.19461 2.19559C2.31964 2.07056 2.4892 2.00033 2.66602 2.00033H8.66602C8.84283 2.00033 9.0124 2.07056 9.13742 2.19559C9.26244 2.32061 9.33268 2.49018 9.33268 2.66699V3.33366C9.33268 3.70185 9.63116 4.00033 9.99935 4.00033C10.3675 4.00033 10.666 3.70185 10.666 3.33366V2.66699C10.666 2.13656 10.4553 1.62785 10.0802 1.25278C9.70516 0.877706 9.19645 0.666992 8.66602 0.666992H2.66602C2.13558 0.666992 1.62687 0.877706 1.2518 1.25278C0.876729 1.62785 0.666016 2.13656 0.666016 2.66699V8.66699C0.666016 9.19743 0.876729 9.70613 1.2518 10.0812C1.62687 10.4563 2.13558 10.667 2.66602 10.667H3.33268C3.70087 10.667 3.99935 10.3685 3.99935 10.0003C3.99935 9.63214 3.70087 9.33366 3.33268 9.33366H2.66602C2.4892 9.33366 2.31964 9.26342 2.19461 9.1384C2.06959 9.01337 1.99935 8.8438 1.99935 8.66699V2.66699C1.99935 2.49018 2.06959 2.32061 2.19461 2.19559ZM6.66602 7.33366C6.66602 6.96547 6.96449 6.66699 7.33268 6.66699H13.3327C13.7009 6.66699 13.9993 6.96547 13.9993 7.33366V13.3337C13.9993 13.7018 13.7009 14.0003 13.3327 14.0003H7.33268C6.96449 14.0003 6.66602 13.7018 6.66602 13.3337V7.33366ZM7.33268 5.33366C6.22811 5.33366 5.33268 6.22909 5.33268 7.33366V13.3337C5.33268 14.4382 6.22811 15.3337 7.33268 15.3337H13.3327C14.4373 15.3337 15.3327 14.4382 15.3327 13.3337V7.33366C15.3327 6.22909 14.4373 5.33366 13.3327 5.33366H7.33268Z",
+  boatSpriteHref: "/qic-product-assets/51254fe20f3553f6655d.svg#boat",
+});
+
 function createSvgChevron(document: Document): SVGSVGElement {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("width", "20");
@@ -386,14 +395,42 @@ function createSvgChevron(document: Document): SVGSVGElement {
   svg.setAttribute("fill", "none");
   svg.setAttribute("aria-hidden", "true");
   const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  path.setAttribute(
-    "d",
-    "M3.29289 6.29289C3.68342 5.90237 4.31658 5.90237 4.70711 6.29289L10 11.5858L15.2929 6.29289C15.6834 5.90237 16.3166 5.90237 16.7071 6.29289C17.0976 6.68342 17.0976 7.31658 16.7071 7.70711L10.7071 13.7071C10.3166 14.0976 9.68342 14.0976 9.29289 13.7071L3.29289 7.70711C2.90237 7.31658 2.90237 6.68342 3.29289 6.29289Z"
-  );
+  path.setAttribute("d", BOAT_TPL_QUOTE_GLYPHS.chevronPath);
+  path.setAttribute("fill-rule", "evenodd");
+  path.setAttribute("clip-rule", "evenodd");
   path.setAttribute("fill", "#526C82");
   path.setAttribute("fill-opacity", "0.8");
   svg.appendChild(path);
   return svg;
+}
+
+function renderNativeGlyphs(quote: HTMLElement): void {
+  quote.querySelectorAll(".accordion-header > .icon").forEach(icon => {
+    if (!icon.childElementCount)
+      icon.appendChild(createSvgChevron(quote.ownerDocument));
+  });
+  quote.querySelectorAll<SVGSVGElement>("svg.quote__btn-copy").forEach(svg => {
+    svg.setAttribute("viewBox", "0 0 16 16");
+    svg.setAttribute("fill", "none");
+    if (svg.childElementCount) return;
+    const path = quote.ownerDocument.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "path"
+    );
+    path.setAttribute("d", BOAT_TPL_QUOTE_GLYPHS.copyPath);
+    path.setAttribute("fill-rule", "evenodd");
+    path.setAttribute("clip-rule", "evenodd");
+    path.setAttribute("fill", "#526c82cc");
+    svg.appendChild(path);
+  });
+  quote
+    .querySelectorAll<SVGUseElement>(
+      '[data-local-section="information"] use[href="#boat"]'
+    )
+    .forEach(use => {
+      use.setAttribute("href", BOAT_TPL_QUOTE_GLYPHS.boatSpriteHref);
+      use.closest("svg")?.setAttribute("viewBox", "0 0 24 24");
+    });
 }
 
 function findQuoteScope(root: HTMLElement): HTMLElement | null {
@@ -639,6 +676,7 @@ export function installBoatTplQuote(
   renderOwner(quote, values, locale);
   renderPrice(quote, locale);
   renderCoverage(quote, locale);
+  renderNativeGlyphs(quote);
   accordions.push(...collectAccordions(quote));
 
   const isDisposed = (): boolean => disposed;
