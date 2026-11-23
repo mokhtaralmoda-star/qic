@@ -3,6 +3,7 @@ import { sourcePhoneError } from "../source-phone-rules";
 import { installHomePhoneInput } from "./home-phone-input";
 import { boatMarinaPath, installBoatMarinaControls } from "./boat-marina";
 import { installBoatMaterialControls } from "./boat-material";
+import { installBoatTypeControls } from "./boat-type";
 
 export type BoatLocale = "ar" | "en";
 export type BoatPlan = "comprehensive" | "third_party_liability";
@@ -120,6 +121,11 @@ export function installBoatProductControls(
     root.querySelector('main[data-product-id="boat-flow-material"]')
   )
     return installBoatMaterialControls(root, context);
+  if (
+    root.matches('main[data-product-id="boat-flow-type"]') ||
+    root.querySelector('main[data-product-id="boat-flow-type"]')
+  )
+    return installBoatTypeControls(root, context);
   const main = root.matches('main[data-product-id="boat"]')
     ? root
     : root.querySelector<HTMLElement>('main[data-product-id="boat"]');

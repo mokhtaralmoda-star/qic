@@ -1820,15 +1820,16 @@
       "provenance": "public-template",
       "entry": false,
       "previousRoute": "boat-yacht-insurance/boat-marina",
-      "blocker": "Complete local native BoatMaterialHull shell with the four public language-specific labels and order. Selection stays at the untransferred boat-type boundary; no provider codes, requests or phone transfer. Help is a local callback/chat preview only.",
+      "blocker": "All four material display choices open the same-language local native boat-type shell. Only the visible Fiber Glass AR subset has a screenshot reference; other material-specific lists fail closed, without provider codes, requests or phone transfer.",
       "missingRuntime": [
         "BoatMaterialHull1347/BaseNewForm/BaseChip static render, common native boat layout, step2/16 progress12%/18%, localized source CSS/assets only; no provider JS execution.",
         "Native mounted getMaterials and onSend setMaterialHull/provider navigation are not invoked; public display labels only, no API codes or persistence.",
-        "Material choice and help phone/country stay temporary in current DOM and clear on departure/language/reload. boat-type is not recreated or registered."
+        "Only a nonpersonal material display key stays in RAM between same-language material/type screens; it clears on leaving the pair, language change and reload. Help phone remains current DOM only. Provider material/type filtering is not reproduced."
       ],
       "sourceUrls": [
         "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/347.162420dd.js"
-      ]
+      ],
+      "nextRoute": "boat-yacht-insurance/boat-type"
     },
     {
       "productId": "boat",
@@ -1842,14 +1843,59 @@
       "provenance": "public-template",
       "entry": false,
       "previousRoute": "boat-yacht-insurance/boat-marina",
-      "blocker": "Complete local native BoatMaterialHull shell with the four public language-specific labels and order. Selection stays at the untransferred boat-type boundary; no provider codes, requests or phone transfer. Help is a local callback/chat preview only.",
+      "blocker": "All four material display choices open the same-language local native boat-type shell. Only the visible Fiber Glass AR subset has a screenshot reference; other material-specific lists fail closed, without provider codes, requests or phone transfer.",
       "missingRuntime": [
         "BoatMaterialHull1347/BaseNewForm/BaseChip static render, common native boat layout, step2/16 progress12%/18%, localized source CSS/assets only; no provider JS execution.",
         "Native mounted getMaterials and onSend setMaterialHull/provider navigation are not invoked; public display labels only, no API codes or persistence.",
-        "Material choice and help phone/country stay temporary in current DOM and clear on departure/language/reload. boat-type is not recreated or registered."
+        "Only a nonpersonal material display key stays in RAM between same-language material/type screens; it clears on leaving the pair, language change and reload. Help phone remains current DOM only. Provider material/type filtering is not reproduced."
       ],
       "sourceUrls": [
         "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/347.162420dd.js"
+      ],
+      "nextRoute": "boat-yacht-insurance/boat-type"
+    },
+    {
+      "productId": "boat",
+      "locale": "ar",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-type",
+      "htmlKey": "boat/ar-boat-type.html",
+      "styleHref": "/qic-pages/boat-flow-native.0064e0b95d35.css",
+      "title": "إختر نوع المركب",
+      "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/boat-type",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-material",
+      "blocker": "Native local BoatVesselType shell. Direct routes show the public default15 labels. Fiber Glass AR follows the visible11-label screenshot; EN is a public-label counterpart, not a verified service-filter response. Other material-specific lists fail closed. boat-speed is untransferred; no provider effects.",
+      "missingRuntime": [
+        "BoatVesselType93988/BaseNewForm/BaseChip static render, native radio_group col-1-mobile, step3/16 progress18%/25%, same content-hashed source CSS/assets; no source JS execution.",
+        "getVesselTypes is API-backed and filtered by a provider material code, not a static client mapping. No lookup/submission/provider ID is used or invented. Known display labels only; unverified material lists remain unavailable.",
+        "Material display key only in same-language RAM; type choice and help phone/country in current DOM only. No URL/history/storage/backend/quote/OTP/payment. Type selection stops honestly before untransferred boat-speed."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/988.a845bcae.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "en",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-type",
+      "htmlKey": "boat/en-boat-type.html",
+      "styleHref": "/qic-pages/boat-flow-native.0064e0b95d35.css",
+      "title": "Select Vessel Type",
+      "sourceUrl": "https://qic.online/en/boat-yacht-insurance/boat-type",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-material",
+      "blocker": "Native local BoatVesselType shell. Direct routes show the public default15 labels. Fiber Glass AR follows the visible11-label screenshot; EN is a public-label counterpart, not a verified service-filter response. Other material-specific lists fail closed. boat-speed is untransferred; no provider effects.",
+      "missingRuntime": [
+        "BoatVesselType93988/BaseNewForm/BaseChip static render, native radio_group col-1-mobile, step3/16 progress18%/25%, same content-hashed source CSS/assets; no source JS execution.",
+        "getVesselTypes is API-backed and filtered by a provider material code, not a static client mapping. No lookup/submission/provider ID is used or invented. Known display labels only; unverified material lists remain unavailable.",
+        "Material display key only in same-language RAM; type choice and help phone/country in current DOM only. No URL/history/storage/backend/quote/OTP/payment. Type selection stops honestly before untransferred boat-speed."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/988.a845bcae.js"
       ]
     }
   ]

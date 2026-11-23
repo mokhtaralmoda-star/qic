@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { captureForPath, captures } from "../original-flow-pages";
 import { boatMarinaPath } from "./boat-marina";
 import { boatMaterialPath } from "./boat-material";
+import { boatTypePath } from "./boat-type";
 
 const publicUrl = (href: string) =>
   new URL(`../../../public${href}`, import.meta.url);
@@ -12,10 +13,12 @@ const routes = [
   boatMarinaPath("en"),
   boatMaterialPath("ar"),
   boatMaterialPath("en"),
+  boatTypePath("ar"),
+  boatTypePath("en"),
 ];
 
 describe("native boat stylesheet cache identity", () => {
-  it("assigns all four native boat screens one new content-addressed local CSS asset", () => {
+  it("assigns all six native boat screens one content-addressed local CSS asset", () => {
     const hrefs = routes.map(route => captureForPath(route)!.styleHref);
     expect(new Set(hrefs).size).toBe(1);
     expect(hrefs[0]).toMatch(
@@ -23,7 +26,7 @@ describe("native boat stylesheet cache identity", () => {
     );
     expect(hrefs[0]).not.toBe("/qic-pages/boat-flow-marina.css");
     expect(existsSync(publicUrl(hrefs[0]))).toBe(true);
-    expect(captures.filter(c => c.styleHref === hrefs[0])).toHaveLength(4);
+    expect(captures.filter(c => c.styleHref === hrefs[0])).toHaveLength(6);
   });
 
   it("derives the filename from the actual accepted CSS bytes so a later change cannot silently reuse the cached URL", () => {

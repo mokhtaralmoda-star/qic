@@ -1,6 +1,8 @@
 import type { BoatProductControlContext } from "./boat";
 import { installBoatChoiceShell } from "./boat-choice-shell";
 import { boatMarinaPath } from "./boat-marina";
+import { boatTypePath } from "./boat-type";
+import { rememberBoatMaterialDisplay } from "./boat-type-display";
 
 export const BOAT_MATERIAL_ROUTE = "boat-yacht-insurance/boat-material";
 
@@ -8,7 +10,7 @@ export function boatMaterialPath(locale: "ar" | "en"): string {
   return `/${locale}/${BOAT_MATERIAL_ROUTE}`;
 }
 
-/** Native hull choices are temporary DOM state, not provider material codes. */
+/** Only a nonpersonal display key survives the same-language material/type pair. */
 export function installBoatMaterialControls(
   root: HTMLElement,
   context: BoatProductControlContext
@@ -17,11 +19,12 @@ export function installBoatMaterialControls(
     productId: "boat-flow-material",
     marker: "material",
     backPath: boatMarinaPath(context.locale),
-    onChoice: () =>
-      context.onNotice(
-        context.locale === "ar"
-          ? "تم اختيار هيكل المركب محلياً فقط. الخطوة التالية في الأصل هي نوع المركب؛ لم تُنقل هذه الخطوة بعد، ولم يُرسل طلب أو رقم هاتف."
-          : "Hull material selected locally only. The original next step is boat type; that screen has not been transferred yet. No request or phone number was sent."
-      ),
+    onChoice: choice => {
+      rememberBoatMaterialDisplay(
+        context.locale,
+        choice.getAttribute("data-local-material-choice") ?? ""
+      );
+      context.navigate(boatTypePath(context.locale));
+    },
   });
 }

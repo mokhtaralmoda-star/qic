@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { boatMarinaPath, installBoatMarinaControls } from "./boat-marina";
+import { boatTypePath } from "./boat-type";
 import {
   boatMaterialPath,
   BOAT_MATERIAL_ROUTE,
@@ -27,7 +28,7 @@ const orders = {
 const titles = { ar: "إختر هيكل المركب", en: "Select Material of Hull" };
 
 describe("native local boat material contract", () => {
-  it("registers same-language material and back without inventing boat-type or changing the landing entry", () => {
+  it("registers same-language material, type continuation and back without changing the landing entry", () => {
     for (const locale of ["ar", "en"] as const) {
       const path = boatMaterialPath(locale),
         capture = captureForPath(path)!;
@@ -47,13 +48,11 @@ describe("native local boat material contract", () => {
       expect(previousCapturedPath(capture, "boat-yacht-insurance")).toBe(
         boatMarinaPath(locale)
       );
-      expect(nextCapturedPath(capture)).toBeNull();
+      expect(nextCapturedPath(capture)).toBe(boatTypePath(locale));
       expect(productForPath(path)?.id).toBe("boat");
       expect(localHref(path, locale)).toBe(path);
       expect(flowEntryPath("boat", locale)).toBeNull();
-      expect(
-        productForPath(`/${locale}/boat-yacht-insurance/boat-type`)
-      ).toBeUndefined();
+      expect(productForPath(boatTypePath(locale))?.id).toBe("boat");
     }
   });
 
@@ -120,8 +119,10 @@ describe("native local boat material contract", () => {
     expect(boat).toContain('main[data-product-id="boat-flow-material"]');
     expect(boat).toContain("installBoatMaterialControls(root, context)");
     expect(material).toContain("backPath: boatMarinaPath(context.locale)");
-    expect(material).toContain("context.onNotice(");
-    expect(material).not.toContain("context.navigate(");
+    expect(material).toContain(
+      "context.navigate(boatTypePath(context.locale))"
+    );
+    expect(material).toContain("rememberBoatMaterialDisplay(");
     expect(material + shell).not.toMatch(
       /\b(?:fetch|XMLHttpRequest|localStorage|sessionStorage|setMaterialHull|getMaterials)\b/
     );
@@ -139,7 +140,7 @@ describe("native local boat material contract", () => {
   });
 
   it.skipIf(typeof document === "undefined")(
-    "all marina choices navigate once; material choices remain local and disposer removes ownership",
+    "all marina/material choices navigate once locally and disposer removes ownership",
     () => {
       for (const locale of ["ar", "en"] as const) {
         for (const step of ["marina", "material"] as const) {
@@ -169,16 +170,13 @@ describe("native local boat material contract", () => {
                 bubbles: true,
               })
             );
-            expect(navigate).toHaveBeenCalledTimes(
-              step === "marina" ? i + 1 : 0
+            expect(navigate).toHaveBeenCalledTimes(i + 1);
+            expect(onNotice).not.toHaveBeenCalled();
+            expect(navigate).toHaveBeenLastCalledWith(
+              step === "marina"
+                ? boatMaterialPath(locale)
+                : boatTypePath(locale)
             );
-            expect(onNotice).toHaveBeenCalledTimes(
-              step === "material" ? i + 1 : 0
-            );
-            if (step === "marina")
-              expect(navigate).toHaveBeenLastCalledWith(
-                boatMaterialPath(locale)
-              );
           });
           const calls = navigate.mock.calls.length + onNotice.mock.calls.length;
           dispose();

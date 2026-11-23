@@ -28,6 +28,7 @@ import { clearCarPublicVehicleSelection } from "@/lib/car-vehicle-state";
 import { installRegisteredProductControls } from "@/lib/product-controls";
 import { syncAccidentsFlowRoute } from "@/lib/product-controls/accidents-flow-session";
 import { syncAccidentsQuoteRoute } from "@/lib/product-controls/accidents-quote-context";
+import { syncBoatTypeDisplayRoute } from "@/lib/product-controls/boat-type-display";
 import { loadStyledPage } from "@/lib/styled-page-loader";
 import { installFeedbackLayout } from "@/lib/feedback-layout";
 import {
@@ -174,9 +175,11 @@ export default function OriginalFlowPage({
   useLayoutEffect(() => {
     syncAccidentsFlowRoute(`/${locale}/${capture?.route ?? ""}`);
     syncAccidentsQuoteRoute(`/${locale}/${capture?.route ?? ""}`);
+    syncBoatTypeDisplayRoute(`/${locale}/${capture?.route ?? ""}`);
     return () => {
       syncAccidentsFlowRoute(window.location.pathname);
       syncAccidentsQuoteRoute(window.location.pathname);
+      syncBoatTypeDisplayRoute(window.location.pathname);
     };
   }, [capture?.route, locale]);
   useEffect(() => {
@@ -694,7 +697,8 @@ export default function OriginalFlowPage({
   const productHref = `/${locale}/${product.route}`;
   const hasNativeBoatShell =
     capture?.route === "boat-yacht-insurance/boat-marina" ||
-    capture?.route === "boat-yacht-insurance/boat-material";
+    capture?.route === "boat-yacht-insurance/boat-material" ||
+    capture?.route === "boat-yacht-insurance/boat-type";
   const isPersonalDetails =
     capture?.route === "life-classic/flow/personal-details";
   const isWorkInfo = capture?.route === "life-classic/flow/work-info";

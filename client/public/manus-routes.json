@@ -551,6 +551,14 @@
     {
       "path": "/en/boat-yacht-insurance/boat-material",
       "title": "Select Material of Hull"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance/boat-type",
+      "title": "إختر نوع المركب"
+    },
+    {
+      "path": "/en/boat-yacht-insurance/boat-type",
+      "title": "Select Vessel Type"
     }
   ]
 }

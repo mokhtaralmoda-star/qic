@@ -2,10 +2,10 @@ import type { BoatProductControlContext } from "./boat";
 import { installAccidentsQuoteHelpPhone } from "./accidents-quote-help-phone";
 
 type BoatChoiceShellOptions = {
-  productId: "boat-flow-marina" | "boat-flow-material";
-  marker: "marina" | "material";
+  productId: "boat-flow-marina" | "boat-flow-material" | "boat-flow-type";
+  marker: "marina" | "material" | "type";
   backPath: string;
-  onChoice: () => void;
+  onChoice: (choice: HTMLInputElement) => void;
 };
 
 /** Native common boat shell: current-DOM UI only, without provider transport. */
@@ -78,7 +78,7 @@ export function installBoatChoiceShell(
         String(peer === choice)
       );
     });
-    options.onChoice();
+    options.onChoice(choice);
   };
   const stop = (event: Event): void => {
     event.preventDefault();
