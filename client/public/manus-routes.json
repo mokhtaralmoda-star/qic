@@ -559,6 +559,126 @@
     {
       "path": "/en/boat-yacht-insurance/boat-type",
       "title": "Select Vessel Type"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance/boat-speed",
+      "title": "أدخل السرعة القصوى للمركب"
+    },
+    {
+      "path": "/en/boat-yacht-insurance/boat-speed",
+      "title": "Enter Max Speed"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance/boat-name",
+      "title": "أدخل اسم المركب"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance/boat-registration",
+      "title": "أدخل رقم تسجيل المركب"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance/boat-chassis",
+      "title": "أدخل رقم القاعدة"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance/boat-port",
+      "title": "إختر ميناء التسجيل"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance/boat-engine",
+      "title": "إختر محرك القارب"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance/boat-capacity",
+      "title": "أدخل سعة المحرك"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance/boat-number-engines",
+      "title": "أدخل عدد المحركات"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance/user-startdate",
+      "title": "حدد تاريخ بدء التأمين"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance/user-name",
+      "title": "أدخل اسمك الكامل"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance/user-id",
+      "title": "أدخل رقم بطاقتك القطرية"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance/user-email",
+      "title": "أدخل معلومات الاتصال بك"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance/plan-select",
+      "title": "المسؤولية تجاه الغير"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance/plan-tpl-commercialtype",
+      "title": "إختر نوع المركب"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance/tpl-quote",
+      "title": "عرض السعر"
+    },
+    {
+      "path": "/en/boat-yacht-insurance/boat-name",
+      "title": "Enter Vessel Name"
+    },
+    {
+      "path": "/en/boat-yacht-insurance/boat-registration",
+      "title": "Enter Registration Number"
+    },
+    {
+      "path": "/en/boat-yacht-insurance/boat-chassis",
+      "title": "Enter Chassis Number"
+    },
+    {
+      "path": "/en/boat-yacht-insurance/boat-port",
+      "title": "Select Port Of Registry"
+    },
+    {
+      "path": "/en/boat-yacht-insurance/boat-engine",
+      "title": "Select Engine"
+    },
+    {
+      "path": "/en/boat-yacht-insurance/boat-capacity",
+      "title": "Enter Capacity of the Engine"
+    },
+    {
+      "path": "/en/boat-yacht-insurance/boat-number-engines",
+      "title": "Enter Number Of Engines"
+    },
+    {
+      "path": "/en/boat-yacht-insurance/user-startdate",
+      "title": "Select Policy Start Date"
+    },
+    {
+      "path": "/en/boat-yacht-insurance/user-name",
+      "title": "Enter Your Full Name"
+    },
+    {
+      "path": "/en/boat-yacht-insurance/user-id",
+      "title": "Enter Your QID Number"
+    },
+    {
+      "path": "/en/boat-yacht-insurance/user-email",
+      "title": "Enter Your Contacts"
+    },
+    {
+      "path": "/en/boat-yacht-insurance/plan-select",
+      "title": "Compare Plans & Select"
+    },
+    {
+      "path": "/en/boat-yacht-insurance/plan-tpl-commercialtype",
+      "title": "Select Vessel Type"
+    },
+    {
+      "path": "/en/boat-yacht-insurance/tpl-quote",
+      "title": "Your Quote"
     }
   ]
 }

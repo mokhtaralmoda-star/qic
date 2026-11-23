@@ -1,3 +1,5 @@
+import { boatDetailStep } from "./boat-details-routes";
+
 type Locale = "ar" | "en";
 type Material = "aluminium" | "fiber-glass" | "steel" | "wooden";
 
@@ -85,14 +87,15 @@ export function rememberBoatMaterialDisplay(
   selected = material ? { locale, material } : null;
 }
 
-/** Keep only the same-language material/type pair; leaving it or changing language clears RAM. */
+/** Keep the same-language native chain; exit or language clears the display key. */
 export function syncBoatTypeDisplayRoute(path: string): void {
-  const match = path
-    .split(/[?#]/, 1)[0]
-    ?.match(
-      /^\/(ar|en)\/boat-yacht-insurance\/(?:boat-material|boat-type)\/?$/
-    );
-  if (!match || (selected && selected.locale !== match[1])) selected = null;
+  const clean = path.split(/[?#]/, 1)[0] ?? "";
+  const match = clean.match(/^\/(ar|en)\/boat-yacht-insurance\/(.+?)\/?$/);
+  const inFlow =
+    match &&
+    (["boat-material", "boat-type", "boat-speed"].includes(match[2]!) ||
+      boatDetailStep(clean));
+  if (!inFlow || (selected && selected.locale !== match?.[1])) selected = null;
 }
 
 export function boatTypeDisplay(locale: Locale): {

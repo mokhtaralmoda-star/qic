@@ -39,7 +39,9 @@ describe("native local boat material contract", () => {
         entry: false,
         htmlKey: `boat/${locale}-boat-material.html`,
         previousRoute: "boat-yacht-insurance/boat-marina",
-        styleHref: "/qic-pages/boat-flow-native.0064e0b95d35.css",
+        styleHref: expect.stringMatching(
+          /^\/qic-pages\/boat-flow-native\.[a-f0-9]{12}\.css$/
+        ),
         title: titles[locale],
       });
       expect(nextCapturedPath(captureForPath(boatMarinaPath(locale))!)).toBe(

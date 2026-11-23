@@ -1,6 +1,7 @@
 import type { BoatProductControlContext } from "./boat";
 import { installBoatChoiceShell } from "./boat-choice-shell";
 import { boatMaterialPath } from "./boat-material";
+import { rememberBoatDetails } from "./boat-details-session";
 
 export const BOAT_MARINA_ROUTE = "boat-yacht-insurance/boat-marina";
 
@@ -17,6 +18,11 @@ export function installBoatMarinaControls(
     productId: "boat-flow-marina",
     marker: "marina",
     backPath: `/${context.locale}/boat-yacht-insurance`,
-    onChoice: () => context.navigate(boatMaterialPath(context.locale)),
+    onChoice: choice => {
+      rememberBoatDetails(context.locale, {
+        marina: choice.nextElementSibling?.textContent?.trim() ?? "",
+      });
+      context.navigate(boatMaterialPath(context.locale));
+    },
   });
 }

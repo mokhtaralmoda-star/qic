@@ -6,6 +6,7 @@ import {
   installBoatTypeControls,
 } from "./boat-type";
 import { boatMaterialPath } from "./boat-material";
+import { boatSpeedPath } from "./boat-speed";
 import {
   BOAT_PUBLIC_TYPE_LABELS,
   BOAT_FIBER_GLASS_REFERENCE_AR,
@@ -30,7 +31,7 @@ vi.stubGlobal("window", {
 afterEach(() => syncBoatTypeDisplayRoute("/"));
 
 describe("native local vessel-type display contract", () => {
-  it("registers same-language type/back but not the untransferred speed stage", () => {
+  it("registers same-language type/speed/back without changing entry", () => {
     for (const locale of ["ar", "en"] as const) {
       const path = boatTypePath(locale),
         capture = captureForPath(path)!;
@@ -42,7 +43,9 @@ describe("native local vessel-type display contract", () => {
         htmlKey: `boat/${locale}-boat-type.html`,
         previousRoute: "boat-yacht-insurance/boat-material",
         title: titles[locale],
-        styleHref: "/qic-pages/boat-flow-native.0064e0b95d35.css",
+        styleHref: expect.stringMatching(
+          /^\/qic-pages\/boat-flow-native\.[a-f0-9]{12}\.css$/
+        ),
       });
       expect(nextCapturedPath(captureForPath(boatMaterialPath(locale))!)).toBe(
         path
@@ -50,13 +53,11 @@ describe("native local vessel-type display contract", () => {
       expect(previousCapturedPath(capture, "boat-yacht-insurance")).toBe(
         boatMaterialPath(locale)
       );
-      expect(nextCapturedPath(capture)).toBeNull();
+      expect(nextCapturedPath(capture)).toBe(boatSpeedPath(locale));
       expect(productForPath(path)?.id).toBe("boat");
       expect(localHref(path, locale)).toBe(path);
       expect(flowEntryPath("boat", locale)).toBeNull();
-      expect(
-        productForPath(`/${locale}/boat-yacht-insurance/boat-speed`)
-      ).toBeUndefined();
+      expect(productForPath(boatSpeedPath(locale))?.id).toBe("boat");
     }
   });
   it("uses source BaseNewForm/radio_group and all public default labels, step3/16 and full help", () => {
@@ -128,7 +129,7 @@ describe("native local vessel-type display contract", () => {
       }
     }
   });
-  it("retains only the same-language material/type pair and clears on exit, language or invalid choice", () => {
+  it("retains only the same-language material/type/speed chain and clears on exit, language or invalid choice", () => {
     for (const exit of [
       "/ar/boat-yacht-insurance/boat-marina",
       "/ar/boat-yacht-insurance",
@@ -160,7 +161,7 @@ describe("native local vessel-type display contract", () => {
     expect(type).toContain("backPath: boatMaterialPath(context.locale)");
     expect(type).toContain('display.reference === "unavailable"');
     expect(type).toContain("main.innerHTML = initialMarkup");
-    expect(type).not.toContain("context.navigate(");
+    expect(type).toContain("context.navigate(boatSpeedPath(context.locale))");
     expect(type + state + shell).not.toMatch(
       /\b(?:fetch|XMLHttpRequest|localStorage|sessionStorage|setMaterialHull|getVesselTypes|setVesselType|sendBeacon)\b/
     );
@@ -196,13 +197,14 @@ describe("native local vessel-type display contract", () => {
             bubbles: true,
           })
         );
-        expect(onNotice).toHaveBeenCalledTimes(i + 1);
+        expect(navigate).toHaveBeenCalledTimes(i + 1);
+        expect(navigate).toHaveBeenLastCalledWith(boatSpeedPath("ar"));
       });
-      expect(navigate).not.toHaveBeenCalled();
+      expect(onNotice).not.toHaveBeenCalled();
       dispose();
       dispose();
       labels[0].click();
-      expect(onNotice).toHaveBeenCalledTimes(11);
+      expect(navigate).toHaveBeenCalledTimes(11);
       expect(root.querySelectorAll(".form_radio_btn")).toHaveLength(15);
     }
   );

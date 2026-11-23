@@ -3,6 +3,7 @@ import { installBoatChoiceShell } from "./boat-choice-shell";
 import { boatMarinaPath } from "./boat-marina";
 import { boatTypePath } from "./boat-type";
 import { rememberBoatMaterialDisplay } from "./boat-type-display";
+import { rememberBoatDetails } from "./boat-details-session";
 
 export const BOAT_MATERIAL_ROUTE = "boat-yacht-insurance/boat-material";
 
@@ -24,6 +25,9 @@ export function installBoatMaterialControls(
         context.locale,
         choice.getAttribute("data-local-material-choice") ?? ""
       );
+      rememberBoatDetails(context.locale, {
+        material: choice.nextElementSibling?.textContent?.trim() ?? "",
+      });
       context.navigate(boatTypePath(context.locale));
     },
   });

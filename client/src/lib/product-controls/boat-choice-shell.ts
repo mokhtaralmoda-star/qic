@@ -2,8 +2,13 @@ import type { BoatProductControlContext } from "./boat";
 import { installAccidentsQuoteHelpPhone } from "./accidents-quote-help-phone";
 
 type BoatChoiceShellOptions = {
-  productId: "boat-flow-marina" | "boat-flow-material" | "boat-flow-type";
-  marker: "marina" | "material" | "type";
+  productId:
+    | "boat-flow-marina"
+    | "boat-flow-material"
+    | "boat-flow-type"
+    | "boat-flow-speed"
+    | "boat-flow-details";
+  marker: "marina" | "material" | "type" | "speed" | "details";
   backPath: string;
   onChoice: (choice: HTMLInputElement) => void;
 };

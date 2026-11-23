@@ -108,16 +108,15 @@ describe("source-backed boat marina local contract", () => {
     expect(css).toContain("#43ffc7");
   });
   it("registers exactly two extra non-entry captures and manifest routes without duplicates", () => {
-    expect(captures).toHaveLength(76);
-    expect(captures.filter(c => c.productId === "boat")).toHaveLength(6);
+    expect(captures).toHaveLength(106);
+    expect(captures.filter(c => c.productId === "boat")).toHaveLength(36);
     const manifest = JSON.parse(read("../../../public/manus-routes.json"));
-    expect(manifest.routes).toHaveLength(140);
+    expect(manifest.routes).toHaveLength(170);
     const paths = manifest.routes.map((r: { path: string }) => r.path);
     expect(new Set(paths).size).toBe(paths.length);
-    expect(paths.slice(-6, -4)).toEqual([
-      boatMarinaPath("ar"),
-      boatMarinaPath("en"),
-    ]);
+    expect(
+      paths.filter((path: string) => path.endsWith("/boat-marina"))
+    ).toEqual([boatMarinaPath("ar"), boatMarinaPath("en")]);
   });
   it("delegates narrowly and avoids both generic landing and provider ownership", () => {
     const boat = read("./boat.ts"),

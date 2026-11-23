@@ -1,0 +1,58 @@
+{
+  "results": [
+    {
+      "phase": "layout",
+      "locale": "ar",
+      "passed": 12,
+      "total": 12
+    },
+    {
+      "phase": "layout",
+      "locale": "en",
+      "passed": 12,
+      "total": 12
+    },
+    {
+      "phase": "behavior",
+      "locale": "ar",
+      "passed": 25,
+      "total": 25
+    },
+    {
+      "phase": "behavior",
+      "locale": "en",
+      "passed": 25,
+      "total": 25
+    },
+    {
+      "phase": "transitions",
+      "locale": "ar",
+      "method": "mouse",
+      "passed": 106,
+      "total": 106
+    },
+    {
+      "phase": "transitions",
+      "locale": "en",
+      "method": "Enter",
+      "passed": 106,
+      "total": 106
+    },
+    {
+      "phase": "transitions",
+      "locale": "ar",
+      "method": "Space",
+      "passed": 106,
+      "total": 106
+    }
+  ],
+  "passed": 392,
+  "total": 392,
+  "css": "0c2c2ba32736",
+  "notes": [
+    "AR desktop logo matches native visible coordinates, size, copy and styles; only auto-margin computed value differs due accepted header layout and is excluded narrowly.",
+    "Reload initially checked the old iframe Document; corrected wait for Document replacement.",
+    "Initial previous pushState/history-length criterion was a shared-browser history cap, not multiple app transitions.",
+    "No source runtime/browser/API was used. v55 subsequently replaces valid speed boundary with user-ordered boat-name."
+  ]
+}

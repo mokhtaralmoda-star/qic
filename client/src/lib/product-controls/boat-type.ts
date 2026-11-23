@@ -2,6 +2,8 @@ import type { BoatProductControlContext } from "./boat";
 import { installBoatChoiceShell } from "./boat-choice-shell";
 import { boatMaterialPath } from "./boat-material";
 import { boatTypeDisplay } from "./boat-type-display";
+import { boatSpeedPath } from "./boat-speed";
+import { rememberBoatDetails } from "./boat-details-session";
 
 export const BOAT_TYPE_ROUTE = "boat-yacht-insurance/boat-type";
 export function boatTypePath(locale: "ar" | "en"): string {
@@ -47,12 +49,12 @@ export function installBoatTypeControls(
     productId: "boat-flow-type",
     marker: "type",
     backPath: boatMaterialPath(context.locale),
-    onChoice: () =>
-      context.onNotice(
-        context.locale === "ar"
-          ? "تم اختيار نوع المركب محلياً فقط. الخطوة التالية في الأصل هي سرعة المركب؛ لم تُنقل هذه الخطوة بعد، ولم يُرسل طلب أو رقم هاتف."
-          : "Vessel type selected locally only. The original next step is boat speed; that screen has not been transferred yet. No request or phone number was sent."
-      ),
+    onChoice: choice => {
+      rememberBoatDetails(context.locale, {
+        type: choice.nextElementSibling?.textContent?.trim() ?? "",
+      });
+      context.navigate(boatSpeedPath(context.locale));
+    },
   });
   if (display.reference === "unavailable")
     context.onNotice(

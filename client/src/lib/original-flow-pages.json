@@ -1761,7 +1761,7 @@
       "entryRoute": "boat-yacht-insurance",
       "title": "إختر المارينا الخاصة بك",
       "htmlKey": "boat/ar-boat-marina.html",
-      "styleHref": "/qic-pages/boat-flow-native.0064e0b95d35.css",
+      "styleHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
       "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/boat-marina",
       "sourceUrls": [
         "https://qic.online/ar/boat-yacht-insurance/boat-marina",
@@ -1788,7 +1788,7 @@
       "entryRoute": "boat-yacht-insurance",
       "title": "Select Your Marina",
       "htmlKey": "boat/en-boat-marina.html",
-      "styleHref": "/qic-pages/boat-flow-native.0064e0b95d35.css",
+      "styleHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
       "sourceUrl": "https://qic.online/en/boat-yacht-insurance/boat-marina",
       "sourceUrls": [
         "https://qic.online/en/boat-yacht-insurance/boat-marina",
@@ -1814,7 +1814,7 @@
       "entryRoute": "boat-yacht-insurance",
       "route": "boat-yacht-insurance/boat-material",
       "htmlKey": "boat/ar-boat-material.html",
-      "styleHref": "/qic-pages/boat-flow-native.0064e0b95d35.css",
+      "styleHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
       "title": "إختر هيكل المركب",
       "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/boat-material",
       "provenance": "public-template",
@@ -1837,7 +1837,7 @@
       "entryRoute": "boat-yacht-insurance",
       "route": "boat-yacht-insurance/boat-material",
       "htmlKey": "boat/en-boat-material.html",
-      "styleHref": "/qic-pages/boat-flow-native.0064e0b95d35.css",
+      "styleHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
       "title": "Select Material of Hull",
       "sourceUrl": "https://qic.online/en/boat-yacht-insurance/boat-material",
       "provenance": "public-template",
@@ -1860,21 +1860,22 @@
       "entryRoute": "boat-yacht-insurance",
       "route": "boat-yacht-insurance/boat-type",
       "htmlKey": "boat/ar-boat-type.html",
-      "styleHref": "/qic-pages/boat-flow-native.0064e0b95d35.css",
+      "styleHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
       "title": "إختر نوع المركب",
       "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/boat-type",
       "provenance": "public-template",
       "entry": false,
       "previousRoute": "boat-yacht-insurance/boat-material",
-      "blocker": "Native local BoatVesselType shell. Direct routes show the public default15 labels. Fiber Glass AR follows the visible11-label screenshot; EN is a public-label counterpart, not a verified service-filter response. Other material-specific lists fail closed. boat-speed is untransferred; no provider effects.",
+      "blocker": "Native local BoatVesselType shell. Direct routes show the public default15 labels. Fiber Glass AR follows the visible11-label screenshot; EN is a public-label counterpart, not a verified service-filter response. Other material-specific lists fail closed. Every available vessel choice opens the same-language local native boat-speed screen; no provider effects.",
       "missingRuntime": [
         "BoatVesselType93988/BaseNewForm/BaseChip static render, native radio_group col-1-mobile, step3/16 progress18%/25%, same content-hashed source CSS/assets; no source JS execution.",
         "getVesselTypes is API-backed and filtered by a provider material code, not a static client mapping. No lookup/submission/provider ID is used or invented. Known display labels only; unverified material lists remain unavailable.",
-        "Material display key only in same-language RAM; type choice and help phone/country in current DOM only. No URL/history/storage/backend/quote/OTP/payment. Type selection stops honestly before untransferred boat-speed."
+        "Material display key only in same-language material/type/speed RAM; type choice and help phone/country in current DOM only. No URL/history/storage/backend/quote/OTP/payment. Type selection opens the native local speed screen."
       ],
       "sourceUrls": [
         "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/988.a845bcae.js"
-      ]
+      ],
+      "nextRoute": "boat-yacht-insurance/boat-speed"
     },
     {
       "productId": "boat",
@@ -1882,20 +1883,679 @@
       "entryRoute": "boat-yacht-insurance",
       "route": "boat-yacht-insurance/boat-type",
       "htmlKey": "boat/en-boat-type.html",
-      "styleHref": "/qic-pages/boat-flow-native.0064e0b95d35.css",
+      "styleHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
       "title": "Select Vessel Type",
       "sourceUrl": "https://qic.online/en/boat-yacht-insurance/boat-type",
       "provenance": "public-template",
       "entry": false,
       "previousRoute": "boat-yacht-insurance/boat-material",
-      "blocker": "Native local BoatVesselType shell. Direct routes show the public default15 labels. Fiber Glass AR follows the visible11-label screenshot; EN is a public-label counterpart, not a verified service-filter response. Other material-specific lists fail closed. boat-speed is untransferred; no provider effects.",
+      "blocker": "Native local BoatVesselType shell. Direct routes show the public default15 labels. Fiber Glass AR follows the visible11-label screenshot; EN is a public-label counterpart, not a verified service-filter response. Other material-specific lists fail closed. Every available vessel choice opens the same-language local native boat-speed screen; no provider effects.",
       "missingRuntime": [
         "BoatVesselType93988/BaseNewForm/BaseChip static render, native radio_group col-1-mobile, step3/16 progress18%/25%, same content-hashed source CSS/assets; no source JS execution.",
         "getVesselTypes is API-backed and filtered by a provider material code, not a static client mapping. No lookup/submission/provider ID is used or invented. Known display labels only; unverified material lists remain unavailable.",
-        "Material display key only in same-language RAM; type choice and help phone/country in current DOM only. No URL/history/storage/backend/quote/OTP/payment. Type selection stops honestly before untransferred boat-speed."
+        "Material display key only in same-language material/type/speed RAM; type choice and help phone/country in current DOM only. No URL/history/storage/backend/quote/OTP/payment. Type selection opens the native local speed screen."
       ],
       "sourceUrls": [
         "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/988.a845bcae.js"
+      ],
+      "nextRoute": "boat-yacht-insurance/boat-speed"
+    },
+    {
+      "productId": "boat",
+      "locale": "ar",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-speed",
+      "htmlKey": "boat/ar-boat-speed.html",
+      "styleHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
+      "title": "أدخل السرعة القصوى للمركب",
+      "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/boat-speed",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-type",
+      "blocker": "Native speed required/mask validation opens boat-name in the user-sent order; no inserted length or provider effects.",
+      "missingRuntime": [
+        "BoatVesselMaxSpeed743/BaseNewForm/BaseInput/BaseButton static render, source ### digit mask, big field, decimal keyboard hint, source required error, step4/16 progress25%/31%; no source JS execution.",
+        "Speed is narrow same-language-flow RAM for the local summary; help phone remains current DOM only; nonpersonal hull-display key remains same-language material/type/speed RAM only and clears on exit/language/reload. No provider IDs, URL/history/storage/backend/quote/OTP/payment."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/743.6a3c7fe2.js"
+      ],
+      "nextRoute": "boat-yacht-insurance/boat-name"
+    },
+    {
+      "productId": "boat",
+      "locale": "en",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-speed",
+      "htmlKey": "boat/en-boat-speed.html",
+      "styleHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
+      "title": "Enter Max Speed",
+      "sourceUrl": "https://qic.online/en/boat-yacht-insurance/boat-speed",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-type",
+      "blocker": "Native speed required/mask validation opens boat-name in the user-sent order; no inserted length or provider effects.",
+      "missingRuntime": [
+        "BoatVesselMaxSpeed743/BaseNewForm/BaseInput/BaseButton static render, source ### digit mask, big field, decimal keyboard hint, source required error, step4/16 progress25%/31%; no source JS execution.",
+        "Speed is narrow same-language-flow RAM for the local summary; help phone remains current DOM only; nonpersonal hull-display key remains same-language material/type/speed RAM only and clears on exit/language/reload. No provider IDs, URL/history/storage/backend/quote/OTP/payment."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/743.6a3c7fe2.js"
+      ],
+      "nextRoute": "boat-yacht-insurance/boat-name"
+    },
+    {
+      "productId": "boat",
+      "locale": "ar",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-name",
+      "htmlKey": "boat/ar-boat-name.html",
+      "styleHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
+      "title": "أدخل اسم المركب",
+      "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/boat-name",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-speed",
+      "nextRoute": "boat-yacht-insurance/boat-registration",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/751.7464cfc4.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "ar",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-registration",
+      "htmlKey": "boat/ar-boat-registration.html",
+      "styleHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
+      "title": "أدخل رقم تسجيل المركب",
+      "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/boat-registration",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-name",
+      "nextRoute": "boat-yacht-insurance/boat-chassis",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/964.081b3888.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "ar",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-chassis",
+      "htmlKey": "boat/ar-boat-chassis.html",
+      "styleHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
+      "title": "أدخل رقم القاعدة",
+      "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/boat-chassis",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-registration",
+      "nextRoute": "boat-yacht-insurance/boat-port",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/160.7330002c.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "ar",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-port",
+      "htmlKey": "boat/ar-boat-port.html",
+      "styleHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
+      "title": "إختر ميناء التسجيل",
+      "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/boat-port",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-chassis",
+      "nextRoute": "boat-yacht-insurance/boat-engine",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/408.d58a96a9.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "ar",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-engine",
+      "htmlKey": "boat/ar-boat-engine.html",
+      "styleHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
+      "title": "إختر محرك القارب",
+      "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/boat-engine",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-port",
+      "nextRoute": "boat-yacht-insurance/boat-capacity",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/867.c8d13d4f.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "ar",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-capacity",
+      "htmlKey": "boat/ar-boat-capacity.html",
+      "styleHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
+      "title": "أدخل سعة المحرك",
+      "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/boat-capacity",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-engine",
+      "nextRoute": "boat-yacht-insurance/boat-number-engines",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/6.23c0e3c1.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "ar",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-number-engines",
+      "htmlKey": "boat/ar-boat-number-engines.html",
+      "styleHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
+      "title": "أدخل عدد المحركات",
+      "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/boat-number-engines",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-capacity",
+      "nextRoute": "boat-yacht-insurance/user-startdate",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/189.1c9a7bd7.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "ar",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/user-startdate",
+      "htmlKey": "boat/ar-user-startdate.html",
+      "styleHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
+      "title": "حدد تاريخ بدء التأمين",
+      "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/user-startdate",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-number-engines",
+      "nextRoute": "boat-yacht-insurance/user-name",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/162.0094b464.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "ar",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/user-name",
+      "htmlKey": "boat/ar-user-name.html",
+      "styleHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
+      "title": "أدخل اسمك الكامل",
+      "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/user-name",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/user-startdate",
+      "nextRoute": "boat-yacht-insurance/user-id",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/389.3a7ce881.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "ar",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/user-id",
+      "htmlKey": "boat/ar-user-id.html",
+      "styleHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
+      "title": "أدخل رقم بطاقتك القطرية",
+      "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/user-id",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/user-name",
+      "nextRoute": "boat-yacht-insurance/user-email",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/955.d9da197a.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "ar",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/user-email",
+      "htmlKey": "boat/ar-user-email.html",
+      "styleHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
+      "title": "أدخل معلومات الاتصال بك",
+      "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/user-email",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/user-id",
+      "nextRoute": "boat-yacht-insurance/plan-select",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/665.baa9913a.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "ar",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/plan-select",
+      "htmlKey": "boat/ar-plan-select.html",
+      "styleHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
+      "title": "المسؤولية تجاه الغير",
+      "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/plan-select",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/user-email",
+      "nextRoute": "boat-yacht-insurance/plan-tpl-commercialtype",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/312.1a90b0fc.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "ar",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/plan-tpl-commercialtype",
+      "htmlKey": "boat/ar-plan-tpl-commercialtype.html",
+      "styleHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
+      "title": "إختر نوع المركب",
+      "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/plan-tpl-commercialtype",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/plan-select",
+      "nextRoute": "boat-yacht-insurance/tpl-quote",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/42.a7088e33.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "ar",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/tpl-quote",
+      "htmlKey": "boat/ar-tpl-quote.html",
+      "styleHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
+      "title": "عرض السعر",
+      "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/tpl-quote",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/plan-tpl-commercialtype",
+      "blocker": "550 QAR is a visibly qualified local screenshot reference, not a calculated or issued QIC quote. Service covers, limits, discounts and extra premiums unavailable; payment/issuance remain local boundaries.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/612.d09fbc6b.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "en",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-name",
+      "htmlKey": "boat/en-boat-name.html",
+      "styleHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
+      "title": "Enter Vessel Name",
+      "sourceUrl": "https://qic.online/en/boat-yacht-insurance/boat-name",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-speed",
+      "nextRoute": "boat-yacht-insurance/boat-registration",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/751.7464cfc4.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "en",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-registration",
+      "htmlKey": "boat/en-boat-registration.html",
+      "styleHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
+      "title": "Enter Registration Number",
+      "sourceUrl": "https://qic.online/en/boat-yacht-insurance/boat-registration",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-name",
+      "nextRoute": "boat-yacht-insurance/boat-chassis",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/964.081b3888.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "en",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-chassis",
+      "htmlKey": "boat/en-boat-chassis.html",
+      "styleHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
+      "title": "Enter Chassis Number",
+      "sourceUrl": "https://qic.online/en/boat-yacht-insurance/boat-chassis",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-registration",
+      "nextRoute": "boat-yacht-insurance/boat-port",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/160.7330002c.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "en",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-port",
+      "htmlKey": "boat/en-boat-port.html",
+      "styleHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
+      "title": "Select Port Of Registry",
+      "sourceUrl": "https://qic.online/en/boat-yacht-insurance/boat-port",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-chassis",
+      "nextRoute": "boat-yacht-insurance/boat-engine",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/408.d58a96a9.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "en",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-engine",
+      "htmlKey": "boat/en-boat-engine.html",
+      "styleHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
+      "title": "Select Engine",
+      "sourceUrl": "https://qic.online/en/boat-yacht-insurance/boat-engine",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-port",
+      "nextRoute": "boat-yacht-insurance/boat-capacity",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/867.c8d13d4f.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "en",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-capacity",
+      "htmlKey": "boat/en-boat-capacity.html",
+      "styleHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
+      "title": "Enter Capacity of the Engine",
+      "sourceUrl": "https://qic.online/en/boat-yacht-insurance/boat-capacity",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-engine",
+      "nextRoute": "boat-yacht-insurance/boat-number-engines",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/6.23c0e3c1.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "en",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-number-engines",
+      "htmlKey": "boat/en-boat-number-engines.html",
+      "styleHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
+      "title": "Enter Number Of Engines",
+      "sourceUrl": "https://qic.online/en/boat-yacht-insurance/boat-number-engines",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-capacity",
+      "nextRoute": "boat-yacht-insurance/user-startdate",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/189.1c9a7bd7.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "en",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/user-startdate",
+      "htmlKey": "boat/en-user-startdate.html",
+      "styleHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
+      "title": "Select Policy Start Date",
+      "sourceUrl": "https://qic.online/en/boat-yacht-insurance/user-startdate",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-number-engines",
+      "nextRoute": "boat-yacht-insurance/user-name",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/162.0094b464.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "en",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/user-name",
+      "htmlKey": "boat/en-user-name.html",
+      "styleHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
+      "title": "Enter Your Full Name",
+      "sourceUrl": "https://qic.online/en/boat-yacht-insurance/user-name",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/user-startdate",
+      "nextRoute": "boat-yacht-insurance/user-id",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/389.3a7ce881.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "en",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/user-id",
+      "htmlKey": "boat/en-user-id.html",
+      "styleHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
+      "title": "Enter Your QID Number",
+      "sourceUrl": "https://qic.online/en/boat-yacht-insurance/user-id",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/user-name",
+      "nextRoute": "boat-yacht-insurance/user-email",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/955.d9da197a.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "en",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/user-email",
+      "htmlKey": "boat/en-user-email.html",
+      "styleHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
+      "title": "Enter Your Contacts",
+      "sourceUrl": "https://qic.online/en/boat-yacht-insurance/user-email",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/user-id",
+      "nextRoute": "boat-yacht-insurance/plan-select",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/665.baa9913a.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "en",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/plan-select",
+      "htmlKey": "boat/en-plan-select.html",
+      "styleHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
+      "title": "Compare Plans & Select",
+      "sourceUrl": "https://qic.online/en/boat-yacht-insurance/plan-select",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/user-email",
+      "nextRoute": "boat-yacht-insurance/plan-tpl-commercialtype",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/312.1a90b0fc.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "en",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/plan-tpl-commercialtype",
+      "htmlKey": "boat/en-plan-tpl-commercialtype.html",
+      "styleHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
+      "title": "Select Vessel Type",
+      "sourceUrl": "https://qic.online/en/boat-yacht-insurance/plan-tpl-commercialtype",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/plan-select",
+      "nextRoute": "boat-yacht-insurance/tpl-quote",
+      "blocker": "Native local interface following the exact user-sent order, with narrow same-language-flow RAM and independent current-DOM help. No provider, URL/history/storage/backend, identity lookup, consent submission, OTP or payment effects.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/42.a7088e33.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "en",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/tpl-quote",
+      "htmlKey": "boat/en-tpl-quote.html",
+      "styleHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
+      "title": "Your Quote",
+      "sourceUrl": "https://qic.online/en/boat-yacht-insurance/tpl-quote",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/plan-tpl-commercialtype",
+      "blocker": "550 QAR is a visibly qualified local screenshot reference, not a calculated or issued QIC quote. Service covers, limits, discounts and extra premiums unavailable; payment/issuance remain local boundaries.",
+      "missingRuntime": [
+        "Static source render/CSS/assets only; source JS and provider actions are not executed.",
+        "Length and the unrequested commercial/comprehensive branches are not inserted. Native field, choice, calendar and local reference quote owners clean up on exit and locale change."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/612.d09fbc6b.js"
       ]
     }
   ]

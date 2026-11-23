@@ -29,6 +29,8 @@ import { installRegisteredProductControls } from "@/lib/product-controls";
 import { syncAccidentsFlowRoute } from "@/lib/product-controls/accidents-flow-session";
 import { syncAccidentsQuoteRoute } from "@/lib/product-controls/accidents-quote-context";
 import { syncBoatTypeDisplayRoute } from "@/lib/product-controls/boat-type-display";
+import { syncBoatDetailsRoute } from "@/lib/product-controls/boat-details-session";
+import { boatDetailStep } from "@/lib/product-controls/boat-details-routes";
 import { loadStyledPage } from "@/lib/styled-page-loader";
 import { installFeedbackLayout } from "@/lib/feedback-layout";
 import {
@@ -176,10 +178,12 @@ export default function OriginalFlowPage({
     syncAccidentsFlowRoute(`/${locale}/${capture?.route ?? ""}`);
     syncAccidentsQuoteRoute(`/${locale}/${capture?.route ?? ""}`);
     syncBoatTypeDisplayRoute(`/${locale}/${capture?.route ?? ""}`);
+    syncBoatDetailsRoute(`/${locale}/${capture?.route ?? ""}`);
     return () => {
       syncAccidentsFlowRoute(window.location.pathname);
       syncAccidentsQuoteRoute(window.location.pathname);
       syncBoatTypeDisplayRoute(window.location.pathname);
+      syncBoatDetailsRoute(window.location.pathname);
     };
   }, [capture?.route, locale]);
   useEffect(() => {
@@ -317,7 +321,13 @@ export default function OriginalFlowPage({
     main
       .querySelectorAll<HTMLTextAreaElement>("textarea")
       .forEach(textarea => (textarea.disabled = true));
-    const cleanupControls = enableLocalPreviewControls(main);
+    // Dedicated native owners enable/clean their fields and shared help phone.
+    // A generic snapshot would otherwise outlive nodes replaced by its disposer.
+    const cleanupControls = main.matches(
+      '[data-product-id="boat-flow-speed"], [data-product-id="boat-flow-details"]'
+    )
+      ? () => {}
+      : enableLocalPreviewControls(main);
     const cleanupCar = installCarVehicleControls(main, {
       locale,
       route: capture.route,
@@ -698,7 +708,9 @@ export default function OriginalFlowPage({
   const hasNativeBoatShell =
     capture?.route === "boat-yacht-insurance/boat-marina" ||
     capture?.route === "boat-yacht-insurance/boat-material" ||
-    capture?.route === "boat-yacht-insurance/boat-type";
+    capture?.route === "boat-yacht-insurance/boat-type" ||
+    capture?.route === "boat-yacht-insurance/boat-speed" ||
+    !!boatDetailStep(capture?.route ?? "");
   const isPersonalDetails =
     capture?.route === "life-classic/flow/personal-details";
   const isWorkInfo = capture?.route === "life-classic/flow/work-info";

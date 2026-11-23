@@ -4,6 +4,8 @@ import { installHomePhoneInput } from "./home-phone-input";
 import { boatMarinaPath, installBoatMarinaControls } from "./boat-marina";
 import { installBoatMaterialControls } from "./boat-material";
 import { installBoatTypeControls } from "./boat-type";
+import { installBoatSpeedControls } from "./boat-speed";
+import { installBoatDetailsControls } from "./boat-details";
 
 export type BoatLocale = "ar" | "en";
 export type BoatPlan = "comprehensive" | "third_party_liability";
@@ -126,6 +128,16 @@ export function installBoatProductControls(
     root.querySelector('main[data-product-id="boat-flow-type"]')
   )
     return installBoatTypeControls(root, context);
+  if (
+    root.matches('main[data-product-id="boat-flow-speed"]') ||
+    root.querySelector('main[data-product-id="boat-flow-speed"]')
+  )
+    return installBoatSpeedControls(root, context);
+  if (
+    root.matches('main[data-product-id="boat-flow-details"]') ||
+    root.querySelector('main[data-product-id="boat-flow-details"]')
+  )
+    return installBoatDetailsControls(root, context);
   const main = root.matches('main[data-product-id="boat"]')
     ? root
     : root.querySelector<HTMLElement>('main[data-product-id="boat"]');

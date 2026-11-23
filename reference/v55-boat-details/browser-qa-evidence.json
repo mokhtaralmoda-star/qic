@@ -1,0 +1,1068 @@
+{
+  "runs": [
+    {
+      "name": "mobile-ar-initial",
+      "result": {
+        "failed": [
+          {
+            "name": "user-startdate loaded CSS/no overflow",
+            "pass": false
+          }
+        ],
+        "locale": "ar",
+        "passed": 47,
+        "phase": "surfaces",
+        "total": 48
+      },
+      "contentPointer": "/home/ubuntu/console_outputs/exec_result_2026-11-23_21-08-40_509.txt"
+    },
+    {
+      "name": "mobile-en-initial",
+      "result": {
+        "failed": [
+          {
+            "name": "user-startdate loaded CSS/no overflow",
+            "pass": false
+          }
+        ],
+        "locale": "en",
+        "passed": 47,
+        "phase": "surfaces",
+        "total": 48
+      },
+      "contentPointer": "/home/ubuntu/console_outputs/exec_result_2026-11-23_21-10-16_861.txt"
+    },
+    {
+      "name": "flow-ar-before-email-autocomplete-fix",
+      "result": {
+        "checks": [
+          {
+            "name": "sent next once boat-name",
+            "pass": true
+          },
+          {
+            "name": "name empty required",
+            "pass": true
+          },
+          {
+            "name": "name whitespace invalid",
+            "pass": true
+          },
+          {
+            "name": "sent next once boat-registration",
+            "pass": true
+          },
+          {
+            "name": "registration min3",
+            "pass": true
+          },
+          {
+            "name": "registration mask5",
+            "pass": true
+          },
+          {
+            "name": "sent next once boat-chassis",
+            "pass": true
+          },
+          {
+            "name": "chassis CSS only/no17rule",
+            "pass": true
+          },
+          {
+            "name": "sent next once boat-port",
+            "pass": true
+          },
+          {
+            "name": "sent next once boat-engine",
+            "pass": true
+          },
+          {
+            "name": "sent next once boat-capacity",
+            "pass": true
+          },
+          {
+            "name": "capacity source grouping",
+            "pass": true
+          },
+          {
+            "name": "sent next once boat-number-engines",
+            "pass": true
+          },
+          {
+            "name": "counter clamps0/no check icon",
+            "pass": true
+          },
+          {
+            "name": "sent next once user-startdate",
+            "pass": true
+          },
+          {
+            "name": "sent next once user-name",
+            "pass": true
+          },
+          {
+            "name": "name input gate retains previous",
+            "pass": true
+          },
+          {
+            "name": "sent next once user-id",
+            "pass": true
+          },
+          {
+            "name": "QID lead2or3",
+            "pass": true
+          },
+          {
+            "name": "sent next once user-email",
+            "pass": true
+          },
+          {
+            "name": "email source validation",
+            "pass": true
+          },
+          {
+            "name": "email privacy",
+            "pass": false
+          },
+          {
+            "name": "sent next once plan-select",
+            "pass": true
+          },
+          {
+            "name": "comprehensive honest separate boundary",
+            "pass": true
+          },
+          {
+            "name": "sent next once plan-tpl-commercialtype",
+            "pass": true
+          },
+          {
+            "name": "sent next once tpl-quote",
+            "pass": true
+          },
+          {
+            "name": "typed local quote/private/not original identity",
+            "pass": true
+          },
+          {
+            "name": "no source or provider resources",
+            "pass": true
+          },
+          {
+            "name": "language quote clears typed values",
+            "pass": true
+          },
+          {
+            "name": "reload remains private empty reference",
+            "pass": true
+          }
+        ],
+        "failed": [
+          {
+            "name": "email privacy",
+            "pass": false
+          }
+        ],
+        "locale": "ar",
+        "passed": 29,
+        "phase": "flow",
+        "total": 30
+      },
+      "contentPointer": "/home/ubuntu/console_outputs/exec_result_2026-11-23_21-14-58_624.txt"
+    },
+    {
+      "name": "flow-en-final",
+      "result": {
+        "checks": [
+          {
+            "name": "sent next once boat-name",
+            "pass": true
+          },
+          {
+            "name": "name empty required",
+            "pass": true
+          },
+          {
+            "name": "name whitespace invalid",
+            "pass": true
+          },
+          {
+            "name": "sent next once boat-registration",
+            "pass": true
+          },
+          {
+            "name": "registration min3",
+            "pass": true
+          },
+          {
+            "name": "registration mask5",
+            "pass": true
+          },
+          {
+            "name": "sent next once boat-chassis",
+            "pass": true
+          },
+          {
+            "name": "chassis CSS only/no17rule",
+            "pass": true
+          },
+          {
+            "name": "sent next once boat-port",
+            "pass": true
+          },
+          {
+            "name": "sent next once boat-engine",
+            "pass": true
+          },
+          {
+            "name": "sent next once boat-capacity",
+            "pass": true
+          },
+          {
+            "name": "capacity source grouping",
+            "pass": true
+          },
+          {
+            "name": "sent next once boat-number-engines",
+            "pass": true
+          },
+          {
+            "name": "counter clamps0/no check icon",
+            "pass": true
+          },
+          {
+            "name": "sent next once user-startdate",
+            "pass": true
+          },
+          {
+            "name": "sent next once user-name",
+            "pass": true
+          },
+          {
+            "name": "name input gate retains previous",
+            "pass": true
+          },
+          {
+            "name": "sent next once user-id",
+            "pass": true
+          },
+          {
+            "name": "QID lead2or3",
+            "pass": true
+          },
+          {
+            "name": "sent next once user-email",
+            "pass": true
+          },
+          {
+            "name": "email source validation",
+            "pass": true
+          },
+          {
+            "name": "email privacy",
+            "pass": true
+          },
+          {
+            "name": "sent next once plan-select",
+            "pass": true
+          },
+          {
+            "name": "comprehensive honest separate boundary",
+            "pass": true
+          },
+          {
+            "name": "sent next once plan-tpl-commercialtype",
+            "pass": true
+          },
+          {
+            "name": "sent next once tpl-quote",
+            "pass": true
+          },
+          {
+            "name": "typed local quote/private/not original identity",
+            "pass": true
+          },
+          {
+            "name": "no source or provider resources",
+            "pass": true
+          },
+          {
+            "name": "language quote clears typed values",
+            "pass": true
+          },
+          {
+            "name": "reload remains private empty reference",
+            "pass": true
+          }
+        ],
+        "failed": [],
+        "locale": "en",
+        "passed": 30,
+        "phase": "flow",
+        "total": 30
+      },
+      "contentPointer": "/home/ubuntu/console_outputs/exec_result_2026-11-23_21-15-42_235.txt"
+    },
+    {
+      "name": "interaction-ar-before-QA-notice-wait",
+      "result": {
+        "checks": [
+          {
+            "name": "mobile calendar late source pane reset/no overflow",
+            "pass": true
+          },
+          {
+            "name": "mobile native day 44x39",
+            "pass": true
+          },
+          {
+            "name": "Sunday-first source locale grid",
+            "pass": true
+          },
+          {
+            "name": "previous month disabled at min",
+            "pass": true
+          },
+          {
+            "name": "disabled date keeps selection",
+            "pass": true
+          },
+          {
+            "name": "one calendar month next",
+            "pass": true
+          },
+          {
+            "name": "month navigation from31 does not overflow",
+            "pass": true
+          },
+          {
+            "name": "counter empty required",
+            "pass": true
+          },
+          {
+            "name": "counter mousedown increments once",
+            "pass": true
+          },
+          {
+            "name": "counter clamps zero/nativefocus",
+            "pass": true
+          },
+          {
+            "name": "counter Back restores RAM0",
+            "pass": true
+          },
+          {
+            "name": "choice Back restores aria label/no invented class",
+            "pass": true
+          },
+          {
+            "name": "source opt-in checked UI/promo collapsed",
+            "pass": true
+          },
+          {
+            "name": "native promo twelve slots/Apply",
+            "pass": true
+          },
+          {
+            "name": "Apply honest unavailable no service result",
+            "pass": false
+          },
+          {
+            "name": "contact Back retains email/promo RAM only",
+            "pass": true
+          },
+          {
+            "name": "contact private autocomplete off",
+            "pass": true
+          },
+          {
+            "name": "source clear visible only on focus",
+            "pass": true
+          },
+          {
+            "name": "clear keeps focus and empty field",
+            "pass": true
+          },
+          {
+            "name": "native plan sticky header_line >300",
+            "pass": true
+          },
+          {
+            "name": "commercial sent next no extra route",
+            "pass": true
+          },
+          {
+            "name": "quote accordion opens 0",
+            "pass": true
+          },
+          {
+            "name": "quote accordion closes 0",
+            "pass": true
+          },
+          {
+            "name": "quote accordion opens 1",
+            "pass": true
+          },
+          {
+            "name": "quote accordion closes 1",
+            "pass": true
+          },
+          {
+            "name": "quote accordion opens 2",
+            "pass": true
+          },
+          {
+            "name": "quote accordion closes 2",
+            "pass": true
+          },
+          {
+            "name": "copy only LOCAL reference",
+            "pass": true
+          },
+          {
+            "name": "local boundary local-buy-now",
+            "pass": true
+          },
+          {
+            "name": "local boundary local-apple-pay",
+            "pass": true
+          },
+          {
+            "name": "local boundary local-payment-terms",
+            "pass": true
+          },
+          {
+            "name": "independent help native opens/bodylock",
+            "pass": true
+          },
+          {
+            "name": "help callback remains local/does not advance",
+            "pass": true
+          },
+          {
+            "name": "help Escape resets independent phone/body",
+            "pass": true
+          },
+          {
+            "name": "all runtime resources local",
+            "pass": true
+          }
+        ],
+        "failed": [
+          {
+            "name": "Apply honest unavailable no service result",
+            "pass": false
+          }
+        ],
+        "locale": "ar",
+        "passed": 34,
+        "total": 35
+      },
+      "contentPointer": "/home/ubuntu/console_outputs/exec_result_2026-11-23_21-17-18_701.txt"
+    },
+    {
+      "name": "interaction-en-final",
+      "result": {
+        "checks": [
+          {
+            "name": "mobile calendar late source pane reset/no overflow",
+            "pass": true
+          },
+          {
+            "name": "mobile native day 44x39",
+            "pass": true
+          },
+          {
+            "name": "Sunday-first source locale grid",
+            "pass": true
+          },
+          {
+            "name": "previous month disabled at min",
+            "pass": true
+          },
+          {
+            "name": "disabled date keeps selection",
+            "pass": true
+          },
+          {
+            "name": "one calendar month next",
+            "pass": true
+          },
+          {
+            "name": "month navigation from31 does not overflow",
+            "pass": true
+          },
+          {
+            "name": "counter empty required",
+            "pass": true
+          },
+          {
+            "name": "counter mousedown increments once",
+            "pass": true
+          },
+          {
+            "name": "counter clamps zero/nativefocus",
+            "pass": true
+          },
+          {
+            "name": "counter Back restores RAM0",
+            "pass": true
+          },
+          {
+            "name": "choice Back restores aria label/no invented class",
+            "pass": true
+          },
+          {
+            "name": "source opt-in checked UI/promo collapsed",
+            "pass": true
+          },
+          {
+            "name": "native promo twelve slots/Apply",
+            "pass": true
+          },
+          {
+            "name": "Apply honest unavailable no service result",
+            "pass": true
+          },
+          {
+            "name": "contact Back retains email/promo RAM only",
+            "pass": true
+          },
+          {
+            "name": "contact private autocomplete off",
+            "pass": true
+          },
+          {
+            "name": "source clear visible only on focus",
+            "pass": true
+          },
+          {
+            "name": "clear keeps focus and empty field",
+            "pass": true
+          },
+          {
+            "name": "native plan sticky header_line >300",
+            "pass": true
+          },
+          {
+            "name": "commercial sent next no extra route",
+            "pass": true
+          },
+          {
+            "name": "quote accordion opens 0",
+            "pass": true
+          },
+          {
+            "name": "quote accordion closes 0",
+            "pass": true
+          },
+          {
+            "name": "quote accordion opens 1",
+            "pass": true
+          },
+          {
+            "name": "quote accordion closes 1",
+            "pass": true
+          },
+          {
+            "name": "quote accordion opens 2",
+            "pass": true
+          },
+          {
+            "name": "quote accordion closes 2",
+            "pass": true
+          },
+          {
+            "name": "copy only LOCAL reference",
+            "pass": true
+          },
+          {
+            "name": "local boundary local-buy-now",
+            "pass": true
+          },
+          {
+            "name": "local boundary local-apple-pay",
+            "pass": true
+          },
+          {
+            "name": "local boundary local-payment-terms",
+            "pass": true
+          },
+          {
+            "name": "independent help native opens/bodylock",
+            "pass": true
+          },
+          {
+            "name": "help callback remains local/does not advance",
+            "pass": true
+          },
+          {
+            "name": "help Escape resets independent phone/body",
+            "pass": true
+          },
+          {
+            "name": "all runtime resources local",
+            "pass": true
+          }
+        ],
+        "failed": [],
+        "locale": "en",
+        "passed": 35,
+        "total": 35
+      },
+      "contentPointer": "/home/ubuntu/console_outputs/exec_result_2026-11-23_21-18-20_988.txt"
+    },
+    {
+      "name": "desktop-ar-final",
+      "result": {
+        "checks": [
+          {
+            "name": "boat-name native title/shell",
+            "pass": true
+          },
+          {
+            "name": "boat-name loaded CSS/no overflow",
+            "pass": true
+          },
+          {
+            "name": "boat-name enabled field name",
+            "pass": true
+          },
+          {
+            "name": "boat-registration native title/shell",
+            "pass": true
+          },
+          {
+            "name": "boat-registration loaded CSS/no overflow",
+            "pass": true
+          },
+          {
+            "name": "boat-registration enabled field registration",
+            "pass": true
+          },
+          {
+            "name": "boat-chassis native title/shell",
+            "pass": true
+          },
+          {
+            "name": "boat-chassis loaded CSS/no overflow",
+            "pass": true
+          },
+          {
+            "name": "boat-chassis enabled field chassis",
+            "pass": true
+          },
+          {
+            "name": "boat-port native title/shell",
+            "pass": true
+          },
+          {
+            "name": "boat-port loaded CSS/no overflow",
+            "pass": true
+          },
+          {
+            "name": "six local flag direct chips",
+            "pass": true
+          },
+          {
+            "name": "boat-engine native title/shell",
+            "pass": true
+          },
+          {
+            "name": "boat-engine loaded CSS/no overflow",
+            "pass": true
+          },
+          {
+            "name": "boat-engine two direct native chips",
+            "pass": true
+          },
+          {
+            "name": "boat-capacity native title/shell",
+            "pass": true
+          },
+          {
+            "name": "boat-capacity loaded CSS/no overflow",
+            "pass": true
+          },
+          {
+            "name": "boat-capacity enabled field capacity",
+            "pass": true
+          },
+          {
+            "name": "boat-number-engines native title/shell",
+            "pass": true
+          },
+          {
+            "name": "boat-number-engines loaded CSS/no overflow",
+            "pass": true
+          },
+          {
+            "name": "boat-number-engines enabled field engines",
+            "pass": true
+          },
+          {
+            "name": "actual native counter/no clear",
+            "pass": true
+          },
+          {
+            "name": "user-startdate native title/shell",
+            "pass": true
+          },
+          {
+            "name": "user-startdate loaded CSS/no overflow",
+            "pass": true
+          },
+          {
+            "name": "native calendar 7 weekdays/date disabled",
+            "pass": true
+          },
+          {
+            "name": "user-name native title/shell",
+            "pass": true
+          },
+          {
+            "name": "user-name loaded CSS/no overflow",
+            "pass": true
+          },
+          {
+            "name": "user-name enabled field firstName",
+            "pass": true
+          },
+          {
+            "name": "user-name enabled field lastName",
+            "pass": true
+          },
+          {
+            "name": "user-id native title/shell",
+            "pass": true
+          },
+          {
+            "name": "user-id loaded CSS/no overflow",
+            "pass": true
+          },
+          {
+            "name": "user-id enabled field qid",
+            "pass": true
+          },
+          {
+            "name": "public masked QID guide loaded",
+            "pass": true
+          },
+          {
+            "name": "user-email native title/shell",
+            "pass": true
+          },
+          {
+            "name": "user-email loaded CSS/no overflow",
+            "pass": true
+          },
+          {
+            "name": "user-email enabled field email",
+            "pass": true
+          },
+          {
+            "name": "plan-select native title/shell",
+            "pass": true
+          },
+          {
+            "name": "plan-select loaded CSS/no overflow",
+            "pass": true
+          },
+          {
+            "name": "plan-select no progress",
+            "pass": true
+          },
+          {
+            "name": "native two cards/nine benefits/top-bottom controls",
+            "pass": true
+          },
+          {
+            "name": "plan-tpl-commercialtype native title/shell",
+            "pass": true
+          },
+          {
+            "name": "plan-tpl-commercialtype loaded CSS/no overflow",
+            "pass": true
+          },
+          {
+            "name": "plan-tpl-commercialtype no progress",
+            "pass": true
+          },
+          {
+            "name": "plan-tpl-commercialtype two direct native chips",
+            "pass": true
+          },
+          {
+            "name": "tpl-quote native title/shell",
+            "pass": true
+          },
+          {
+            "name": "tpl-quote loaded CSS/no overflow",
+            "pass": true
+          },
+          {
+            "name": "tpl-quote no progress",
+            "pass": true
+          },
+          {
+            "name": "reference quote LOCAL/550 qualification",
+            "pass": true
+          }
+        ],
+        "failed": [],
+        "locale": "ar",
+        "passed": 48,
+        "phase": "desktop",
+        "total": 48
+      },
+      "contentPointer": "/home/ubuntu/console_outputs/exec_result_2026-11-23_21-19-19_267.txt"
+    },
+    {
+      "name": "desktop-en-final",
+      "result": {
+        "checks": [
+          {
+            "name": "boat-name native title/shell",
+            "pass": true
+          },
+          {
+            "name": "boat-name loaded CSS/no overflow",
+            "pass": true
+          },
+          {
+            "name": "boat-name enabled field name",
+            "pass": true
+          },
+          {
+            "name": "boat-registration native title/shell",
+            "pass": true
+          },
+          {
+            "name": "boat-registration loaded CSS/no overflow",
+            "pass": true
+          },
+          {
+            "name": "boat-registration enabled field registration",
+            "pass": true
+          },
+          {
+            "name": "boat-chassis native title/shell",
+            "pass": true
+          },
+          {
+            "name": "boat-chassis loaded CSS/no overflow",
+            "pass": true
+          },
+          {
+            "name": "boat-chassis enabled field chassis",
+            "pass": true
+          },
+          {
+            "name": "boat-port native title/shell",
+            "pass": true
+          },
+          {
+            "name": "boat-port loaded CSS/no overflow",
+            "pass": true
+          },
+          {
+            "name": "six local flag direct chips",
+            "pass": true
+          },
+          {
+            "name": "boat-engine native title/shell",
+            "pass": true
+          },
+          {
+            "name": "boat-engine loaded CSS/no overflow",
+            "pass": true
+          },
+          {
+            "name": "boat-engine two direct native chips",
+            "pass": true
+          },
+          {
+            "name": "boat-capacity native title/shell",
+            "pass": true
+          },
+          {
+            "name": "boat-capacity loaded CSS/no overflow",
+            "pass": true
+          },
+          {
+            "name": "boat-capacity enabled field capacity",
+            "pass": true
+          },
+          {
+            "name": "boat-number-engines native title/shell",
+            "pass": true
+          },
+          {
+            "name": "boat-number-engines loaded CSS/no overflow",
+            "pass": true
+          },
+          {
+            "name": "boat-number-engines enabled field engines",
+            "pass": true
+          },
+          {
+            "name": "actual native counter/no clear",
+            "pass": true
+          },
+          {
+            "name": "user-startdate native title/shell",
+            "pass": true
+          },
+          {
+            "name": "user-startdate loaded CSS/no overflow",
+            "pass": true
+          },
+          {
+            "name": "native calendar 7 weekdays/date disabled",
+            "pass": true
+          },
+          {
+            "name": "user-name native title/shell",
+            "pass": true
+          },
+          {
+            "name": "user-name loaded CSS/no overflow",
+            "pass": true
+          },
+          {
+            "name": "user-name enabled field firstName",
+            "pass": true
+          },
+          {
+            "name": "user-name enabled field lastName",
+            "pass": true
+          },
+          {
+            "name": "user-id native title/shell",
+            "pass": true
+          },
+          {
+            "name": "user-id loaded CSS/no overflow",
+            "pass": true
+          },
+          {
+            "name": "user-id enabled field qid",
+            "pass": true
+          },
+          {
+            "name": "public masked QID guide loaded",
+            "pass": true
+          },
+          {
+            "name": "user-email native title/shell",
+            "pass": true
+          },
+          {
+            "name": "user-email loaded CSS/no overflow",
+            "pass": true
+          },
+          {
+            "name": "user-email enabled field email",
+            "pass": true
+          },
+          {
+            "name": "plan-select native title/shell",
+            "pass": true
+          },
+          {
+            "name": "plan-select loaded CSS/no overflow",
+            "pass": true
+          },
+          {
+            "name": "plan-select no progress",
+            "pass": true
+          },
+          {
+            "name": "native two cards/nine benefits/top-bottom controls",
+            "pass": true
+          },
+          {
+            "name": "plan-tpl-commercialtype native title/shell",
+            "pass": true
+          },
+          {
+            "name": "plan-tpl-commercialtype loaded CSS/no overflow",
+            "pass": true
+          },
+          {
+            "name": "plan-tpl-commercialtype no progress",
+            "pass": true
+          },
+          {
+            "name": "plan-tpl-commercialtype two direct native chips",
+            "pass": true
+          },
+          {
+            "name": "tpl-quote native title/shell",
+            "pass": true
+          },
+          {
+            "name": "tpl-quote loaded CSS/no overflow",
+            "pass": true
+          },
+          {
+            "name": "tpl-quote no progress",
+            "pass": true
+          },
+          {
+            "name": "reference quote LOCAL/550 qualification",
+            "pass": true
+          }
+        ],
+        "failed": [],
+        "locale": "en",
+        "passed": 48,
+        "phase": "desktop",
+        "total": 48
+      },
+      "contentPointer": "/home/ubuntu/console_outputs/exec_result_2026-11-23_21-20-43_130.txt"
+    },
+    {
+      "name": "ar-affected-email-Apply-final",
+      "result": {
+        "checks": [
+          {
+            "name": "Apply honest unavailable no service result",
+            "pass": true
+          },
+          {
+            "name": "email privacy",
+            "pass": true
+          },
+          {
+            "name": "local contact no overflow",
+            "pass": true
+          }
+        ],
+        "locale": "ar",
+        "passed": 3,
+        "phase": "affected-only",
+        "total": 3
+      },
+      "contentPointer": "/home/ubuntu/console_outputs/exec_result_2026-11-23_21-21-10_849.txt"
+    }
+  ],
+  "corrections": [
+    "Ready guard now requires the new route main marker rather than URL before DOM replacement.",
+    "Missing source late calendar CSS rules and uppercase now appended to hash421ecd8f4102 retaining exact6d prefix.",
+    "Contact private inputs autocomplete off; English full sequence and both local contact privacy interactions cover the correction.",
+    "Promo unavailable notice requires one React render before QA query; application Apply boundary was unchanged."
+  ],
+  "sourceJSExecuted": false,
+  "attachmentsOpened": false,
+  "publicationRequested": false,
+  "finalStatus": "All observed application failures corrected; affected checks passed. Initial failures retained as honest history, never counted as passed.",
+  "finalBuild": {
+    "testFiles": 122,
+    "passed": 815,
+    "skipped": 40,
+    "typescript": "passed",
+    "build": "passed",
+    "diffCheck": "passed"
+  }
+}
