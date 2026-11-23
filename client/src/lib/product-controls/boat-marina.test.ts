@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { boatMarinaPath, BOAT_MARINA_ROUTE } from "./boat-marina";
+import { boatMaterialPath } from "./boat-material";
 import {
   captures,
   captureForPath,
@@ -51,11 +52,9 @@ describe("source-backed boat marina local contract", () => {
       expect(capture.htmlKey).toBe(`boat/${locale}-boat-marina.html`);
       expect(productForPath(path)?.id).toBe("boat");
       expect(localHref(path, locale)).toBe(path);
-      expect(nextCapturedPath(capture)).toBeNull();
+      expect(nextCapturedPath(capture)).toBe(boatMaterialPath(locale));
       expect(flowEntryPath("boat", locale)).toBeNull();
-      expect(
-        productForPath(`/${locale}/boat-yacht-insurance/boat-material`)
-      ).toBeUndefined();
+      expect(productForPath(boatMaterialPath(locale))?.id).toBe("boat");
     }
   });
   it("preserves two native wrappers, nine chips in the language-specific order and native help content", () => {
@@ -98,7 +97,7 @@ describe("source-backed boat marina local contract", () => {
   });
   it("contains only scoped CSS and local original assets", () => {
     const css = read("../../../public/qic-pages/boat-flow-marina.css");
-    expect(css).toContain('main[data-product-id="boat-flow-marina"]');
+    expect(css).toContain("main[data-local-boat-native]");
     expect(css).toContain("BoatMarinaIzmir");
     expect(css).toContain("BoatMarinaURWGeometricArabic");
     expect(css).not.toMatch(/url\(["']?https?:\/\//);
@@ -107,20 +106,21 @@ describe("source-backed boat marina local contract", () => {
     expect(css).toContain("#43ffc7");
   });
   it("registers exactly two extra non-entry captures and manifest routes without duplicates", () => {
-    expect(captures).toHaveLength(72);
-    expect(captures.filter(c => c.productId === "boat")).toHaveLength(2);
+    expect(captures).toHaveLength(74);
+    expect(captures.filter(c => c.productId === "boat")).toHaveLength(4);
     const manifest = JSON.parse(read("../../../public/manus-routes.json"));
-    expect(manifest.routes).toHaveLength(136);
+    expect(manifest.routes).toHaveLength(138);
     const paths = manifest.routes.map((r: { path: string }) => r.path);
     expect(new Set(paths).size).toBe(paths.length);
-    expect(paths.slice(-2)).toEqual([
+    expect(paths.slice(-4, -2)).toEqual([
       boatMarinaPath("ar"),
       boatMarinaPath("en"),
     ]);
   });
   it("delegates narrowly and avoids both generic landing and provider ownership", () => {
     const boat = read("./boat.ts"),
-      control = read("./boat-marina.ts");
+      control = read("./boat-choice-shell.ts"),
+      marina = read("./boat-marina.ts");
     expect(boat).toContain("context.navigate(boatMarinaPath(context.locale))");
     expect(boat).toContain('main.dataset.sourceTemplateRecovered === "true"');
     expect(control).not.toMatch(
@@ -129,6 +129,8 @@ describe("source-backed boat marina local contract", () => {
     expect(control).toContain("phone?.dispose()");
     expect(control).toContain("closeHelp(false)");
     expect(control).toContain("main.innerHTML = initialMarkup");
-    expect(control).not.toContain("boat-material`");
+    expect(marina).toContain(
+      "context.navigate(boatMaterialPath(context.locale))"
+    );
   });
 });

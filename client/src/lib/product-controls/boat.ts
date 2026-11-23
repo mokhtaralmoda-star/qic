@@ -2,6 +2,7 @@ import { qatarPhoneDigits } from "../local-phone";
 import { sourcePhoneError } from "../source-phone-rules";
 import { installHomePhoneInput } from "./home-phone-input";
 import { boatMarinaPath, installBoatMarinaControls } from "./boat-marina";
+import { installBoatMaterialControls } from "./boat-material";
 
 export type BoatLocale = "ar" | "en";
 export type BoatPlan = "comprehensive" | "third_party_liability";
@@ -114,6 +115,11 @@ export function installBoatProductControls(
     root.querySelector('main[data-product-id="boat-flow-marina"]')
   )
     return installBoatMarinaControls(root, context);
+  if (
+    root.matches('main[data-product-id="boat-flow-material"]') ||
+    root.querySelector('main[data-product-id="boat-flow-material"]')
+  )
+    return installBoatMaterialControls(root, context);
   const main = root.matches('main[data-product-id="boat"]')
     ? root
     : root.querySelector<HTMLElement>('main[data-product-id="boat"]');

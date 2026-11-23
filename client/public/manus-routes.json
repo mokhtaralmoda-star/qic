@@ -543,6 +543,14 @@
     {
       "path": "/en/boat-yacht-insurance/boat-marina",
       "title": "Select Your Marina"
+    },
+    {
+      "path": "/ar/boat-yacht-insurance/boat-material",
+      "title": "إختر هيكل المركب"
+    },
+    {
+      "path": "/en/boat-yacht-insurance/boat-material",
+      "title": "Select Material of Hull"
     }
   ]
 }

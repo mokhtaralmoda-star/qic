@@ -692,6 +692,9 @@ export default function OriginalFlowPage({
   const title = capture?.title || product.title[locale];
   const viewKey = `${path}:${captureKey}`;
   const productHref = `/${locale}/${product.route}`;
+  const hasNativeBoatShell =
+    capture?.route === "boat-yacht-insurance/boat-marina" ||
+    capture?.route === "boat-yacht-insurance/boat-material";
   const isPersonalDetails =
     capture?.route === "life-classic/flow/personal-details";
   const isWorkInfo = capture?.route === "life-classic/flow/work-info";
@@ -747,9 +750,9 @@ export default function OriginalFlowPage({
       />
       {capture.route === "personal-accident-insurance/payment-select-plan" ||
       capture.route === "personal-accident-insurance/quote" ||
-      capture.route === "boat-yacht-insurance/boat-marina" ? (
+      hasNativeBoatShell ? (
         <nav
-          className={`qic-original-flow-plans-language${capture.route === "boat-yacht-insurance/boat-marina" ? " qic-original-flow-plans-language--boat-marina" : ""}`}
+          className={`qic-original-flow-plans-language${hasNativeBoatShell ? " qic-original-flow-plans-language--boat-marina" : ""}`}
           aria-label={locale === "ar" ? "لغة الصفحة" : "Page language"}
           dir={locale === "ar" ? "rtl" : "ltr"}
         >

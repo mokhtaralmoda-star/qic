@@ -1773,12 +1773,13 @@
       "provenance": "public-template",
       "entry": false,
       "previousRoute": "boat-yacht-insurance",
-      "blocker": "The complete native marina shell is local only. Its nine public labels use their language-specific display order; provider marina codes are not copied. Phone validation opens this same-language screen without carrying or sending a phone. Choosing a marina stays local at the untransferred boat-material boundary; help does not send callback or chat requests.",
+      "blocker": "The native marina shell is local only. All nine display choices open same-language boat-material without provider codes or phone transfer. Help does not send callback or chat requests.",
       "missingRuntime": [
         "BoatWizard6318/BoatMarina20641 plus native BaseFormLayout, BaseNewForm, Logo, ProgressBar, BaseChip and ContactUs/ContactUsPopup; static DOM/CSS/data only, never provider JS evaluation.",
         "The live route mounts getMarinas and can submit stored boat_user phone, prefill authenticated user data and post router analytics; no Source browser/API/auth/storage/quote/OTP/payment was used or reproduced.",
-        "Marina choice and help phone/dropdown stay temporary in the current DOM, clear on departure, language change and reload, and never enter URLs/history/storage/backend. The source next edge boat-material is deliberately not registered until its screen is transferred."
-      ]
+        "Marina selection opens the registered local material screen. Help phone/dropdown stay temporary in the current DOM, clear on departure, language change and reload, and never enter URLs/history/storage/backend."
+      ],
+      "nextRoute": "boat-yacht-insurance/boat-material"
     },
     {
       "productId": "boat",
@@ -1799,11 +1800,56 @@
       "provenance": "public-template",
       "entry": false,
       "previousRoute": "boat-yacht-insurance",
-      "blocker": "The complete native marina shell is local only. Its nine public labels use their language-specific display order; provider marina codes are not copied. Phone validation opens this same-language screen without carrying or sending a phone. Choosing a marina stays local at the untransferred boat-material boundary; help does not send callback or chat requests.",
+      "blocker": "The native marina shell is local only. All nine display choices open same-language boat-material without provider codes or phone transfer. Help does not send callback or chat requests.",
       "missingRuntime": [
         "BoatWizard6318/BoatMarina20641 plus native BaseFormLayout, BaseNewForm, Logo, ProgressBar, BaseChip and ContactUs/ContactUsPopup; static DOM/CSS/data only, never provider JS evaluation.",
         "The live route mounts getMarinas and can submit stored boat_user phone, prefill authenticated user data and post router analytics; no Source browser/API/auth/storage/quote/OTP/payment was used or reproduced.",
-        "Marina choice and help phone/dropdown stay temporary in the current DOM, clear on departure, language change and reload, and never enter URLs/history/storage/backend. The source next edge boat-material is deliberately not registered until its screen is transferred."
+        "Marina selection opens the registered local material screen. Help phone/dropdown stay temporary in the current DOM, clear on departure, language change and reload, and never enter URLs/history/storage/backend."
+      ],
+      "nextRoute": "boat-yacht-insurance/boat-material"
+    },
+    {
+      "productId": "boat",
+      "locale": "ar",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-material",
+      "htmlKey": "boat/ar-boat-material.html",
+      "styleHref": "/qic-pages/boat-flow-marina.css",
+      "title": "إختر هيكل المركب",
+      "sourceUrl": "https://qic.online/ar/boat-yacht-insurance/boat-material",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-marina",
+      "blocker": "Complete local native BoatMaterialHull shell with the four public language-specific labels and order. Selection stays at the untransferred boat-type boundary; no provider codes, requests or phone transfer. Help is a local callback/chat preview only.",
+      "missingRuntime": [
+        "BoatMaterialHull1347/BaseNewForm/BaseChip static render, common native boat layout, step2/16 progress12%/18%, localized source CSS/assets only; no provider JS execution.",
+        "Native mounted getMaterials and onSend setMaterialHull/provider navigation are not invoked; public display labels only, no API codes or persistence.",
+        "Material choice and help phone/country stay temporary in current DOM and clear on departure/language/reload. boat-type is not recreated or registered."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/ar/js/347.162420dd.js"
+      ]
+    },
+    {
+      "productId": "boat",
+      "locale": "en",
+      "entryRoute": "boat-yacht-insurance",
+      "route": "boat-yacht-insurance/boat-material",
+      "htmlKey": "boat/en-boat-material.html",
+      "styleHref": "/qic-pages/boat-flow-marina.css",
+      "title": "Select Material of Hull",
+      "sourceUrl": "https://qic.online/en/boat-yacht-insurance/boat-material",
+      "provenance": "public-template",
+      "entry": false,
+      "previousRoute": "boat-yacht-insurance/boat-marina",
+      "blocker": "Complete local native BoatMaterialHull shell with the four public language-specific labels and order. Selection stays at the untransferred boat-type boundary; no provider codes, requests or phone transfer. Help is a local callback/chat preview only.",
+      "missingRuntime": [
+        "BoatMaterialHull1347/BaseNewForm/BaseChip static render, common native boat layout, step2/16 progress12%/18%, localized source CSS/assets only; no provider JS execution.",
+        "Native mounted getMaterials and onSend setMaterialHull/provider navigation are not invoked; public display labels only, no API codes or persistence.",
+        "Material choice and help phone/country stay temporary in current DOM and clear on departure/language/reload. boat-type is not recreated or registered."
+      ],
+      "sourceUrls": [
+        "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/347.162420dd.js"
       ]
     }
   ]

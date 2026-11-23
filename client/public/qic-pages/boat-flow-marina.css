@@ -1,6 +1,6 @@
 /* Boatsfront 4c2bd225 native global/vendor/app CSS, scoped and localized; no Source runtime. */
 @charset "UTF-8";
-main[data-product-id="boat-flow-marina"] [data-simplebar] {
+main[data-local-boat-native] [data-simplebar] {
   position: relative;
   flex-direction: column;
   flex-wrap: wrap;
@@ -14,7 +14,7 @@ main[data-product-id="boat-flow-marina"] [data-simplebar] {
  *
  * Copyright (c) 2020 Animate.css
  */
-main[data-product-id="boat-flow-marina"] {
+main[data-local-boat-native] {
   --animate-duration: 1s;
   --animate-delay: 1s;
   --animate-repeat: 1;
@@ -3135,87 +3135,87 @@ main[data-product-id="boat-flow-marina"] {
     transform: translate3d(0, -100%, 0);
   }
 }
-main[data-product-id="boat-flow-marina"] a,
-main[data-product-id="boat-flow-marina"] abbr,
-main[data-product-id="boat-flow-marina"] acronym,
-main[data-product-id="boat-flow-marina"] address,
-main[data-product-id="boat-flow-marina"] applet,
-main[data-product-id="boat-flow-marina"] article,
-main[data-product-id="boat-flow-marina"] aside,
-main[data-product-id="boat-flow-marina"] audio,
-main[data-product-id="boat-flow-marina"] b,
-main[data-product-id="boat-flow-marina"] big,
-main[data-product-id="boat-flow-marina"] blockquote,
-main[data-product-id="boat-flow-marina"],
-main[data-product-id="boat-flow-marina"] canvas,
-main[data-product-id="boat-flow-marina"] caption,
-main[data-product-id="boat-flow-marina"] center,
-main[data-product-id="boat-flow-marina"] cite,
-main[data-product-id="boat-flow-marina"] code,
-main[data-product-id="boat-flow-marina"] dd,
-main[data-product-id="boat-flow-marina"] del,
-main[data-product-id="boat-flow-marina"] details,
-main[data-product-id="boat-flow-marina"] dfn,
-main[data-product-id="boat-flow-marina"] div,
-main[data-product-id="boat-flow-marina"] dl,
-main[data-product-id="boat-flow-marina"] dt,
-main[data-product-id="boat-flow-marina"] em,
-main[data-product-id="boat-flow-marina"] embed,
-main[data-product-id="boat-flow-marina"] fieldset,
-main[data-product-id="boat-flow-marina"] figcaption,
-main[data-product-id="boat-flow-marina"] figure,
-main[data-product-id="boat-flow-marina"] footer,
-main[data-product-id="boat-flow-marina"] form,
-main[data-product-id="boat-flow-marina"] h1,
-main[data-product-id="boat-flow-marina"] h2,
-main[data-product-id="boat-flow-marina"] h3,
-main[data-product-id="boat-flow-marina"] h4,
-main[data-product-id="boat-flow-marina"] h5,
-main[data-product-id="boat-flow-marina"] h6,
-main[data-product-id="boat-flow-marina"] header,
-main[data-product-id="boat-flow-marina"] hgroup,
-main[data-product-id="boat-flow-marina"],
-main[data-product-id="boat-flow-marina"] i,
-main[data-product-id="boat-flow-marina"] iframe,
-main[data-product-id="boat-flow-marina"] img,
-main[data-product-id="boat-flow-marina"] ins,
-main[data-product-id="boat-flow-marina"] kbd,
-main[data-product-id="boat-flow-marina"] label,
-main[data-product-id="boat-flow-marina"] legend,
-main[data-product-id="boat-flow-marina"] li,
-main[data-product-id="boat-flow-marina"] mark,
-main[data-product-id="boat-flow-marina"] menu,
-main[data-product-id="boat-flow-marina"] nav,
-main[data-product-id="boat-flow-marina"] object,
-main[data-product-id="boat-flow-marina"] ol,
-main[data-product-id="boat-flow-marina"] output,
-main[data-product-id="boat-flow-marina"] p,
-main[data-product-id="boat-flow-marina"] pre,
-main[data-product-id="boat-flow-marina"] q,
-main[data-product-id="boat-flow-marina"] ruby,
-main[data-product-id="boat-flow-marina"] s,
-main[data-product-id="boat-flow-marina"] samp,
-main[data-product-id="boat-flow-marina"] section,
-main[data-product-id="boat-flow-marina"] small,
-main[data-product-id="boat-flow-marina"] span,
-main[data-product-id="boat-flow-marina"] strike,
-main[data-product-id="boat-flow-marina"] strong,
-main[data-product-id="boat-flow-marina"] sub,
-main[data-product-id="boat-flow-marina"] summary,
-main[data-product-id="boat-flow-marina"] sup,
-main[data-product-id="boat-flow-marina"] table,
-main[data-product-id="boat-flow-marina"] tbody,
-main[data-product-id="boat-flow-marina"] td,
-main[data-product-id="boat-flow-marina"] tfoot,
-main[data-product-id="boat-flow-marina"] th,
-main[data-product-id="boat-flow-marina"] thead,
-main[data-product-id="boat-flow-marina"] time,
-main[data-product-id="boat-flow-marina"] tr,
-main[data-product-id="boat-flow-marina"] tt,
-main[data-product-id="boat-flow-marina"] u,
-main[data-product-id="boat-flow-marina"] ul,
-main[data-product-id="boat-flow-marina"] var,
-main[data-product-id="boat-flow-marina"] video {
+main[data-local-boat-native] a,
+main[data-local-boat-native] abbr,
+main[data-local-boat-native] acronym,
+main[data-local-boat-native] address,
+main[data-local-boat-native] applet,
+main[data-local-boat-native] article,
+main[data-local-boat-native] aside,
+main[data-local-boat-native] audio,
+main[data-local-boat-native] b,
+main[data-local-boat-native] big,
+main[data-local-boat-native] blockquote,
+main[data-local-boat-native],
+main[data-local-boat-native] canvas,
+main[data-local-boat-native] caption,
+main[data-local-boat-native] center,
+main[data-local-boat-native] cite,
+main[data-local-boat-native] code,
+main[data-local-boat-native] dd,
+main[data-local-boat-native] del,
+main[data-local-boat-native] details,
+main[data-local-boat-native] dfn,
+main[data-local-boat-native] div,
+main[data-local-boat-native] dl,
+main[data-local-boat-native] dt,
+main[data-local-boat-native] em,
+main[data-local-boat-native] embed,
+main[data-local-boat-native] fieldset,
+main[data-local-boat-native] figcaption,
+main[data-local-boat-native] figure,
+main[data-local-boat-native] footer,
+main[data-local-boat-native] form,
+main[data-local-boat-native] h1,
+main[data-local-boat-native] h2,
+main[data-local-boat-native] h3,
+main[data-local-boat-native] h4,
+main[data-local-boat-native] h5,
+main[data-local-boat-native] h6,
+main[data-local-boat-native] header,
+main[data-local-boat-native] hgroup,
+main[data-local-boat-native],
+main[data-local-boat-native] i,
+main[data-local-boat-native] iframe,
+main[data-local-boat-native] img,
+main[data-local-boat-native] ins,
+main[data-local-boat-native] kbd,
+main[data-local-boat-native] label,
+main[data-local-boat-native] legend,
+main[data-local-boat-native] li,
+main[data-local-boat-native] mark,
+main[data-local-boat-native] menu,
+main[data-local-boat-native] nav,
+main[data-local-boat-native] object,
+main[data-local-boat-native] ol,
+main[data-local-boat-native] output,
+main[data-local-boat-native] p,
+main[data-local-boat-native] pre,
+main[data-local-boat-native] q,
+main[data-local-boat-native] ruby,
+main[data-local-boat-native] s,
+main[data-local-boat-native] samp,
+main[data-local-boat-native] section,
+main[data-local-boat-native] small,
+main[data-local-boat-native] span,
+main[data-local-boat-native] strike,
+main[data-local-boat-native] strong,
+main[data-local-boat-native] sub,
+main[data-local-boat-native] summary,
+main[data-local-boat-native] sup,
+main[data-local-boat-native] table,
+main[data-local-boat-native] tbody,
+main[data-local-boat-native] td,
+main[data-local-boat-native] tfoot,
+main[data-local-boat-native] th,
+main[data-local-boat-native] thead,
+main[data-local-boat-native] time,
+main[data-local-boat-native] tr,
+main[data-local-boat-native] tt,
+main[data-local-boat-native] u,
+main[data-local-boat-native] ul,
+main[data-local-boat-native] var,
+main[data-local-boat-native] video {
   margin: 0;
   padding: 0;
   border: 0;
@@ -3223,47 +3223,47 @@ main[data-product-id="boat-flow-marina"] video {
   font: inherit;
   vertical-align: baseline;
 }
-main[data-product-id="boat-flow-marina"] article,
-main[data-product-id="boat-flow-marina"] aside,
-main[data-product-id="boat-flow-marina"] details,
-main[data-product-id="boat-flow-marina"] figcaption,
-main[data-product-id="boat-flow-marina"] figure,
-main[data-product-id="boat-flow-marina"] footer,
-main[data-product-id="boat-flow-marina"] header,
-main[data-product-id="boat-flow-marina"] hgroup,
-main[data-product-id="boat-flow-marina"] menu,
-main[data-product-id="boat-flow-marina"] nav,
-main[data-product-id="boat-flow-marina"] section {
+main[data-local-boat-native] article,
+main[data-local-boat-native] aside,
+main[data-local-boat-native] details,
+main[data-local-boat-native] figcaption,
+main[data-local-boat-native] figure,
+main[data-local-boat-native] footer,
+main[data-local-boat-native] header,
+main[data-local-boat-native] hgroup,
+main[data-local-boat-native] menu,
+main[data-local-boat-native] nav,
+main[data-local-boat-native] section {
   display: block;
 }
-main[data-product-id="boat-flow-marina"] ol,
-main[data-product-id="boat-flow-marina"] ul {
+main[data-local-boat-native] ol,
+main[data-local-boat-native] ul {
   list-style: none;
 }
-main[data-product-id="boat-flow-marina"] blockquote,
-main[data-product-id="boat-flow-marina"] q {
+main[data-local-boat-native] blockquote,
+main[data-local-boat-native] q {
   quotes: none;
 }
-main[data-product-id="boat-flow-marina"] blockquote:after,
-main[data-product-id="boat-flow-marina"] blockquote:before,
-main[data-product-id="boat-flow-marina"] q:after,
-main[data-product-id="boat-flow-marina"] q:before {
+main[data-local-boat-native] blockquote:after,
+main[data-local-boat-native] blockquote:before,
+main[data-local-boat-native] q:after,
+main[data-local-boat-native] q:before {
   content: "";
   content: none;
 }
-main[data-product-id="boat-flow-marina"] table {
+main[data-local-boat-native] table {
   border-collapse: collapse;
   border-spacing: 0;
 }
-main[data-product-id="boat-flow-marina"] {
+main[data-local-boat-native] {
   box-sizing: border-box;
 }
-main[data-product-id="boat-flow-marina"],
-main[data-product-id="boat-flow-marina"] *,
-main[data-product-id="boat-flow-marina"]:after,
-main[data-product-id="boat-flow-marina"] :after,
-main[data-product-id="boat-flow-marina"]:before,
-main[data-product-id="boat-flow-marina"] :before {
+main[data-local-boat-native],
+main[data-local-boat-native] *,
+main[data-local-boat-native]:after,
+main[data-local-boat-native] :after,
+main[data-local-boat-native]:before,
+main[data-local-boat-native] :before {
   box-sizing: inherit;
 }
 @font-face {
@@ -3308,16 +3308,16 @@ main[data-product-id="boat-flow-marina"] :before {
   font-style: normal;
   font-display: swap;
 }
-main[data-product-id="boat-flow-marina"] {
+main[data-local-boat-native] {
   height: 100%;
   scrollbar-width: thin;
   scrollbar-color: #b3c0c8 hsla(0, 0%, 92%, 0.2);
 }
-main[data-product-id="boat-flow-marina"] ::-webkit-scrollbar {
+main[data-local-boat-native] ::-webkit-scrollbar {
   width: 4px;
   height: 0;
 }
-main[data-product-id="boat-flow-marina"] ::-webkit-scrollbar-track {
+main[data-local-boat-native] ::-webkit-scrollbar-track {
   background: hsla(0, 0%, 85%, 0.28);
   border-radius: 100px;
   margin-right: 16px;
@@ -3326,15 +3326,14 @@ main[data-product-id="boat-flow-marina"] ::-webkit-scrollbar-track {
   margin-bottom: 0;
   background-clip: content-box;
 }
-main[data-product-id="boat-flow-marina"] ::-webkit-scrollbar-thumb {
+main[data-local-boat-native] ::-webkit-scrollbar-thumb {
   border-radius: 100px;
   background: #b3c0c8;
 }
-main[data-product-id="boat-flow-marina"]
-  ::-webkit-scrollbar-thumb:window-inactive {
+main[data-local-boat-native] ::-webkit-scrollbar-thumb:window-inactive {
   background: #b3c0c8;
 }
-main[data-product-id="boat-flow-marina"] {
+main[data-local-boat-native] {
   background: #fff;
   font-size: 14px;
   font-weight: 400;
@@ -3342,39 +3341,37 @@ main[data-product-id="boat-flow-marina"] {
   color: #000;
   height: 100%;
 }
-main[data-product-id="boat-flow-marina"],
-main[data-product-id="boat-flow-marina"] *,
-main[data-product-id="boat-flow-marina"],
-main[data-product-id="boat-flow-marina"] h1,
-main[data-product-id="boat-flow-marina"] h2,
-main[data-product-id="boat-flow-marina"] h3,
-main[data-product-id="boat-flow-marina"] h4,
-main[data-product-id="boat-flow-marina"] h5 {
+main[data-local-boat-native],
+main[data-local-boat-native] *,
+main[data-local-boat-native],
+main[data-local-boat-native] h1,
+main[data-local-boat-native] h2,
+main[data-local-boat-native] h3,
+main[data-local-boat-native] h4,
+main[data-local-boat-native] h5 {
   font-family: BoatMarinaIzmir;
 }
-main[data-product-id="boat-flow-marina"],
-main[data-product-id="boat-flow-marina"] * {
+main[data-local-boat-native],
+main[data-local-boat-native] * {
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
   outline: none !important;
 }
-main[data-product-id="boat-flow-marina"]
-  .modalContent::-webkit-scrollbar-track {
+main[data-local-boat-native] .modalContent::-webkit-scrollbar-track {
   margin-top: 22px;
   margin-bottom: 22px;
 }
-main[data-product-id="boat-flow-marina"]
-  .country-selector__list::-webkit-scrollbar-track {
+main[data-local-boat-native] .country-selector__list::-webkit-scrollbar-track {
   margin-top: 6px;
   margin-bottom: 6px;
 }
-main[data-product-id="boat-flow-marina"] a,
-main[data-product-id="boat-flow-marina"] button,
-main[data-product-id="boat-flow-marina"] input,
-main[data-product-id="boat-flow-marina"] select,
-main[data-product-id="boat-flow-marina"] textarea {
+main[data-local-boat-native] a,
+main[data-local-boat-native] button,
+main[data-local-boat-native] input,
+main[data-local-boat-native] select,
+main[data-local-boat-native] textarea {
   text-decoration: none;
 }
-main[data-product-id="boat-flow-marina"] .page-inbound {
+main[data-local-boat-native] .page-inbound {
   background: #f1f4f6;
   position: relative;
   display: flex;
@@ -3383,7 +3380,7 @@ main[data-product-id="boat-flow-marina"] .page-inbound {
   justify-content: space-between;
   flex: 1 1 auto;
 }
-main[data-product-id="boat-flow-marina"] .page-inbound:after {
+main[data-local-boat-native] .page-inbound:after {
   background: #f1f4f6;
   position: fixed;
   content: "";
@@ -3393,18 +3390,18 @@ main[data-product-id="boat-flow-marina"] .page-inbound:after {
   top: 0;
   z-index: -99999;
 }
-main[data-product-id="boat-flow-marina"] .containerMini {
+main[data-local-boat-native] .containerMini {
   max-width: 544px;
   margin: 0 auto;
   width: 100%;
 }
-main[data-product-id="boat-flow-marina"] .stepQuote {
+main[data-local-boat-native] .stepQuote {
   margin: 0 0 100px 0;
 }
-main[data-product-id="boat-flow-marina"] .stepQuote .logo {
+main[data-local-boat-native] .stepQuote .logo {
   margin-bottom: 40px;
 }
-main[data-product-id="boat-flow-marina"] .boxForm {
+main[data-local-boat-native] .boxForm {
   background: #fff;
   border-radius: 24px;
   padding: 40px;
@@ -3414,16 +3411,16 @@ main[data-product-id="boat-flow-marina"] .boxForm {
   -webkit-transform: translateZ(0);
 }
 @media (max-width: 1220px) {
-  main[data-product-id="boat-flow-marina"] .boxForm {
+  main[data-local-boat-native] .boxForm {
     padding: 32px 40px;
   }
 }
 @media (max-width: 550px) {
-  main[data-product-id="boat-flow-marina"] .boxForm {
+  main[data-local-boat-native] .boxForm {
     padding: 32px 16px 32px;
   }
 }
-main[data-product-id="boat-flow-marina"] .boxForm_heading {
+main[data-local-boat-native] .boxForm_heading {
   font-weight: 500;
   font-size: 40px;
   line-height: 48px;
@@ -3432,29 +3429,29 @@ main[data-product-id="boat-flow-marina"] .boxForm_heading {
   margin: 0 auto 32px auto;
 }
 @media (max-width: 1220px) {
-  main[data-product-id="boat-flow-marina"] .boxForm_heading {
+  main[data-local-boat-native] .boxForm_heading {
     font-size: 32px;
     line-height: 40px;
   }
 }
-main[data-product-id="boat-flow-marina"] .boxForm_header {
+main[data-local-boat-native] .boxForm_header {
   display: flex;
 }
-main[data-product-id="boat-flow-marina"] .radio_group {
+main[data-local-boat-native] .radio_group {
   display: flex;
   margin: -6px;
   flex-wrap: wrap;
 }
-main[data-product-id="boat-flow-marina"] .radio_group > * {
+main[data-local-boat-native] .radio_group > * {
   margin: 6px;
 }
-main[data-product-id="boat-flow-marina"] .logo a img {
+main[data-local-boat-native] .logo a img {
   margin-right: 0 !important;
 }
-main[data-product-id="boat-flow-marina"] .form_radio_btn input[type="radio"] {
+main[data-local-boat-native] .form_radio_btn input[type="radio"] {
   display: none;
 }
-main[data-product-id="boat-flow-marina"] .form_radio_btn label {
+main[data-local-boat-native] .form_radio_btn label {
   cursor: pointer;
   padding: 0 20px;
   height: 48px;
@@ -3472,10 +3469,10 @@ main[data-product-id="boat-flow-marina"] .form_radio_btn label {
   transition: 0.1s;
   justify-content: center;
 }
-main[data-product-id="boat-flow-marina"] .form_radio_btn label img {
+main[data-local-boat-native] .form_radio_btn label img {
   height: 16px;
 }
-main[data-product-id="boat-flow-marina"]
+main[data-local-boat-native]
   .form_radio_btn
   input[type="radio"]:checked
   + label {
@@ -3483,13 +3480,30 @@ main[data-product-id="boat-flow-marina"]
   border-color: #f1f4f6;
   color: #141414;
 }
-main[data-product-id="boat-flow-marina"] .form_radio_btn label:focus,
-main[data-product-id="boat-flow-marina"] .form_radio_btn label:hover {
+main[data-local-boat-native] .form_radio_btn label:focus,
+main[data-local-boat-native] .form_radio_btn label:hover {
   color: #5927ff;
   border: 1px solid #5927ff;
   box-shadow: 0 0 0 3px rgba(89, 39, 255, 0.15);
 }
-main[data-product-id="boat-flow-marina"] .reminder {
+/* Native BoatMaterialHull grid; keep source order before mobile chip rules. */
+main[data-local-boat-native] .col-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+main[data-local-boat-native] .col-2,
+main[data-local-boat-native] .col-2.port-flag {
+  grid-gap: 12px;
+}
+main[data-local-boat-native] .col-2 .chip,
+main[data-local-boat-native] .col-2 label {
+  height: 56px;
+}
+main[data-local-boat-native] .centered label {
+  text-align: center;
+  justify-content: center;
+}
+main[data-local-boat-native] .reminder {
   font-style: normal;
   font-weight: 400;
   font-size: 12px;
@@ -3502,21 +3516,21 @@ main[data-product-id="boat-flow-marina"] .reminder {
   margin: 16px auto 0;
 }
 @media (max-width: 550px) {
-  main[data-product-id="boat-flow-marina"] .reminder {
+  main[data-local-boat-native] .reminder {
     font-weight: 400;
     font-size: 12px;
     line-height: 16px;
   }
 }
-main[data-product-id="boat-flow-marina"] .reminder svg {
+main[data-local-boat-native] .reminder svg {
   flex-shrink: 0;
   top: 3px;
 }
-main[data-product-id="boat-flow-marina"] section.conctactUs {
+main[data-local-boat-native] section.conctactUs {
   position: relative;
   height: 100%;
 }
-main[data-product-id="boat-flow-marina"] section.conctactUs a {
+main[data-local-boat-native] section.conctactUs a {
   display: flex;
   font-weight: 500;
   font-size: 14px;
@@ -3532,83 +3546,83 @@ main[data-product-id="boat-flow-marina"] section.conctactUs a {
   margin: 0 auto;
   transition: 0.1s;
 }
-main[data-product-id="boat-flow-marina"] section.conctactUs a span {
+main[data-local-boat-native] section.conctactUs a span {
   border-bottom: 1px solid #526c82;
   font-weight: 500;
 }
-main[data-product-id="boat-flow-marina"] section.conctactUs a span:hover,
-main[data-product-id="boat-flow-marina"] section.conctactUs a span:hover span {
+main[data-local-boat-native] section.conctactUs a span:hover,
+main[data-local-boat-native] section.conctactUs a span:hover span {
   opacity: 1;
 }
-main[data-product-id="boat-flow-marina"] section.conctactUs a svg {
+main[data-local-boat-native] section.conctactUs a svg {
   margin: 0 8px 0 0;
 }
-main[data-product-id="boat-flow-marina"] section.conctactUs a:hover {
+main[data-local-boat-native] section.conctactUs a:hover {
   color: #526c82;
 }
-main[data-product-id="boat-flow-marina"] i {
+main[data-local-boat-native] i {
   flex-shrink: 0;
 }
-main[data-product-id="boat-flow-marina"]
+main[data-local-boat-native]
   input[type="date"]::-webkit-calendar-picker-indicator {
   opacity: 0;
 }
-main[data-product-id="boat-flow-marina"] .form_radio_btn label img {
+main[data-local-boat-native] .form_radio_btn label img {
   margin-right: 8px;
   height: auto;
   width: 24px;
   display: block !important;
 }
-main[data-product-id="boat-flow-marina"] .headerBlock_rr .logo {
+main[data-local-boat-native] .headerBlock_rr .logo {
   position: relative;
   max-width: 220px;
   margin-left: auto;
   margin-right: auto;
 }
-main[data-product-id="boat-flow-marina"] .headerBlock_rr .return_rr {
+main[data-local-boat-native] .headerBlock_rr .return_rr {
   position: absolute;
   cursor: pointer;
   margin-top: 3px;
 }
-main[data-product-id="boat-flow-marina"] .headerBlock_rr .return_rr path {
+main[data-local-boat-native] .headerBlock_rr .return_rr path {
   transition: 0.1s;
 }
-main[data-product-id="boat-flow-marina"] .headerBlock_rr .return_rr:hover path {
+main[data-local-boat-native] .headerBlock_rr .return_rr:hover path {
   fill: rgba(82, 108, 130, 0.8);
 }
-main[data-product-id="boat-flow-marina"] .headerBlock_rr + .boxForm {
+main[data-local-boat-native] .headerBlock_rr + .boxForm {
   margin-top: 72px;
 }
 @media (max-width: 550px) {
-  main[data-product-id="boat-flow-marina"] .headerBlock_rr + .boxForm {
+  main[data-local-boat-native] .headerBlock_rr + .boxForm {
     margin-top: 48px;
   }
 }
-main[data-product-id="boat-flow-marina"] .or-phone {
+main[data-local-boat-native] .or-phone {
   font-size: 18px;
   line-height: 28px;
   text-align: center;
   color: #1c1c1c;
   margin-bottom: 24px;
 }
-main[data-product-id="boat-flow-marina"] .overflow-off {
+main[data-local-boat-native] .overflow-off {
   overflow: hidden;
 }
-main[data-product-id="boat-flow-marina"] .logo_add {
+main[data-local-boat-native] .logo_add {
   -webkit-transform-origin: 50% 51%;
   will-change: transform;
   -webkit-backface-visibility: hidden;
   -webkit-transform-style: preserve-3d;
 }
-main[data-product-id="boat-flow-marina"] .contact-form {
+main[data-local-boat-native] .contact-form {
   max-width: 416px;
   width: 100%;
   margin: 0 auto;
 }
-main[data-product-id="boat-flow-marina"] strong {
+main[data-local-boat-native] strong {
   font-weight: 600;
 }
-main[data-product-id="boat-flow-marina"] .maskInp {
+main[data-local-boat-native] .maskInp {
   background-color: #f1f4f6;
   border-radius: 12px;
   border: 1px solid #f1f4f6;
@@ -3630,42 +3644,42 @@ main[data-product-id="boat-flow-marina"] .maskInp {
   margin: 0 auto;
   max-width: 416px;
 }
-main[data-product-id="boat-flow-marina"] .maskInp,
-main[data-product-id="boat-flow-marina"] .maskInp .flex-1 {
+main[data-local-boat-native] .maskInp,
+main[data-local-boat-native] .maskInp .flex-1 {
   width: 100%;
 }
-main[data-product-id="boat-flow-marina"] .maskInp:hover {
+main[data-local-boat-native] .maskInp:hover {
   border: 1px solid #dae2e8;
   box-shadow: 0 0 0 4px #ebf4ff;
 }
-main[data-product-id="boat-flow-marina"] .maskInp.focus,
-main[data-product-id="boat-flow-marina"] .maskInp:hover {
+main[data-local-boat-native] .maskInp.focus,
+main[data-local-boat-native] .maskInp:hover {
   background: #fff;
   background-position: right 20px center;
 }
-main[data-product-id="boat-flow-marina"] .maskInp.focus {
+main[data-local-boat-native] .maskInp.focus {
   border: 1px solid rgba(43, 39, 255, 0.8);
   box-shadow: 0 0 0 4px rgba(43, 39, 255, 0.15);
 }
-main[data-product-id="boat-flow-marina"] .maskInp:active {
+main[data-local-boat-native] .maskInp:active {
   border: 1px solid #dae2e8;
   box-shadow: none;
   background-color: #fff;
   background-position: right 20px center;
 }
-main[data-product-id="boat-flow-marina"] .maskInp .country-selector {
+main[data-local-boat-native] .maskInp .country-selector {
   min-height: 80px;
   position: relative;
 }
-main[data-product-id="boat-flow-marina"] .maskInp .country-selector,
-main[data-product-id="boat-flow-marina"] .maskInp .country-selector input {
+main[data-local-boat-native] .maskInp .country-selector,
+main[data-local-boat-native] .maskInp .country-selector input {
   height: 80px;
   border: none;
   background: none;
   display: flex;
   cursor: pointer;
 }
-main[data-product-id="boat-flow-marina"] .maskInp .country-selector input {
+main[data-local-boat-native] .maskInp .country-selector input {
   box-shadow: none;
   padding-left: 24px;
   align-items: center;
@@ -3677,37 +3691,34 @@ main[data-product-id="boat-flow-marina"] .maskInp .country-selector input {
   max-width: 96px;
 }
 @media (max-width: 550px) {
-  main[data-product-id="boat-flow-marina"] .maskInp .country-selector input {
+  main[data-local-boat-native] .maskInp .country-selector input {
     font-size: 22px;
   }
 }
-main[data-product-id="boat-flow-marina"]
-  .maskInp
-  .country-selector
-  input::placeholder {
+main[data-local-boat-native] .maskInp .country-selector input::placeholder {
   color: #1c1c1c;
 }
-main[data-product-id="boat-flow-marina"]
+main[data-local-boat-native]
   .maskInp
   .country-selector
   input::-webkit-input-placeholder {
   color: #1c1c1c;
 }
-main[data-product-id="boat-flow-marina"]
+main[data-local-boat-native]
   .maskInp
   .country-selector
   input::-moz-placeholder {
   color: #1c1c1c;
 }
-main[data-product-id="boat-flow-marina"] .maskInp .country-selector__label {
+main[data-local-boat-native] .maskInp .country-selector__label {
   display: none;
 }
-main[data-product-id="boat-flow-marina"] .maskInp .country-selector__toggle {
+main[data-local-boat-native] .maskInp .country-selector__toggle {
   right: -4px;
   display: flex;
   align-items: center;
 }
-main[data-product-id="boat-flow-marina"] .maskInp .country-selector__list {
+main[data-local-boat-native] .maskInp .country-selector__list {
   background: #fff;
   border: 1px solid rgba(82, 108, 130, 0.2);
   border-radius: 12px;
@@ -3721,10 +3732,7 @@ main[data-product-id="boat-flow-marina"] .maskInp .country-selector__list {
   margin-top: 4px;
   width: 100%;
 }
-main[data-product-id="boat-flow-marina"]
-  .maskInp
-  .vue-recycle-scroller__item-view
-  button {
+main[data-local-boat-native] .maskInp .vue-recycle-scroller__item-view button {
   padding: 16px;
   border: none;
   border-bottom: 1px solid #dae2e8;
@@ -3744,33 +3752,33 @@ main[data-product-id="boat-flow-marina"]
   justify-items: start;
   justify-content: start;
 }
-main[data-product-id="boat-flow-marina"]
+main[data-local-boat-native]
   .maskInp
   .vue-recycle-scroller__item-view
   button
   .country-selector__list__item__calling-code {
   color: #1c1c1c;
 }
-main[data-product-id="boat-flow-marina"]
+main[data-local-boat-native]
   .maskInp
   .vue-recycle-scroller__item-view
   button:hover {
   background: rgba(221, 221, 236, 0.3);
   color: #5927ff;
 }
-main[data-product-id="boat-flow-marina"]
+main[data-local-boat-native]
   .maskInp
   .vue-recycle-scroller__item-view
   button
   .country-selector__list__item__calling-code {
   color: #5927ff;
 }
-main[data-product-id="boat-flow-marina"] .maskInp .input-tel {
+main[data-local-boat-native] .maskInp .input-tel {
   height: 80px;
   min-height: 80px;
   background-position: right 20px center !important;
 }
-main[data-product-id="boat-flow-marina"] .maskInp .input-tel__input {
+main[data-local-boat-native] .maskInp .input-tel__input {
   background: none;
   border: none;
   box-shadow: none;
@@ -3783,46 +3791,44 @@ main[data-product-id="boat-flow-marina"] .maskInp .input-tel__input {
   width: 100%;
 }
 @media (max-width: 550px) {
-  main[data-product-id="boat-flow-marina"] .maskInp .input-tel__input {
+  main[data-local-boat-native] .maskInp .input-tel__input {
     font-size: 22px;
   }
 }
-main[data-product-id="boat-flow-marina"] .maskInp_mini {
+main[data-local-boat-native] .maskInp_mini {
   gap: 0;
 }
-main[data-product-id="boat-flow-marina"] .maskInp_mini .country-selector {
+main[data-local-boat-native] .maskInp_mini .country-selector {
   height: 56px;
   min-height: 56px;
 }
-main[data-product-id="boat-flow-marina"] .maskInp_mini .country-selector input {
+main[data-local-boat-native] .maskInp_mini .country-selector input {
   height: 56px;
   font-size: 16px;
   max-width: 74px;
 }
-main[data-product-id="boat-flow-marina"] .maskInp_mini .input-tel {
+main[data-local-boat-native] .maskInp_mini .input-tel {
   height: 56px;
   min-height: 56px;
 }
-main[data-product-id="boat-flow-marina"] .maskInp_mini .input-tel__input {
+main[data-local-boat-native] .maskInp_mini .input-tel__input {
   height: 56px;
   font-size: 16px;
 }
-main[data-product-id="boat-flow-marina"] .maskInp.error {
+main[data-local-boat-native] .maskInp.error {
   border: 1px solid #f85836;
   background-color: #fff;
 }
-main[data-product-id="boat-flow-marina"] .maskInp.error input {
+main[data-local-boat-native] .maskInp.error input {
   border: none !important;
 }
-main[data-product-id="boat-flow-marina"]
-  .vue-phone-number-input
-  .select-country-container {
+main[data-local-boat-native] .vue-phone-number-input .select-country-container {
   flex: 0 0 102px;
   width: 102px;
   min-width: 102px;
   max-width: 102px;
 }
-main[data-product-id="boat-flow-marina"]
+main[data-local-boat-native]
   .vue-phone-number-input.maskInp_mini
   .select-country-container {
   flex: 0 0 92px;
@@ -3830,7 +3836,7 @@ main[data-product-id="boat-flow-marina"]
   min-width: 92px;
   max-width: 92px;
 }
-main[data-product-id="boat-flow-marina"]
+main[data-local-boat-native]
   .maskInp
   .country-selector
   .vue-recycle-scroller__item-view
@@ -3845,7 +3851,7 @@ main[data-product-id="boat-flow-marina"]
   color: #5927ff;
   font-weight: 500;
 }
-main[data-product-id="boat-flow-marina"]
+main[data-local-boat-native]
   .maskInp
   .country-selector
   .vue-recycle-scroller__item-view
@@ -3853,47 +3859,47 @@ main[data-product-id="boat-flow-marina"]
   .country-selector__list__item__calling-code {
   color: #5927ff;
 }
-main[data-product-id="boat-flow-marina"] .vue-recycle-scroller__item-view {
+main[data-local-boat-native] .vue-recycle-scroller__item-view {
   margin-top: -1px;
 }
-main[data-product-id="boat-flow-marina"] .maskInp ::-webkit-input-placeholder {
+main[data-local-boat-native] .maskInp ::-webkit-input-placeholder {
   color: rgba(82, 108, 130, 0.8);
 }
-main[data-product-id="boat-flow-marina"] .dots-text {
+main[data-local-boat-native] .dots-text {
   text-align: left;
 }
-main[data-product-id="boat-flow-marina"] .error input,
-main[data-product-id="boat-flow-marina"] .error textarea {
+main[data-local-boat-native] .error input,
+main[data-local-boat-native] .error textarea {
   border: 1px solid #f85836 !important;
   background-color: #fff;
 }
-main[data-product-id="boat-flow-marina"] .error label {
+main[data-local-boat-native] .error label {
   color: #f85836 !important;
   top: 16px;
 }
-main[data-product-id="boat-flow-marina"] .clearInput {
+main[data-local-boat-native] .clearInput {
   margin: 0;
   border: none;
   right: 21px;
   top: 26%;
   margin-top: 0 !important;
 }
-main[data-product-id="boat-flow-marina"] .clearInput {
+main[data-local-boat-native] .clearInput {
   background: url(/qic-product-assets/2a5d1cd128b7497949c1.svg) no-repeat 50%;
   position: absolute;
   width: 24px;
   height: 24px;
   cursor: pointer;
 }
-main[data-product-id="boat-flow-marina"].rtl .clearInput,
-main[data-product-id="boat-flow-marina"] .rtl .clearInput,
-main[data-product-id="boat-flow-marina"].rtl ~ .popup .clearInput,
-main[data-product-id="boat-flow-marina"] .rtl ~ .popup .clearInput {
+main[data-local-boat-native].rtl .clearInput,
+main[data-local-boat-native] .rtl .clearInput,
+main[data-local-boat-native].rtl ~ .popup .clearInput,
+main[data-local-boat-native] .rtl ~ .popup .clearInput {
   right: inherit;
   left: 20px;
 }
-main[data-product-id="boat-flow-marina"] .btn,
-main[data-product-id="boat-flow-marina"] a.btn {
+main[data-local-boat-native] .btn,
+main[data-local-boat-native] a.btn {
   background: #5927ff;
   border-radius: 12px;
   height: 80px;
@@ -3914,23 +3920,23 @@ main[data-product-id="boat-flow-marina"] a.btn {
   direction: ltr;
 }
 @media (min-width: 1200px) {
-  main[data-product-id="boat-flow-marina"] .btn:hover,
-  main[data-product-id="boat-flow-marina"] a.btn:hover {
+  main[data-local-boat-native] .btn:hover,
+  main[data-local-boat-native] a.btn:hover {
     opacity: 0.9;
   }
 }
-main[data-product-id="boat-flow-marina"] .btn:active,
-main[data-product-id="boat-flow-marina"] a.btn:active {
+main[data-local-boat-native] .btn:active,
+main[data-local-boat-native] a.btn:active {
   transform: scale(0.97);
   opacity: 1;
 }
-main[data-product-id="boat-flow-marina"] .btn svg {
+main[data-local-boat-native] .btn svg {
   margin: 0 0 0 9px;
   transition: 0.1s;
   position: relative;
   top: 2px;
 }
-main[data-product-id="boat-flow-marina"] a.btnWhatsapp {
+main[data-local-boat-native] a.btnWhatsapp {
   background: #58af32;
   border-radius: 12px;
   display: flex;
@@ -3944,44 +3950,44 @@ main[data-product-id="boat-flow-marina"] a.btnWhatsapp {
   align-items: center;
   transition: 0.1s;
 }
-main[data-product-id="boat-flow-marina"] a.btnWhatsapp:hover {
+main[data-local-boat-native] a.btnWhatsapp:hover {
   opacity: 0.9;
 }
-main[data-product-id="boat-flow-marina"] a.btnWhatsapp:active {
+main[data-local-boat-native] a.btnWhatsapp:active {
   transform: scale(0.9);
 }
-main[data-product-id="boat-flow-marina"] a.btnWhatsapp .wa {
+main[data-local-boat-native] a.btnWhatsapp .wa {
   height: 32px;
   width: 32px;
   background: url(/qic-product-assets/c9bd8a926069a695e79e.svg) no-repeat 50%;
   margin-right: 5px;
 }
 @media (max-width: 550px) {
-  main[data-product-id="boat-flow-marina"] .btn,
-  main[data-product-id="boat-flow-marina"] a.btn {
+  main[data-local-boat-native] .btn,
+  main[data-local-boat-native] a.btn {
     width: 100%;
     min-width: 0;
   }
-  main[data-product-id="boat-flow-marina"] a.btnWhatsapp {
+  main[data-local-boat-native] a.btnWhatsapp {
     height: 56px;
   }
 }
-main[data-product-id="boat-flow-marina"].rtl .btn,
-main[data-product-id="boat-flow-marina"] .rtl .btn,
-main[data-product-id="boat-flow-marina"].rtl a.btn,
-main[data-product-id="boat-flow-marina"] .rtl a.btn {
+main[data-local-boat-native].rtl .btn,
+main[data-local-boat-native] .rtl .btn,
+main[data-local-boat-native].rtl a.btn,
+main[data-local-boat-native] .rtl a.btn {
   padding: 0 41px;
 }
-main[data-product-id="boat-flow-marina"] ::-webkit-calendar-picker-indicator,
-main[data-product-id="boat-flow-marina"] ::-webkit-inner-spin-button {
+main[data-local-boat-native] ::-webkit-calendar-picker-indicator,
+main[data-local-boat-native] ::-webkit-inner-spin-button {
   display: none !important;
 }
-main[data-product-id="boat-flow-marina"] a.btnWhatsapp {
+main[data-local-boat-native] a.btnWhatsapp {
   max-width: 416px;
   width: 100%;
   margin: 0 auto;
 }
-main[data-product-id="boat-flow-marina"] .popup {
+main[data-local-boat-native] .popup {
   background: #fff;
   border-radius: 24px;
   z-index: 9001;
@@ -3995,10 +4001,10 @@ main[data-product-id="boat-flow-marina"] .popup {
   height: -moz-max-content;
   height: max-content;
 }
-main[data-product-id="boat-flow-marina"] .popup {
+main[data-local-boat-native] .popup {
   max-width: 464px;
 }
-main[data-product-id="boat-flow-marina"] .bgPopup {
+main[data-local-boat-native] .bgPopup {
   background: rgba(0, 0, 0, 0.7);
   backdrop-filter: blur(12px);
   display: block;
@@ -4009,15 +4015,15 @@ main[data-product-id="boat-flow-marina"] .bgPopup {
   width: 100%;
   z-index: 9000;
 }
-main[data-product-id="boat-flow-marina"] .modalContent {
+main[data-local-boat-native] .modalContent {
   padding: 40px;
 }
 @media (max-width: 550px) {
-  main[data-product-id="boat-flow-marina"] .modalContent {
+  main[data-local-boat-native] .modalContent {
     padding: 32px;
   }
 }
-main[data-product-id="boat-flow-marina"] .modalContent .reminder {
+main[data-local-boat-native] .modalContent .reminder {
   font-style: normal;
   font-weight: 400;
   font-size: 12px;
@@ -4028,32 +4034,32 @@ main[data-product-id="boat-flow-marina"] .modalContent .reminder {
   grid-template-columns: repeat(2, auto);
   gap: 12px;
 }
-main[data-product-id="boat-flow-marina"] .modalContent .closeBlock {
+main[data-local-boat-native] .modalContent .closeBlock {
   display: flex;
   justify-content: flex-end;
 }
-main[data-product-id="boat-flow-marina"] .modalContent .close {
+main[data-local-boat-native] .modalContent .close {
   width: 24px;
   height: 24px;
   cursor: pointer;
   right: 24px;
   top: 16px;
 }
-main[data-product-id="boat-flow-marina"] .modalContent .close:hover {
+main[data-local-boat-native] .modalContent .close:hover {
   opacity: 0.7;
 }
-main[data-product-id="boat-flow-marina"] .modalContent .modal_titleForm {
+main[data-local-boat-native] .modalContent .modal_titleForm {
   font-size: 40px;
   line-height: 48px;
   margin: 0 0 24px 0;
   font-weight: 500;
 }
-main[data-product-id="boat-flow-marina"] .modalContent .modal_titleForm {
+main[data-local-boat-native] .modalContent .modal_titleForm {
   text-align: center;
   letter-spacing: -0.02em;
   color: #141414;
 }
-main[data-product-id="boat-flow-marina"] .helpDesc {
+main[data-local-boat-native] .helpDesc {
   font-weight: 400;
   font-size: 18px;
   line-height: 28px;
@@ -4062,10 +4068,10 @@ main[data-product-id="boat-flow-marina"] .helpDesc {
   color: #141414;
   margin-bottom: 24px;
 }
-main[data-product-id="boat-flow-marina"] .helpForm .modal_titleForm {
+main[data-local-boat-native] .helpForm .modal_titleForm {
   margin-bottom: 40px;
 }
-main[data-product-id="boat-flow-marina"] .or {
+main[data-local-boat-native] .or {
   position: relative;
   margin: 24px auto;
   display: flex;
@@ -4075,7 +4081,7 @@ main[data-product-id="boat-flow-marina"] .or {
   background: #fff;
   align-items: center;
 }
-main[data-product-id="boat-flow-marina"] .or:before {
+main[data-local-boat-native] .or:before {
   position: absolute;
   content: "";
   height: 1px;
@@ -4083,7 +4089,7 @@ main[data-product-id="boat-flow-marina"] .or:before {
   background: #d5dde3;
   max-width: 397px;
 }
-main[data-product-id="boat-flow-marina"] .or span {
+main[data-local-boat-native] .or span {
   display: table;
   background: #fff;
   padding: 0 19px;
@@ -4097,24 +4103,24 @@ main[data-product-id="boat-flow-marina"] .or span {
   color: rgba(82, 108, 130, 0.8);
   text-transform: uppercase;
 }
-main[data-product-id="boat-flow-marina"] .helpForm .btn {
+main[data-local-boat-native] .helpForm .btn {
   margin-bottom: 16px;
 }
-main[data-product-id="boat-flow-marina"] .helpForm .btn {
+main[data-local-boat-native] .helpForm .btn {
   font-size: 18px;
 }
-main[data-product-id="boat-flow-marina"] .group-popup {
+main[data-local-boat-native] .group-popup {
   display: grid;
   grid-template-columns: repeat(2, auto);
   gap: 16px;
 }
-main[data-product-id="boat-flow-marina"] .group-popup .btn {
+main[data-local-boat-native] .group-popup .btn {
   min-width: 121px;
   width: 121px;
   height: 56px;
 }
 @media (max-width: 550px) {
-  main[data-product-id="boat-flow-marina"] .popup {
+  main[data-local-boat-native] .popup {
     background: #fff;
     border-radius: 24px 24px 0 0;
     z-index: 9999;
@@ -4124,63 +4130,63 @@ main[data-product-id="boat-flow-marina"] .group-popup .btn {
     width: 100%;
     top: inherit;
   }
-  main[data-product-id="boat-flow-marina"] .helpDesc {
+  main[data-local-boat-native] .helpDesc {
     font-size: 16px;
   }
-  main[data-product-id="boat-flow-marina"] .group-popup {
+  main[data-local-boat-native] .group-popup {
     display: block;
     gap: 16px;
   }
-  main[data-product-id="boat-flow-marina"] .group-popup .btn {
+  main[data-local-boat-native] .group-popup .btn {
     max-width: 100%;
     width: 100%;
   }
-  main[data-product-id="boat-flow-marina"] .modalContent {
+  main[data-local-boat-native] .modalContent {
     padding: 32px 16px;
   }
-  main[data-product-id="boat-flow-marina"] .modalContent .modal_titleForm {
+  main[data-local-boat-native] .modalContent .modal_titleForm {
     font-size: 32px;
     line-height: 40px;
   }
-  main[data-product-id="boat-flow-marina"] .modalContent .btn {
+  main[data-local-boat-native] .modalContent .btn {
     height: 72px;
     width: 100%;
     margin-top: 16px;
   }
-  main[data-product-id="boat-flow-marina"] .helpForm .modal_titleForm {
+  main[data-local-boat-native] .helpForm .modal_titleForm {
     margin-bottom: 32px;
   }
 }
-main[data-product-id="boat-flow-marina"].rtl .modalContent,
-main[data-product-id="boat-flow-marina"] .rtl .modalContent {
+main[data-local-boat-native].rtl .modalContent,
+main[data-local-boat-native] .rtl .modalContent {
   direction: rtl;
 }
-main[data-product-id="boat-flow-marina"].rtl ~ .popup .btn,
-main[data-product-id="boat-flow-marina"] .rtl ~ .popup .btn {
+main[data-local-boat-native].rtl ~ .popup .btn,
+main[data-local-boat-native] .rtl ~ .popup .btn {
   font-family: BoatMarinaURWGeometricArabic !important;
 }
-main[data-product-id="boat-flow-marina"].rtl ~ .popup .modalContent,
-main[data-product-id="boat-flow-marina"] .rtl ~ .popup .modalContent {
+main[data-local-boat-native].rtl ~ .popup .modalContent,
+main[data-local-boat-native] .rtl ~ .popup .modalContent {
   direction: rtl;
 }
-main[data-product-id="boat-flow-marina"].rtl ~ .popup .modalContent *,
-main[data-product-id="boat-flow-marina"] .rtl ~ .popup .modalContent * {
+main[data-local-boat-native].rtl ~ .popup .modalContent *,
+main[data-local-boat-native] .rtl ~ .popup .modalContent * {
   font-family: BoatMarinaURWGeometricArabic !important;
 }
-main[data-product-id="boat-flow-marina"] .progress {
+main[data-local-boat-native] .progress {
   margin: 20px 0 32px;
 }
 @media (max-width: 1220px) {
-  main[data-product-id="boat-flow-marina"] .progress {
+  main[data-local-boat-native] .progress {
     margin: 20px 0 24px;
   }
 }
 @media (max-width: 550px) {
-  main[data-product-id="boat-flow-marina"] .progress {
+  main[data-local-boat-native] .progress {
     margin: 20px 24px 24px;
   }
 }
-main[data-product-id="boat-flow-marina"] .scale-progress {
+main[data-local-boat-native] .scale-progress {
   background: rgba(82, 108, 130, 0.1);
   width: 100%;
   height: 8px;
@@ -4188,11 +4194,11 @@ main[data-product-id="boat-flow-marina"] .scale-progress {
   overflow: hidden;
   position: relative;
 }
-main[data-product-id="boat-flow-marina"] .scale-progress .light {
+main[data-local-boat-native] .scale-progress .light {
   background: #9bf1ad;
 }
-main[data-product-id="boat-flow-marina"] .scale-progress .green,
-main[data-product-id="boat-flow-marina"] .scale-progress .light {
+main[data-local-boat-native] .scale-progress .green,
+main[data-local-boat-native] .scale-progress .light {
   border-radius: 50px;
   height: 100%;
   position: absolute;
@@ -4201,7 +4207,7 @@ main[data-product-id="boat-flow-marina"] .scale-progress .light {
   font-size: 0;
   transition: 1s;
 }
-main[data-product-id="boat-flow-marina"] .scale-progress .green {
+main[data-local-boat-native] .scale-progress .green {
   background: #57c863;
 }
 @keyframes boat-marina-wave {
@@ -4213,63 +4219,63 @@ main[data-product-id="boat-flow-marina"] .scale-progress .green {
   }
 }
 @media (max-width: 550px) {
-  main[data-product-id="boat-flow-marina"] .form_radio_btn label {
+  main[data-local-boat-native] .form_radio_btn label {
     height: 52px;
     font-size: 14px;
   }
-  main[data-product-id="boat-flow-marina"] .headerBlock_rr {
+  main[data-local-boat-native] .headerBlock_rr {
     margin-bottom: 60px;
   }
-  main[data-product-id="boat-flow-marina"] .headerBlock_rr .return_rr {
+  main[data-local-boat-native] .headerBlock_rr .return_rr {
     margin-left: 24px;
   }
-  main[data-product-id="boat-flow-marina"] .helpDesc,
-  main[data-product-id="boat-flow-marina"] .or-phone {
+  main[data-local-boat-native] .helpDesc,
+  main[data-local-boat-native] .or-phone {
     margin-bottom: 16px;
   }
-  main[data-product-id="boat-flow-marina"] .or-phone {
+  main[data-local-boat-native] .or-phone {
     font-size: 16px;
   }
-  main[data-product-id="boat-flow-marina"] .col-1-mobile {
+  main[data-local-boat-native] .col-1-mobile {
     display: grid;
     grid-template-columns: 1fr;
   }
 }
-main[data-product-id="boat-flow-marina"].rtl *,
-main[data-product-id="boat-flow-marina"] .rtl * {
+main[data-local-boat-native].rtl *,
+main[data-local-boat-native] .rtl * {
   font-family: BoatMarinaURWGeometricArabic;
 }
-main[data-product-id="boat-flow-marina"].rtl .form_radio_btn label img,
-main[data-product-id="boat-flow-marina"] .rtl .form_radio_btn label img {
+main[data-local-boat-native].rtl .form_radio_btn label img,
+main[data-local-boat-native] .rtl .form_radio_btn label img {
   margin-right: 0;
   margin-left: 8px;
 }
-main[data-product-id="boat-flow-marina"].rtl .logo,
-main[data-product-id="boat-flow-marina"] .rtl .logo {
+main[data-local-boat-native].rtl .logo,
+main[data-local-boat-native] .rtl .logo {
   direction: ltr;
 }
-main[data-product-id="boat-flow-marina"].rtl .boxForm,
-main[data-product-id="boat-flow-marina"] .rtl .boxForm {
+main[data-local-boat-native].rtl .boxForm,
+main[data-local-boat-native] .rtl .boxForm {
   direction: rtl;
 }
-main[data-product-id="boat-flow-marina"].rtl button.btn,
-main[data-product-id="boat-flow-marina"] .rtl button.btn {
+main[data-local-boat-native].rtl button.btn,
+main[data-local-boat-native] .rtl button.btn {
   direction: ltr;
 }
-main[data-product-id="boat-flow-marina"].rtl section.conctactUs,
-main[data-product-id="boat-flow-marina"] .rtl section.conctactUs {
+main[data-local-boat-native].rtl section.conctactUs,
+main[data-local-boat-native] .rtl section.conctactUs {
   direction: rtl;
 }
-main[data-product-id="boat-flow-marina"].rtl section.conctactUs a img,
-main[data-product-id="boat-flow-marina"] .rtl section.conctactUs a img {
+main[data-local-boat-native].rtl section.conctactUs a img,
+main[data-local-boat-native] .rtl section.conctactUs a img {
   margin: 0 0 0 6px;
 }
-main[data-product-id="boat-flow-marina"].rtl section.conctactUs a svg,
-main[data-product-id="boat-flow-marina"] .rtl section.conctactUs a svg {
+main[data-local-boat-native].rtl section.conctactUs a svg,
+main[data-local-boat-native] .rtl section.conctactUs a svg {
   margin: 0 0 0 8px;
 }
-main[data-product-id="boat-flow-marina"].rtl .logo_add,
-main[data-product-id="boat-flow-marina"] .rtl .logo_add {
+main[data-local-boat-native].rtl .logo_add,
+main[data-local-boat-native] .rtl .logo_add {
   display: grid;
   grid-template-columns: 1fr;
   direction: rtl;
@@ -4277,8 +4283,8 @@ main[data-product-id="boat-flow-marina"] .rtl .logo_add {
   text-align: center;
   padding: 10px;
 }
-main[data-product-id="boat-flow-marina"].rtl i.logoArrow,
-main[data-product-id="boat-flow-marina"] .rtl i.logoArrow {
+main[data-local-boat-native].rtl i.logoArrow,
+main[data-local-boat-native] .rtl i.logoArrow {
   grid-row-start: 1;
   grid-column-end: 3;
   grid-column-start: 1;
@@ -4287,1045 +4293,1045 @@ main[data-product-id="boat-flow-marina"] .rtl i.logoArrow {
   left: -3px;
   transform: rotate(-3deg);
 }
-main[data-product-id="boat-flow-marina"].rtl .logo:hover i.logoArrow,
-main[data-product-id="boat-flow-marina"] .rtl .logo:hover i.logoArrow {
+main[data-local-boat-native].rtl .logo:hover i.logoArrow,
+main[data-local-boat-native] .rtl .logo:hover i.logoArrow {
   left: 0;
 }
-main[data-product-id="boat-flow-marina"].rtl a.btnWhatsapp .wa,
-main[data-product-id="boat-flow-marina"] .rtl a.btnWhatsapp .wa {
+main[data-local-boat-native].rtl a.btnWhatsapp .wa,
+main[data-local-boat-native] .rtl a.btnWhatsapp .wa {
   margin-left: 5px;
   margin-right: 0;
 }
-main[data-product-id="boat-flow-marina"].rtl .contact-form .clearInput,
-main[data-product-id="boat-flow-marina"] .rtl .contact-form .clearInput {
+main[data-local-boat-native].rtl .contact-form .clearInput,
+main[data-local-boat-native] .rtl .contact-form .clearInput {
   right: 20px;
   left: inherit;
 }
-main[data-product-id="boat-flow-marina"].rtl .contact-form label,
-main[data-product-id="boat-flow-marina"] .rtl .contact-form label {
+main[data-local-boat-native].rtl .contact-form label,
+main[data-local-boat-native] .rtl .contact-form label {
   left: 20px;
   right: inherit;
 }
-main[data-product-id="boat-flow-marina"].rtl .contact-form.error div,
-main[data-product-id="boat-flow-marina"] .rtl .contact-form.error div {
+main[data-local-boat-native].rtl .contact-form.error div,
+main[data-local-boat-native] .rtl .contact-form.error div {
   direction: ltr;
 }
-main[data-product-id="boat-flow-marina"].rtl .headerBlock_rr,
-main[data-product-id="boat-flow-marina"] .rtl .headerBlock_rr {
+main[data-local-boat-native].rtl .headerBlock_rr,
+main[data-local-boat-native] .rtl .headerBlock_rr {
   direction: ltr;
 }
-main[data-product-id="boat-flow-marina"].rtl ~ .popup .non-rtl .clearInput,
-main[data-product-id="boat-flow-marina"] .rtl ~ .popup .non-rtl .clearInput {
+main[data-local-boat-native].rtl ~ .popup .non-rtl .clearInput,
+main[data-local-boat-native] .rtl ~ .popup .non-rtl .clearInput {
   right: 20px;
   left: inherit;
 }
-main[data-product-id="boat-flow-marina"].rtl ~ .popup .non-rtl label,
-main[data-product-id="boat-flow-marina"] .rtl ~ .popup .non-rtl label {
+main[data-local-boat-native].rtl ~ .popup .non-rtl label,
+main[data-local-boat-native] .rtl ~ .popup .non-rtl label {
   left: 20px;
   right: inherit;
 }
-main[data-product-id="boat-flow-marina"].rtl ~ .popup .non-rtl.error div,
-main[data-product-id="boat-flow-marina"] .rtl ~ .popup .non-rtl.error div {
+main[data-local-boat-native].rtl ~ .popup .non-rtl.error div,
+main[data-local-boat-native] .rtl ~ .popup .non-rtl.error div {
   direction: ltr;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.be {
+main[data-local-boat-native] .iti-flag.be {
   width: 18px;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ch {
+main[data-local-boat-native] .iti-flag.ch {
   width: 15px;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.mc {
+main[data-local-boat-native] .iti-flag.mc {
   width: 19px;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ne {
+main[data-local-boat-native] .iti-flag.ne {
   width: 18px;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.np {
+main[data-local-boat-native] .iti-flag.np {
   width: 13px;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.va {
+main[data-local-boat-native] .iti-flag.va {
   width: 15px;
 }
 @media only screen and (min-device-pixel-ratio: 2),
   only screen and (min-resolution: 192dpi),
   only screen and (min-resolution: 2dppx) {
-  main[data-product-id="boat-flow-marina"] .iti-flag {
+  main[data-local-boat-native] .iti-flag {
     background-size: 5630px 15px;
   }
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ad {
+main[data-local-boat-native] .iti-flag.ad {
   height: 14px;
   background-position: -22px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ae {
+main[data-local-boat-native] .iti-flag.ae {
   height: 10px;
   background-position: -44px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.af {
+main[data-local-boat-native] .iti-flag.af {
   height: 14px;
   background-position: -66px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ag {
+main[data-local-boat-native] .iti-flag.ag {
   height: 14px;
   background-position: -88px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ai {
+main[data-local-boat-native] .iti-flag.ai {
   height: 10px;
   background-position: -110px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.al {
+main[data-local-boat-native] .iti-flag.al {
   height: 15px;
   background-position: -132px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.am {
+main[data-local-boat-native] .iti-flag.am {
   height: 10px;
   background-position: -154px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ao {
+main[data-local-boat-native] .iti-flag.ao {
   height: 14px;
   background-position: -176px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ar {
+main[data-local-boat-native] .iti-flag.ar {
   height: 13px;
   background-position: -220px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.as {
+main[data-local-boat-native] .iti-flag.as {
   height: 10px;
   background-position: -242px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.at {
+main[data-local-boat-native] .iti-flag.at {
   height: 14px;
   background-position: -264px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.au {
+main[data-local-boat-native] .iti-flag.au {
   height: 10px;
   background-position: -286px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.aw {
+main[data-local-boat-native] .iti-flag.aw {
   height: 14px;
   background-position: -308px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ax {
+main[data-local-boat-native] .iti-flag.ax {
   height: 13px;
   background-position: -330px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.az {
+main[data-local-boat-native] .iti-flag.az {
   height: 10px;
   background-position: -352px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ba {
+main[data-local-boat-native] .iti-flag.ba {
   height: 10px;
   background-position: -374px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.bb {
+main[data-local-boat-native] .iti-flag.bb {
   height: 14px;
   background-position: -396px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.bd {
+main[data-local-boat-native] .iti-flag.bd {
   height: 12px;
   background-position: -418px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.be {
+main[data-local-boat-native] .iti-flag.be {
   height: 15px;
   background-position: -440px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.bf {
+main[data-local-boat-native] .iti-flag.bf {
   height: 14px;
   background-position: -460px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.bg {
+main[data-local-boat-native] .iti-flag.bg {
   height: 12px;
   background-position: -482px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.bh {
+main[data-local-boat-native] .iti-flag.bh {
   height: 12px;
   background-position: -504px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.bi {
+main[data-local-boat-native] .iti-flag.bi {
   height: 12px;
   background-position: -526px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.bj {
+main[data-local-boat-native] .iti-flag.bj {
   height: 14px;
   background-position: -548px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.bl {
+main[data-local-boat-native] .iti-flag.bl {
   height: 14px;
   background-position: -570px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.bm {
+main[data-local-boat-native] .iti-flag.bm {
   height: 10px;
   background-position: -592px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.bn {
+main[data-local-boat-native] .iti-flag.bn {
   height: 10px;
   background-position: -614px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.bo {
+main[data-local-boat-native] .iti-flag.bo {
   height: 14px;
   background-position: -636px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.bq {
+main[data-local-boat-native] .iti-flag.bq {
   height: 14px;
   background-position: -658px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.br {
+main[data-local-boat-native] .iti-flag.br {
   height: 14px;
   background-position: -680px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.bs {
+main[data-local-boat-native] .iti-flag.bs {
   height: 10px;
   background-position: -702px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.bt {
+main[data-local-boat-native] .iti-flag.bt {
   height: 14px;
   background-position: -724px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.bw {
+main[data-local-boat-native] .iti-flag.bw {
   height: 14px;
   background-position: -768px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.by {
+main[data-local-boat-native] .iti-flag.by {
   height: 10px;
   background-position: -790px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.bz {
+main[data-local-boat-native] .iti-flag.bz {
   height: 14px;
   background-position: -812px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ca {
+main[data-local-boat-native] .iti-flag.ca {
   height: 10px;
   background-position: -834px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.cc {
+main[data-local-boat-native] .iti-flag.cc {
   height: 10px;
   background-position: -856px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.cd {
+main[data-local-boat-native] .iti-flag.cd {
   height: 15px;
   background-position: -878px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.cf {
+main[data-local-boat-native] .iti-flag.cf {
   height: 14px;
   background-position: -900px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.cg {
+main[data-local-boat-native] .iti-flag.cg {
   height: 14px;
   background-position: -922px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ch {
+main[data-local-boat-native] .iti-flag.ch {
   height: 15px;
   background-position: -944px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ci {
+main[data-local-boat-native] .iti-flag.ci {
   height: 14px;
   background-position: -961px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ck {
+main[data-local-boat-native] .iti-flag.ck {
   height: 10px;
   background-position: -983px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.cl {
+main[data-local-boat-native] .iti-flag.cl {
   height: 14px;
   background-position: -1005px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.cm {
+main[data-local-boat-native] .iti-flag.cm {
   height: 14px;
   background-position: -1027px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.cn {
+main[data-local-boat-native] .iti-flag.cn {
   height: 14px;
   background-position: -1049px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.co {
+main[data-local-boat-native] .iti-flag.co {
   height: 14px;
   background-position: -1071px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.cr {
+main[data-local-boat-native] .iti-flag.cr {
   height: 12px;
   background-position: -1115px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.cu {
+main[data-local-boat-native] .iti-flag.cu {
   height: 10px;
   background-position: -1137px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.cv {
+main[data-local-boat-native] .iti-flag.cv {
   height: 12px;
   background-position: -1159px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.cw {
+main[data-local-boat-native] .iti-flag.cw {
   height: 14px;
   background-position: -1181px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.cx {
+main[data-local-boat-native] .iti-flag.cx {
   height: 10px;
   background-position: -1203px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.cy {
+main[data-local-boat-native] .iti-flag.cy {
   height: 14px;
   background-position: -1225px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.cz {
+main[data-local-boat-native] .iti-flag.cz {
   height: 14px;
   background-position: -1247px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.de {
+main[data-local-boat-native] .iti-flag.de {
   height: 12px;
   background-position: -1269px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.dj {
+main[data-local-boat-native] .iti-flag.dj {
   height: 14px;
   background-position: -1313px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.dk {
+main[data-local-boat-native] .iti-flag.dk {
   height: 15px;
   background-position: -1335px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.dm {
+main[data-local-boat-native] .iti-flag.dm {
   height: 10px;
   background-position: -1357px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.do {
+main[data-local-boat-native] .iti-flag.do {
   height: 13px;
   background-position: -1379px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.dz {
+main[data-local-boat-native] .iti-flag.dz {
   height: 14px;
   background-position: -1401px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ec {
+main[data-local-boat-native] .iti-flag.ec {
   height: 14px;
   background-position: -1445px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ee {
+main[data-local-boat-native] .iti-flag.ee {
   height: 13px;
   background-position: -1467px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.eg {
+main[data-local-boat-native] .iti-flag.eg {
   height: 14px;
   background-position: -1489px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.eh {
+main[data-local-boat-native] .iti-flag.eh {
   height: 10px;
   background-position: -1511px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.er {
+main[data-local-boat-native] .iti-flag.er {
   height: 10px;
   background-position: -1533px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.es {
+main[data-local-boat-native] .iti-flag.es {
   height: 14px;
   background-position: -1555px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.et {
+main[data-local-boat-native] .iti-flag.et {
   height: 10px;
   background-position: -1577px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.fi {
+main[data-local-boat-native] .iti-flag.fi {
   height: 12px;
   background-position: -1621px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.fj {
+main[data-local-boat-native] .iti-flag.fj {
   height: 10px;
   background-position: -1643px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.fk {
+main[data-local-boat-native] .iti-flag.fk {
   height: 10px;
   background-position: -1665px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.fm {
+main[data-local-boat-native] .iti-flag.fm {
   height: 11px;
   background-position: -1687px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.fo {
+main[data-local-boat-native] .iti-flag.fo {
   height: 15px;
   background-position: -1709px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.fr {
+main[data-local-boat-native] .iti-flag.fr {
   height: 14px;
   background-position: -1731px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ga {
+main[data-local-boat-native] .iti-flag.ga {
   height: 15px;
   background-position: -1753px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.gb {
+main[data-local-boat-native] .iti-flag.gb {
   height: 10px;
   background-position: -1775px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.gd {
+main[data-local-boat-native] .iti-flag.gd {
   height: 12px;
   background-position: -1797px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ge {
+main[data-local-boat-native] .iti-flag.ge {
   height: 14px;
   background-position: -1819px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.gf {
+main[data-local-boat-native] .iti-flag.gf {
   height: 14px;
   background-position: -1841px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.gg {
+main[data-local-boat-native] .iti-flag.gg {
   height: 14px;
   background-position: -1863px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.gh {
+main[data-local-boat-native] .iti-flag.gh {
   height: 14px;
   background-position: -1885px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.gi {
+main[data-local-boat-native] .iti-flag.gi {
   height: 10px;
   background-position: -1907px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.gl {
+main[data-local-boat-native] .iti-flag.gl {
   height: 14px;
   background-position: -1929px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.gm {
+main[data-local-boat-native] .iti-flag.gm {
   height: 14px;
   background-position: -1951px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.gn {
+main[data-local-boat-native] .iti-flag.gn {
   height: 14px;
   background-position: -1973px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.gp {
+main[data-local-boat-native] .iti-flag.gp {
   height: 14px;
   background-position: -1995px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.gq {
+main[data-local-boat-native] .iti-flag.gq {
   height: 14px;
   background-position: -2017px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.gr {
+main[data-local-boat-native] .iti-flag.gr {
   height: 14px;
   background-position: -2039px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.gt {
+main[data-local-boat-native] .iti-flag.gt {
   height: 13px;
   background-position: -2083px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.gu {
+main[data-local-boat-native] .iti-flag.gu {
   height: 11px;
   background-position: -2105px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.gw {
+main[data-local-boat-native] .iti-flag.gw {
   height: 10px;
   background-position: -2127px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.gy {
+main[data-local-boat-native] .iti-flag.gy {
   height: 12px;
   background-position: -2149px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.hk {
+main[data-local-boat-native] .iti-flag.hk {
   height: 14px;
   background-position: -2171px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.hn {
+main[data-local-boat-native] .iti-flag.hn {
   height: 10px;
   background-position: -2215px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.hr {
+main[data-local-boat-native] .iti-flag.hr {
   height: 10px;
   background-position: -2237px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ht {
+main[data-local-boat-native] .iti-flag.ht {
   height: 12px;
   background-position: -2259px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.hu {
+main[data-local-boat-native] .iti-flag.hu {
   height: 10px;
   background-position: -2281px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.id {
+main[data-local-boat-native] .iti-flag.id {
   height: 14px;
   background-position: -2325px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ie {
+main[data-local-boat-native] .iti-flag.ie {
   height: 10px;
   background-position: -2347px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.il {
+main[data-local-boat-native] .iti-flag.il {
   height: 15px;
   background-position: -2369px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.im {
+main[data-local-boat-native] .iti-flag.im {
   height: 10px;
   background-position: -2391px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.in {
+main[data-local-boat-native] .iti-flag.in {
   height: 14px;
   background-position: -2413px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.io {
+main[data-local-boat-native] .iti-flag.io {
   height: 10px;
   background-position: -2435px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.iq {
+main[data-local-boat-native] .iti-flag.iq {
   height: 14px;
   background-position: -2457px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ir {
+main[data-local-boat-native] .iti-flag.ir {
   height: 12px;
   background-position: -2479px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.is {
+main[data-local-boat-native] .iti-flag.is {
   height: 15px;
   background-position: -2501px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.it {
+main[data-local-boat-native] .iti-flag.it {
   height: 14px;
   background-position: -2523px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.je {
+main[data-local-boat-native] .iti-flag.je {
   height: 12px;
   background-position: -2545px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.jm {
+main[data-local-boat-native] .iti-flag.jm {
   height: 10px;
   background-position: -2567px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.jo {
+main[data-local-boat-native] .iti-flag.jo {
   height: 10px;
   background-position: -2589px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.jp {
+main[data-local-boat-native] .iti-flag.jp {
   height: 14px;
   background-position: -2611px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ke {
+main[data-local-boat-native] .iti-flag.ke {
   height: 14px;
   background-position: -2633px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.kg {
+main[data-local-boat-native] .iti-flag.kg {
   height: 12px;
   background-position: -2655px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.kh {
+main[data-local-boat-native] .iti-flag.kh {
   height: 13px;
   background-position: -2677px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ki {
+main[data-local-boat-native] .iti-flag.ki {
   height: 10px;
   background-position: -2699px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.km {
+main[data-local-boat-native] .iti-flag.km {
   height: 12px;
   background-position: -2721px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.kn {
+main[data-local-boat-native] .iti-flag.kn {
   height: 14px;
   background-position: -2743px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.kp {
+main[data-local-boat-native] .iti-flag.kp {
   height: 10px;
   background-position: -2765px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.kr {
+main[data-local-boat-native] .iti-flag.kr {
   height: 14px;
   background-position: -2787px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.kw {
+main[data-local-boat-native] .iti-flag.kw {
   height: 10px;
   background-position: -2809px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ky {
+main[data-local-boat-native] .iti-flag.ky {
   height: 10px;
   background-position: -2831px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.kz {
+main[data-local-boat-native] .iti-flag.kz {
   height: 10px;
   background-position: -2853px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.la {
+main[data-local-boat-native] .iti-flag.la {
   height: 14px;
   background-position: -2875px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.lb {
+main[data-local-boat-native] .iti-flag.lb {
   height: 14px;
   background-position: -2897px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.lc {
+main[data-local-boat-native] .iti-flag.lc {
   height: 10px;
   background-position: -2919px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.li {
+main[data-local-boat-native] .iti-flag.li {
   height: 12px;
   background-position: -2941px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.lk {
+main[data-local-boat-native] .iti-flag.lk {
   height: 10px;
   background-position: -2963px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.lr {
+main[data-local-boat-native] .iti-flag.lr {
   height: 11px;
   background-position: -2985px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ls {
+main[data-local-boat-native] .iti-flag.ls {
   height: 14px;
   background-position: -3007px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.lt {
+main[data-local-boat-native] .iti-flag.lt {
   height: 12px;
   background-position: -3029px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.lu {
+main[data-local-boat-native] .iti-flag.lu {
   height: 12px;
   background-position: -3051px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.lv {
+main[data-local-boat-native] .iti-flag.lv {
   height: 10px;
   background-position: -3073px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ly {
+main[data-local-boat-native] .iti-flag.ly {
   height: 10px;
   background-position: -3095px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ma {
+main[data-local-boat-native] .iti-flag.ma {
   height: 14px;
   background-position: -3117px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.mc {
+main[data-local-boat-native] .iti-flag.mc {
   height: 15px;
   background-position: -3139px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.md {
+main[data-local-boat-native] .iti-flag.md {
   height: 10px;
   background-position: -3160px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.me {
+main[data-local-boat-native] .iti-flag.me {
   height: 10px;
   background-position: -3182px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.mf {
+main[data-local-boat-native] .iti-flag.mf {
   height: 14px;
   background-position: -3204px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.mg {
+main[data-local-boat-native] .iti-flag.mg {
   height: 14px;
   background-position: -3226px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.mh {
+main[data-local-boat-native] .iti-flag.mh {
   height: 11px;
   background-position: -3248px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.mk {
+main[data-local-boat-native] .iti-flag.mk {
   height: 10px;
   background-position: -3270px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ml {
+main[data-local-boat-native] .iti-flag.ml {
   height: 14px;
   background-position: -3292px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.mm {
+main[data-local-boat-native] .iti-flag.mm {
   height: 14px;
   background-position: -3314px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.mn {
+main[data-local-boat-native] .iti-flag.mn {
   height: 10px;
   background-position: -3336px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.mo {
+main[data-local-boat-native] .iti-flag.mo {
   height: 14px;
   background-position: -3358px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.mp {
+main[data-local-boat-native] .iti-flag.mp {
   height: 10px;
   background-position: -3380px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.mq {
+main[data-local-boat-native] .iti-flag.mq {
   height: 14px;
   background-position: -3402px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.mr {
+main[data-local-boat-native] .iti-flag.mr {
   height: 14px;
   background-position: -3424px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ms {
+main[data-local-boat-native] .iti-flag.ms {
   height: 10px;
   background-position: -3446px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.mt {
+main[data-local-boat-native] .iti-flag.mt {
   height: 14px;
   background-position: -3468px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.mu {
+main[data-local-boat-native] .iti-flag.mu {
   height: 14px;
   background-position: -3490px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.mv {
+main[data-local-boat-native] .iti-flag.mv {
   height: 14px;
   background-position: -3512px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.mw {
+main[data-local-boat-native] .iti-flag.mw {
   height: 14px;
   background-position: -3534px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.mx {
+main[data-local-boat-native] .iti-flag.mx {
   height: 12px;
   background-position: -3556px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.my {
+main[data-local-boat-native] .iti-flag.my {
   height: 10px;
   background-position: -3578px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.mz {
+main[data-local-boat-native] .iti-flag.mz {
   height: 14px;
   background-position: -3600px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.na {
+main[data-local-boat-native] .iti-flag.na {
   height: 14px;
   background-position: -3622px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.nc {
+main[data-local-boat-native] .iti-flag.nc {
   height: 10px;
   background-position: -3644px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ne {
+main[data-local-boat-native] .iti-flag.ne {
   height: 15px;
   background-position: -3666px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.nf {
+main[data-local-boat-native] .iti-flag.nf {
   height: 10px;
   background-position: -3686px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ng {
+main[data-local-boat-native] .iti-flag.ng {
   height: 10px;
   background-position: -3708px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ni {
+main[data-local-boat-native] .iti-flag.ni {
   height: 12px;
   background-position: -3730px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.nl {
+main[data-local-boat-native] .iti-flag.nl {
   height: 14px;
   background-position: -3752px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.no {
+main[data-local-boat-native] .iti-flag.no {
   height: 15px;
   background-position: -3774px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.np {
+main[data-local-boat-native] .iti-flag.np {
   height: 15px;
   background-position: -3796px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.nr {
+main[data-local-boat-native] .iti-flag.nr {
   height: 10px;
   background-position: -3811px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.nu {
+main[data-local-boat-native] .iti-flag.nu {
   height: 10px;
   background-position: -3833px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.nz {
+main[data-local-boat-native] .iti-flag.nz {
   height: 10px;
   background-position: -3855px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.om {
+main[data-local-boat-native] .iti-flag.om {
   height: 10px;
   background-position: -3877px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.pa {
+main[data-local-boat-native] .iti-flag.pa {
   height: 14px;
   background-position: -3899px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.pe {
+main[data-local-boat-native] .iti-flag.pe {
   height: 14px;
   background-position: -3921px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.pf {
+main[data-local-boat-native] .iti-flag.pf {
   height: 14px;
   background-position: -3943px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.pg {
+main[data-local-boat-native] .iti-flag.pg {
   height: 15px;
   background-position: -3965px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ph {
+main[data-local-boat-native] .iti-flag.ph {
   height: 10px;
   background-position: -3987px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.pk {
+main[data-local-boat-native] .iti-flag.pk {
   height: 14px;
   background-position: -4009px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.pl {
+main[data-local-boat-native] .iti-flag.pl {
   height: 13px;
   background-position: -4031px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.pm {
+main[data-local-boat-native] .iti-flag.pm {
   height: 14px;
   background-position: -4053px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.pr {
+main[data-local-boat-native] .iti-flag.pr {
   height: 14px;
   background-position: -4097px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ps {
+main[data-local-boat-native] .iti-flag.ps {
   height: 10px;
   background-position: -4119px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.pt {
+main[data-local-boat-native] .iti-flag.pt {
   height: 14px;
   background-position: -4141px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.pw {
+main[data-local-boat-native] .iti-flag.pw {
   height: 13px;
   background-position: -4163px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.py {
+main[data-local-boat-native] .iti-flag.py {
   height: 11px;
   background-position: -4185px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.qa {
+main[data-local-boat-native] .iti-flag.qa {
   height: 8px;
   background-position: -4207px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.re {
+main[data-local-boat-native] .iti-flag.re {
   height: 14px;
   background-position: -4229px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ro {
+main[data-local-boat-native] .iti-flag.ro {
   height: 14px;
   background-position: -4251px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.rs {
+main[data-local-boat-native] .iti-flag.rs {
   height: 14px;
   background-position: -4273px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ru {
+main[data-local-boat-native] .iti-flag.ru {
   height: 14px;
   background-position: -4295px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.rw {
+main[data-local-boat-native] .iti-flag.rw {
   height: 14px;
   background-position: -4317px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.sa {
+main[data-local-boat-native] .iti-flag.sa {
   height: 14px;
   background-position: -4339px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.sb {
+main[data-local-boat-native] .iti-flag.sb {
   height: 10px;
   background-position: -4361px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.sc {
+main[data-local-boat-native] .iti-flag.sc {
   height: 10px;
   background-position: -4383px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.sd {
+main[data-local-boat-native] .iti-flag.sd {
   height: 10px;
   background-position: -4405px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.se {
+main[data-local-boat-native] .iti-flag.se {
   height: 13px;
   background-position: -4427px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.sg {
+main[data-local-boat-native] .iti-flag.sg {
   height: 14px;
   background-position: -4449px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.sh {
+main[data-local-boat-native] .iti-flag.sh {
   height: 10px;
   background-position: -4471px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.si {
+main[data-local-boat-native] .iti-flag.si {
   height: 10px;
   background-position: -4493px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.sj {
+main[data-local-boat-native] .iti-flag.sj {
   height: 15px;
   background-position: -4515px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.sk {
+main[data-local-boat-native] .iti-flag.sk {
   height: 14px;
   background-position: -4537px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.sl {
+main[data-local-boat-native] .iti-flag.sl {
   height: 14px;
   background-position: -4559px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.sm {
+main[data-local-boat-native] .iti-flag.sm {
   height: 15px;
   background-position: -4581px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.sn {
+main[data-local-boat-native] .iti-flag.sn {
   height: 14px;
   background-position: -4603px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.so {
+main[data-local-boat-native] .iti-flag.so {
   height: 14px;
   background-position: -4625px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.sr {
+main[data-local-boat-native] .iti-flag.sr {
   height: 14px;
   background-position: -4647px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ss {
+main[data-local-boat-native] .iti-flag.ss {
   height: 10px;
   background-position: -4669px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.st {
+main[data-local-boat-native] .iti-flag.st {
   height: 10px;
   background-position: -4691px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.sv {
+main[data-local-boat-native] .iti-flag.sv {
   height: 12px;
   background-position: -4713px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.sx {
+main[data-local-boat-native] .iti-flag.sx {
   height: 14px;
   background-position: -4735px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.sy {
+main[data-local-boat-native] .iti-flag.sy {
   height: 14px;
   background-position: -4757px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.sz {
+main[data-local-boat-native] .iti-flag.sz {
   height: 14px;
   background-position: -4779px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.tc {
+main[data-local-boat-native] .iti-flag.tc {
   height: 10px;
   background-position: -4823px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.td {
+main[data-local-boat-native] .iti-flag.td {
   height: 14px;
   background-position: -4845px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.tg {
+main[data-local-boat-native] .iti-flag.tg {
   height: 13px;
   background-position: -4889px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.th {
+main[data-local-boat-native] .iti-flag.th {
   height: 14px;
   background-position: -4911px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.tj {
+main[data-local-boat-native] .iti-flag.tj {
   height: 10px;
   background-position: -4933px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.tk {
+main[data-local-boat-native] .iti-flag.tk {
   height: 10px;
   background-position: -4955px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.tl {
+main[data-local-boat-native] .iti-flag.tl {
   height: 10px;
   background-position: -4977px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.tm {
+main[data-local-boat-native] .iti-flag.tm {
   height: 14px;
   background-position: -4999px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.tn {
+main[data-local-boat-native] .iti-flag.tn {
   height: 14px;
   background-position: -5021px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.to {
+main[data-local-boat-native] .iti-flag.to {
   height: 10px;
   background-position: -5043px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.tr {
+main[data-local-boat-native] .iti-flag.tr {
   height: 14px;
   background-position: -5065px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.tt {
+main[data-local-boat-native] .iti-flag.tt {
   height: 12px;
   background-position: -5087px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.tv {
+main[data-local-boat-native] .iti-flag.tv {
   height: 10px;
   background-position: -5109px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.tw {
+main[data-local-boat-native] .iti-flag.tw {
   height: 14px;
   background-position: -5131px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.tz {
+main[data-local-boat-native] .iti-flag.tz {
   height: 14px;
   background-position: -5153px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ua {
+main[data-local-boat-native] .iti-flag.ua {
   height: 14px;
   background-position: -5175px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ug {
+main[data-local-boat-native] .iti-flag.ug {
   height: 14px;
   background-position: -5197px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.us {
+main[data-local-boat-native] .iti-flag.us {
   height: 11px;
   background-position: -5241px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.uy {
+main[data-local-boat-native] .iti-flag.uy {
   height: 14px;
   background-position: -5263px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.uz {
+main[data-local-boat-native] .iti-flag.uz {
   height: 10px;
   background-position: -5285px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.va {
+main[data-local-boat-native] .iti-flag.va {
   height: 15px;
   background-position: -5307px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.vc {
+main[data-local-boat-native] .iti-flag.vc {
   height: 14px;
   background-position: -5324px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ve {
+main[data-local-boat-native] .iti-flag.ve {
   height: 14px;
   background-position: -5346px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.vg {
+main[data-local-boat-native] .iti-flag.vg {
   height: 10px;
   background-position: -5368px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.vi {
+main[data-local-boat-native] .iti-flag.vi {
   height: 14px;
   background-position: -5390px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.vn {
+main[data-local-boat-native] .iti-flag.vn {
   height: 14px;
   background-position: -5412px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.vu {
+main[data-local-boat-native] .iti-flag.vu {
   height: 12px;
   background-position: -5434px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.wf {
+main[data-local-boat-native] .iti-flag.wf {
   height: 14px;
   background-position: -5456px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ws {
+main[data-local-boat-native] .iti-flag.ws {
   height: 10px;
   background-position: -5478px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.xk {
+main[data-local-boat-native] .iti-flag.xk {
   height: 15px;
   background-position: -5500px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.ye {
+main[data-local-boat-native] .iti-flag.ye {
   height: 14px;
   background-position: -5522px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.yt {
+main[data-local-boat-native] .iti-flag.yt {
   height: 14px;
   background-position: -5544px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.za {
+main[data-local-boat-native] .iti-flag.za {
   height: 14px;
   background-position: -5566px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.zm {
+main[data-local-boat-native] .iti-flag.zm {
   height: 14px;
   background-position: -5588px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.zw {
+main[data-local-boat-native] .iti-flag.zw {
   height: 10px;
   background-position: -5610px 0;
 }
-main[data-product-id="boat-flow-marina"] .iti-flag {
+main[data-local-boat-native] .iti-flag {
   width: 20px;
   height: 15px;
   background-image: url(/qic-product-assets/f83ada0cf29aeabfa946.png);
@@ -5336,26 +5342,25 @@ main[data-product-id="boat-flow-marina"] .iti-flag {
 @media only screen and (min-device-pixel-ratio: 2),
   only screen and (min-resolution: 192dpi),
   only screen and (min-resolution: 2dppx) {
-  main[data-product-id="boat-flow-marina"] .iti-flag {
+  main[data-local-boat-native] .iti-flag {
     background-image: url(/qic-product-assets/f83ada0cf29aeabfa946.png);
   }
 }
-main[data-product-id="boat-flow-marina"] .iti-flag.np {
+main[data-local-boat-native] .iti-flag.np {
   background-color: transparent;
 }
-main[data-product-id="boat-flow-marina"] .loader[data-v-33730108] {
+main[data-local-boat-native] .loader[data-v-33730108] {
   display: flex;
   justify-content: center;
   margin: 24px auto;
   align-items: center;
 }
-main[data-product-id="boat-flow-marina"] .material-loader[data-v-33730108] {
+main[data-local-boat-native] .material-loader[data-v-33730108] {
   fill: none;
   stroke-width: 6;
   animation: boat-marina-rotate-33730108 2s linear infinite;
 }
-main[data-product-id="boat-flow-marina"]
-  .material-loader__circle[data-v-33730108] {
+main[data-local-boat-native] .material-loader__circle[data-v-33730108] {
   stroke: #141414;
   stroke-dasharray: 1, 200;
   stroke-dashoffset: 0;
@@ -5383,7 +5388,7 @@ main[data-product-id="boat-flow-marina"]
     stroke-dashoffset: -124;
   }
 }
-main[data-product-id="boat-flow-marina"] .formLoader {
+main[data-local-boat-native] .formLoader {
   top: 50%;
   left: 50%;
   margin-top: -25px !important;
@@ -5462,7 +5467,7 @@ main[data-product-id="boat-flow-marina"] .formLoader {
     transform: translateX(1000px) skewX(-28deg);
   }
 }
-main[data-product-id="boat-flow-marina"] apple-pay-button {
+main[data-local-boat-native] apple-pay-button {
   --apple-pay-button-max-width: 416px;
   --apple-pay-button-width: 100%;
   --apple-pay-button-height: 80px;
@@ -5470,23 +5475,23 @@ main[data-product-id="boat-flow-marina"] apple-pay-button {
   --apple-pay-button-padding: 15px 0px;
   --apple-pay-button-box-sizing: border-box;
 }
-main[data-product-id="boat-flow-marina"] .stepQuote {
+main[data-local-boat-native] .stepQuote {
   padding: 40px 0 0 0;
 }
-main[data-product-id="boat-flow-marina"] .stepQuote .logo {
+main[data-local-boat-native] .stepQuote .logo {
   text-align: center;
   margin-bottom: 40px;
 }
-main[data-product-id="boat-flow-marina"] .logo a {
+main[data-local-boat-native] .logo a {
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
 }
-main[data-product-id="boat-flow-marina"] .logo a img {
+main[data-local-boat-native] .logo a img {
   margin-right: 7px;
 }
-main[data-product-id="boat-flow-marina"] .logo_add {
+main[data-local-boat-native] .logo_add {
   flex-direction: row;
   justify-content: flex-start;
   align-items: center;
@@ -5508,12 +5513,12 @@ main[data-product-id="boat-flow-marina"] .logo_add {
   left: -31px;
   top: 13px;
 }
-main[data-product-id="boat-flow-marina"] .logo_add,
-main[data-product-id="boat-flow-marina"] i.logoArrow {
+main[data-local-boat-native] .logo_add,
+main[data-local-boat-native] i.logoArrow {
   display: flex;
   position: relative;
 }
-main[data-product-id="boat-flow-marina"] i.logoArrow {
+main[data-local-boat-native] i.logoArrow {
   width: 19px;
   height: 10px;
   background: url(/qic-product-assets/6a7fae1e518253895b3f.svg) no-repeat 50%;
@@ -5521,19 +5526,19 @@ main[data-product-id="boat-flow-marina"] i.logoArrow {
   left: 4px;
   transition: 0.1s;
 }
-main[data-product-id="boat-flow-marina"] .logo:hover i.logoArrow {
+main[data-local-boat-native] .logo:hover i.logoArrow {
   left: 8px;
 }
-main[data-product-id="boat-flow-marina"].rtl i.logoArrow,
-main[data-product-id="boat-flow-marina"] .rtl i.logoArrow {
+main[data-local-boat-native].rtl i.logoArrow,
+main[data-local-boat-native] .rtl i.logoArrow {
   display: none !important;
 }
-main[data-product-id="boat-flow-marina"] .logo_add {
+main[data-local-boat-native] .logo_add {
   position: absolute;
   left: 69px;
   top: 3px;
 }
-main[data-product-id="boat-flow-marina"] .page-inbound .logo_add {
+main[data-local-boat-native] .page-inbound .logo_add {
   position: absolute;
   left: 109px;
   right: 0;
@@ -5541,7 +5546,7 @@ main[data-product-id="boat-flow-marina"] .page-inbound .logo_add {
   top: 8px;
 }
 /* Local ownership and accessibility only; native layout declarations above are unchanged. */
-main[data-product-id="boat-flow-marina"] {
+main[data-local-boat-native] {
   font-family: BoatMarinaIzmir;
   font-size: 14px;
   font-weight: 400;
@@ -5549,50 +5554,48 @@ main[data-product-id="boat-flow-marina"] {
   color: #000;
   min-height: 100vh;
 }
-main[data-product-id="boat-flow-marina"][dir="rtl"],
-main[data-product-id="boat-flow-marina"][dir="rtl"] * {
+main[data-local-boat-native][dir="rtl"],
+main[data-local-boat-native][dir="rtl"] * {
   font-family: BoatMarinaURWGeometricArabic;
 }
-main[data-product-id="boat-flow-marina"] [hidden] {
+main[data-local-boat-native] [hidden] {
   display: none !important;
 }
-main[data-product-id="boat-flow-marina"] .form_radio_btn label:focus-visible {
+main[data-local-boat-native] .form_radio_btn label:focus-visible {
   color: #5927ff;
   border-color: #5927ff;
   box-shadow: 0 0 0 3px rgba(89, 39, 255, 0.15);
   outline: none;
 }
-main[data-product-id="boat-flow-marina"] .return_rr:focus-visible,
-main[data-product-id="boat-flow-marina"] .close:focus-visible {
+main[data-local-boat-native] .return_rr:focus-visible,
+main[data-local-boat-native] .close:focus-visible {
   outline: 2px solid #5927ff;
   outline-offset: 4px;
 }
-main[data-product-id="boat-flow-marina"] [data-local-marina-help-boundary] {
+main[data-local-boat-native] [data-local-marina-help-boundary] {
   font-size: 12px;
   line-height: 18px;
   color: rgba(82, 108, 130, 0.8);
   margin: 12px 0 0;
   text-align: center;
 }
-main[data-product-id="boat-flow-marina"]
-  .country-selector__list
-  .vue-recycle-scroller {
+main[data-local-boat-native] .country-selector__list .vue-recycle-scroller {
   max-height: 243px;
   overflow-y: auto;
 }
-main[data-product-id="boat-flow-marina"]
+main[data-local-boat-native]
   .country-selector__list
   .vue-recycle-scroller__item-view {
   position: relative;
   transform: none !important;
 }
-main[data-product-id="boat-flow-marina"]
+main[data-local-boat-native]
   .country-selector__list
   .vue-recycle-scroller__item-wrapper {
   min-height: 0 !important;
 }
 
-/* Native viewport defaults belong only to the mounted boat-marina screen. */
+/* Native viewport defaults belong only to the mounted marina/material shell. */
 html[data-local-boat-marina] {
   height: 100%;
   direction: ltr;
@@ -5600,10 +5603,10 @@ html[data-local-boat-marina] {
   scrollbar-color: #b3c0c8 hsla(0, 0%, 92%, 0.2);
 }
 html[data-local-boat-marina] body,
-main[data-product-id="boat-flow-marina"] {
+main[data-local-boat-native] {
   direction: ltr;
 }
-main[data-product-id="boat-flow-marina"] .progress {
+main[data-local-boat-native] .progress {
   direction: ltr;
 }
 html[data-local-boat-marina] .qic-original-flow-plans-language--boat-marina {
