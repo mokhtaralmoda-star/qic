@@ -1721,12 +1721,12 @@
       "provenance": "public-template",
       "entry": false,
       "previousRoute": "personal-accident-insurance/payment-select-plan",
-      "blocker": "واجهة عرض السعر مستعادة من بنية المصدر العامة مع الخطة والفترة والعدد المحليين فقط. سعر العرض والإجمالي المحلي يساويان الخطة المختارة200/400/700ر.قكماحددالمستخدم، دونضرببالأفرادأوالسنوات. رقم العرض وبيانات المؤمن عليهم غير متوفرة وتعرض—؛ طرق الدفع خيارات محلية بلا تسعير حي أو دفع أو إصدار أو طلب تواصل.",
+      "blocker": "واجهة عرض السعر مستعادة من البنية العامة مع الاختيارات المحلية وبيانات المؤمن المقبولة في RAM فقط. سعر العرض والإجمالي يساويان الخطة المختارة200/400/700ر.ق دون ضرب بالأفراد أو السنوات. مرجع LOCAL للمعاينة وليس رقم QIC رسميًا؛ سطر الجواز محذوف بطلب المستخدم. طرق الدفع والمساعدة محلية بلا تسعير حي أو دفع أو إصدار أو إرسال.",
       "missingRuntime": [
         "Native quote component240/module85880 plus shared QuoteInformation/Inclusive/PolicyOwner/InsuredList/Checkout and source AR/EN payment/help terms.",
         "No Source quote route was opened: it requests pabinsured/getformdata/getpabprice/getpaymentoptions and router analytics. Source quote numbers, user records and provider identifiers are never copied.",
         "Captured source plan benefit data is adapted to the quote component raw0227render behavior, not the plan-page null-limit rewrite. The user explicitly adopted selected plan price as local total, with no count/year multiplication, discount or claim of QIC live pricing.",
-        "Local Buy Now/copy/help submission stays at explicit service boundaries, without source transport, storage, payment link or issuance."
+        "Local Buy Now/help submission stays at service boundaries without source transport, storage, payment link or issuance. Copy writes only the clearly LOCAL preview reference after a click; accepted policyholder fields stay in same-language volatile RAM and clear on flow/locale departure or reload. No passport field is collected or displayed."
       ]
     },
     {
@@ -1746,12 +1746,12 @@
       "provenance": "public-template",
       "entry": false,
       "previousRoute": "personal-accident-insurance/payment-select-plan",
-      "blocker": "The quote UI is recovered from the public source template using local plan, period and count selections only. Quote price and local total equal the selected200/400/700QAR plan per the user, without multiplication by people or years. Quote number and insured details are unavailable and shown as—; payment controls are local UI previews, not live pricing, payment, issuance or contact submission.",
+      "blocker": "The public-template quote uses local selections and accepted policyholder details in RAM only. Quote and total equal the selected200/400/700QAR plan without people/year scaling. Its LOCAL reference is only a preview ID, not an official QIC quote number; the passport row was removed at the user’s request. Payment and help remain local UI previews without live pricing, payment, issuance or submission.",
       "missingRuntime": [
         "Native quote component240/module85880 plus shared QuoteInformation/Inclusive/PolicyOwner/InsuredList/Checkout and source AR/EN payment/help terms.",
         "No Source quote route was opened: it requests pabinsured/getformdata/getpabprice/getpaymentoptions and router analytics. Source quote numbers, user records and provider identifiers are never copied.",
         "Captured source plan benefit data is adapted to the quote component raw0227render behavior, not the plan-page null-limit rewrite. The user explicitly adopted selected plan price as local total, with no count/year multiplication, discount or claim of QIC live pricing.",
-        "Local Buy Now/copy/help submission stays at explicit service boundaries, without source transport, storage, payment link or issuance."
+        "Local Buy Now/help submission stays at service boundaries without source transport, storage, payment link or issuance. Copy writes only the clearly LOCAL preview reference after a click; accepted policyholder fields stay in same-language volatile RAM and clear on flow/locale departure or reload. No passport field is collected or displayed."
       ]
     }
   ]

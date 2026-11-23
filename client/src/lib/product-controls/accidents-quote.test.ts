@@ -2,6 +2,14 @@ import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { AccidentsControlContext } from "./accidents";
 import {
+  clearAccidentsFlowSession,
+  getAccidentsPrimary,
+  saveAccidentsContacts,
+  saveAccidentsDob,
+  saveAccidentsName,
+  saveAccidentsQid,
+} from "./accidents-flow-session";
+import {
   clearAccidentsQuoteContext,
   saveAccidentsQuotePeriod,
   saveAccidentsQuotePersonCount,
@@ -10,6 +18,7 @@ import {
 import {
   accidentsQuoteBackPath,
   accidentsQuoteEndDate,
+  accidentsQuoteOwnerValues,
   formatAccidentsQuoteDate,
   installAccidentsQuoteControls,
 } from "./accidents-quote";
@@ -61,7 +70,10 @@ function fixture(locale: "ar" | "en" = "en"): HTMLElement {
 }
 
 describe("accidents quote pure source contract", () => {
-  beforeEach(() => clearAccidentsQuoteContext());
+  beforeEach(() => {
+    clearAccidentsQuoteContext();
+    clearAccidentsFlowSession();
+  });
 
   it("keeps the exact local back path and source date formats", () => {
     const start = new Date(2026, 10, 23);
@@ -100,12 +112,42 @@ describe("accidents quote pure source contract", () => {
       ACCIDENTS_QUOTE_PLANS.map(plan => plan.groups[6]?.benefits[2]?.limit)
     ).toEqual([5, 10, 15]);
   });
+  it.each(["ar", "en"] as const)(
+    "maps only the five accepted owner values in %s without passport",
+    locale => {
+      saveAccidentsName(locale, "Example", "Synthetic");
+      saveAccidentsDob(locale, new Date(1991, 0, 1));
+      saveAccidentsQid(locale, "20000000000", new Date(2028, 0, 1));
+      saveAccidentsContacts(locale, "+974 5550 0000", "example@example.com");
+      expect(
+        accidentsQuoteOwnerValues(getAccidentsPrimary(locale), locale)
+      ).toEqual([
+        "Example Synthetic",
+        locale === "ar" ? "‏01.01.1991" : "01.01.1991",
+        "20000000000",
+        "+974 5550 0000",
+        "example@example.com",
+      ]);
+    }
+  );
+  it("keeps direct or missing data empty instead of inventing a person", () => {
+    expect(accidentsQuoteOwnerValues(getAccidentsPrimary("ar"), "ar")).toEqual([
+      "—",
+      "—",
+      "—",
+      "—",
+      "—",
+    ]);
+  });
 });
 
 const domDescribe = typeof document === "undefined" ? describe.skip : describe;
 
 domDescribe("accidents quote native DOM controller", () => {
-  beforeEach(() => clearAccidentsQuoteContext());
+  beforeEach(() => {
+    clearAccidentsQuoteContext();
+    clearAccidentsFlowSession();
+  });
 
   it("uses the selected plan price for both quote rows and keeps all source groups", () => {
     const root = fixture();
@@ -155,7 +197,7 @@ domDescribe("accidents quote native DOM controller", () => {
 
     click(root.querySelector<HTMLElement>(".quote__copy-group")!);
     expect(onNotice).toHaveBeenCalledWith(
-      "No quote was created locally; nothing was copied."
+      "Clipboard is unavailable; the local preview reference was not copied."
     );
 
     dispose();
@@ -242,6 +284,37 @@ domDescribe("accidents quote native DOM controller", () => {
     dispose();
     expect(credit.disabled).toBe(true);
     expect(document.body.classList.contains("overflow-off")).toBe(false);
+    root.remove();
+  });
+  it("renders accepted owner values as text and clears them on dispose", () => {
+    saveAccidentsName("en", "Example", "Synthetic");
+    saveAccidentsDob("en", new Date(1991, 0, 1));
+    saveAccidentsQid("en", "20000000000", new Date(2028, 0, 1));
+    saveAccidentsContacts("en", "+974 5550 0000", "example@example.com");
+    const root = fixture();
+    document.body.appendChild(root);
+    const dispose = installAccidentsQuoteControls(root, context("en"));
+    const fields = [...root.querySelectorAll(".quote__policy-value")];
+    expect(fields.map(node => node.textContent)).toEqual([
+      "Example Synthetic",
+      "01.01.1991",
+      "20000000000",
+      "+974 5550 0000",
+      "example@example.com",
+    ]);
+    expect(
+      fields.every(node => node.getAttribute("data-private") === "true")
+    ).toBe(true);
+    expect(root.querySelector(".quote__info-copy")?.textContent).toMatch(
+      /^LOCAL-[A-F0-9]{8}$/
+    );
+    expect(
+      root.querySelector(".quote__copy-group")?.getAttribute("aria-label")
+    ).toContain("not a quote issued by QIC");
+    dispose();
+    expect(root.textContent).not.toContain("Example Synthetic");
+    expect(root.textContent).not.toContain("example@example.com");
+    expect(root.querySelector(".quote__info-copy")?.textContent).toBe("—");
     root.remove();
   });
 });

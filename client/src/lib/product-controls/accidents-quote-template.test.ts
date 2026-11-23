@@ -145,7 +145,7 @@ describe("native accidents quote templates", () => {
   );
 
   it.each(["ar", "en"] as const)(
-    "keeps direct title/period text, six private placeholders and local-only actions in %s",
+    "keeps direct title/period text, five private placeholders without passport and local-only actions in %s",
     locale => {
       const html = compact(read(locale));
       const labels =
@@ -154,7 +154,6 @@ describe("native accidents quote templates", () => {
               "اسمك الكامل",
               "تاريخ الميلاد",
               "رقم البطاقة القطرية",
-              "رقم جواز السفر",
               "رقم الجوال",
               "البريد الإلكتروني",
             ]
@@ -162,14 +161,16 @@ describe("native accidents quote templates", () => {
               "Full Name",
               "Date of Birth",
               "QID Number",
-              "Passport Number",
               "Mobile Number",
               "Email Address",
             ];
       labels.forEach(label => expect(html).toContain(label));
       expect(
         html.match(/quote__policy-value">\s*—\s*<\/div>/g) ?? []
-      ).toHaveLength(6);
+      ).toHaveLength(5);
+      expect(html).not.toContain(
+        locale === "ar" ? "رقم جواز السفر" : "Passport Number"
+      );
       expect(html).toMatch(
         /data-local="person-title"[^>]*>[\s\S]*?<\/svg>\s*[^<]+<\/div>/
       );

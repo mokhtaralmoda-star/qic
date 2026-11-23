@@ -1,4 +1,5 @@
 import type { AccidentsControlContext } from "./accidents";
+import { saveAccidentsContacts } from "./accidents-flow-session";
 import {
   accidentsContactsNormalizeDigits,
   accidentsContactsPhoneEdit,
@@ -13,7 +14,7 @@ export {
   accidentsContactsPhoneValid,
 } from "./accidents-contacts-phone";
 
-/** The contacts page owns transient DOM state only, with source-derived masks. */
+/** The contacts page owns source-derived masks and a local RAM handoff only; never provider, storage, or network state. */
 export type AccidentsContactsCountry = {
   iso: string;
   code: string;
@@ -146,9 +147,10 @@ function contactsScope(root: HTMLElement): HTMLElement | null {
 /**
  * Install only the v44 contacts DOM controller.  It owns the main phone
  * country selector, main phone/email/consent fields, the source promo subtree,
- * and the captured form/back controls.  A valid contact edge navigates to the
- * local same-language plans path without a payload; no popup, body lock,
- * session field, storage, transport, or source service is used.
+ * and the captured form/back controls. A valid contact edge hands off only the
+ * accepted contacts to same-language local flow RAM before navigating to the
+ * plans path; no provider, storage, network, URL/history payload, popup, body
+ * lock, or source service is used.
  */
 export function installAccidentsContactsControls(
   root: HTMLElement,
@@ -495,6 +497,11 @@ export function installAccidentsContactsControls(
     const phoneValid = validatePhone();
     const emailValid = validateEmail();
     if (!phoneValid || !emailValid) return;
+    saveAccidentsContacts(
+      context.locale,
+      `${country.dataset.countryCode ?? "+974"} ${phone.value}`,
+      email.value.trim()
+    );
     // Local-only continuation; consent is intentionally not a validation gate.
     context.navigate(accidentsContactsPlansPath(context.locale));
   };

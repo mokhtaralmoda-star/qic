@@ -31,10 +31,22 @@ describe("source-backed members routing", () => {
       ).toBe(path);
     }
   );
-  it("does not invent a quote capture or worker continuation", () => {
-    expect(captureForPath("/ar/personal-accident-insurance/quote")).toBeNull();
+  it("recognizes the now-captured local quote but does not invent further continuations", () => {
+    expect(
+      captureForPath("/ar/personal-accident-insurance/quote")
+    ).toMatchObject({
+      productId: "accidents",
+      provenance: "public-template",
+      previousRoute: "personal-accident-insurance/payment-select-plan",
+    });
     expect(accidentsRouteKind("/ar/personal-accident-insurance/quote")).toBe(
-      "unknown"
+      "quote"
     );
+    expect(
+      captureForPath("/ar/personal-accident-insurance/quote/worker")
+    ).toBeNull();
+    expect(
+      accidentsRouteKind("/ar/personal-accident-insurance/quote/worker")
+    ).toBe("unknown");
   });
 });

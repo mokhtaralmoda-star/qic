@@ -98,6 +98,11 @@ export const ACCIDENTS_QUOTE_COPY = Object.freeze({
     localBoundary:
       "Local preview: payment and policy issuance are not connected.",
     noPayment: "No payment or policy issuance occurs in this local preview.",
+    localReference: "Local preview reference only; not a quote issued by QIC.",
+    localReferenceCopied:
+      "Local preview reference copied; not an official QIC quote number.",
+    copyUnavailable:
+      "Clipboard is unavailable; the local preview reference was not copied.",
     noQuoteCreated: "No quote was created locally; nothing was copied.",
     acceptanceRequired: "Please confirm the terms before continuing.",
     helpBoundary:
@@ -154,6 +159,10 @@ export const ACCIDENTS_QUOTE_COPY = Object.freeze({
     helpReminder: "جميع البيانات التي نجمعها محمية وتستعمل فقط لتحسين تجربتك",
     localBoundary: "معاينة محلية: الدفع وإصدار الوثيقة غير متصلين.",
     noPayment: "لا يتم الدفع أو إصدار الوثيقة في هذه المعاينة المحلية.",
+    localReference: "مرجع معاينة محلي فقط؛ ليس رقم عرض صادرًا عن QIC.",
+    localReferenceCopied:
+      "تم نسخ مرجع المعاينة المحلي؛ ليس رقم عرض QIC رسميًا.",
+    copyUnavailable: "الحافظة غير متاحة؛ لم يتم نسخ مرجع المعاينة المحلي.",
     noQuoteCreated: "لم يتم إنشاء عرض سعر محلي؛ لا يوجد ما يمكن نسخه.",
     acceptanceRequired: "يرجى تأكيد الشروط قبل المتابعة.",
     helpBoundary:

@@ -1,7 +1,14 @@
 import { format } from "date-fns";
 import { ar, enUS } from "date-fns/locale";
 import type { AccidentsControlContext, AccidentsLocale } from "./accidents";
-import { getAccidentsQuoteContext } from "./accidents-quote-context";
+import {
+  getAccidentsPrimary,
+  type AccidentsPrimary,
+} from "./accidents-flow-session";
+import {
+  getAccidentsQuoteContext,
+  getOrCreateAccidentsLocalQuoteReference,
+} from "./accidents-quote-context";
 import { installAccidentsQuoteHelpPhone } from "./accidents-quote-help-phone";
 import {
   accidentsQuoteCopy,
@@ -55,6 +62,38 @@ export function formatAccidentsQuoteDate(
       locale: locale === "ar" ? ar : enUS,
     }
   );
+}
+
+/** Native owner row order; only accepted local inputs, never provider data. */
+export function accidentsQuoteOwnerValues(
+  primary: AccidentsPrimary,
+  locale: AccidentsLocale
+): readonly string[] {
+  return [
+    [primary.firstName.trim(), primary.lastName.trim()]
+      .filter(Boolean)
+      .join(" ") || PLACEHOLDER,
+    primary.dateOfBirth
+      ? formatAccidentsQuoteDate(primary.dateOfBirth, locale, true) ||
+        PLACEHOLDER
+      : PLACEHOLDER,
+    primary.qid.trim() || PLACEHOLDER,
+    primary.phone.trim() || PLACEHOLDER,
+    primary.email.trim() || PLACEHOLDER,
+  ];
+}
+
+function renderQuoteOwner(quote: HTMLElement, locale: AccidentsLocale): void {
+  const values = accidentsQuoteOwnerValues(getAccidentsPrimary(locale), locale);
+  quote
+    .querySelectorAll<HTMLElement>(
+      "[data-local-policy-owner='true'] .quote__policy-value"
+    )
+    .forEach((node, index) => {
+      node.textContent = values[index] ?? PLACEHOLDER;
+      node.setAttribute("data-private", "true");
+      node.setAttribute("data-hj-suppress", "");
+    });
 }
 
 type AccordionRef = {
@@ -400,8 +439,9 @@ function restoreHidden(element: HTMLElement, hidden: boolean): void {
 
 /**
  * Install the read-only native recreation of the captured PAB quote screen.
- * No provider request, storage, URL payload, clipboard value, or payment handoff
- * is performed by this controller.
+ * Accepted personal details stay in local RAM/DOM. Clipboard receives only the
+ * clearly LOCAL non-binding reference after a click; no provider request,
+ * storage, URL payload or payment handoff is performed by this controller.
  */
 export function installAccidentsQuoteControls(
   root: HTMLElement,
@@ -415,6 +455,9 @@ export function installAccidentsQuoteControls(
   // The quote context is intentionally read exactly once at mount. It contains
   // only the local plan price, member count, date, and period.
   const quoteContext = getAccidentsQuoteContext(context.locale);
+  const localReference = getOrCreateAccidentsLocalQuoteReference(
+    context.locale
+  );
   const copy = accidentsQuoteCopy(context.locale);
   const initialQuoteMarkup = quote.innerHTML;
   const documentRoot = scope.ownerDocument.documentElement;
@@ -552,6 +595,8 @@ export function installAccidentsQuoteControls(
     "[data-local='policy-period']",
     `${copy.insuredPeriod}: ${formatAccidentsQuoteDate(quoteContext.startDate, context.locale)} - ${formatAccidentsQuoteDate(accidentsQuoteEndDate(quoteContext.startDate, quoteContext.periodYears), context.locale)} `
   );
+  renderQuoteOwner(quote, context.locale);
+  setText(quote, ".quote__info-copy", localReference);
 
   const back = scope.querySelector<HTMLElement>(".return_rr");
   const buy = quote.querySelector<HTMLButtonElement>(
@@ -601,7 +646,11 @@ export function installAccidentsQuoteControls(
   if (copyButton) {
     copyButton.setAttribute("role", "button");
     copyButton.tabIndex = 0;
-    copyButton.setAttribute("aria-label", copy.quoteNumber);
+    copyButton.setAttribute(
+      "aria-label",
+      `${copy.quoteNumber}: ${copy.localReference}`
+    );
+    copyButton.title = copy.localReference;
   }
   if (acceptance) acceptance.checked = true;
   if (checkbox) checkbox.classList.remove("checkbox-error");
@@ -672,19 +721,33 @@ export function installAccidentsQuoteControls(
     }
   };
 
-  const showCopyBoundary = (): void => {
+  const showCopyNotice = (text: string): void => {
     const current = activeContext;
     if (!current) return;
-    current.onNotice(copy.noQuoteCreated);
+    current.onNotice(text);
     const message = quote.querySelector<HTMLElement>(".quote__message-copy");
     if (message) {
       message.hidden = false;
-      message.textContent = copy.noQuoteCreated;
+      message.textContent = text;
       if (copiedTimer) clearTimeout(copiedTimer);
       copiedTimer = setTimeout(() => {
         message.hidden = true;
         copiedTimer = null;
       }, 2000);
+    }
+  };
+
+  const copyLocalReference = async (): Promise<void> => {
+    const clipboard = scope.ownerDocument.defaultView?.navigator.clipboard;
+    if (!clipboard?.writeText) {
+      showCopyNotice(copy.copyUnavailable);
+      return;
+    }
+    try {
+      await clipboard.writeText(localReference);
+      showCopyNotice(copy.localReferenceCopied);
+    } catch {
+      showCopyNotice(copy.copyUnavailable);
     }
   };
 
@@ -731,7 +794,7 @@ export function installAccidentsQuoteControls(
     if (copyButton?.contains(target)) {
       event.preventDefault();
       event.stopImmediatePropagation();
-      showCopyBoundary();
+      void copyLocalReference();
       return;
     }
     if (buy?.contains(target)) {
@@ -847,7 +910,7 @@ export function installAccidentsQuoteControls(
     ) {
       event.preventDefault();
       event.stopImmediatePropagation();
-      showCopyBoundary();
+      void copyLocalReference();
       return;
     }
     if (

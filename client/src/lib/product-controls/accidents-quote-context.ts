@@ -14,6 +14,7 @@ type QuoteSelection = {
   personCount: number;
   startDate: Date | null;
   periodYears: 1 | 2;
+  localReference: string | null;
 };
 
 // Non-personal local selections only, in this JavaScript realm's RAM. Never
@@ -28,12 +29,36 @@ function current(locale: AccidentsLocale): QuoteSelection {
       personCount: 1,
       startDate: null,
       periodYears: 1,
+      localReference: null,
     };
   return selection;
 }
 
 export function clearAccidentsQuoteContext(): void {
   selection = null;
+}
+
+/** Non-binding UI reference only: never a provider quote, credential or record. */
+export function getOrCreateAccidentsLocalQuoteReference(
+  locale: AccidentsLocale
+): string {
+  const value = current(locale);
+  if (!value.localReference) {
+    const bytes = new Uint8Array(4);
+    if (globalThis.crypto?.getRandomValues)
+      globalThis.crypto.getRandomValues(bytes);
+    else {
+      // This fallback is only for a non-security UI label in older test realms.
+      for (let index = 0; index < bytes.length; index += 1)
+        bytes[index] = Math.floor(Math.random() * 256);
+    }
+    value.localReference = `LOCAL-${Array.from(bytes, byte =>
+      byte.toString(16).padStart(2, "0")
+    )
+      .join("")
+      .toUpperCase()}`;
+  }
+  return value.localReference;
 }
 
 export function syncAccidentsQuoteRoute(route: string): void {

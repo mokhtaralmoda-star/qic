@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   accidentsContactsCountryFromButton,
   accidentsContactsNormalizeDigits,
@@ -9,6 +9,11 @@ import {
   accidentsContactsPlansPath,
   installAccidentsContactsControls,
 } from "./accidents-contacts";
+import {
+  clearAccidentsFlowSession,
+  getAccidentsPrimary,
+  saveAccidentsContacts,
+} from "./accidents-flow-session";
 
 const read = (relative: string) =>
   readFileSync(new URL(relative, import.meta.url), "utf8");
@@ -176,6 +181,8 @@ describe("v44 contacts plans edge", () => {
 
 const domDescribe = typeof document === "undefined" ? describe.skip : describe;
 
+beforeEach(clearAccidentsFlowSession);
+
 domDescribe("v43 contacts DOM controller", () => {
   it("opens the native country list from its input or toggle and follows the selected button", () => {
     const root = fixture();
@@ -318,6 +325,7 @@ domDescribe("v43 contacts DOM controller", () => {
   it("does not navigate or notice when phone or email is invalid", () => {
     const root = fixture();
     document.body.appendChild(root);
+    saveAccidentsContacts("en", "+974 1111 2222", "prior@example.test");
     const navigate = vi.fn();
     const onNotice = vi.fn();
     const dispose = installAccidentsContactsControls(root, {
@@ -327,18 +335,30 @@ domDescribe("v43 contacts DOM controller", () => {
       onNotice,
     });
 
+    const phone = root.querySelector<HTMLInputElement>("#InputTel")!;
+    const email = root.querySelector<HTMLInputElement>('input[name="email"]')!;
+    input(phone, "12345678");
+    input(email, "invalid");
+
     click(root.querySelector<HTMLButtonElement>("button.mainBtn")!);
 
     expect(navigate).not.toHaveBeenCalled();
     expect(onNotice).not.toHaveBeenCalled();
+    expect(getAccidentsPrimary("en").phone).toBe("+974 1111 2222");
+    expect(getAccidentsPrimary("en").email).toBe("prior@example.test");
     dispose();
+    expect(phone.value).toBe("");
+    expect(email.value).toBe("");
     root.remove();
   });
 
   it("navigates locally for valid contacts even when consent is unchecked and wipes held refs", () => {
     const root = fixture();
     document.body.appendChild(root);
-    const navigate = vi.fn();
+    const navigate = vi.fn(() => {
+      expect(getAccidentsPrimary("ar").phone).toBe("+971 501234567");
+      expect(getAccidentsPrimary("ar").email).toBe("private@example.test");
+    });
     const onNotice = vi.fn();
     const dispose = installAccidentsContactsControls(root, {
       locale: "ar",
@@ -351,9 +371,14 @@ domDescribe("v43 contacts DOM controller", () => {
     const consent = root.querySelector<HTMLInputElement>(
       'input[name="acceptCheck"]'
     )!;
+    const ae = root.querySelectorAll<HTMLButtonElement>(
+      ".country-selector__list__item"
+    )[1]!;
 
-    input(phone, "12345678");
-    input(email, "private@example.test");
+    click(root.querySelector<HTMLElement>(".country-selector__toggle")!);
+    click(ae);
+    input(phone, "501234567");
+    email.value = " private@example.test ";
     consent.checked = false;
     click(root.querySelector<HTMLButtonElement>("button.mainBtn")!);
 
@@ -361,6 +386,8 @@ domDescribe("v43 contacts DOM controller", () => {
     expect(navigate).toHaveBeenCalledWith(
       "/ar/personal-accident-insurance/payment-select-plan"
     );
+    expect(getAccidentsPrimary("ar").phone).toBe("+971 501234567");
+    expect(getAccidentsPrimary("ar").email).toBe("private@example.test");
     expect(onNotice).not.toHaveBeenCalled();
 
     dispose();

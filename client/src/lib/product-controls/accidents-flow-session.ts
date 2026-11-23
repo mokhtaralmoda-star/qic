@@ -7,6 +7,8 @@ export type AccidentsPrimary = {
   dateOfBirth: Date | null;
   qid: string;
   expiry: Date | null;
+  phone: string;
+  email: string;
 };
 
 type FlowSession = {
@@ -24,6 +26,8 @@ const emptyPrimary = (): AccidentsPrimary => ({
   dateOfBirth: null,
   qid: "",
   expiry: null,
+  phone: "",
+  email: "",
 });
 const cloneDate = (date: Date | null): Date | null =>
   date && Number.isFinite(date.getTime()) ? new Date(date.getTime()) : null;
@@ -50,7 +54,7 @@ export function beginAccidentsFlow(
 export function syncAccidentsFlowRoute(route: string): void {
   const path = route.split(/[?#]/, 1)[0] ?? "";
   const match = path.match(
-    /^\/(ar|en)\/personal-accident-insurance\/(?:user-name|user-dob|user-gender|user-nationality|user-id|members|user-startdate|user-contacts|payment-select-plan)\/?$/
+    /^\/(ar|en)\/personal-accident-insurance\/(?:user-name|user-dob|user-gender|user-nationality|user-id|members|user-startdate|user-contacts|payment-select-plan|quote)\/?$/
   );
   if (!match || (session && session.locale !== match[1]))
     clearAccidentsFlowSession();
@@ -79,6 +83,8 @@ export function saveAccidentsDob(locale: AccidentsLocale, date: Date): void {
   primary.dateOfBirth = cloneDate(date);
   primary.qid = "";
   primary.expiry = null;
+  primary.phone = "";
+  primary.email = "";
 }
 
 export function saveAccidentsQid(
@@ -89,6 +95,19 @@ export function saveAccidentsQid(
   const primary = current(locale).primary;
   primary.qid = qid;
   primary.expiry = cloneDate(expiry);
+  primary.phone = "";
+  primary.email = "";
+}
+
+/** Called only after the contact page's existing validation accepts both fields. */
+export function saveAccidentsContacts(
+  locale: AccidentsLocale,
+  phone: string,
+  email: string
+): void {
+  const primary = current(locale).primary;
+  primary.phone = phone.trim();
+  primary.email = email.trim();
 }
 
 /** Return a detached copy, never a mutable reference to another page's state. */

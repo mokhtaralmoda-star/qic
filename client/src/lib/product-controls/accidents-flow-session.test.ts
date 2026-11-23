@@ -4,6 +4,7 @@ import {
   clearAccidentsFlowSession,
   getAccidentsFlowChoice,
   getAccidentsPrimary,
+  saveAccidentsContacts,
   saveAccidentsDob,
   saveAccidentsName,
   saveAccidentsQid,
@@ -20,6 +21,8 @@ describe("temporary same-language accidents summary", () => {
       dateOfBirth: null,
       qid: "",
       expiry: null,
+      phone: "",
+      email: "",
     });
     expect(getAccidentsFlowChoice("ar")).toBeNull();
   });
@@ -28,6 +31,7 @@ describe("temporary same-language accidents summary", () => {
     saveAccidentsName("en", "Example", "Synthetic");
     saveAccidentsDob("en", new Date(1991, 0, 1));
     saveAccidentsQid("en", "20000000000", new Date(2028, 0, 1));
+    saveAccidentsContacts("en", "+974 5550 0000", "example@example.com");
     syncAccidentsFlowRoute("/en/personal-accident-insurance/members");
     expect(getAccidentsPrimary("en").firstName).toBe("Example");
     expect(getAccidentsPrimary("en").qid).toBe("20000000000");
@@ -42,6 +46,13 @@ describe("temporary same-language accidents summary", () => {
     );
     expect(getAccidentsFlowChoice("en")).toBe("family");
     expect(getAccidentsPrimary("en").firstName).toBe("Example");
+    syncAccidentsFlowRoute("/en/personal-accident-insurance/quote");
+    expect(getAccidentsPrimary("en").phone).toBe("+974 5550 0000");
+    expect(getAccidentsPrimary("en").email).toBe("example@example.com");
+    syncAccidentsFlowRoute(
+      "/en/personal-accident-insurance/payment-select-plan"
+    );
+    expect(getAccidentsPrimary("en").qid).toBe("20000000000");
   });
   it("clones input and returned dates", () => {
     const date = new Date(1991, 0, 1),
@@ -68,8 +79,11 @@ describe("temporary same-language accidents summary", () => {
     "/en/personal-accident-insurance/members",
   ])("clears on leaving or changing language: %s", route => {
     saveAccidentsName("ar", "Example", "Synthetic");
+    saveAccidentsContacts("ar", "+974 5550 0000", "example@example.com");
     syncAccidentsFlowRoute(route);
     expect(getAccidentsPrimary("ar").firstName).toBe("");
+    expect(getAccidentsPrimary("ar").phone).toBe("");
+    expect(getAccidentsPrimary("ar").email).toBe("");
   });
   it("never exposes another language's values", () => {
     saveAccidentsName("ar", "Example", "Synthetic");
@@ -78,9 +92,20 @@ describe("temporary same-language accidents summary", () => {
   it("a new accepted name clears downstream values", () => {
     saveAccidentsDob("ar", new Date(1991, 0, 1));
     saveAccidentsQid("ar", "20000000000", new Date(2028, 0, 1));
+    saveAccidentsContacts("ar", "+974 5550 0000", "example@example.com");
     saveAccidentsName("ar", "Second", "Synthetic");
     expect(getAccidentsPrimary("ar").dateOfBirth).toBeNull();
     expect(getAccidentsPrimary("ar").qid).toBe("");
+    expect(getAccidentsPrimary("ar").phone).toBe("");
+    expect(getAccidentsPrimary("ar").email).toBe("");
+  });
+  it("earlier validated edits clear stale downstream contacts", () => {
+    saveAccidentsContacts("ar", "+974 5550 0000", "example@example.com");
+    saveAccidentsDob("ar", new Date(1991, 0, 1));
+    expect(getAccidentsPrimary("ar").phone).toBe("");
+    saveAccidentsContacts("ar", "+974 5550 0000", "example@example.com");
+    saveAccidentsQid("ar", "20000000000", new Date(2028, 0, 1));
+    expect(getAccidentsPrimary("ar").email).toBe("");
   });
   it("starting an individual branch does not invent its next page", () => {
     beginAccidentsFlow("ar", "individual");

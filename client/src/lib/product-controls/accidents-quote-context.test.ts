@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import {
   clearAccidentsQuoteContext,
   getAccidentsQuoteContext,
+  getOrCreateAccidentsLocalQuoteReference,
   saveAccidentsQuotePersonCount,
   saveAccidentsQuotePlan,
   saveAccidentsQuotePeriod,
@@ -72,5 +73,32 @@ describe("non-personal local accident quote selections", () => {
     saveAccidentsQuotePeriod("en", new Date(NaN), 2);
     expect(getAccidentsQuoteContext("en").personCount).toBe(1);
     expect(getAccidentsQuoteContext("en").periodYears).toBe(1);
+  });
+  it("creates only a clearly local reference and keeps it through quote/back", () => {
+    saveAccidentsQuotePlan("ar", 400);
+    const reference = getOrCreateAccidentsLocalQuoteReference("ar");
+    expect(reference).toMatch(/^LOCAL-[A-F0-9]{8}$/);
+    syncAccidentsQuoteRoute("/ar/personal-accident-insurance/quote");
+    syncAccidentsQuoteRoute(
+      "/ar/personal-accident-insurance/payment-select-plan"
+    );
+    expect(getOrCreateAccidentsLocalQuoteReference("ar")).toBe(reference);
+    expect(getAccidentsQuoteContext("ar").planPrice).toBe(400);
+    clearAccidentsQuoteContext();
+    expect(getAccidentsQuoteContext("ar").planPrice).toBe(700);
+    expect(getOrCreateAccidentsLocalQuoteReference("ar")).not.toBe(reference);
+  });
+  it("local references do not cross language or departure guards", () => {
+    const first = getOrCreateAccidentsLocalQuoteReference("ar");
+    syncAccidentsQuoteRoute("/en/personal-accident-insurance/quote");
+    expect(getOrCreateAccidentsLocalQuoteReference("en")).not.toBe(first);
+    syncAccidentsQuoteRoute("/en/travel-insurance");
+    expect(getOrCreateAccidentsLocalQuoteReference("en")).not.toBe(first);
+    expect(Object.keys(getAccidentsQuoteContext("en")).sort()).toEqual([
+      "periodYears",
+      "personCount",
+      "planPrice",
+      "startDate",
+    ]);
   });
 });
