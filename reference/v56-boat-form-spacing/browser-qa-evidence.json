@@ -1,0 +1,1066 @@
+{
+  "scope": "v56 local-only boat form spacing; not provider/source execution or service-pricing verification",
+  "spacingResults": [
+    {
+      "checks": [
+        {
+          "detail": {
+            "gap": 40,
+            "marginTop": "40px"
+          },
+          "name": "boat-speed 40px field/Proceed gap",
+          "pass": true
+        },
+        {
+          "name": "boat-speed unchanged button dimensions/color/radius",
+          "pass": true
+        },
+        {
+          "name": "boat-speed native 16px grid/enabled 80px inputs",
+          "pass": true
+        },
+        {
+          "name": "boat-speed no overflow/provider resources",
+          "pass": true
+        },
+        {
+          "detail": {
+            "gap": 40,
+            "marginTop": "40px"
+          },
+          "name": "boat-name 40px field/Proceed gap",
+          "pass": true
+        },
+        {
+          "name": "boat-name unchanged button dimensions/color/radius",
+          "pass": true
+        },
+        {
+          "name": "boat-name native 16px grid/enabled 80px inputs",
+          "pass": true
+        },
+        {
+          "name": "boat-name no overflow/provider resources",
+          "pass": true
+        },
+        {
+          "detail": {
+            "gap": 40,
+            "marginTop": "40px"
+          },
+          "name": "boat-registration 40px field/Proceed gap",
+          "pass": true
+        },
+        {
+          "name": "boat-registration unchanged button dimensions/color/radius",
+          "pass": true
+        },
+        {
+          "name": "boat-registration native 16px grid/enabled 80px inputs",
+          "pass": true
+        },
+        {
+          "name": "boat-registration no overflow/provider resources",
+          "pass": true
+        },
+        {
+          "detail": {
+            "gap": 40,
+            "marginTop": "40px"
+          },
+          "name": "boat-chassis 40px field/Proceed gap",
+          "pass": true
+        },
+        {
+          "name": "boat-chassis unchanged button dimensions/color/radius",
+          "pass": true
+        },
+        {
+          "name": "boat-chassis native 16px grid/enabled 80px inputs",
+          "pass": true
+        },
+        {
+          "name": "boat-chassis no overflow/provider resources",
+          "pass": true
+        },
+        {
+          "detail": {
+            "gap": 40,
+            "marginTop": "40px"
+          },
+          "name": "boat-capacity 40px field/Proceed gap",
+          "pass": true
+        },
+        {
+          "name": "boat-capacity unchanged button dimensions/color/radius",
+          "pass": true
+        },
+        {
+          "name": "boat-capacity native 16px grid/enabled 80px inputs",
+          "pass": true
+        },
+        {
+          "name": "boat-capacity no overflow/provider resources",
+          "pass": true
+        },
+        {
+          "detail": {
+            "gap": 40,
+            "marginTop": "40px"
+          },
+          "name": "boat-number-engines 40px field/Proceed gap",
+          "pass": true
+        },
+        {
+          "name": "boat-number-engines unchanged button dimensions/color/radius",
+          "pass": true
+        },
+        {
+          "name": "boat-number-engines native 16px grid/enabled 80px inputs",
+          "pass": true
+        },
+        {
+          "name": "boat-number-engines no overflow/provider resources",
+          "pass": true
+        },
+        {
+          "detail": {
+            "gap": 40,
+            "marginTop": "40px"
+          },
+          "name": "user-name 40px field/Proceed gap",
+          "pass": true
+        },
+        {
+          "name": "user-name unchanged button dimensions/color/radius",
+          "pass": true
+        },
+        {
+          "name": "user-name native 16px grid/enabled 80px inputs",
+          "pass": true
+        },
+        {
+          "name": "user-name no overflow/provider resources",
+          "pass": true
+        },
+        {
+          "detail": {
+            "fieldGap": 16
+          },
+          "name": "full-name actual inter-field gap16",
+          "pass": true
+        },
+        {
+          "detail": {
+            "gap": 40,
+            "marginTop": "40px"
+          },
+          "name": "user-id 40px field/Proceed gap",
+          "pass": true
+        },
+        {
+          "name": "user-id unchanged button dimensions/color/radius",
+          "pass": true
+        },
+        {
+          "name": "user-id native 16px grid/enabled 80px inputs",
+          "pass": true
+        },
+        {
+          "name": "user-id no overflow/provider resources",
+          "pass": true
+        },
+        {
+          "detail": {
+            "gap": 40,
+            "marginTop": "40px"
+          },
+          "name": "user-email 40px field/Proceed gap",
+          "pass": true
+        },
+        {
+          "name": "user-email unchanged button dimensions/color/radius",
+          "pass": true
+        },
+        {
+          "name": "user-email native 16px grid/enabled 80px inputs",
+          "pass": true
+        },
+        {
+          "name": "user-email no overflow/provider resources",
+          "pass": true
+        },
+        {
+          "detail": {
+            "gap": 40
+          },
+          "name": "calendar keeps existing 40px, not80",
+          "pass": true
+        }
+      ],
+      "failed": [],
+      "locale": "ar",
+      "passed": 38,
+      "phase": "spacing",
+      "total": 38,
+      "width": 375
+    },
+    {
+      "checks": [
+        {
+          "detail": {
+            "gap": 40,
+            "marginTop": "40px"
+          },
+          "name": "boat-speed 40px field/Proceed gap",
+          "pass": true
+        },
+        {
+          "name": "boat-speed unchanged button dimensions/color/radius",
+          "pass": true
+        },
+        {
+          "name": "boat-speed native 16px grid/enabled 80px inputs",
+          "pass": true
+        },
+        {
+          "name": "boat-speed no overflow/provider resources",
+          "pass": true
+        },
+        {
+          "detail": {
+            "gap": 40,
+            "marginTop": "40px"
+          },
+          "name": "boat-name 40px field/Proceed gap",
+          "pass": true
+        },
+        {
+          "name": "boat-name unchanged button dimensions/color/radius",
+          "pass": true
+        },
+        {
+          "name": "boat-name native 16px grid/enabled 80px inputs",
+          "pass": true
+        },
+        {
+          "name": "boat-name no overflow/provider resources",
+          "pass": true
+        },
+        {
+          "detail": {
+            "gap": 40,
+            "marginTop": "40px"
+          },
+          "name": "boat-registration 40px field/Proceed gap",
+          "pass": true
+        },
+        {
+          "name": "boat-registration unchanged button dimensions/color/radius",
+          "pass": true
+        },
+        {
+          "name": "boat-registration native 16px grid/enabled 80px inputs",
+          "pass": true
+        },
+        {
+          "name": "boat-registration no overflow/provider resources",
+          "pass": true
+        },
+        {
+          "detail": {
+            "gap": 40,
+            "marginTop": "40px"
+          },
+          "name": "boat-chassis 40px field/Proceed gap",
+          "pass": true
+        },
+        {
+          "name": "boat-chassis unchanged button dimensions/color/radius",
+          "pass": true
+        },
+        {
+          "name": "boat-chassis native 16px grid/enabled 80px inputs",
+          "pass": true
+        },
+        {
+          "name": "boat-chassis no overflow/provider resources",
+          "pass": true
+        },
+        {
+          "detail": {
+            "gap": 40,
+            "marginTop": "40px"
+          },
+          "name": "boat-capacity 40px field/Proceed gap",
+          "pass": true
+        },
+        {
+          "name": "boat-capacity unchanged button dimensions/color/radius",
+          "pass": true
+        },
+        {
+          "name": "boat-capacity native 16px grid/enabled 80px inputs",
+          "pass": true
+        },
+        {
+          "name": "boat-capacity no overflow/provider resources",
+          "pass": true
+        },
+        {
+          "detail": {
+            "gap": 40,
+            "marginTop": "40px"
+          },
+          "name": "boat-number-engines 40px field/Proceed gap",
+          "pass": true
+        },
+        {
+          "name": "boat-number-engines unchanged button dimensions/color/radius",
+          "pass": true
+        },
+        {
+          "name": "boat-number-engines native 16px grid/enabled 80px inputs",
+          "pass": true
+        },
+        {
+          "name": "boat-number-engines no overflow/provider resources",
+          "pass": true
+        },
+        {
+          "detail": {
+            "gap": 40,
+            "marginTop": "40px"
+          },
+          "name": "user-name 40px field/Proceed gap",
+          "pass": true
+        },
+        {
+          "name": "user-name unchanged button dimensions/color/radius",
+          "pass": true
+        },
+        {
+          "name": "user-name native 16px grid/enabled 80px inputs",
+          "pass": true
+        },
+        {
+          "name": "user-name no overflow/provider resources",
+          "pass": true
+        },
+        {
+          "detail": {
+            "fieldGap": 16
+          },
+          "name": "full-name actual inter-field gap16",
+          "pass": true
+        },
+        {
+          "detail": {
+            "gap": 40,
+            "marginTop": "40px"
+          },
+          "name": "user-id 40px field/Proceed gap",
+          "pass": true
+        },
+        {
+          "name": "user-id unchanged button dimensions/color/radius",
+          "pass": true
+        },
+        {
+          "name": "user-id native 16px grid/enabled 80px inputs",
+          "pass": true
+        },
+        {
+          "name": "user-id no overflow/provider resources",
+          "pass": true
+        },
+        {
+          "detail": {
+            "gap": 40,
+            "marginTop": "40px"
+          },
+          "name": "user-email 40px field/Proceed gap",
+          "pass": true
+        },
+        {
+          "name": "user-email unchanged button dimensions/color/radius",
+          "pass": true
+        },
+        {
+          "name": "user-email native 16px grid/enabled 80px inputs",
+          "pass": true
+        },
+        {
+          "name": "user-email no overflow/provider resources",
+          "pass": true
+        },
+        {
+          "detail": {
+            "gap": 40
+          },
+          "name": "calendar keeps existing 40px, not80",
+          "pass": true
+        }
+      ],
+      "failed": [],
+      "locale": "en",
+      "passed": 38,
+      "phase": "spacing",
+      "total": 38,
+      "width": 375
+    },
+    {
+      "checks": [
+        {
+          "detail": {
+            "gap": 40,
+            "marginTop": "40px"
+          },
+          "name": "boat-speed 40px field/Proceed gap",
+          "pass": true
+        },
+        {
+          "name": "boat-speed unchanged button dimensions/color/radius",
+          "pass": true
+        },
+        {
+          "name": "boat-speed native 16px grid/enabled 80px inputs",
+          "pass": true
+        },
+        {
+          "name": "boat-speed no overflow/provider resources",
+          "pass": true
+        },
+        {
+          "detail": {
+            "gap": 40,
+            "marginTop": "40px"
+          },
+          "name": "boat-name 40px field/Proceed gap",
+          "pass": true
+        },
+        {
+          "name": "boat-name unchanged button dimensions/color/radius",
+          "pass": true
+        },
+        {
+          "name": "boat-name native 16px grid/enabled 80px inputs",
+          "pass": true
+        },
+        {
+          "name": "boat-name no overflow/provider resources",
+          "pass": true
+        },
+        {
+          "detail": {
+            "gap": 40,
+            "marginTop": "40px"
+          },
+          "name": "boat-registration 40px field/Proceed gap",
+          "pass": true
+        },
+        {
+          "name": "boat-registration unchanged button dimensions/color/radius",
+          "pass": true
+        },
+        {
+          "name": "boat-registration native 16px grid/enabled 80px inputs",
+          "pass": true
+        },
+        {
+          "name": "boat-registration no overflow/provider resources",
+          "pass": true
+        },
+        {
+          "detail": {
+            "gap": 40,
+            "marginTop": "40px"
+          },
+          "name": "boat-chassis 40px field/Proceed gap",
+          "pass": true
+        },
+        {
+          "name": "boat-chassis unchanged button dimensions/color/radius",
+          "pass": true
+        },
+        {
+          "name": "boat-chassis native 16px grid/enabled 80px inputs",
+          "pass": true
+        },
+        {
+          "name": "boat-chassis no overflow/provider resources",
+          "pass": true
+        },
+        {
+          "detail": {
+            "gap": 40,
+            "marginTop": "40px"
+          },
+          "name": "boat-capacity 40px field/Proceed gap",
+          "pass": true
+        },
+        {
+          "name": "boat-capacity unchanged button dimensions/color/radius",
+          "pass": true
+        },
+        {
+          "name": "boat-capacity native 16px grid/enabled 80px inputs",
+          "pass": true
+        },
+        {
+          "name": "boat-capacity no overflow/provider resources",
+          "pass": true
+        },
+        {
+          "detail": {
+            "gap": 40,
+            "marginTop": "40px"
+          },
+          "name": "boat-number-engines 40px field/Proceed gap",
+          "pass": true
+        },
+        {
+          "name": "boat-number-engines unchanged button dimensions/color/radius",
+          "pass": true
+        },
+        {
+          "name": "boat-number-engines native 16px grid/enabled 80px inputs",
+          "pass": true
+        },
+        {
+          "name": "boat-number-engines no overflow/provider resources",
+          "pass": true
+        },
+        {
+          "detail": {
+            "gap": 40,
+            "marginTop": "40px"
+          },
+          "name": "user-name 40px field/Proceed gap",
+          "pass": true
+        },
+        {
+          "name": "user-name unchanged button dimensions/color/radius",
+          "pass": true
+        },
+        {
+          "name": "user-name native 16px grid/enabled 80px inputs",
+          "pass": true
+        },
+        {
+          "name": "user-name no overflow/provider resources",
+          "pass": true
+        },
+        {
+          "detail": {
+            "fieldGap": 16
+          },
+          "name": "full-name actual inter-field gap16",
+          "pass": true
+        },
+        {
+          "detail": {
+            "gap": 40,
+            "marginTop": "40px"
+          },
+          "name": "user-id 40px field/Proceed gap",
+          "pass": true
+        },
+        {
+          "name": "user-id unchanged button dimensions/color/radius",
+          "pass": true
+        },
+        {
+          "name": "user-id native 16px grid/enabled 80px inputs",
+          "pass": true
+        },
+        {
+          "name": "user-id no overflow/provider resources",
+          "pass": true
+        },
+        {
+          "detail": {
+            "gap": 40,
+            "marginTop": "40px"
+          },
+          "name": "user-email 40px field/Proceed gap",
+          "pass": true
+        },
+        {
+          "name": "user-email unchanged button dimensions/color/radius",
+          "pass": true
+        },
+        {
+          "name": "user-email native 16px grid/enabled 80px inputs",
+          "pass": true
+        },
+        {
+          "name": "user-email no overflow/provider resources",
+          "pass": true
+        },
+        {
+          "detail": {
+            "gap": 40
+          },
+          "name": "calendar keeps existing 40px, not80",
+          "pass": true
+        }
+      ],
+      "failed": [],
+      "locale": "ar",
+      "passed": 38,
+      "phase": "spacing",
+      "total": 38,
+      "width": 1280
+    },
+    {
+      "checks": [
+        {
+          "detail": {
+            "gap": 40,
+            "marginTop": "40px"
+          },
+          "name": "boat-speed 40px field/Proceed gap",
+          "pass": true
+        },
+        {
+          "name": "boat-speed unchanged button dimensions/color/radius",
+          "pass": true
+        },
+        {
+          "name": "boat-speed native 16px grid/enabled 80px inputs",
+          "pass": true
+        },
+        {
+          "name": "boat-speed no overflow/provider resources",
+          "pass": true
+        },
+        {
+          "detail": {
+            "gap": 40,
+            "marginTop": "40px"
+          },
+          "name": "boat-name 40px field/Proceed gap",
+          "pass": true
+        },
+        {
+          "name": "boat-name unchanged button dimensions/color/radius",
+          "pass": true
+        },
+        {
+          "name": "boat-name native 16px grid/enabled 80px inputs",
+          "pass": true
+        },
+        {
+          "name": "boat-name no overflow/provider resources",
+          "pass": true
+        },
+        {
+          "detail": {
+            "gap": 40,
+            "marginTop": "40px"
+          },
+          "name": "boat-registration 40px field/Proceed gap",
+          "pass": true
+        },
+        {
+          "name": "boat-registration unchanged button dimensions/color/radius",
+          "pass": true
+        },
+        {
+          "name": "boat-registration native 16px grid/enabled 80px inputs",
+          "pass": true
+        },
+        {
+          "name": "boat-registration no overflow/provider resources",
+          "pass": true
+        },
+        {
+          "detail": {
+            "gap": 40,
+            "marginTop": "40px"
+          },
+          "name": "boat-chassis 40px field/Proceed gap",
+          "pass": true
+        },
+        {
+          "name": "boat-chassis unchanged button dimensions/color/radius",
+          "pass": true
+        },
+        {
+          "name": "boat-chassis native 16px grid/enabled 80px inputs",
+          "pass": true
+        },
+        {
+          "name": "boat-chassis no overflow/provider resources",
+          "pass": true
+        },
+        {
+          "detail": {
+            "gap": 40,
+            "marginTop": "40px"
+          },
+          "name": "boat-capacity 40px field/Proceed gap",
+          "pass": true
+        },
+        {
+          "name": "boat-capacity unchanged button dimensions/color/radius",
+          "pass": true
+        },
+        {
+          "name": "boat-capacity native 16px grid/enabled 80px inputs",
+          "pass": true
+        },
+        {
+          "name": "boat-capacity no overflow/provider resources",
+          "pass": true
+        },
+        {
+          "detail": {
+            "gap": 40,
+            "marginTop": "40px"
+          },
+          "name": "boat-number-engines 40px field/Proceed gap",
+          "pass": true
+        },
+        {
+          "name": "boat-number-engines unchanged button dimensions/color/radius",
+          "pass": true
+        },
+        {
+          "name": "boat-number-engines native 16px grid/enabled 80px inputs",
+          "pass": true
+        },
+        {
+          "name": "boat-number-engines no overflow/provider resources",
+          "pass": true
+        },
+        {
+          "detail": {
+            "gap": 40,
+            "marginTop": "40px"
+          },
+          "name": "user-name 40px field/Proceed gap",
+          "pass": true
+        },
+        {
+          "name": "user-name unchanged button dimensions/color/radius",
+          "pass": true
+        },
+        {
+          "name": "user-name native 16px grid/enabled 80px inputs",
+          "pass": true
+        },
+        {
+          "name": "user-name no overflow/provider resources",
+          "pass": true
+        },
+        {
+          "detail": {
+            "fieldGap": 16
+          },
+          "name": "full-name actual inter-field gap16",
+          "pass": true
+        },
+        {
+          "detail": {
+            "gap": 40,
+            "marginTop": "40px"
+          },
+          "name": "user-id 40px field/Proceed gap",
+          "pass": true
+        },
+        {
+          "name": "user-id unchanged button dimensions/color/radius",
+          "pass": true
+        },
+        {
+          "name": "user-id native 16px grid/enabled 80px inputs",
+          "pass": true
+        },
+        {
+          "name": "user-id no overflow/provider resources",
+          "pass": true
+        },
+        {
+          "detail": {
+            "gap": 40,
+            "marginTop": "40px"
+          },
+          "name": "user-email 40px field/Proceed gap",
+          "pass": true
+        },
+        {
+          "name": "user-email unchanged button dimensions/color/radius",
+          "pass": true
+        },
+        {
+          "name": "user-email native 16px grid/enabled 80px inputs",
+          "pass": true
+        },
+        {
+          "name": "user-email no overflow/provider resources",
+          "pass": true
+        },
+        {
+          "detail": {
+            "gap": 40
+          },
+          "name": "calendar keeps existing 40px, not80",
+          "pass": true
+        }
+      ],
+      "failed": [],
+      "locale": "en",
+      "passed": 38,
+      "phase": "spacing",
+      "total": 38,
+      "width": 1280
+    }
+  ],
+  "spacingOutputs": [
+    "/home/ubuntu/console_outputs/exec_result_2026-11-23_22-31-14_336.txt",
+    "/home/ubuntu/console_outputs/exec_result_2026-11-23_22-31-49_860.txt",
+    "/home/ubuntu/console_outputs/exec_result_2026-11-23_22-32-22_196.txt",
+    "/home/ubuntu/console_outputs/exec_result_2026-11-23_22-33-03_535.txt"
+  ],
+  "spacingTotal": 152,
+  "spacingPassed": 152,
+  "initialInteraction": {
+    "output": "/home/ubuntu/console_outputs/exec_result_2026-11-23_22-33-40_894.txt",
+    "result": {
+      "checks": [
+        {
+          "name": "speed required blocks navigation",
+          "pass": true
+        },
+        {
+          "name": "speed mask/normalization still123",
+          "pass": true
+        },
+        {
+          "name": "native focus",
+          "pass": true
+        },
+        {
+          "name": "native clear retains input focus",
+          "pass": false
+        },
+        {
+          "name": "speed Enter next once to name",
+          "pass": true
+        },
+        {
+          "name": "name required/error blocks",
+          "pass": true
+        },
+        {
+          "name": "input resets name error",
+          "pass": true
+        },
+        {
+          "name": "native focus",
+          "pass": true
+        },
+        {
+          "name": "native clear retains input focus",
+          "pass": false
+        },
+        {
+          "name": "name click next once to registration",
+          "pass": true
+        },
+        {
+          "name": "registration next once to chassis",
+          "pass": true
+        },
+        {
+          "name": "navigation preserves new gap40",
+          "pass": true
+        },
+        {
+          "name": "local interaction no provider resources",
+          "pass": true
+        }
+      ],
+      "failed": [
+        {
+          "name": "native clear retains input focus",
+          "pass": false
+        },
+        {
+          "name": "native clear retains input focus",
+          "pass": false
+        }
+      ],
+      "locale": "ar",
+      "passed": 11,
+      "phase": "interaction",
+      "total": 13,
+      "width": 375
+    },
+    "reason": "Own QA dispatched mousedown only, which correctly prevents focus change but does not clear. Both accepted native owners clear on click. Corrected QA to follow mousedown with click; no application logic change."
+  },
+  "finalInteractions": [
+    {
+      "checks": [
+        {
+          "name": "speed required blocks navigation",
+          "pass": true
+        },
+        {
+          "name": "speed mask/normalization still123",
+          "pass": true
+        },
+        {
+          "name": "native focus",
+          "pass": true
+        },
+        {
+          "name": "native clear retains input focus",
+          "pass": true
+        },
+        {
+          "name": "speed Enter next once to name",
+          "pass": true
+        },
+        {
+          "name": "name required/error blocks",
+          "pass": true
+        },
+        {
+          "name": "input resets name error",
+          "pass": true
+        },
+        {
+          "name": "native focus",
+          "pass": true
+        },
+        {
+          "name": "native clear retains input focus",
+          "pass": true
+        },
+        {
+          "name": "name click next once to registration",
+          "pass": true
+        },
+        {
+          "name": "registration next once to chassis",
+          "pass": true
+        },
+        {
+          "name": "navigation preserves new gap40",
+          "pass": true
+        },
+        {
+          "name": "local interaction no provider resources",
+          "pass": true
+        }
+      ],
+      "failed": [],
+      "locale": "ar",
+      "passed": 13,
+      "phase": "interaction",
+      "total": 13,
+      "width": 375
+    },
+    {
+      "checks": [
+        {
+          "name": "speed required blocks navigation",
+          "pass": true
+        },
+        {
+          "name": "speed mask/normalization still123",
+          "pass": true
+        },
+        {
+          "name": "native focus",
+          "pass": true
+        },
+        {
+          "name": "native clear retains input focus",
+          "pass": true
+        },
+        {
+          "name": "speed Enter next once to name",
+          "pass": true
+        },
+        {
+          "name": "name required/error blocks",
+          "pass": true
+        },
+        {
+          "name": "input resets name error",
+          "pass": true
+        },
+        {
+          "name": "native focus",
+          "pass": true
+        },
+        {
+          "name": "native clear retains input focus",
+          "pass": true
+        },
+        {
+          "name": "name click next once to registration",
+          "pass": true
+        },
+        {
+          "name": "registration next once to chassis",
+          "pass": true
+        },
+        {
+          "name": "navigation preserves new gap40",
+          "pass": true
+        },
+        {
+          "name": "local interaction no provider resources",
+          "pass": true
+        }
+      ],
+      "failed": [],
+      "locale": "en",
+      "passed": 13,
+      "phase": "interaction",
+      "total": 13,
+      "width": 375
+    }
+  ],
+  "interactionOutputs": [
+    "/home/ubuntu/console_outputs/exec_result_2026-11-23_22-35-17_663.txt",
+    "/home/ubuntu/console_outputs/exec_result_2026-11-23_22-35-36_238.txt"
+  ],
+  "interactionTotal": 26,
+  "interactionPassed": 26,
+  "nodeFocused": {
+    "files": 6,
+    "passed": 40,
+    "skipped": 5,
+    "log": "reference/v56-boat-form-spacing/focused-tests.log"
+  },
+  "finalStyleTests": {
+    "files": 1,
+    "passed": 4,
+    "skipped": 0,
+    "log": "reference/v56-boat-form-spacing/style-tests-final.log"
+  },
+  "typecheck": "passed",
+  "build": "passed; existing >500kB chunk warning retained",
+  "prettier": "passed",
+  "immutable421Prefix": true,
+  "css": {
+    "href": "/qic-pages/boat-flow-native.e6cdd2e8658a.css",
+    "bytes": 223521,
+    "http": 200,
+    "exactBytes": true
+  },
+  "captures": 106,
+  "nativeStyleCaptureCount": 36,
+  "manifestRoutes": 170,
+  "sourceRulesARenEqual": true,
+  "sourceBaseButtonDefault": "no btnMrg; margin zero. The explicit new user spacing request uses native-supported40px without claiming lost original class.",
+  "publicationRequested": false,
+  "attachmentsOpened": false,
+  "sourceJSExecuted": false
+}

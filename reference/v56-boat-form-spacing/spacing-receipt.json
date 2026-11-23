@@ -1,0 +1,21 @@
+{
+  "oldHref": "/qic-pages/boat-flow-native.421ecd8f4102.css",
+  "oldBytes": 223252,
+  "oldSha256": "421ecd8f41027cbfc3b33c3d1c9cbcc23f8d9c32f04f510524775c2ff3341534",
+  "href": "/qic-pages/boat-flow-native.e6cdd2e8658a.css",
+  "bytes": 223521,
+  "sha256": "e6cdd2e8658aa811915b8bf2d5a72af00b83b138d59f146e1c855923152e769e",
+  "immutablePrefixEqual": true,
+  "captures": 106,
+  "updatedStyleHrefs": 36,
+  "spacingPx": 40,
+  "innerGridGapPx": 16,
+  "selector": "main[data-product-id=\"boat-flow-speed\"] form.boxForm_step5 > .btn,main[data-product-id=\"boat-flow-details\"] form[data-local-boat-field-form] > .btn",
+  "sourceFile": "reference/v50-boat-marina/assets/en-chunk-vendors.8b7ac95a.css",
+  "sourceRule": ".btn.btnMrg{margin-top:40px}",
+  "rationale": "The default source BaseButton has margin zero. Apply the source-supported btnMrg value to meet the user's explicit all-following-fields spacing request; do not claim btnMrg was in the original render.",
+  "applicationChanges": [
+    "client/public/qic-pages/boat-flow-native.e6cdd2e8658a.css",
+    "client/src/lib/original-flow-pages.json"
+  ]
+}

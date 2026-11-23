@@ -69,6 +69,16 @@ describe("native boat stylesheet cache identity", () => {
     ).toBe("6d646525718c");
     expect(bytes.subarray(0, details.length).equals(details)).toBe(true);
     const repair = bytes.subarray(details.length).toString();
+    const calendarRepair = readFileSync(
+      publicUrl("/qic-pages/boat-flow-native.421ecd8f4102.css")
+    );
+    expect(calendarRepair.length).toBe(223252);
+    expect(createHash("sha256").update(calendarRepair).digest("hex")).toBe(
+      "421ecd8f41027cbfc3b33c3d1c9cbcc23f8d9c32f04f510524775c2ff3341534"
+    );
+    expect(
+      bytes.subarray(0, calendarRepair.length).equals(calendarRepair)
+    ).toBe(true);
     expect(repair).toContain(".uppercase{text-transform:uppercase}");
     expect(repair).toContain(
       ".vc-pane-container{width:100%;position:relative;top:0;"
@@ -94,6 +104,37 @@ describe("native boat stylesheet cache identity", () => {
       )
         expect(selector[1]).toContain('[data-product-id="boat-flow-details"]');
     }
+  });
+  it("adds only the user-requested native 40px Proceed spacing, retaining the 16px input grids", () => {
+    const bytes = readFileSync(
+      publicUrl(captureForPath(boatSpeedPath("ar"))!.styleHref)
+    );
+    const source = readFileSync(
+      new URL(
+        "../../../../reference/v56-boat-form-spacing/source-form-spacing.css",
+        import.meta.url
+      ),
+      "utf8"
+    );
+    expect(source).toContain(".btn.btnMrg{margin-top:40px}");
+    expect(source).toContain(
+      ".groupInput{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));grid-gap:16px}"
+    );
+    expect(source).toContain(
+      ".inputList{display:grid;grid-gap:16px;position:relative}"
+    );
+    // The exact extracted rules are a committed, bounded fixture;
+    // the full audited vendor CSS is reference-only, not a CI dependency.
+    expect(source.trim().split("\n")).toHaveLength(3);
+    const suffix = bytes.subarray(223252).toString();
+    expect(suffix).toBe(
+      "\n/* v56: user-requested field/Proceed spacing; native btnMrg value, scoped to boat field forms only. */\n" +
+        'main[data-product-id="boat-flow-speed"] form.boxForm_step5 > .btn,main[data-product-id="boat-flow-details"] form[data-local-boat-field-form] > .btn{margin-top:40px}\n'
+    );
+    // The calendar already has its native 40px margin. Do not double it.
+    expect(suffix).not.toMatch(
+      /calendar|helpForm|boat-flow-marina|boat-flow-material|boat-flow-type|padding|height|font|gap:/
+    );
   });
   it("keeps accepted layout/fonts and every new style asset local", () => {
     const css = readFileSync(
