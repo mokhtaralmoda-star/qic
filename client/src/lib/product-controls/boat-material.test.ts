@@ -38,7 +38,7 @@ describe("native local boat material contract", () => {
         entry: false,
         htmlKey: `boat/${locale}-boat-material.html`,
         previousRoute: "boat-yacht-insurance/boat-marina",
-        styleHref: "/qic-pages/boat-flow-marina.css",
+        styleHref: "/qic-pages/boat-flow-native.0064e0b95d35.css",
         title: titles[locale],
       });
       expect(nextCapturedPath(captureForPath(boatMarinaPath(locale))!)).toBe(
@@ -97,7 +97,9 @@ describe("native local boat material contract", () => {
   });
 
   it("shares only the scoped native shell CSS with original two-column/centered rules in source cascade order", () => {
-    const css = read("../../../public/qic-pages/boat-flow-marina.css");
+    const css = read(
+      "../../../public/qic-pages/boat-flow-native.0064e0b95d35.css"
+    );
     expect(css).toContain("main[data-local-boat-native] .col-2");
     expect(css).toContain("grid-template-columns: 1fr 1fr");
     expect(css).toContain("grid-gap: 12px");

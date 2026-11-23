@@ -96,7 +96,9 @@ describe("source-backed boat marina local contract", () => {
     }
   });
   it("contains only scoped CSS and local original assets", () => {
-    const css = read("../../../public/qic-pages/boat-flow-marina.css");
+    const css = read(
+      "../../../public/qic-pages/boat-flow-native.0064e0b95d35.css"
+    );
     expect(css).toContain("main[data-local-boat-native]");
     expect(css).toContain("BoatMarinaIzmir");
     expect(css).toContain("BoatMarinaURWGeometricArabic");
