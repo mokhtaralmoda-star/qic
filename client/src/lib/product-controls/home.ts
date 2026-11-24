@@ -6,6 +6,7 @@ import {
   type HomePhoneInput,
 } from "./home-phone-input";
 import { installHomeArticles } from "./home-articles";
+import { installHomePropertyControls } from "./home-property";
 import { installHomeScrollHeader } from "./home-scroll-header";
 
 export type HomeProductControlContext = {
@@ -198,7 +199,8 @@ export function installHomeControls(
   context: HomeProductControlContext
 ): () => void {
   const homeRoot = within<HTMLElement>(root, HOME_ROOT_SELECTOR);
-  if (!homeRoot) return () => {};
+  // Captured property steps (`home-flow-property`) have their own controls.
+  if (!homeRoot) return installHomePropertyControls(root, context);
 
   const phones: HomePhoneInput[] = [];
   const syncPhones = (value: string, origin: HTMLInputElement) => {

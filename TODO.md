@@ -761,3 +761,9 @@
 - [x] Close restores form like source (privacy kept)
 - [x] Privacy error only when unchecked
 - [x] Tests, tsc, build, browser QA AR/EN
+
+## v65 — Home property step
+- [x] about-property AR/EN templates + CSS + controls (role, address, value, calendar, errors)
+- [x] owner-about-property AR/EN (address prefill, building cards, alert, back)
+- [x] registry 112 captures / 176 routes; home-property tests; full vitest, tsc, build pass
+- [x] Browser QA AR + EN; storage clean; no qic requests

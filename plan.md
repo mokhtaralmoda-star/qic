@@ -652,3 +652,9 @@ CSS e6cdd2e8658a223521B وكامل421/6d/0c2/0064 immutable، hashجديدوحف
 - Local: valid click hides `.form-wrapper > .grid-group-small` and inserts `.retirement-form` success (green check circle, heading-3, text-regular, outline medium close). No request is sent.
 - Close mirrors source Q(): clears name/phone/email (guest), resets errors, keeps privacy checkbox, restores form view.
 - Fixed: privacy error styling was added even on valid clicks; now only when the checkbox is unchecked.
+
+## v65 — Home insurance property step (about-property → owner-about-property)
+- Landing «عرض السعر الخاص بك» / "Check your price" with a valid phone opens `/{ar,en}/home-insurance/about-property` (source templates + scoped source CSS).
+- About page: owner/tenant cards, address mask (190), contents value with commas, source vue-datepicker calendar (today..+29, noToday, valid until +364), live errors after touch, source error markup.
+- Owner Continue → `/{ar,en}/home-insurance/owner-about-property`: address prefilled from RAM, 6 building-value cards, «اختر القيمة» / "Choose the value" alert, Back keeps values.
+- Final callback/tenant coverage are local notices only. RAM-only store; no storage, URL params or network.

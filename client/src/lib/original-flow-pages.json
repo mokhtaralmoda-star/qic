@@ -435,7 +435,9 @@
           "styleHref": "/qic-pages/car-quote-load-error-ar.css",
           "provenance": "observed",
           "blocker": "حالة خطأ المصدر المرصودة؛ لا إعادة تسعير أو سجلات خطأ أو تواصل من النسخة.",
-          "sourceUrls": ["https://qic.online/ar/car-insurance/flow/quote"],
+          "sourceUrls": [
+            "https://qic.online/ar/car-insurance/flow/quote"
+          ],
           "missingRuntime": [
             "Actual source returned error before summary loading; details and quote retries were not opened or submitted.",
             "English labels derive from public i18n, not a live English quote reload.",
@@ -682,7 +684,9 @@
           "styleHref": "/qic-pages/car-quote-load-error-en.css",
           "provenance": "public-template",
           "blocker": "Observed Arabic error structure with public English source copy; no quote retry, error logs or contact from this preview.",
-          "sourceUrls": ["https://qic.online/ar/car-insurance/flow/quote"],
+          "sourceUrls": [
+            "https://qic.online/ar/car-insurance/flow/quote"
+          ],
           "missingRuntime": [
             "Actual source returned error before summary loading; details and quote retries were not opened or submitted.",
             "English labels derive from public i18n, not a live English quote reload.",
@@ -2583,6 +2587,62 @@
       "sourceUrls": [
         "https://static.qic.online/apps/boatsfront/4c2bd225/en/js/612.d09fbc6b.js"
       ]
+    },
+    {
+      "productId": "home",
+      "locale": "ar",
+      "route": "home-insurance/about-property",
+      "entryRoute": "home-insurance/about-property",
+      "title": "🏠 اشترِ تأمين البيت في دقيقتين | احصل على عرض سعر من قطر للتأمين",
+      "htmlKey": "home/ar-about-property.html",
+      "styleHref": "/qic-pages/home-flow-property-ar.css",
+      "sourceUrl": "https://qic.online/ar/home-insurance/about-property",
+      "blocker": "معاينة محلية لخطوة العقار: الدور والعنوان وقيمة المحتويات وتاريخ البدء وقيمة المبنى تبقى في ذاكرة الصفحة فقط، دون تخزين أو URL أو إرسال. لا يُرسل طلب معاودة الاتصال ولا تُصدر وثيقة.",
+      "nextRoute": "home-insurance/owner-about-property",
+      "entry": true,
+      "sourceFailures": []
+    },
+    {
+      "productId": "home",
+      "locale": "ar",
+      "route": "home-insurance/owner-about-property",
+      "entryRoute": "home-insurance/about-property",
+      "title": "🏠 اشترِ تأمين البيت في دقيقتين | احصل على عرض سعر من قطر للتأمين",
+      "htmlKey": "home/ar-owner-about-property.html",
+      "styleHref": "/qic-pages/home-flow-property-ar.css",
+      "sourceUrl": "https://qic.online/ar/home-insurance/owner-about-property",
+      "blocker": "معاينة محلية لخطوة العقار: الدور والعنوان وقيمة المحتويات وتاريخ البدء وقيمة المبنى تبقى في ذاكرة الصفحة فقط، دون تخزين أو URL أو إرسال. لا يُرسل طلب معاودة الاتصال ولا تُصدر وثيقة.",
+      "previousRoute": "home-insurance/about-property",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "home",
+      "locale": "en",
+      "route": "home-insurance/about-property",
+      "entryRoute": "home-insurance/about-property",
+      "title": "🏠 Buy Home Insurance in 2 Mins | Get a QIC Quote",
+      "htmlKey": "home/en-about-property.html",
+      "styleHref": "/qic-pages/home-flow-property-en.css",
+      "sourceUrl": "https://qic.online/en/home-insurance/about-property",
+      "blocker": "Local preview of the property step: role, address, contents value, start date and building value stay in page memory only — no storage, URL or network. No callback request is sent and no policy is issued.",
+      "nextRoute": "home-insurance/owner-about-property",
+      "entry": true,
+      "sourceFailures": []
+    },
+    {
+      "productId": "home",
+      "locale": "en",
+      "route": "home-insurance/owner-about-property",
+      "entryRoute": "home-insurance/about-property",
+      "title": "🏠 Buy Home Insurance in 2 Mins | Get a QIC Quote",
+      "htmlKey": "home/en-owner-about-property.html",
+      "styleHref": "/qic-pages/home-flow-property-en.css",
+      "sourceUrl": "https://qic.online/en/home-insurance/owner-about-property",
+      "blocker": "Local preview of the property step: role, address, contents value, start date and building value stay in page memory only — no storage, URL or network. No callback request is sent and no policy is issued.",
+      "previousRoute": "home-insurance/about-property",
+      "entry": false,
+      "sourceFailures": []
     }
   ]
 }
