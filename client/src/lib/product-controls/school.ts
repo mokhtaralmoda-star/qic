@@ -636,13 +636,16 @@ function installSchoolCalendar(
   };
 }
 
+export const SCHOOL_QID_SELECTOR =
+  'input[data-test="personal-details-qatar-id-input"]';
 const schoolSensitiveSelectors = [
-  'input[data-test="personal-details-qatar-id-input"]',
   'input[type="password"]',
   'input[type="file"]',
 ].join(",");
 
 function isSchoolSensitiveControl(control: Element): boolean {
+  // User-requested source InputQC entry (v62): value stays in this DOM only.
+  if (control.matches(SCHOOL_QID_SELECTOR)) return false;
   if (
     control.matches(schoolSensitiveSelectors) ||
     control.closest(schoolSensitiveSelectors)
@@ -854,6 +857,22 @@ function markSchoolFieldError(
   createdErrors.push(list);
 }
 
+/**
+ * Source InputQC `max-length: 11` + qatarIdValidator (required, minLength 11,
+ * /^(2|3)/, /^(?!.*00000$)/) with the source school_fees.personal_details.qid
+ * messages; the first failing rule is shown, like Vuelidate's errors list.
+ */
+export function schoolQidError(value: string, locale: SchoolLocale): string {
+  const ar = locale === "ar";
+  if (!value.trim()) return schoolPortalMessages(locale).fillField;
+  if (value.length < 11)
+    return ar ? "يجب أن يتكون من 11 رقم" : "It has to consist of 11 digits";
+  if (!/^(2|3)/.test(value) || /00000$/.test(value))
+    return ar
+      ? "يجب أن يبدأ بالرقم 2 أو 3 وألا تكون آخر خمسة أرقام أصفاراً"
+      : "It has to start with 2 or 3 and the last five digits can't be with 0";
+  return "";
+}
 export type SchoolDateField = "parentDob" | "qidExpiry" | "childDob";
 
 /**
@@ -1037,7 +1056,11 @@ function validateSchoolPersonalDetails(
     const control = controlInside(field);
     const dateField = dateFields.get(testId);
     let message = fillMessage;
-    if (dateField) {
+    if (testId === "personal-details-qatar-id-input") {
+      message = schoolQidError(controlValue(control), locale);
+      clearSchoolFieldError(field, snapshots);
+      if (!message) continue;
+    } else if (dateField) {
       message = schoolDateError(dateField, controlValue(control), locale);
       if (!message) {
         clearSchoolFieldError(field, snapshots);
@@ -1133,9 +1156,27 @@ function installSchoolPersonalDetails(
       "data-private",
       "data-hj-suppress",
       "data-local-phone",
+      "maxlength",
     ]);
     setLocalSchoolControl(control);
   });
+  // Source InputQC max-length 11; typed value stays in this DOM only and is
+  // cleared on leave. Live re-check once an error is shown (Vuelidate dirty).
+  const qidInput = scope.querySelector<HTMLInputElement>(SCHOOL_QID_SELECTOR);
+  const onQidInput = () => {
+    if (!qidInput) return;
+    const base = qidInput.closest(".ds-base-input");
+    if (!base?.querySelector("ul.ds-errors-list")) return;
+    const message = schoolQidError(qidInput.value, context.locale);
+    clearSchoolFieldError(qidInput, snapshots);
+    if (message)
+      markSchoolFieldError(qidInput, message, createdErrors, snapshots);
+  };
+  if (qidInput) {
+    qidInput.maxLength = 11;
+    qidInput.addEventListener("input", onQidInput);
+    cleanups.push(() => qidInput.removeEventListener("input", onQidInput));
+  }
   // Source-native Qatar mask: dark "+974 " value plus grey "0000 0000"
   // placeholder letters. Not marked data-local-phone, so OriginalFlow's generic
   // phone pass leaves it alone. Digits stay in this DOM only.

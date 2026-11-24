@@ -9,6 +9,7 @@ import {
   schoolCalendarDays,
   schoolDateBounds,
   schoolDateError,
+  schoolQidError,
   schoolDisplayDateToIso,
   schoolIsoToDisplayDate,
   schoolQuerySuffix,
@@ -157,7 +158,7 @@ describe("school source-local adapter helpers", () => {
     expect(schoolDateError("childDob", "", "ar", now)).toBe("املأ الحقل");
   });
 
-  it("enables only the three date pickers; the QID number stays disabled", () => {
+  it("enables the date pickers and the source 11-character QID input", () => {
     const adapter = readFileSync(
       new URL("./school.ts", import.meta.url),
       "utf8"
@@ -166,9 +167,27 @@ describe("school source-local adapter helpers", () => {
       adapter.indexOf("const schoolSensitiveSelectors"),
       adapter.indexOf('].join(",");')
     );
-    expect(sensitive).toContain("personal-details-qatar-id-input");
+    expect(sensitive).not.toContain("personal-details-qatar-id-input");
+    expect(sensitive).toContain('input[type="password"]');
+    expect(adapter).toContain("qidInput.maxLength = 11");
     expect(sensitive).not.toContain("date-of-birth");
     expect(sensitive).not.toContain("expiry-date");
     expect(adapter).toContain("installLifeClassicDatepicker(root, input");
+  });
+
+  it("validates the QID number with the source qatarIdValidator order", () => {
+    expect(schoolQidError("", "en")).toBe("Fill in the field");
+    expect(schoolQidError("2841234", "en")).toBe(
+      "It has to consist of 11 digits"
+    );
+    expect(schoolQidError("18412345678", "en")).toBe(
+      "It has to start with 2 or 3 and the last five digits can't be with 0"
+    );
+    expect(schoolQidError("28412300000", "en")).toBe(
+      "It has to start with 2 or 3 and the last five digits can't be with 0"
+    );
+    expect(schoolQidError("28412345678", "en")).toBe("");
+    expect(schoolQidError("31234567891", "ar")).toBe("");
+    expect(schoolQidError("123", "ar")).toBe("يجب أن يتكون من 11 رقم");
   });
 });
