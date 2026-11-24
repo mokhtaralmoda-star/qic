@@ -429,3 +429,10 @@
   color: #96949e;
   opacity: 1;
 }
+
+/* v61: school personal-details CalendarQC portal. The shared source
+   .ds-base-calendar rule makes the fixed portal full-width, which pushes the
+   RTL menu off-screen; size it to the source calendar width instead. */
+.personal-details__field > .ds-base-calendar:not([data-test]) {
+  width: min(var(--calendar-width, 368px), calc(100vw - 16px));
+}

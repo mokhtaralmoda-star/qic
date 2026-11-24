@@ -1,6 +1,12 @@
 import { classifyLocalFormControl } from "../local-form-controls";
 import { isCompleteProductPhone } from "../source-phone-rules";
 import { installHomePhoneInput } from "./home-phone-input";
+import { installLifeClassicDatepicker } from "../life-classic-datepicker";
+import {
+  formatLifeClassicBirth,
+  formatLifeClassicBirthEdit,
+  parseLifeClassicBirth,
+} from "../life-classic-date-rules";
 import { SCHOOL_LEVELS, type SchoolLevel } from "../school-quote-controls";
 
 export type SchoolLocale = "ar" | "en";
@@ -631,10 +637,7 @@ function installSchoolCalendar(
 }
 
 const schoolSensitiveSelectors = [
-  '[data-test="personal-details-parent-date-of-birth-input"] input',
   'input[data-test="personal-details-qatar-id-input"]',
-  '[data-test="personal-details-qatar-id-expiry-date-input"] input',
-  '[data-test="personal-details-child-date-of-birth-input"] input',
   'input[type="password"]',
   'input[type="file"]',
 ].join(",");
@@ -851,6 +854,161 @@ function markSchoolFieldError(
   createdErrors.push(list);
 }
 
+export type SchoolDateField = "parentDob" | "qidExpiry" | "childDob";
+
+/**
+ * Source CalendarQC props (reference/v61-school-datepickers/source-excerpt.txt):
+ * parent age 18–60 opening at 01/01/1991, child age 3–25 opening at
+ * 01/01/2010, QID expiry from today to the component default 31/12/2031.
+ */
+export const SCHOOL_DATE_FIELDS: Readonly<
+  Record<
+    SchoolDateField,
+    {
+      testId: string;
+      age?: { min: number; max: number };
+      startDate?: readonly [number, number, number];
+      footer?: string;
+    }
+  >
+> = Object.freeze({
+  parentDob: {
+    testId: "personal-details-parent-date-of-birth-input",
+    age: { min: 18, max: 60 },
+    startDate: [1991, 0, 1],
+    footer: "Age must be between 18 and 60",
+  },
+  qidExpiry: { testId: "personal-details-qatar-id-expiry-date-input" },
+  childDob: {
+    testId: "personal-details-child-date-of-birth-input",
+    age: { min: 3, max: 25 },
+    startDate: [2010, 0, 1],
+    footer: "Age must be between 3 and 25",
+  },
+});
+
+const yearsAgo = (today: Date, years: number) =>
+  new Date(today.getFullYear() - years, today.getMonth(), today.getDate());
+
+export function schoolDateBounds(
+  field: SchoolDateField,
+  now = new Date()
+): { min: Date; max: Date; start: Date } {
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const config = SCHOOL_DATE_FIELDS[field];
+  if (!config.age)
+    return { min: today, max: new Date(2031, 11, 31), start: today };
+  const [year, month, day] = config.startDate ?? [today.getFullYear(), 0, 1];
+  return {
+    min: yearsAgo(today, config.age.max),
+    max: yearsAgo(today, config.age.min),
+    start: new Date(year, month, day),
+  };
+}
+
+/** "" when valid; otherwise the source validation copy for the field. */
+export function schoolDateError(
+  field: SchoolDateField,
+  value: string,
+  locale: SchoolLocale,
+  now = new Date()
+): string {
+  const messages = schoolPortalMessages(locale);
+  if (!value.trim()) return messages.fillField;
+  const config = SCHOOL_DATE_FIELDS[field];
+  const date = parseLifeClassicBirth(value);
+  const { min, max } = schoolDateBounds(field, now);
+  if (date && date >= min && date <= max) return "";
+  // QID expiry has only the source "required" rule; an unusable date is empty.
+  return config.footer ?? messages.fillField;
+}
+
+function installSchoolDatepickers(
+  scope: HTMLElement,
+  context: SchoolControlContext,
+  snapshots: Map<Element, ElementSnapshot>
+): () => void {
+  const cleanups: Array<() => void> = [];
+  (Object.keys(SCHOOL_DATE_FIELDS) as SchoolDateField[]).forEach(field => {
+    const config = SCHOOL_DATE_FIELDS[field];
+    const component = scope.querySelector<HTMLElement>(
+      `[data-test="${config.testId}"]`
+    );
+    const input = component?.querySelector<HTMLInputElement>("input");
+    const root = component?.closest<HTMLElement>(".personal-details__field");
+    if (!component || !input || !root) return;
+    snapshotElement(input, snapshots, [
+      "inputmode",
+      "maxlength",
+      "placeholder",
+      "aria-label",
+    ]);
+    input.inputMode = "numeric";
+    input.maxLength = 10;
+    const label =
+      component.querySelector<HTMLElement>("label")?.textContent?.trim() ?? "";
+    const { min, max, start } = schoolDateBounds(field);
+    const removePicker = installLifeClassicDatepicker(root, input, {
+      locale: context.locale,
+      scopeSelector: ".personal-details__field",
+      bounds: { min, max },
+      defaultDate: start,
+      parse: parseLifeClassicBirth,
+      format: formatLifeClassicBirth,
+      calendarLabel: label,
+      footerText: config.footer ? () => config.footer ?? "" : undefined,
+      viewportBottom: () => scope.ownerDocument.defaultView?.innerHeight,
+    });
+    const wrapper = component.querySelector<HTMLElement>(
+      ".ds-base-input__wrapper"
+    );
+    // The calendar icon sits outside the input's parent; source opens on it.
+    const openFromIcon = (event: Event) => {
+      const target = event.target;
+      if (!(target instanceof Element) || target === input) return;
+      input.focus({ preventScroll: true });
+      input.click();
+    };
+    // Source CalendarQC manual input: DD/MM/YYYY mask, placeholder on focus.
+    const onInput = () => {
+      const edit = formatLifeClassicBirthEdit(
+        input.value,
+        input.selectionStart ?? input.value.length,
+        input.selectionEnd ?? input.value.length
+      );
+      if (input.value !== edit.value) input.value = edit.value;
+      if (input.ownerDocument.activeElement === input)
+        input.setSelectionRange(edit.start, edit.end);
+      if (!schoolDateError(field, input.value, context.locale))
+        clearSchoolFieldError(component, snapshots);
+    };
+    const onChange = () => {
+      if (!schoolDateError(field, input.value, context.locale))
+        clearSchoolFieldError(component, snapshots);
+    };
+    const onFocus = () => {
+      input.placeholder = "DD/MM/YYYY";
+    };
+    const onBlur = () => {
+      input.placeholder = " ";
+    };
+    wrapper?.addEventListener("click", openFromIcon);
+    input.addEventListener("input", onInput);
+    input.addEventListener("change", onChange);
+    input.addEventListener("focus", onFocus);
+    input.addEventListener("blur", onBlur);
+    cleanups.push(() => {
+      wrapper?.removeEventListener("click", openFromIcon);
+      input.removeEventListener("input", onInput);
+      input.removeEventListener("change", onChange);
+      input.removeEventListener("focus", onFocus);
+      input.removeEventListener("blur", onBlur);
+      removePicker();
+    });
+  });
+  return () => cleanups.splice(0).forEach(cleanup => cleanup());
+}
+
 function validateSchoolPersonalDetails(
   scope: HTMLElement,
   locale: SchoolLocale,
@@ -868,11 +1026,26 @@ function validateSchoolPersonalDetails(
     ["personal-details-institute-name-input", messages.fillField],
     ["personal-details-email-input-input", messages.fillField],
   ];
-  for (const [testId, message] of requiredFields) {
+  const dateFields = new Map(
+    (Object.keys(SCHOOL_DATE_FIELDS) as SchoolDateField[]).map(
+      field => [SCHOOL_DATE_FIELDS[field].testId, field] as const
+    )
+  );
+  for (const [testId, fillMessage] of requiredFields) {
     const field = scope.querySelector<HTMLElement>(`[data-test="${testId}"]`);
     if (!field) continue;
     const control = controlInside(field);
-    if (controlValue(control).trim()) {
+    const dateField = dateFields.get(testId);
+    let message = fillMessage;
+    if (dateField) {
+      message = schoolDateError(dateField, controlValue(control), locale);
+      if (!message) {
+        clearSchoolFieldError(field, snapshots);
+        continue;
+      }
+      // A different message may replace a previous one (e.g. empty → age).
+      clearSchoolFieldError(field, snapshots);
+    } else if (controlValue(control).trim()) {
       clearSchoolFieldError(field, snapshots);
       continue;
     }
@@ -979,6 +1152,7 @@ function installSchoolPersonalDetails(
         if (phoneField) clearSchoolFieldError(phoneField, snapshots);
       })
     : null;
+  const removeDatepickers = installSchoolDatepickers(scope, context, snapshots);
   const gate = scope.querySelector<HTMLButtonElement>(
     'button[data-original-flow-gate], button[data-local-action="preview-only"]'
   );
@@ -1053,6 +1227,7 @@ function installSchoolPersonalDetails(
   return () => {
     createdErrors.forEach(error => error.remove());
     phoneControl?.cleanup();
+    removeDatepickers();
     for (const state of ordinaryTextStates) {
       if (!state.initiallyReadOnly && state.field.value !== state.initialValue)
         state.field.value = "";

@@ -1,11 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import {
+  SCHOOL_DATE_FIELDS,
   SCHOOL_PORTAL_MESSAGES,
   SCHOOL_REQUIRED_VALIDATION_MESSAGES,
   SCHOOL_REQUIRED_VALIDATION_MESSAGES_AR,
   schoolBackPath,
   schoolCalendarDays,
+  schoolDateBounds,
+  schoolDateError,
   schoolDisplayDateToIso,
   schoolIsoToDisplayDate,
   schoolQuerySuffix,
@@ -102,5 +105,70 @@ describe("school source-local adapter helpers", () => {
       'control.setAttribute("data-local-phone", "true")'
     );
     expect(adapter).not.toContain('gate.setAttribute("aria-disabled", "true")');
+  });
+
+  it("uses the source CalendarQC bounds, start dates and footers", () => {
+    const now = new Date(2026, 10, 24);
+    const iso = (d: Date) =>
+      `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+    const parent = schoolDateBounds("parentDob", now);
+    expect([iso(parent.min), iso(parent.max), iso(parent.start)]).toEqual([
+      "1966-11-24",
+      "2008-11-24",
+      "1991-1-1",
+    ]);
+    const child = schoolDateBounds("childDob", now);
+    expect([iso(child.min), iso(child.max), iso(child.start)]).toEqual([
+      "2001-11-24",
+      "2023-11-24",
+      "2010-1-1",
+    ]);
+    const expiry = schoolDateBounds("qidExpiry", now);
+    expect([iso(expiry.min), iso(expiry.max)]).toEqual([
+      "2026-11-24",
+      "2031-12-31",
+    ]);
+    expect(SCHOOL_DATE_FIELDS.parentDob.footer).toBe(
+      "Age must be between 18 and 60"
+    );
+    expect(SCHOOL_DATE_FIELDS.childDob.footer).toBe(
+      "Age must be between 3 and 25"
+    );
+    expect(SCHOOL_DATE_FIELDS.qidExpiry.footer).toBeUndefined();
+  });
+
+  it("validates dates with the source required and age rules", () => {
+    const now = new Date(2026, 10, 24);
+    expect(schoolDateError("parentDob", "", "en", now)).toBe(
+      "Fill in the field"
+    );
+    expect(schoolDateError("parentDob", "15/01/1991", "en", now)).toBe("");
+    expect(schoolDateError("parentDob", "01/01/2010", "en", now)).toBe(
+      "Age must be between 18 and 60"
+    );
+    expect(schoolDateError("childDob", "01/01/2025", "en", now)).toBe(
+      "Age must be between 3 and 25"
+    );
+    expect(schoolDateError("childDob", "01/01/2012", "en", now)).toBe("");
+    expect(schoolDateError("qidExpiry", "23/11/2026", "en", now)).toBe(
+      "Fill in the field"
+    );
+    expect(schoolDateError("qidExpiry", "24/11/2026", "en", now)).toBe("");
+    expect(schoolDateError("childDob", "", "ar", now)).toBe("املأ الحقل");
+  });
+
+  it("enables only the three date pickers; the QID number stays disabled", () => {
+    const adapter = readFileSync(
+      new URL("./school.ts", import.meta.url),
+      "utf8"
+    );
+    const sensitive = adapter.slice(
+      adapter.indexOf("const schoolSensitiveSelectors"),
+      adapter.indexOf('].join(",");')
+    );
+    expect(sensitive).toContain("personal-details-qatar-id-input");
+    expect(sensitive).not.toContain("date-of-birth");
+    expect(sensitive).not.toContain("expiry-date");
+    expect(adapter).toContain("installLifeClassicDatepicker(root, input");
   });
 });

@@ -1,0 +1,27 @@
+Source: https://static.qic.online/apps/school-fees-flow/8f5d993e/assets/main-upuZcDXX.js (fetched as text 2026-11-24, not executed)
+
+mon.dates.policy_dates",{policyFromDate:d.value,policyEndDate:f.value})),1)):pe("",!0)]),"action-text":ge(()=>[We(we(b(a)("school_fees.common.whats_covered.link")),1)]),_:2},[p.value?{name:"title",fn:ge(()=>[We(we(p.value.title),1)]),key:"0"}:void 0]),1024)]),ee("div",nV,[ee("div",aV,[_e(b(Da),{modelValue:m.value,"onUpdate:modelValue":z[0]||(z[0]=P=>m.value=P),label:b(a)("school_fees.personal_details.parents_full_name.placeholder"),"max-length":60,"mask-config":b(zf),errors:b(A).parentFullName,"data-test":"personal-details-parent-full-name-input"},null,8,["modelValue","label","mask-config","errors"])]),ee("div",rV,[_e(b(cu),{modelValue:v.value,"onUpdate:modelValue":z[1]||(z[1]=P=>v.value=P),label:b(a)("school_fees.personal_details.parents_dob.placeholder"),"min-date":b(Z),"max-date":b(O),"calendar-props":{startDate:b(X)},"allow-manual-input":"",errors:b(A).parentDateOfBirth,"data-test":"personal-details-parent-date-of-birth-input"},{"calendar-footer":ge(()=>[ee("div",oV,we(b(a)("school_fees.personal_details.parents_dob.age_restrictions.text")),1)]),_:1},8,["modelValue","label","min-date","max-date","calendar-props","errors"])]),ee("div",sV,[_e(b(Da),{modelValue:y.value,"onUpdate:modelValue":z[2]||(z[2]=P=>y.value=P),label:b(a)("school_fees.personal_details.qid.placeholder"),"max-length":11,errors:b(A).qatarId,"data-test":"personal-details-qatar-id-input"},null,8,["modelValue","label","errors"])]),ee("div",iV,[_e(b(cu),{modelValue:h.value,"onUpdate:modelValue":z[3]||(z[3]=P=>h.value=P),label:b(a)("school_fees.personal_details.qid_expiry_date.placeholder"),"min-date":b(Y),"allow-manual-input":"",errors:b(A).qatarIdExpiryDate,"data-test":"personal-details-qatar-id-expiry-date-input"},null,8,["modelValue","label","min-date","errors"])]),ee("div",lV,[_e(b(Da),{modelValue:g.value,"onUpdate:modelValue":z[4]||(z[4]=P=>g.value=P),label:b(a)("school_fees.personal_details.childs_full_name.placeholder"),"max-length":60,"mask-config":b(zf),errors:b(A).childFullName,"data-test":"personal-details-child-full-name-input"},null,8,["modelValue","label","mask-config","errors"])]),ee("div",cV,[_e(b(cu),{modelValue:_.value,"onUpdate:modelValue":z[5]||(z[5]=P=>_.value=P),label:b(a)("school_fees.personal_details.childs_dob.placeholder"),"min-date":b(G),"max-date":b(J),"calendar-props":{startDate:b(fe)},"allow-manual-input":"",errors:b(A).childDateOfBirth,"data-test":"personal-details-child-date-of-birth-input"},{"calendar-footer":ge(()=>[ee("div",uV,we(b(a)("school_fees.personal_details.childs_dob.age_restrictions.text")),1)]),_:1},8,["modelValue","label","min-date","max-date",
+
+----
+
+>{n("see-details")},Y=new Date,Z=new Date(new Date().setFullYear(new Date().getFullYear()-al.MAX)),O=new Date(new Date().setFullYear(new Date().getFullYear()-al.MIN)),X=v.value||new Date(1991,0,1),G=new Date(new Date().setFullYear(new Date().getFullYear()-rl.MAX)),J=new Date(new Date().setFullYear(new Date().getFullYear()-rl.MIN)),fe=_.value||new Date(2010,0,1);return(D,z)=>(x(),Se(gg,{"data-test":"personal-details"},{title:ge(()=>[We(w
+
+----
+
+al=(e=>(e[e.MIN=18]="MIN",e[e.MAX=60]="MAX",e))(al||{}),rl=(e=>(e[e.MIN=3]="MIN",e[e.MAX=25]="MAX",e))(rl||{});const JH={class:"personal-details__wrap
+
+----
+
+or:U,emailValidator:oe,createDBOValidator:L}=zh(),ie=L(al.MIN,al.MAX,a("school_fees.personal_details.parents_dob.age.error")),j=L(rl.MIN,rl.MAX,a("school_fees.personal_details.childs_dob.age.error")),se={parentFullName:{required:q},parentDateOfBirth:ie,qatarId:W,qatarIdExpiryDate:{required:q},childFullName:{required:q},childDateOfBirth:j,instituteName:{required:q},phone:{required:q},phoneCompleted:U,email:oe,infoReceivingAgreement:{}},{v$:R,errors:A}=Yh(se,{parentFullName:m,parentDateOfBirth:v,qatarId:y,qatarIdExpiryDate:h,c
+
+----
+
+hB=new Date("1990-01-01"),gB=new Date("2031-12-31"),Bb={calendarBackButton:{en:"Back to calendar",ar:"عودة إلى التقويم"}},Pk=e=>{c
+
+----
+
+parents_dob:{placeholder:"Parent’s date of birth",name:"Parent’s date of birth",age:{error:"Age must be between 18 and 60"},age_restrictions:{text:"Age must be between 18 and 60"}},qid:{placeholder:"QID number",name:"QID number",digits:{error:"It has to start with 2 or 3 and the last five digits can't be with 0"},eleven_digits:{error:"It has to consist of 11 digits"}},qid_expiry_date:{placeholder:"QID expiry date",name:"QID expiry date"},childs_full_name:{placeholder:"Child’s full name",name:"Child’s full name"},ch
+
+----
+
+wManualInput)||!a.allowManualInput),F=B(()=>!!oe.value||!a.allowManualInput),ae=B(()=>{var D;return{placeholder:a.allowManualInput?"DD/MM/YYYY":" ",ltrWhenRtl:!0,showPlaceholderOn:"focus",isFocused:!(oe.value&&!a.disabled&&!((D=a.inputProps)!=null&&D.loading))&&(g.value||l.value),isClear:a.clearable
