@@ -1,4 +1,6 @@
 import { classifyLocalFormControl } from "../local-form-controls";
+import { isCompleteProductPhone } from "../source-phone-rules";
+import { installHomePhoneInput } from "./home-phone-input";
 import { SCHOOL_LEVELS, type SchoolLevel } from "../school-quote-controls";
 
 export type SchoolLocale = "ar" | "en";
@@ -706,7 +708,9 @@ function localizeSchoolPersonalDetails(
   snapshotElement(scope, snapshots, ["lang", "dir"]);
   scope.setAttribute("lang", locale);
   scope.setAttribute("dir", locale === "ar" ? "rtl" : "ltr");
-
+  // The EN template is the captured source page (03-personal-details-empty-en):
+  // "Back", "Parent’s date of birth" and "Child’s date of birth" stay exact.
+  if (locale === "en") return;
   setSchoolText(
     scope.querySelector<HTMLElement>("[data-test=personal-details-back]"),
     messages.back,
@@ -783,14 +787,9 @@ function setLocalSchoolControl(
     control instanceof HTMLTextAreaElement
   )
     control.readOnly = false;
-  if (
-    control instanceof HTMLInputElement &&
-    (control.dataset.localField === "phone" ||
-      control.dataset.test?.toLocaleLowerCase().includes("phone"))
-  )
-    // OriginalFlow's generic phone pass runs after this adapter.
-    control.setAttribute("data-local-phone", "true");
 }
+const SCHOOL_PHONE_SELECTOR =
+  '[data-test="personal-details-phone-input-input"]';
 
 function clearSchoolFieldError(
   field: Element,
@@ -813,6 +812,9 @@ function clearSchoolFieldError(
   label?.classList.remove("ds-base-input__label--error");
   base.querySelector("ul.ds-errors-list")?.remove();
   field.classList.remove("ds-base-phone-input--error");
+  field
+    .querySelector(".ds-base-phone-input__country-select")
+    ?.classList.remove("ds-base-phone-input__country-select--error");
 }
 
 function markSchoolFieldError(
@@ -892,12 +894,19 @@ function validateSchoolPersonalDetails(
   for (const element of [phoneBase, phoneInputWrapper]) {
     if (element) snapshotElement(element, snapshots);
   }
-  if (phoneInput?.value.trim()) {
+  if (phoneInput && isCompleteProductPhone("school", phoneInput.value)) {
     clearSchoolFieldError(phone, snapshots);
     return;
   }
   phone.classList.add("ds-base-phone-input--error");
   phoneInputWrapper?.classList.add("ds-base-input__wrapper--error");
+  const country = phone.querySelector<HTMLElement>(
+    ".ds-base-phone-input__country-select"
+  );
+  if (country) {
+    snapshotElement(country, snapshots);
+    country.classList.add("ds-base-phone-input__country-select--error");
+  }
   if (phoneInput && !phone.querySelector("ul.ds-errors-list")) {
     const list = phone.ownerDocument.createElement("ul");
     list.className = "ds-errors-list text-small-regular";
@@ -954,15 +963,32 @@ function installSchoolPersonalDetails(
     ]);
     setLocalSchoolControl(control);
   });
-
+  // Source-native Qatar mask: dark "+974 " value plus grey "0000 0000"
+  // placeholder letters. Not marked data-local-phone, so OriginalFlow's generic
+  // phone pass leaves it alone. Digits stay in this DOM only.
+  const phoneInput = scope.querySelector<HTMLInputElement>(
+    SCHOOL_PHONE_SELECTOR
+  );
+  const phoneField = scope.querySelector<HTMLElement>(
+    '[data-test="personal-details-phone-input"]'
+  );
+  // Snapshotted with the other controls above; restored by restoreSnapshots.
+  phoneInput?.removeAttribute("data-local-phone");
+  const phoneControl = phoneInput
+    ? installHomePhoneInput(phoneInput, context.locale, () => {
+        if (phoneField) clearSchoolFieldError(phoneField, snapshots);
+      })
+    : null;
   const gate = scope.querySelector<HTMLButtonElement>(
     'button[data-original-flow-gate], button[data-local-action="preview-only"]'
   );
   const gateDisabled = gate?.disabled ?? false;
   const gateAriaDisabled = gate?.getAttribute("aria-disabled") ?? null;
   if (gate) {
+    // Source renders Continue as an enabled primary button; clicking an
+    // incomplete form shows the captured inline errors (no submission).
     gate.disabled = false;
-    gate.setAttribute("aria-disabled", "true");
+    gate.removeAttribute("aria-disabled");
   }
 
   const query = sourceSearchForRoute(context, scope);
@@ -1026,6 +1052,7 @@ function installSchoolPersonalDetails(
 
   return () => {
     createdErrors.forEach(error => error.remove());
+    phoneControl?.cleanup();
     for (const state of ordinaryTextStates) {
       if (!state.initiallyReadOnly && state.field.value !== state.initialValue)
         state.field.value = "";

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import {
   SCHOOL_PORTAL_MESSAGES,
   SCHOOL_REQUIRED_VALIDATION_MESSAGES,
@@ -78,5 +79,28 @@ describe("school source-local adapter helpers", () => {
     expect(schoolValidationMessages("en")).toBe(
       SCHOOL_REQUIRED_VALIDATION_MESSAGES
     );
+  });
+
+  it("keeps the captured EN personal-details shell, phone mask and enabled Continue", () => {
+    const read = (path: string) =>
+      readFileSync(new URL(path, import.meta.url), "utf8");
+    const adapter = read("./school.ts");
+    const template = read("../original-flows/school/en-personal-details.html");
+    for (const label of [
+      "> Back</button>",
+      "Parent’s date of birth",
+      "Child’s date of birth",
+    ])
+      expect(template).toContain(label);
+    expect(adapter).toContain('if (locale === "en") return;');
+    expect(adapter).toContain("installHomePhoneInput(phoneInput");
+    expect(adapter).toContain(
+      'phoneInput?.removeAttribute("data-local-phone")'
+    );
+    expect(adapter).toContain('isCompleteProductPhone("school"');
+    expect(adapter).not.toContain(
+      'control.setAttribute("data-local-phone", "true")'
+    );
+    expect(adapter).not.toContain('gate.setAttribute("aria-disabled", "true")');
   });
 });
