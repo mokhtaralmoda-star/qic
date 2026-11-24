@@ -1230,6 +1230,19 @@
     },
     {
       "productId": "school",
+      "locale": "ar",
+      "route": "school-fees/quote",
+      "entryRoute": "product/school-fees/flow",
+      "title": "School Fees | QIC",
+      "htmlKey": "school/ar-quote.html",
+      "styleHref": "/qic-pages/school-flow-quote-ar.css",
+      "sourceUrl": "https://qic.online/en/school-fees/quote",
+      "blocker": "معاينة محلية فقط: لا دفع ولا إرسال؛ القيم تبقى في ذاكرة الصفحة.",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "school",
       "locale": "en",
       "route": "school-fees/about",
       "entryRoute": "product/school-fees/flow",
@@ -1251,6 +1264,19 @@
       "styleHref": "/qic-pages/school-flow-personal-details-en.css",
       "sourceUrl": "https://qic.online/en/school-fees/personal-details",
       "blocker": "Following screens are incomplete without additional reference; no data is sent.",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "school",
+      "locale": "en",
+      "route": "school-fees/quote",
+      "entryRoute": "product/school-fees/flow",
+      "title": "School Fees | QIC",
+      "htmlKey": "school/en-quote.html",
+      "styleHref": "/qic-pages/school-flow-quote-en.css",
+      "sourceUrl": "https://qic.online/en/school-fees/quote",
+      "blocker": "Local preview only: no payment, no submission; values stay in page memory.",
       "entry": false,
       "sourceFailures": []
     },

@@ -213,6 +213,10 @@
       "title": "School Fees | QIC"
     },
     {
+      "path": "/ar/school-fees/quote",
+      "title": "School Fees | QIC"
+    },
+    {
       "path": "/ar/travel-insurance/outbound/contacts",
       "title": "قطر للتأمين | اشترِ تأمين السفر في دقيقتين🧳"
     },
@@ -438,6 +442,10 @@
     },
     {
       "path": "/en/school-fees/personal-details",
+      "title": "School Fees | QIC"
+    },
+    {
+      "path": "/en/school-fees/quote",
       "title": "School Fees | QIC"
     },
     {

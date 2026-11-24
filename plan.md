@@ -639,3 +639,9 @@ CSS e6cdd2e8658a223521B وكامل421/6d/0c2/0064 immutable، hashجديدوحف
 
 ## v62 — تفعيل إدخال رقم البطاقة القطرية في رسوم المدارس
 طلب المستخدم (14:29) «لا يسمح بالادخال» على حقل QID number. الأصل: `InputQC` بـ`max-length: 11` دون فلترة، و`qatarIdValidator` = required → minLength 11 («It has to consist of 11 digits») → `/^(2|3)/` و`/^(?!.*00000$)/` («It has to start with 2 or 3 and the last five digits can't be with 0»). التنفيذ: إزالة الحقل من محددات الحساسية واستثناؤه من المصنّف العام، maxlength 11، تحقق عند Continue وإعادة فحص حي بعد ظهور الخطأ؛ القيمة تبقى في DOM وتُمسح عند المغادرة، لا تخزين ولا إرسال. العربية بصياغة المشروع القائمة («يجب أن يتكون من 11 رقم»).
+
+## 24 نوفمبر 15:10 — v63: صفحة Quote لرسوم المدارس بعد متابعة البيانات الشخصية
+- الطلب «عند النقر على الزر ينتقل على الصفحة التالية مطابقة تماما للاصل 100%» مع لقطة الأصل `qic.online/en/school-fees/quote`. المرجع النصي من حزمة الأصل العامة (قراءة نصية فقط) في `reference/v63-school-quote/source-notes.md` و`dibsy-terms.txt` والأيقونات العامة في `reference/v63-school-quote/icons/`.
+- متابعة صالحة تحفظ القيم في ذاكرة مؤقتة داخل الصفحة فقط (`school-flow-session.ts`، بلا تخزين أو URL أو إرسال)، وتنتقل إلى `/{locale}/school-fees/quote` مع استعلام المدرسة نفسه. Back/Edit يعيدان إلى البيانات الشخصية معبأة. تُمسح الذاكرة عند مغادرة المسارين أو تغيير اللغة.
+- قالبا `school/{en,ar}-quote.html` ببنية FlowQuoteView/FlowQuoteWidget/FlowPaymentSidebarWidget ونطاقات data-v الأصلية، وCSS الأصل نفسه بنطاق `school-flow-quote`، والسعر من `calculateSchoolQuote` (مثلاً 45,000 → QAR 450).
+- الدفع معاينة فقط: لا Google Pay حقيقي ولا بوابة؛ زر G Pay نسخة مرئية. شرط الموافقة والأخطاء ونافذة Payment Terms والشريط السفلي للجوال محلية.

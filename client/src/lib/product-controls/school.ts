@@ -8,6 +8,16 @@ import {
   parseLifeClassicBirth,
 } from "../life-classic-date-rules";
 import { SCHOOL_LEVELS, type SchoolLevel } from "../school-quote-controls";
+import {
+  getSchoolFlowDetails,
+  saveSchoolFlowDetails,
+  type SchoolFlowDetails,
+} from "./school-flow-session";
+import {
+  installSchoolCheckboxIcon,
+  installSchoolQuote,
+  toggleSchoolCoverageItem,
+} from "./school-quote-page";
 
 export type SchoolLocale = "ar" | "en";
 
@@ -222,6 +232,31 @@ export function schoolBackPath(locale: SchoolLocale, search: string): string {
   return `/${locale}/school-fees/about${schoolQuerySuffix(search)}`;
 }
 
+export function schoolPersonalDetailsPath(
+  locale: SchoolLocale,
+  search: string
+): string {
+  return `/${locale}/school-fees/personal-details${schoolQuerySuffix(search)}`;
+}
+
+export function schoolQuotePath(locale: SchoolLocale, search: string): string {
+  return `/${locale}/school-fees/quote${schoolQuerySuffix(search)}`;
+}
+
+/** Personal-details data-test ids, in source FlowPersonalDetailsWidget order. */
+export const SCHOOL_DETAIL_FIELDS: ReadonlyArray<
+  readonly [Exclude<keyof SchoolFlowDetails, "phone" | "agreement">, string]
+> = [
+  ["parentName", "personal-details-parent-full-name-input"],
+  ["parentDob", "personal-details-parent-date-of-birth-input"],
+  ["qid", "personal-details-qatar-id-input"],
+  ["qidExpiry", "personal-details-qatar-id-expiry-date-input"],
+  ["childName", "personal-details-child-full-name-input"],
+  ["childDob", "personal-details-child-date-of-birth-input"],
+  ["instituteName", "personal-details-institute-name-input"],
+  ["email", "personal-details-email-input-input"],
+];
+
 function flowScope(root: HTMLElement): HTMLElement {
   return (
     root.querySelector<HTMLElement>(
@@ -243,6 +278,13 @@ function isPersonalDetailsFlow(scope: HTMLElement, route: string): boolean {
     route.split("?")[0].endsWith("school-fees/personal-details") ||
     scope.matches('[data-product-id="school-flow-personal-details"]') ||
     Boolean(scope.querySelector('[data-test="personal-details"]'))
+  );
+}
+
+function isQuoteFlow(scope: HTMLElement, route: string): boolean {
+  return (
+    route.split("?")[0].endsWith("school-fees/quote") ||
+    scope.matches('[data-product-id="school-flow-quote"]')
   );
 }
 
@@ -1028,13 +1070,25 @@ function installSchoolDatepickers(
   return () => cleanups.splice(0).forEach(cleanup => cleanup());
 }
 
+/** Source emailValidator: required + unanchored format regex, "Invalid format". */
+export const SCHOOL_EMAIL_PATTERN =
+  /[A-Za-z0-9_\-.]+@[A-Za-z0-9_\-.]+\.[A-Za-z]{2,4}/;
+
+export function schoolEmailError(value: string, locale: SchoolLocale): string {
+  const messages = schoolPortalMessages(locale);
+  if (!value.trim()) return messages.fillField;
+  return SCHOOL_EMAIL_PATTERN.test(value) ? "" : messages.invalidPhone;
+}
+
+/** Returns true when every source rule passes (Vuelidate $validate()). */
 function validateSchoolPersonalDetails(
   scope: HTMLElement,
   locale: SchoolLocale,
   snapshots: Map<Element, ElementSnapshot>,
   createdErrors: HTMLElement[]
-): void {
+): boolean {
   const messages = schoolPortalMessages(locale);
+  let valid = true;
   const requiredFields: Array<[string, string]> = [
     ["personal-details-parent-full-name-input", messages.fillField],
     ["personal-details-parent-date-of-birth-input", messages.fillField],
@@ -1060,6 +1114,10 @@ function validateSchoolPersonalDetails(
       message = schoolQidError(controlValue(control), locale);
       clearSchoolFieldError(field, snapshots);
       if (!message) continue;
+    } else if (testId === "personal-details-email-input-input") {
+      message = schoolEmailError(controlValue(control), locale);
+      clearSchoolFieldError(field, snapshots);
+      if (!message) continue;
     } else if (dateField) {
       message = schoolDateError(dateField, controlValue(control), locale);
       if (!message) {
@@ -1072,13 +1130,14 @@ function validateSchoolPersonalDetails(
       clearSchoolFieldError(field, snapshots);
       continue;
     }
+    valid = false;
     markSchoolFieldError(field, message, createdErrors, snapshots);
   }
 
   const phone = scope.querySelector<HTMLElement>(
     '[data-test="personal-details-phone-input"]'
   );
-  if (!phone) return;
+  if (!phone) return valid;
   const phoneInput = phone.querySelector<HTMLInputElement>(
     '[data-test="personal-details-phone-input-input"]'
   );
@@ -1092,7 +1151,7 @@ function validateSchoolPersonalDetails(
   }
   if (phoneInput && isCompleteProductPhone("school", phoneInput.value)) {
     clearSchoolFieldError(phone, snapshots);
-    return;
+    return valid;
   }
   phone.classList.add("ds-base-phone-input--error");
   phoneInputWrapper?.classList.add("ds-base-input__wrapper--error");
@@ -1115,6 +1174,7 @@ function validateSchoolPersonalDetails(
     phoneBase?.append(list);
     createdErrors.push(list);
   }
+  return false;
 }
 
 function installSchoolPersonalDetails(
@@ -1194,6 +1254,44 @@ function installSchoolPersonalDetails(
       })
     : null;
   const removeDatepickers = installSchoolDatepickers(scope, context, snapshots);
+  const agreementInput = scope.querySelector<HTMLInputElement>(
+    'input[data-test="personal-details-agreement-checkbox"]'
+  );
+  const agreementInitial = agreementInput?.checked ?? false;
+
+  // Source store prefill: values accepted by an earlier Continue (RAM only).
+  const saved = getSchoolFlowDetails(context.locale);
+  if (saved) {
+    for (const [key, testId] of SCHOOL_DETAIL_FIELDS) {
+      const field = scope.querySelector(`[data-test="${testId}"]`);
+      const control = field ? controlInside(field) : null;
+      if (
+        control instanceof HTMLInputElement ||
+        control instanceof HTMLTextAreaElement
+      )
+        control.value = saved[key];
+    }
+    if (saved.phone) phoneControl?.setValue(saved.phone);
+    if (agreementInput) agreementInput.checked = saved.agreement;
+  }
+  const removeAgreementIcon = agreementInput
+    ? installSchoolCheckboxIcon(agreementInput)
+    : () => {};
+
+  const collectDetails = (): SchoolFlowDetails => {
+    const read = (testId: string) => {
+      const field = scope.querySelector(`[data-test="${testId}"]`);
+      return field ? controlValue(controlInside(field)).trim() : "";
+    };
+    const details = Object.fromEntries(
+      SCHOOL_DETAIL_FIELDS.map(([key, testId]) => [key, read(testId)])
+    ) as Omit<SchoolFlowDetails, "phone" | "agreement">;
+    return {
+      ...details,
+      phone: phoneInput?.value.trim() ?? "",
+      agreement: agreementInput?.checked ?? false,
+    };
+  };
   const gate = scope.querySelector<HTMLButtonElement>(
     'button[data-original-flow-gate], button[data-local-action="preview-only"]'
   );
@@ -1227,25 +1325,13 @@ function installSchoolPersonalDetails(
     if (accordionButton && scope.contains(accordionButton)) {
       event.preventDefault();
       event.stopPropagation();
-      const item = accordionButton.closest<HTMLElement>(
-        ".what-covered-accordion__item"
-      );
-      const content = item?.querySelector<HTMLElement>(
-        ".what-covered-accordion__content"
-      );
-      const icon = accordionButton.querySelector<HTMLElement>(
-        ".what-covered-accordion__icon"
-      );
-      if (!item || !content) return;
-      snapshotElement(item, snapshots);
-      snapshotElement(content, snapshots, ["aria-hidden"]);
-      if (icon) snapshotElement(icon, snapshots);
-      const isOpen = item.classList.toggle(
-        "what-covered-accordion__item--open"
-      );
-      content.style.display = isOpen ? "" : "none";
-      content.setAttribute("aria-hidden", String(!isOpen));
-      icon?.classList.toggle("what-covered-accordion__icon--rotated", isOpen);
+      const list = accordionButton.closest(".what-covered-accordion__list");
+      list
+        ?.querySelectorAll<HTMLElement>(
+          ".what-covered-accordion__item, .what-covered-accordion__content, .what-covered-accordion__icon svg"
+        )
+        .forEach(element => snapshotElement(element, snapshots));
+      toggleSchoolCoverageItem(accordionButton);
       return;
     }
 
@@ -1255,12 +1341,18 @@ function installSchoolPersonalDetails(
     if (gateTarget && scope.contains(gateTarget)) {
       event.preventDefault();
       event.stopPropagation();
-      validateSchoolPersonalDetails(
-        scope,
-        context.locale,
-        snapshots,
-        createdErrors
-      );
+      if (
+        validateSchoolPersonalDetails(
+          scope,
+          context.locale,
+          snapshots,
+          createdErrors
+        )
+      ) {
+        // Source: setPersonalDetails(store) then router push QUOTE.
+        saveSchoolFlowDetails(context.locale, collectDetails());
+        context.navigate(schoolQuotePath(context.locale, query));
+      }
     }
   };
   addListener(scope, "click", click, true, cleanups);
@@ -1269,6 +1361,8 @@ function installSchoolPersonalDetails(
     createdErrors.forEach(error => error.remove());
     phoneControl?.cleanup();
     removeDatepickers();
+    removeAgreementIcon();
+    if (agreementInput) agreementInput.checked = agreementInitial;
     for (const state of ordinaryTextStates) {
       if (!state.initiallyReadOnly && state.field.value !== state.initialValue)
         state.field.value = "";
@@ -1404,11 +1498,28 @@ export function installSchoolControls(
   let restorePersonal = () => {};
   let restoreRecoveredNavigation = () => {};
   let restoreRecoveredRateTable = () => {};
+  let restoreQuote = () => {};
 
   if (isAboutFlow(scope, context.route)) {
     restoreCalendar = installSchoolCalendar(scope, childCleanups);
   }
-  if (isPersonalDetailsFlow(scope, context.route)) {
+  if (isQuoteFlow(scope, context.route)) {
+    const query = schoolQuerySuffix(sourceSearchForRoute(context, scope));
+    const details = getSchoolFlowDetails(context.locale);
+    if (!details) {
+      // Source QUOTE guard: without accepted personal details return to them.
+      context.navigate(schoolPersonalDetailsPath(context.locale, query));
+    } else {
+      restoreQuote = installSchoolQuote(scope, {
+        locale: context.locale,
+        query,
+        details,
+        navigateBack: () =>
+          context.navigate(schoolPersonalDetailsPath(context.locale, query)),
+        onNotice: context.onNotice,
+      });
+    }
+  } else if (isPersonalDetailsFlow(scope, context.route)) {
     restorePersonal = installSchoolPersonalDetails(
       scope,
       context,
@@ -1434,6 +1545,7 @@ export function installSchoolControls(
     if (cleaned) return;
     cleaned = true;
     childCleanups.forEach(remove => remove());
+    restoreQuote();
     restorePersonal();
     restoreCalendar();
     restoreRecoveredNavigation();

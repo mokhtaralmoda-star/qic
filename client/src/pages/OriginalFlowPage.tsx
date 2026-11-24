@@ -27,6 +27,7 @@ import { carPreviewStageLinks } from "@/lib/car-preview-stage-links";
 import { clearCarPublicVehicleSelection } from "@/lib/car-vehicle-state";
 import { installRegisteredProductControls } from "@/lib/product-controls";
 import { syncAccidentsFlowRoute } from "@/lib/product-controls/accidents-flow-session";
+import { syncSchoolFlowRoute } from "@/lib/product-controls/school-flow-session";
 import { syncAccidentsQuoteRoute } from "@/lib/product-controls/accidents-quote-context";
 import { syncBoatTypeDisplayRoute } from "@/lib/product-controls/boat-type-display";
 import { syncBoatDetailsRoute } from "@/lib/product-controls/boat-details-session";
@@ -179,11 +180,13 @@ export default function OriginalFlowPage({
     syncAccidentsQuoteRoute(`/${locale}/${capture?.route ?? ""}`);
     syncBoatTypeDisplayRoute(`/${locale}/${capture?.route ?? ""}`);
     syncBoatDetailsRoute(`/${locale}/${capture?.route ?? ""}`);
+    syncSchoolFlowRoute(`/${locale}/${capture?.route ?? ""}`);
     return () => {
       syncAccidentsFlowRoute(window.location.pathname);
       syncAccidentsQuoteRoute(window.location.pathname);
       syncBoatTypeDisplayRoute(window.location.pathname);
       syncBoatDetailsRoute(window.location.pathname);
+      syncSchoolFlowRoute(window.location.pathname);
     };
   }, [capture?.route, locale]);
   useEffect(() => {
@@ -400,7 +403,8 @@ export default function OriginalFlowPage({
         : () => {};
     const cleanupSummary =
       product.id === "school" &&
-      capture.route === "school-fees/personal-details"
+      (capture.route === "school-fees/personal-details" ||
+        capture.route === "school-fees/quote")
         ? installSchoolSummaryContext(main, search)
         : () => {};
     const cleanupProduct = installRegisteredProductControls(main, {
