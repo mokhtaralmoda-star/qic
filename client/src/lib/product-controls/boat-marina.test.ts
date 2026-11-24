@@ -108,10 +108,10 @@ describe("source-backed boat marina local contract", () => {
     expect(css).toContain("#43ffc7");
   });
   it("registers exactly two extra non-entry captures and manifest routes without duplicates", () => {
-    expect(captures).toHaveLength(112);
+    expect(captures).toHaveLength(114);
     expect(captures.filter(c => c.productId === "boat")).toHaveLength(36);
     const manifest = JSON.parse(read("../../../public/manus-routes.json"));
-    expect(manifest.routes).toHaveLength(176);
+    expect(manifest.routes).toHaveLength(178);
     const paths = manifest.routes.map((r: { path: string }) => r.path);
     expect(new Set(paths).size).toBe(paths.length);
     expect(

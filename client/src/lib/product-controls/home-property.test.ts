@@ -127,8 +127,10 @@ describe("home property captures", () => {
     expect(home.map(c => `${c.locale}:${c.route}`)).toEqual([
       "ar:home-insurance/about-property",
       "ar:home-insurance/owner-about-property",
+      "ar:home-insurance/coverage",
       "en:home-insurance/about-property",
       "en:home-insurance/owner-about-property",
+      "en:home-insurance/coverage",
     ]);
     home.forEach(c => {
       expect(c.entryRoute).toBe("home-insurance/about-property");

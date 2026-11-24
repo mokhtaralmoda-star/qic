@@ -658,3 +658,10 @@ CSS e6cdd2e8658a223521B وكامل421/6d/0c2/0064 immutable، hashجديدوحف
 - About page: owner/tenant cards, address mask (190), contents value with commas, source vue-datepicker calendar (today..+29, noToday, valid until +364), live errors after touch, source error markup.
 - Owner Continue → `/{ar,en}/home-insurance/owner-about-property`: address prefilled from RAM, 6 building-value cards, «اختر القيمة» / "Choose the value" alert, Back keeps values.
 - Final callback/tenant coverage are local notices only. RAM-only store; no storage, URL params or network.
+
+## v66 — Home tenant "Your coverage" step
+- Tenant Continue on about-property with contents value ≤ 500,000 now navigates to /{ar,en}/home-insurance/coverage; > 500,000 keeps the local callback notice.
+- New coverage templates (ar/en-coverage.html) + home-coverage.ts controls: rented-items plan 350k/500k/1m, policyholder injury edit modal, health/belongings/security add-on carousels, spouse/child/domestic worker modals, items modal with dropdown + calendars, cyber tooltip, summary panel, back, local Continue notice.
+- Source pricing reproduced (e.g. 434,343 → 2,500/2,100/2,000; PV 977; accidental 869; temporary stay 86,869; items visible ≤ 428,000).
+- Verified against source captures: AR 40 states, EN 20 states identical (only real-mouse hover colour / scroll top offsets / attr order differ).
+- Registry 114 captures / 178 routes; home-coverage tests (26); full vitest, tsc, build pass.

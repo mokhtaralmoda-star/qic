@@ -36,6 +36,7 @@ export const HOME_PROPERTY_ROOT_SELECTOR =
   'main[data-product-id="home-flow-property"]';
 export const HOME_ABOUT_PROPERTY_ROUTE = "home-insurance/about-property";
 export const HOME_OWNER_PROPERTY_ROUTE = "home-insurance/owner-about-property";
+export const HOME_TENANT_COVERAGE_ROUTE = "home-insurance/coverage";
 
 /** Source owner contents thresholds (AboutProperty `t`). */
 const CONTENTS_THRESHOLDS = [75e3, 15e4, 25e4, 35e4, 5e5];
@@ -84,8 +85,6 @@ const TEXT = {
     role: "للمتابعة، حدد ما إذا كنت مالكاً أو مستأجراً",
     building: "اختر القيمة",
     validUntil: "صالح حتى ",
-    tenantNotice:
-      "معاينة محلية: صفحة «التغطية» للمستأجر غير ملتقطة بعد في هذه النسخة، ولم يُرسل أي شيء.",
     overlimitNotice:
       "معاينة محلية: قيمة المحتويات تتجاوز 500,000 ر.ق، وفي الأصل يُعرض طلب معاودة الاتصال. لم يُرسل أي شيء.",
     ownerNotice:
@@ -96,8 +95,6 @@ const TEXT = {
     role: "Choose your ownership type to continue",
     building: "Choose the value",
     validUntil: "Valid until ",
-    tenantNotice:
-      "Local preview: the tenant “Coverage” step is not captured in this copy yet. Nothing was sent.",
     overlimitNotice:
       "Local preview: contents above QAR 500,000 open a callback request on the source. Nothing was sent.",
     ownerNotice:
@@ -642,9 +639,9 @@ function installAboutProperty(
     }
     const value = homeCostNumber(store.cost);
     if (store.role === "tenant") {
-      context.onNotice(
-        value > HOME_TENANT_OVERLIMIT ? text.overlimitNotice : text.tenantNotice
-      );
+      // Source: up to QAR 500,000 the tenant continues to "Your coverage".
+      if (value > HOME_TENANT_OVERLIMIT) context.onNotice(text.overlimitNotice);
+      else context.navigate(`/${locale}/${HOME_TENANT_COVERAGE_ROUTE}`);
       return;
     }
     void homeContentsBucket(value);

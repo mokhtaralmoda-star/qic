@@ -767,3 +767,10 @@
 - [x] owner-about-property AR/EN (address prefill, building cards, alert, back)
 - [x] registry 112 captures / 176 routes; home-property tests; full vitest, tsc, build pass
 - [x] Browser QA AR + EN; storage clean; no qic requests
+
+## v66 — Home tenant coverage step
+- [x] coverage AR/EN templates + controls + icons
+- [x] tenant Continue → coverage (≤ 500k); over-limit notice unchanged
+- [x] calendar position (source xc bottom formula), value mirroring, Vue slot comments preserved
+- [x] registry 114 / routes 178; home-coverage tests; full vitest, tsc, build pass
+- [x] Browser QA AR + EN (navigation, back keeps values, state comparisons)
