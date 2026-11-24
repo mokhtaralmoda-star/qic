@@ -14,6 +14,8 @@ const confirmedQatarMobile = new Set([
   "boat",
   "education",
   "gadget",
+  // reference/v59-bills-callback-success/source-heroform-excerpt.txt
+  "bills",
 ]);
 
 export function formatProductPhone(productId: string, value: string): string {

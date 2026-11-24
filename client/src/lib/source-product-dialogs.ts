@@ -1,5 +1,7 @@
 import gadgetSuccessAr from "./source-ui/gadget-callback-success-ar.html?raw";
 import gadgetSuccessEn from "./source-ui/gadget-callback-success-en.html?raw";
+import billsSuccessAr from "./source-ui/bills-callback-success-ar.html?raw";
+import billsSuccessEn from "./source-ui/bills-callback-success-en.html?raw";
 import {
   formatProductPhone,
   isCompleteProductPhone,
@@ -128,10 +130,19 @@ function inlineCallback(
   const phone = phoneWithin(form);
   let result: HTMLElement | null = null;
   let resetButton: HTMLButtonElement | null = null;
+  // Source HeroForm swaps the form-car block and its privacy line together
+  // for form-result; keep a detached sibling privacy line to restore it.
+  let detachedPrivacy: HTMLElement | null = null;
+  const restorePrivacy = () => {
+    if (detachedPrivacy && form.isConnected && !detachedPrivacy.isConnected)
+      form.after(detachedPrivacy);
+    detachedPrivacy = null;
+  };
   const reset = (event?: Event) => {
     event?.preventDefault();
     event?.stopPropagation();
     if (result?.isConnected) result.replaceWith(form);
+    restorePrivacy();
     resetButton?.removeEventListener("click", reset);
     result = null;
     resetButton = null;
@@ -146,17 +157,20 @@ function inlineCallback(
     event.preventDefault();
     event.stopPropagation();
     if (!validPhone(form, product, locale)) return;
-    if (product === "bills") {
-      addNote(form, locale, true);
-      return;
-    }
     const source = fragment(
-      locale === "ar" ? gadgetSuccessAr : gadgetSuccessEn
+      product === "bills"
+        ? locale === "ar"
+          ? billsSuccessAr
+          : billsSuccessEn
+        : locale === "ar"
+          ? gadgetSuccessAr
+          : gadgetSuccessEn
     );
     if (!source) return;
-    source
-      .querySelectorAll<HTMLElement>(".ds-base-button, .ds-base-button *")
-      .forEach(node => node.setAttribute("data-v-94fa2a1c", ""));
+    if (product === "gadget")
+      source
+        .querySelectorAll<HTMLElement>(".ds-base-button, .ds-base-button *")
+        .forEach(node => node.setAttribute("data-v-94fa2a1c", ""));
     addNote(source, locale);
     resetButton = source.querySelector("button");
     if (resetButton) {
@@ -164,22 +178,39 @@ function inlineCallback(
       resetButton.type = "button";
       resetButton.addEventListener("click", reset);
     }
+    form.querySelector("[data-source-preview-note]")?.remove();
+    if (product === "bills") {
+      const sibling = form.nextElementSibling;
+      if (
+        sibling instanceof HTMLElement &&
+        sibling.matches(".form-car__privacy")
+      ) {
+        detachedPrivacy = sibling;
+        sibling.remove();
+      }
+    }
     form.replaceWith(source);
     result = source;
     resetButton?.focus({ preventScroll: true });
   };
   const changed = () => clearPhoneError(form);
+  const keydown = (event: KeyboardEvent) => {
+    if (product === "bills" && event.key === "Enter") submit(event);
+  };
   buttons.forEach(button => button.addEventListener("click", submit, true));
   form.addEventListener("submit", submit, true);
   phone?.addEventListener("input", changed);
+  phone?.addEventListener("keydown", keydown);
   return () => {
     buttons.forEach(button =>
       button.removeEventListener("click", submit, true)
     );
     form.removeEventListener("submit", submit, true);
     phone?.removeEventListener("input", changed);
+    phone?.removeEventListener("keydown", keydown);
     resetButton?.removeEventListener("click", reset);
     if (result?.isConnected) result.replaceWith(form);
+    restorePrivacy();
     form.querySelector("[data-source-preview-note]")?.remove();
   };
 }

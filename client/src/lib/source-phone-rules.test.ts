@@ -15,6 +15,7 @@ describe("published product phone constraints", () => {
       "boat",
       "education",
       "gadget",
+      "bills",
     ]) {
       expect(isCompleteProductPhone(id, "+974 3000 0000")).toBe(true);
       expect(isCompleteProductPhone(id, "+974 1000 0000")).toBe(false);
