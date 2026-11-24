@@ -113,6 +113,49 @@ export const RETIREMENT_NOT_SENT_NOTICE: Readonly<
   en: "This is a local preview only; no quote request was sent.",
 });
 
+/** Source copy for callback_sent_popup.heading/subheading and qic.close.button. */
+export const RETIREMENT_SUCCESS_COPY: Readonly<
+  Record<
+    RetirementLocale,
+    Readonly<{ heading: string; subheading: string; close: string }>
+  >
+> = Object.freeze({
+  ar: Object.freeze({
+    heading: "تم إرسال طلب معاودة الاتصال",
+    subheading: "سنعاود الاتصال بك خلال يوم عمل واحد",
+    close: "إغلاق",
+  }),
+  en: Object.freeze({
+    heading: "Callback request sent",
+    subheading: "Our operators will contact you within a business day",
+    close: "Close",
+  }),
+});
+const RETIREMENT_CHECK_PATH =
+  "M18.2071 7.29289C18.5976 7.68342 18.5976 8.31658 18.2071 8.70711L11.2071 15.7071C10.8166 16.0976 10.1834 16.0976 9.79289 15.7071L5.79289 11.7071C5.40237 11.3166 5.40237 10.6834 5.79289 10.2929C6.18342 9.90237 6.81658 9.90237 7.20711 10.2929L10.5 13.5858L16.7929 7.29289C17.1834 6.90237 17.8166 6.90237 18.2071 7.29289Z";
+/**
+ * Static markup of the source RetirementForm success state (CcWVWjYJ.js,
+ * scope data-v-cca88250). Shown locally after a valid click; nothing is sent.
+ */
+export function retirementSuccessMarkup(locale: RetirementLocale): string {
+  const copy = RETIREMENT_SUCCESS_COPY[locale];
+  return (
+    '<div class="retirement-form grid-group-small" data-v-cca88250="" data-local-state="success" data-local-preview="not-sent">' +
+    '<div class="retirement-form__state-icon retirement-form__state-icon--success" data-v-cca88250="">' +
+    '<svg aria-hidden="true" data-v-cca88250="" fill="none" height="24" style="display:inline-block;min-width:24px;min-height:24px;color:var(--colorIcnSrfSuccessGreen);" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">' +
+    `<path clip-rule="evenodd" d="${RETIREMENT_CHECK_PATH}" fill="currentColor" fill-rule="evenodd"></path></svg>` +
+    "</div>" +
+    '<div class="retirement-form__body" data-v-cca88250="">' +
+    `<div class="retirement-form__header heading-3" data-v-cca88250="">${copy.heading}</div>` +
+    `<div class="retirement-form__subheader text-regular" data-v-cca88250="">${copy.subheading}</div>` +
+    "</div>" +
+    '<div class="retirement-form__buttons" data-v-cca88250="">' +
+    '<button class="ds-base-button ds-base-button--medium ds-base-button--outline text-medium retirement-form__button" data-local-action="retirement-close" data-v-94fa2a1c="" data-v-cca88250="" type="button">' +
+    '<div class="ds-base-button__content" data-v-94fa2a1c="">' +
+    `<span class="ds-base-button__content-inner" data-v-94fa2a1c="">${copy.close}</span>` +
+    "</div></button></div></div>"
+  );
+}
 /**
  * Validate only the fields and rules visible in the captured source.
  *
@@ -561,6 +604,49 @@ export function installRetirementControls(
   if (email) addListener(email, "input", () => clearFieldError(email));
   if (privacy) addListener(privacy, "change", () => clearFieldError(privacy));
 
+  let successNode: HTMLElement | null = null;
+  let hiddenFormView: HTMLElement | null = null;
+  let hiddenFormDisplay = "";
+  const closeSuccess = () => {
+    successNode?.remove();
+    successNode = null;
+    if (hiddenFormView) hiddenFormView.style.display = hiddenFormDisplay;
+    hiddenFormView = null;
+    // Source close(): name is cleared, errors reset, phone/email refilled from
+    // the (guest, empty) account store. The privacy checkbox is not reset.
+    clearErrors();
+    if (fullName) fullName.value = "";
+    if (phone) phone.value = "";
+    if (email) email.value = "";
+  };
+  const showSuccess = (button: HTMLButtonElement) => {
+    const anchor = fullName ?? privacy ?? button;
+    const formView =
+      anchor.closest<HTMLElement>(".form-wrapper > .grid-group-small") ??
+      button.closest<HTMLElement>(".form-wrapper > .grid-group-small");
+    if (!formView || successNode) return;
+    const template = formView.ownerDocument.createElement("template");
+    template.innerHTML = retirementSuccessMarkup(context.locale);
+    const node = template.content.firstElementChild as HTMLElement | null;
+    if (!node) return;
+    node.setAttribute("dir", context.locale === "ar" ? "rtl" : "ltr");
+    hiddenFormView = formView;
+    hiddenFormDisplay = formView.style.display;
+    formView.style.display = "none";
+    formView.parentElement?.insertBefore(node, formView.nextSibling);
+    successNode = node;
+    const close = node.querySelector<HTMLButtonElement>(
+      'button[data-local-action="retirement-close"]'
+    );
+    if (close) {
+      const onClose: EventListener = closeEvent => {
+        closeEvent.preventDefault();
+        closeEvent.stopPropagation();
+        closeSuccess();
+      };
+      close.addEventListener("click", onClose);
+    }
+  };
   const handleQuoteClick: EventListener = event => {
     const mouseEvent = event as MouseEvent;
     const target = mouseEvent.target;
@@ -598,7 +684,7 @@ export function installRetirementControls(
         `retirement-${context.locale}-phone-error`,
         errorNodes
       );
-    if (privacy)
+    if (privacy && privacy.checked !== true)
       addPrivacyError(privacy, formButtons, validation.privacy, errorNodes);
 
     const firstInvalid =
@@ -610,8 +696,7 @@ export function installRetirementControls(
             ? privacy
             : null;
     firstInvalid?.focus({ preventScroll: true });
-    if (validation.valid)
-      context.onNotice(RETIREMENT_NOT_SENT_NOTICE[context.locale]);
+    if (validation.valid) showSuccess(button);
   };
   scope.addEventListener("click", handleQuoteClick, true);
   listenerRemovals.push(() =>
@@ -622,6 +707,10 @@ export function installRetirementControls(
     if (cleaned) return;
     cleaned = true;
     listenerRemovals.forEach(remove => remove());
+    successNode?.remove();
+    successNode = null;
+    if (hiddenFormView) hiddenFormView.style.display = hiddenFormDisplay;
+    hiddenFormView = null;
     while (errorNodes.length) errorNodes.pop()?.remove();
     restoreStaticErrorNodes();
     for (let index = restores.length - 1; index >= 0; index -= 1)

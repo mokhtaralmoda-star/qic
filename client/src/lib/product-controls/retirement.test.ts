@@ -4,6 +4,8 @@ import {
   RETIREMENT_NOT_SENT_NOTICE,
   RETIREMENT_RECOVERED_SCREENS,
   RETIREMENT_SOURCE_FIELD_ORDER,
+  RETIREMENT_SUCCESS_COPY,
+  retirementSuccessMarkup,
   validateRetirementOffer,
 } from "./retirement";
 
@@ -118,5 +120,29 @@ describe("retirement public inline offer validation", () => {
     expect(RETIREMENT_NOT_SENT_NOTICE.en).toContain(
       "no quote request was sent"
     );
+  });
+  it("renders the source success state in source order with source copy", () => {
+    expect(RETIREMENT_SUCCESS_COPY.ar).toEqual({
+      heading: "تم إرسال طلب معاودة الاتصال",
+      subheading: "سنعاود الاتصال بك خلال يوم عمل واحد",
+      close: "إغلاق",
+    });
+    expect(RETIREMENT_SUCCESS_COPY.en.heading).toBe("Callback request sent");
+    expect(RETIREMENT_SUCCESS_COPY.en.close).toBe("Close");
+    for (const locale of ["ar", "en"] as const) {
+      const html = retirementSuccessMarkup(locale);
+      const order = [
+        "retirement-form grid-group-small",
+        "retirement-form__state-icon retirement-form__state-icon--success",
+        "--colorIcnSrfSuccessGreen",
+        "retirement-form__header heading-3",
+        "retirement-form__subheader text-regular",
+        "ds-base-button--medium ds-base-button--outline",
+        RETIREMENT_SUCCESS_COPY[locale].close,
+      ].map(token => html.indexOf(token));
+      expect(order.every(index => index >= 0)).toBe(true);
+      expect([...order].sort((a, b) => a - b)).toEqual(order);
+      expect(html).not.toMatch(/<form|\saction=|fetch|href=/);
+    }
   });
 });

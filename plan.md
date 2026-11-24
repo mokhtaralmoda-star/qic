@@ -645,3 +645,10 @@ CSS e6cdd2e8658a223521B وكامل421/6d/0c2/0064 immutable، hashجديدوحف
 - متابعة صالحة تحفظ القيم في ذاكرة مؤقتة داخل الصفحة فقط (`school-flow-session.ts`، بلا تخزين أو URL أو إرسال)، وتنتقل إلى `/{locale}/school-fees/quote` مع استعلام المدرسة نفسه. Back/Edit يعيدان إلى البيانات الشخصية معبأة. تُمسح الذاكرة عند مغادرة المسارين أو تغيير اللغة.
 - قالبا `school/{en,ar}-quote.html` ببنية FlowQuoteView/FlowQuoteWidget/FlowPaymentSidebarWidget ونطاقات data-v الأصلية، وCSS الأصل نفسه بنطاق `school-flow-quote`، والسعر من `calculateSchoolQuote` (مثلاً 45,000 → QAR 450).
 - الدفع معاينة فقط: لا Google Pay حقيقي ولا بوابة؛ زر G Pay نسخة مرئية. شرط الموافقة والأخطاء ونافذة Payment Terms والشريط السفلي للجوال محلية.
+
+## v64 — Retirement inline form success state (2026-11-24)
+- Request 21:38: clicking «اطلب عرض السعر» with a valid form must show the source success card.
+- Source: LandingFormsRetirementForm (CcWVWjYJ.js, data-v-cca88250); excerpts in reference/v64-retirement-success/.
+- Local: valid click hides `.form-wrapper > .grid-group-small` and inserts `.retirement-form` success (green check circle, heading-3, text-regular, outline medium close). No request is sent.
+- Close mirrors source Q(): clears name/phone/email (guest), resets errors, keeps privacy checkbox, restores form view.
+- Fixed: privacy error styling was added even on valid clicks; now only when the checkbox is unchecked.

@@ -754,3 +754,10 @@
 - [x] متحكم Quote: القيم، السعر، الأكورديون، خيارات الدفع، الموافقة، نافذة الشروط، شريط الجوال
 - [x] اختبارات + متصفح EN/AR (1280 و375)
 دليل v63: EN تعبئة كاملة → Continue → /en/school-fees/quote بنفس الاستعلام؛ القيم 16 Jan 1991 / 2 Dec 2028 / 5 Sep 2015، Total QAR 450؛ GP ظاهر وBuy Now مخفي، CC يعكسهما؛ G Pay بلا موافقة → خطأ أحمر؛ الموافقة تُظهر علامة الصح وتزامن الجوال؛ Buy Now → إشعار محلي فقط؛ نافذة Payment Terms تفتح/تغلق؛ أكورديون عنصر واحد؛ Edit → إعادة تعبئة كل الحقول؛ AR ‏16 يناير 1991 وdir=rtl؛ 375px: h3 وشريط ثابت أسفل؛ التخزين 0/0؛ vitest 127/127، tsc، build.
+
+## v64 Retirement success state
+- [x] Source success markup/copy recorded (reference/v64-retirement-success)
+- [x] AR/EN success card on valid click, no network/storage
+- [x] Close restores form like source (privacy kept)
+- [x] Privacy error only when unchecked
+- [x] Tests, tsc, build, browser QA AR/EN
