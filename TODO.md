@@ -802,3 +802,5 @@
 - v74: boat tpl-quote info card list spacing and inclusive nolist header per source CSS. Local, not published.
 
 - v75: boat material: aluminium/steel/wooden now land on the populated type page (public label list) instead of an empty page. Local, not published.
+
+- v76: golf flow: removed the "quote step stays protected" notice on Get Your Quote (no navigation, no data sent). Local, not published.

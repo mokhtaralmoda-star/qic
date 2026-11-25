@@ -974,11 +974,6 @@ export function installGolfControls(
     if (gate && scope.contains(gate)) {
       event.preventDefault();
       event.stopPropagation();
-      context.onNotice(
-        context.locale === "ar"
-          ? "تبقى خطوة عرض السعر محمية في هذه المعاينة المحلية؛ لم تُرسل أي بيانات أو طلب عرض سعر."
-          : "The Get Your Quote step remains protected in this local preview; no data or quote request was sent."
-      );
       return;
     }
 
