@@ -285,3 +285,16 @@ domDescribe("native v55 boat TPL quote DOM controller", () => {
     cleanup();
   });
 });
+
+describe("v70 boat TPL quote matches the source without local notes", () => {
+  const source = read("./boat-tpl-quote.ts");
+  it("removes reference and price notes instead of showing them", () => {
+    expect(source).toContain('"[data-local-price-note]")\n    .forEach(node => node.remove())');
+    expect(source).toContain('"[data-local-reference-note]")\n    .forEach(node => node.remove())');
+    expect(source).toContain('referenceCoverage: "الضرر الذي تسببه أنت"');
+    expect(source).toContain('referenceCoverage: "Damage caused by you"');
+  });
+  it("never renders a unit suffix alone when a vessel value is empty", () => {
+    expect(source).toContain("if (!raw) continue;");
+  });
+});

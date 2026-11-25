@@ -103,7 +103,7 @@ const COPY: Record<BoatTplQuoteLocale, Copy> = {
       "Clipboard is unavailable; the local reference was not copied.",
     screenshotNote:
       "Local screenshot reference only — not a quote or a tariff for all inputs.",
-    referenceCoverage: "Damage caused by you — REFERENCE",
+    referenceCoverage: "Damage caused by you",
     referenceCoverageBody:
       "Reference label only; this is not an actual service coverage list and has no price or coverage limit.",
     total: "Total",
@@ -128,7 +128,7 @@ const COPY: Record<BoatTplQuoteLocale, Copy> = {
     localReferenceCopied: "تم نسخ المرجع المحلي.",
     copyUnavailable: "الحافظة غير متاحة؛ لم يتم نسخ المرجع المحلي.",
     screenshotNote: "مرجع الصورة محلي، ليس عرض سعر أو تعرفة لجميع المدخلات",
-    referenceCoverage: "الضرر الذي تسببه أنت — مرجع",
+    referenceCoverage: "الضرر الذي تسببه أنت",
     referenceCoverageBody:
       "اسم مرجعي فقط؛ ليست قائمة تغطية خدمة فعلية ولا تتضمن سعراً أو حداً للتغطية.",
     total: "الإجمالي",
@@ -459,16 +459,18 @@ function renderInformation(
     ?.replaceChildren(
       quote.ownerDocument.createTextNode(BOAT_TPL_QUOTE_LOCAL_REFERENCE)
     );
+  const period = boatTplQuotePeriod(valueFor(values, "startDate"), locale);
+  if (period === "No date")
+    quote
+      .querySelectorAll<HTMLElement>("[data-local-period-row]")
+      .forEach(node => node.remove());
+  else
+    quote
+      .querySelector<HTMLElement>("[data-local-period]")
+      ?.replaceChildren(quote.ownerDocument.createTextNode(period));
   quote
-    .querySelector<HTMLElement>("[data-local-period]")
-    ?.replaceChildren(
-      quote.ownerDocument.createTextNode(
-        boatTplQuotePeriod(valueFor(values, "startDate"), locale)
-      )
-    );
-  quote
-    .querySelector<HTMLElement>("[data-local-reference-note]")
-    ?.replaceChildren(quote.ownerDocument.createTextNode(copy.localReference));
+    .querySelectorAll<HTMLElement>("[data-local-reference-note]")
+    .forEach(node => node.remove());
 }
 
 function renderBoatInfo(
@@ -482,8 +484,9 @@ function renderBoatInfo(
   const fragment = document.createDocumentFragment();
   for (const definition of BOAT_VALUE_DEFS) {
     const suffix = "suffix" in definition ? definition.suffix : "";
-    const value = `${valueFor(values, definition.valueKey)}${suffix}`;
-    if (!value.trim()) continue;
+    const raw = valueFor(values, definition.valueKey);
+    if (!raw) continue;
+    const value = `${raw}${suffix}`;
     const row = document.createElement("li");
     row.dataset.localBoatInfoRow = definition.sourceKey;
     const label = document.createElement("div");
@@ -542,9 +545,7 @@ function renderPrice(quote: HTMLElement, locale: BoatTplQuoteLocale): void {
     });
   quote
     .querySelectorAll<HTMLElement>("[data-local-price-note]")
-    .forEach(node => {
-      node.textContent = copy.screenshotNote;
-    });
+    .forEach(node => node.remove());
 }
 
 function renderCoverage(quote: HTMLElement, locale: BoatTplQuoteLocale): void {
@@ -554,11 +555,16 @@ function renderCoverage(quote: HTMLElement, locale: BoatTplQuoteLocale): void {
     ?.replaceChildren(
       quote.ownerDocument.createTextNode(copy.referenceCoverage)
     );
-  quote
-    .querySelector<HTMLElement>("[data-local-coverage-copy]")
-    ?.replaceChildren(
-      quote.ownerDocument.createTextNode(copy.referenceCoverageBody)
-    );
+  // Plain coverage row like the source rows without a description:
+  // no explanatory body and no expand chevron.
+  const row = quote.querySelector<HTMLElement>(
+    "[data-local-coverage-reference]"
+  );
+  row?.querySelector(":scope > .accordion-content")?.remove();
+  row
+    ?.querySelector<HTMLElement>(":scope > .accordion-header > .icon")
+    ?.style.setProperty("visibility", "hidden");
+  row?.setAttribute("aria-disabled", "true");
 }
 
 function renderLabels(quote: HTMLElement, locale: BoatTplQuoteLocale): void {
