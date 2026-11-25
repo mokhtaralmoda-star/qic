@@ -487,6 +487,36 @@ function callbackFormFrom(
   return callbackForm;
 }
 
+const INLINE_SUCCESS_COPY = {
+  ar: {
+    heading: "تم إرسال طلب معاودة الاتصال",
+    subheading: "سنعاود الاتصال بك خلال يوم عمل واحد",
+    close: "إغلاق",
+  },
+  en: {
+    heading: "Callback request sent",
+    subheading: "Our operators will contact you within a business day",
+    close: "Close",
+  },
+} as const;
+const INLINE_CHECK_PATH =
+  "M18.2071 7.29289C18.5976 7.68342 18.5976 8.31658 18.2071 8.70711L11.2071 15.7071C10.8166 16.0976 10.1834 16.0976 9.79289 15.7071L5.79289 11.7071C5.40237 11.3166 5.40237 10.6834 5.79289 10.2929C6.18342 9.90237 6.81658 9.90237 7.20711 10.2929L10.5 13.5858L16.7929 7.29289C17.1834 6.90237 17.8166 6.90237 18.2071 7.29289Z";
+/** In-place success state of the source EducationForm (same card as the popup). */
+function inlineSuccessMarkup(locale: EducationLocale): string {
+  const copy = INLINE_SUCCESS_COPY[locale];
+  return (
+    '<div class="education-form grid-group-small" data-v-0f9a3768="" data-local-state="inline-success">' +
+    '<div class="education-form__state-icon education-form__state-icon--success" data-v-0f9a3768="">' +
+    '<svg aria-hidden="true" data-v-0f9a3768="" fill="none" height="24" style="display:inline-block;min-width:24px;min-height:24px;color:var(--colorIcnSrfSuccessGreen);" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">' +
+    `<path clip-rule="evenodd" d="${INLINE_CHECK_PATH}" fill="currentColor" fill-rule="evenodd"></path></svg></div>` +
+    '<div class="education-form__body" data-v-0f9a3768="">' +
+    `<div class="education-form__header heading-3" data-v-0f9a3768="">${copy.heading}</div>` +
+    `<div class="education-form__subheader text-regular" data-v-0f9a3768="">${copy.subheading}</div></div>` +
+    '<div class="education-form__buttons" data-v-0f9a3768="">' +
+    '<button class="ds-base-button ds-base-button--medium ds-base-button--outline text-medium education-form__button" data-local-action="education-inline-close" data-v-94fa2a1c="" data-v-0f9a3768="" type="button">' +
+    `<div class="ds-base-button__content" data-v-94fa2a1c=""><span class="ds-base-button__content-inner" data-v-94fa2a1c="">${copy.close}</span></div></button></div></div>`
+  );
+}
 function successFragment(
   document: Document,
   locale: EducationLocale,
@@ -594,6 +624,48 @@ export function installEducationControls(
     popupTrigger = null;
   };
 
+  let inlineSuccess: HTMLElement | null = null;
+  let inlineHidden: HTMLElement | null = null;
+  let inlineHiddenDisplay = "";
+  const closeInlineSuccess = () => {
+    inlineSuccess?.remove();
+    inlineSuccess = null;
+    if (inlineHidden) inlineHidden.style.display = inlineHiddenDisplay;
+    inlineHidden = null;
+    validationHosts.forEach(clearFieldError);
+    // The values are local only; they are dropped when the card is closed.
+    for (const field of [fields.fullName, fields.phone, fields.email]) {
+      if (field) field.value = "";
+    }
+  };
+  const showInlineSuccess = () => {
+    const view = form.querySelector<HTMLElement>(":scope > .grid-group-small");
+    if (!view || inlineSuccess) return;
+    const template = form.ownerDocument.createElement("template");
+    template.innerHTML = inlineSuccessMarkup(context.locale);
+    const node = template.content.firstElementChild as HTMLElement | null;
+    if (!node) return;
+    node.setAttribute("dir", context.locale === "ar" ? "rtl" : "ltr");
+    const note = form.ownerDocument.createElement("p");
+    note.className = "education-local-notice text-small-regular";
+    note.dataset.sourcePreviewNote = "true";
+    note.setAttribute("role", "status");
+    note.textContent = COPY[context.locale].quoteBoundary;
+    node.querySelector(".education-form__body")?.append(note);
+    inlineHidden = view;
+    inlineHiddenDisplay = view.style.display;
+    view.style.display = "none";
+    view.parentElement?.insertBefore(node, view.nextSibling);
+    inlineSuccess = node;
+    const close = node.querySelector<HTMLButtonElement>(
+      'button[data-local-action="education-inline-close"]'
+    );
+    close?.addEventListener("click", event => {
+      event.preventDefault();
+      event.stopPropagation();
+      closeInlineSuccess();
+    });
+  };
   const openPopup = (trigger: HTMLElement) => {
     closePopup();
     const document = main.ownerDocument;
@@ -724,7 +796,7 @@ export function installEducationControls(
       focusFirstInvalid(form, validation);
       return;
     }
-    context.onNotice(COPY[context.locale].quoteBoundary);
+    showInlineSuccess();
   };
 
   const handleSubmit = (event: SubmitEvent) => {
@@ -735,7 +807,7 @@ export function installEducationControls(
     event.stopImmediatePropagation();
     const validation = renderValidation(form, context.locale, false);
     if (!validation.valid) focusFirstInvalid(form, validation);
-    else context.onNotice(COPY[context.locale].quoteBoundary);
+    else showInlineSuccess();
   };
 
   main.addEventListener("click", handleClick, true);
@@ -761,6 +833,7 @@ export function installEducationControls(
     cleaned = true;
     listenerRemovals.forEach(remove => remove());
     closePopup();
+    closeInlineSuccess();
     fieldSnapshots.forEach(restoreField);
     installedRoots.delete(root);
   };
