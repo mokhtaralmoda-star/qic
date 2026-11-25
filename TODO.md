@@ -794,3 +794,5 @@
 - [x] v70 منجز: صفحة tpl-quote للقوارب بلا ملاحظات «مرجع محلي»؛ عنوان التغطية «الضرر الذي تسببه أنت» بدون «مرجع» وبدون نص تفسيري؛ لا يظهر «mi/h» وحده؛ تُخفى مدة التأمين بلا تاريخ.
 
 - [x] v71 منجز: قسم الدفع في tpl-quote للقوارب صار مطابقاً لـ QuoteCheckout المصدري (عرض السعر/المجموع، اختر طريقة الدفع: بطاقة ائتمان وبطاقة خصم قطرية، الموافقة على الشروط، إشتر الآن، أحكام الدفع، SSL) عربي/إنجليزي، مع boat-quote-checkout.css.
+
+- v72: boat tpl-quote: buy button and cards now use the source CSS (.btn #5927ff, radius 12, 24px/500, svg margin 9px; list-insured/accordion rules from vendor CSS) via boat-quote-checkout.css; local only, not published.
