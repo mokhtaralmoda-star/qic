@@ -111,8 +111,14 @@ export function boatTypeDisplay(locale: Locale): {
       reference: "public-default",
       labels: BOAT_PUBLIC_TYPE_LABELS[locale],
     };
+  // Aluminium, steel and wooden land on the same populated type page (the
+  // public label list) instead of an empty screen; fiber glass keeps the
+  // exact ordered screenshot reference.
   if (selected.material !== "fiber-glass")
-    return { reference: "unavailable", labels: [] };
+    return {
+      reference: "public-default",
+      labels: BOAT_PUBLIC_TYPE_LABELS[locale],
+    };
   return locale === "ar"
     ? { reference: "screenshot-ar", labels: BOAT_FIBER_GLASS_REFERENCE_AR }
     : {

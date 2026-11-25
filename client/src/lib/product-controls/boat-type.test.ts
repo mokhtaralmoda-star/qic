@@ -95,7 +95,7 @@ describe("native local vessel-type display contract", () => {
       );
     }
   });
-  it("preserves the exact visible AR11 reference and never supplies guessed lists to other selected materials", () => {
+  it("preserves the exact visible AR11 reference and shows the public label list (never an empty page) for the other materials", () => {
     expect(BOAT_FIBER_GLASS_REFERENCE_AR).toEqual([
       "House Boat",
       "الزوارق",
@@ -125,7 +125,10 @@ describe("native local vessel-type display contract", () => {
             )
           ).toBe(true);
         } else
-          expect(display).toEqual({ reference: "unavailable", labels: [] });
+          expect(display).toEqual({
+            reference: "public-default",
+            labels: BOAT_PUBLIC_TYPE_LABELS[locale],
+          });
       }
     }
   });

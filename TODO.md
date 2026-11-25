@@ -800,3 +800,5 @@
 - v73: boat tpl-quote: removed the placeholder "Damage caused by you" row (circled by user); inclusive card is header only. Local, not published.
 
 - v74: boat tpl-quote info card list spacing and inclusive nolist header per source CSS. Local, not published.
+
+- v75: boat material: aluminium/steel/wooden now land on the populated type page (public label list) instead of an empty page. Local, not published.
