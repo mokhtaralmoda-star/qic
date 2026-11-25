@@ -2627,6 +2627,21 @@
       "sourceUrl": "https://qic.online/ar/home-insurance/coverage",
       "blocker": "معاينة محلية لخطوة «تغطيتك»: الخطة والإضافات والعمال والأغراض تبقى في ذاكرة الصفحة فقط، دون تخزين أو URL أو إرسال. لا يُنشأ عرض سعر ولا تُصدر وثيقة.",
       "previousRoute": "home-insurance/about-property",
+      "nextRoute": "home-insurance/quote",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "home",
+      "locale": "ar",
+      "route": "home-insurance/quote",
+      "entryRoute": "home-insurance/about-property",
+      "title": "🏠 اشترِ تأمين البيت في دقيقتين | احصل على عرض سعر من قطر للتأمين",
+      "htmlKey": "home/ar-quote.html",
+      "styleHref": "/qic-pages/home-flow-property-ar.css",
+      "sourceUrl": "https://qic.online/ar/home-insurance/quote",
+      "blocker": "معاينة محلية لخطوة عرض السعر: بيانات التدفق تبقى في RAM محلية فقط؛ لا يوجد دفع أو إصدار وثيقة حقيقي.",
+      "previousRoute": "home-insurance/coverage",
       "entry": false,
       "sourceFailures": []
     },
@@ -2669,6 +2684,21 @@
       "sourceUrl": "https://qic.online/en/home-insurance/coverage",
       "blocker": "Local preview of the “Your coverage” step: plan, add-ons, workers and items stay in page memory only — no storage, URL or network. No quote is created and no policy is issued.",
       "previousRoute": "home-insurance/about-property",
+      "nextRoute": "home-insurance/quote",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "home",
+      "locale": "en",
+      "route": "home-insurance/quote",
+      "entryRoute": "home-insurance/about-property",
+      "title": "🏠 Buy Home Insurance in 2 Mins | Get a QIC Quote",
+      "htmlKey": "home/en-quote.html",
+      "styleHref": "/qic-pages/home-flow-property-en.css",
+      "sourceUrl": "https://qic.online/en/home-insurance/quote",
+      "blocker": "Local preview of the quote step: flow data remains in local RAM only; there is no real payment or policy issuance.",
+      "previousRoute": "home-insurance/coverage",
       "entry": false,
       "sourceFailures": []
     }

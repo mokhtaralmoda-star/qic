@@ -7,6 +7,7 @@ import {
 } from "./home-phone-input";
 import { installHomeArticles } from "./home-articles";
 import { installHomePropertyControls } from "./home-property";
+import { installHomeQuoteControls } from "./home-quote";
 import { installHomeCoverageControls } from "./home-coverage";
 import { installHomeScrollHeader } from "./home-scroll-header";
 
@@ -203,6 +204,7 @@ export function installHomeControls(
   // Captured property steps (`home-flow-property`) have their own controls.
   if (!homeRoot)
     return (
+      installHomeQuoteControls(root, context) ??
       installHomeCoverageControls(root, context) ??
       installHomePropertyControls(root, context)
     );

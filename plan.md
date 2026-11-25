@@ -665,3 +665,9 @@ CSS e6cdd2e8658a223521B وكامل421/6d/0c2/0064 immutable، hashجديدوحف
 - Source pricing reproduced (e.g. 434,343 → 2,500/2,100/2,000; PV 977; accidental 869; temporary stay 86,869; items visible ≤ 428,000).
 - Verified against source captures: AR 40 states, EN 20 states identical (only real-mouse hover colour / scroll top offsets / attr order differ).
 - Registry 114 captures / 178 routes; home-coverage tests (26); full vitest, tsc, build pass.
+
+## v67 — صفحة عرض السعر (home-insurance/quote)
+- زر «متابعة» في صفحة التغطية ينقل إلى `/{ar,en}/home-insurance/quote`، وهي قالب الأصل (`{ar,en}-quote.html`) مع `home-quote.ts` لتفاعلاتها.
+- الأكورديون أحادي الفتح، ملخص الشريط الجانبي (الإجمالي، التواريخ، التغطية المشمولة، خلية الإضافات)، تفاصيل العقار، «عودة» إلى التغطية و«تعديل» العقار إلى about-property.
+- نافذة بيانات صاحب الوثيقة: تحقق مطابق للأصل (`Uc()`)، تقويمان، حقل الهاتف نفسه، الجنس، الموافقة؛ الحفظ في ذاكرة الصفحة فقط، دون تخزين أو شبكة؛ لا يُنشأ عرض سعر ولا تُصدر وثيقة.
+- لقطات المرجع: `reference/v67-home-quote/`. الاختبار: `home-quote.test.ts`. المسارات 116 صفحة / 180 مسارًا.

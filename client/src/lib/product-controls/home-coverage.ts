@@ -4,6 +4,7 @@ import {
   HOME_ABOUT_PROPERTY_ROUTE,
   HOME_PROPERTY_ROOT_SELECTOR,
   HOME_TENANT_COVERAGE_ROUTE,
+  HOME_TENANT_QUOTE_ROUTE,
   formatHomePolicyDate,
   homePropertyStoreSnapshot,
   homeValidUntil,
@@ -2866,7 +2867,7 @@ export function installHomeCoverage(
     }
     if (target.closest(".insurance-details__footer button")) {
       event.preventDefault();
-      context.onNotice(t.continueNotice);
+      context.navigate(`/${locale}/${HOME_TENANT_QUOTE_ROUTE}`);
     }
   };
 
@@ -3027,3 +3028,24 @@ export function installHomeCoverageControls(
   if (!main) return null;
   return installHomeCoverage(main, context);
 }
+
+/**
+ * Building blocks shared with the quote step (`home-quote.ts`): the quote is
+ * the next page of the same source flow and reuses the coverage RAM, source
+ * input markup, error list and pricing.
+ */
+export const homeCoverageShared = {
+  S,
+  CAPTURED_COST,
+  GUESTS_LIMIT,
+  INPUT_ICON_DEFAULT,
+  INPUT_ICON_HOVER,
+  button,
+  costNumber,
+  errorsList,
+  escapeHtml,
+  parseFragment,
+  resolvedPabSelfLimit,
+  setInputError,
+  texts,
+};

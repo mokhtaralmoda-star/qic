@@ -774,3 +774,10 @@
 - [x] calendar position (source xc bottom formula), value mirroring, Vue slot comments preserved
 - [x] registry 114 / routes 178; home-coverage tests; full vitest, tsc, build pass
 - [x] Browser QA AR + EN (navigation, back keeps values, state comparisons)
+
+## v67 — صفحة عرض السعر
+- [x] «متابعة» في التغطية تفتح `/{ar,en}/home-insurance/quote` مطابقة للأصل (قالب + تفاعلات).
+- [x] الأكورديون، الشريط الجانبي، تفاصيل العقار، عودة/تعديل.
+- [x] نافذة بيانات صاحب الوثيقة (تحقق، تقويم، هاتف، جنس، موافقة، حفظ في RAM).
+- [x] اختبارات + بناء + تحقق في المتصفح (عربي/إنجليزي).
+- [ ] مرحلة الدفع: إشعار محلي فقط (لا دفع ولا إصدار وثيقة).

@@ -128,9 +128,11 @@ describe("home property captures", () => {
       "ar:home-insurance/about-property",
       "ar:home-insurance/owner-about-property",
       "ar:home-insurance/coverage",
+      "ar:home-insurance/quote",
       "en:home-insurance/about-property",
       "en:home-insurance/owner-about-property",
       "en:home-insurance/coverage",
+      "en:home-insurance/quote",
     ]);
     home.forEach(c => {
       expect(c.entryRoute).toBe("home-insurance/about-property");

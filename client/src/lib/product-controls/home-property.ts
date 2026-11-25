@@ -37,6 +37,7 @@ export const HOME_PROPERTY_ROOT_SELECTOR =
 export const HOME_ABOUT_PROPERTY_ROUTE = "home-insurance/about-property";
 export const HOME_OWNER_PROPERTY_ROUTE = "home-insurance/owner-about-property";
 export const HOME_TENANT_COVERAGE_ROUTE = "home-insurance/coverage";
+export const HOME_TENANT_QUOTE_ROUTE = "home-insurance/quote";
 
 /** Source owner contents thresholds (AboutProperty `t`). */
 const CONTENTS_THRESHOLDS = [75e3, 15e4, 25e4, 35e4, 5e5];
