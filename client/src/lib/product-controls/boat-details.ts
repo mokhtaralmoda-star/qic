@@ -98,12 +98,8 @@ export function installBoatDetailsControls(
   } else if (step === "plan-select") {
     disposeOwner = installBoatPlanSelect(main, {
       onTPL: next,
-      onComprehensive: () =>
-        context.onNotice(
-          context.locale === "ar"
-            ? "فرع التأمين الشامل لم يُنقل ضمن الصور المرسلة. لم نفتح عرض TPL مكانه أو نحسب سعراً أو نرسل طلباً."
-            : "The Comprehensive branch was not included in the sent screens. No TPL quote was substituted, price calculated or request sent."
-        ),
+      // Same next page as third-party liability, as requested by the user.
+      onComprehensive: next,
     });
   } else if (step === "tpl-quote") {
     disposeOwner = installBoatTplQuote(main, {
