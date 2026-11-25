@@ -2,6 +2,8 @@ export type BoatTplQuoteLocale = "ar" | "en";
 
 export const BOAT_TPL_QUOTE_PRICE = 550 as const;
 export const BOAT_TPL_QUOTE_LOCAL_REFERENCE = "LOCAL-TPL-QUOTE" as const;
+/** Source QuoteCheckout rules (payment methods, acceptance, SSL note), scoped to the boat flow. */
+const BOAT_TPL_QUOTE_CHECKOUT_CSS = "/qic-pages/boat-quote-checkout.css";
 export const BOAT_TPL_QUOTE_TERMS_HREF =
   "/pdf/PleasureTP_Wordings.pdf" as const;
 
@@ -537,10 +539,12 @@ function renderPrice(quote: HTMLElement, locale: BoatTplQuoteLocale): void {
     node.textContent = price;
     node.setAttribute("data-local-price", String(BOAT_TPL_QUOTE_PRICE));
   });
+  // The shared QuoteCheckout list prints fixed two-decimal prices.
+  const fixedPrice = `${copy.qar} ${BOAT_TPL_QUOTE_PRICE.toFixed(2)}`;
   quote
     .querySelectorAll<HTMLElement>("[data-local-total-price]")
     .forEach(node => {
-      node.textContent = price;
+      node.textContent = fixedPrice;
       node.setAttribute("data-local-price", String(BOAT_TPL_QUOTE_PRICE));
     });
   quote
@@ -676,6 +680,11 @@ export function installBoatTplQuote(
   let disposed = false;
   const accordions = [] as AccordionState[];
 
+  const checkoutStyle = quote.ownerDocument.createElement("link");
+  checkoutStyle.rel = "stylesheet";
+  checkoutStyle.href = BOAT_TPL_QUOTE_CHECKOUT_CSS;
+  checkoutStyle.setAttribute("data-local-boat-quote-checkout", "true");
+  quote.ownerDocument.head.appendChild(checkoutStyle);
   renderLabels(quote, locale);
   renderInformation(quote, locale, values);
   renderBoatInfo(quote, locale, values);
@@ -712,6 +721,20 @@ export function installBoatTplQuote(
       event.stopImmediatePropagation();
       void copyLocalReference(quote, locale, notice, isDisposed);
       return;
+    }
+    if (action === "local-payment-boundary" || action === "local-buy-now") {
+      const accept = quote.querySelector<HTMLInputElement>("#acceptCheck");
+      const container = accept?.closest(".checkbox-container");
+      container?.classList.toggle(
+        "checkbox-error",
+        !!accept && !accept.checked
+      );
+      if (accept && !accept.checked) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        accept.focus();
+        return;
+      }
     }
     if (
       action === "local-payment-boundary" ||
@@ -775,6 +798,7 @@ export function installBoatTplQuote(
     disposed = true;
     quote.removeEventListener("click", onClick, true);
     quote.removeEventListener("keydown", onKeyDown, true);
+    checkoutStyle.remove();
     accordions.forEach(state => {
       if (state.timer) clearTimeout(state.timer);
       state.timer = null;

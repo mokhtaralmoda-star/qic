@@ -149,17 +149,14 @@ describe("native no-progress boat form containment", () => {
         [...quote.matchAll(/data-local-section="([^"]+)"/g)].map(
           match => match[1]
         )
-      ).toEqual([
-        "information",
-        "inclusive",
-        "boat-info",
-        "policy-owner",
-        "checkout",
-      ]);
-      expect(quote).toContain('data-local-action="local-buy-now"');
-      expect(quote).toContain('data-local-action="local-apple-pay"');
-      expect(quote).toContain("data-local-reference-note");
-      expect(quote).toContain("data-local-price-note");
+      ).toEqual(["information", "inclusive", "boat-info", "policy-owner"]);
+      // Shared source QuoteCheckout: payment method radios, acceptance, SSL note.
+      expect(quote).toContain('<div class="quote-checkout">');
+      expect(quote).toContain('class="quote__method-radio"');
+      expect(quote).toContain('id="acceptCheck"');
+      expect(quote).toContain('class="ssl-att"');
+      expect(quote).toContain('data-local-action="local-payment-boundary"');
+      expect(quote).not.toContain('data-local-action="local-apple-pay"');
       expect(quote).toContain('data-local-action="local-payment-terms"');
       expect(quote).not.toMatch(
         /data-local-policy-field="(?:phone|passport)"|ApplePaySession/i
