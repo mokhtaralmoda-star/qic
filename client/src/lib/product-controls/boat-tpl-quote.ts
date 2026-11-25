@@ -559,6 +559,9 @@ function renderCoverage(quote: HTMLElement): void {
     .querySelector<HTMLElement>("[data-local-coverage-reference]")
     ?.closest(".quote__list")
     ?.remove();
+  quote
+    .querySelector(".quote__inclusive")
+    ?.classList.add("quote__inclusive_nolist");
 }
 function renderLabels(quote: HTMLElement, locale: BoatTplQuoteLocale): void {
   const copy = COPY[locale];

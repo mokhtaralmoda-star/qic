@@ -689,3 +689,5 @@ CSS e6cdd2e8658a223521B وكامل421/6d/0c2/0064 immutable، hashجديدوحف
 - v72: boat tpl-quote: buy button and cards now use the source CSS (.btn #5927ff, radius 12, 24px/500, svg margin 9px; list-insured/accordion rules from vendor CSS) via boat-quote-checkout.css; local only, not published.
 
 - v73: boat tpl-quote: removed the placeholder "Damage caused by you" row (circled by user); inclusive card is header only. Local, not published.
+
+- v74: boat tpl-quote info card list spacing and inclusive nolist header per source CSS. Local, not published.

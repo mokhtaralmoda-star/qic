@@ -4,5 +4,10 @@ main[data-local-boat-native][data-product-id="boat-flow-details"] .boat-tpl-quot
 main[data-local-boat-native][data-product-id="boat-flow-details"] .boat-tpl-quote [data-local-boat-quote="true"] .quote__btn svg{margin:0 0 0 9px;transition:.1s;position:relative;top:2px}
 main[data-local-boat-native][data-product-id="boat-flow-details"] .boat-tpl-quote [data-local-boat-quote="true"] .quote__list-insured{padding:0}
 main[data-local-boat-native][data-product-id="boat-flow-details"] .boat-tpl-quote [data-local-boat-quote="true"] .quote__accordion .accordion-header .icon{display:block}
+main[data-local-boat-native][data-product-id="boat-flow-details"] .boat-tpl-quote [data-local-boat-quote="true"] .quote__info-list{display:grid;gap:0;margin:0;padding:0;list-style:none}
+main[data-local-boat-native][data-product-id="boat-flow-details"] .boat-tpl-quote [data-local-boat-quote="true"] .quote__info-list_top{margin-top:0}
+main[data-local-boat-native][data-product-id="boat-flow-details"] .boat-tpl-quote [data-local-boat-quote="true"] .quote__info-list_bottom{margin-top:12px;padding-top:12px}
+@media (max-width:550px){main[data-local-boat-native][data-product-id="boat-flow-details"] .boat-tpl-quote [data-local-boat-quote="true"] .quote__info-list{gap:8px;margin-top:8px}}
+main[data-local-boat-native][data-product-id="boat-flow-details"] .boat-tpl-quote [data-local-boat-quote="true"] .quote__inclusive_nolist .quote__header{border-bottom:none}
 main[data-local-boat-native][data-product-id="boat-flow-details"] .boat-tpl-quote [data-local-boat-quote="true"] .quote__btn-group{display:block;max-width:none;margin:40px 0 32px}
 main[data-local-boat-native][data-product-id="boat-flow-details"] .boat-tpl-quote [data-local-boat-quote="true"] .quote__btn-group .quote__btn{margin:0 auto}
