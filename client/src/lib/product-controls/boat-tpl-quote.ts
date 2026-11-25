@@ -552,25 +552,14 @@ function renderPrice(quote: HTMLElement, locale: BoatTplQuoteLocale): void {
     .forEach(node => node.remove());
 }
 
-function renderCoverage(quote: HTMLElement, locale: BoatTplQuoteLocale): void {
-  const copy = COPY[locale];
+function renderCoverage(quote: HTMLElement): void {
+  // The "Damage caused by you" row was a local placeholder, not a proven
+  // source row: remove the whole list so the inclusive card is the header only.
   quote
-    .querySelector<HTMLElement>("[data-local-coverage-title]")
-    ?.replaceChildren(
-      quote.ownerDocument.createTextNode(copy.referenceCoverage)
-    );
-  // Plain coverage row like the source rows without a description:
-  // no explanatory body and no expand chevron.
-  const row = quote.querySelector<HTMLElement>(
-    "[data-local-coverage-reference]"
-  );
-  row?.querySelector(":scope > .accordion-content")?.remove();
-  row
-    ?.querySelector<HTMLElement>(":scope > .accordion-header > .icon")
-    ?.style.setProperty("visibility", "hidden");
-  row?.setAttribute("aria-disabled", "true");
+    .querySelector<HTMLElement>("[data-local-coverage-reference]")
+    ?.closest(".quote__list")
+    ?.remove();
 }
-
 function renderLabels(quote: HTMLElement, locale: BoatTplQuoteLocale): void {
   const copy = COPY[locale];
   const labels: Record<string, string> = {
@@ -690,7 +679,7 @@ export function installBoatTplQuote(
   renderBoatInfo(quote, locale, values);
   renderOwner(quote, values, locale);
   renderPrice(quote, locale);
-  renderCoverage(quote, locale);
+  renderCoverage(quote);
   renderNativeGlyphs(quote);
   accordions.push(...collectAccordions(quote));
 

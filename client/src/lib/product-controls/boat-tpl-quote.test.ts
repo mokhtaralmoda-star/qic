@@ -222,18 +222,12 @@ domDescribe("native v55 boat TPL quote DOM controller", () => {
     const headers = Array.from(
       root.querySelectorAll<HTMLElement>(".quote__accordion .accordion-header")
     );
-    expect(headers.length).toBeGreaterThanOrEqual(3);
+    expect(headers.length).toBeGreaterThanOrEqual(2);
     expect(
       headers.every(header => header.getAttribute("aria-expanded") === "false")
     ).toBe(true);
-    const coverage = root.querySelector<HTMLElement>(
-      "[data-local-coverage-reference] .accordion-header"
-    )!;
-    key(coverage, "Enter");
-    expect(coverage.getAttribute("aria-expanded")).toBe("true");
-    expect(root.textContent).toContain("not an actual service coverage list");
-    click(coverage);
-    expect(coverage.getAttribute("aria-expanded")).toBe("false");
+    expect(root.querySelector("[data-local-coverage-reference]")).toBeNull();
+    expect(root.textContent).not.toContain("Damage caused by you");
     cleanup();
     root.remove();
   });
@@ -289,10 +283,13 @@ domDescribe("native v55 boat TPL quote DOM controller", () => {
 describe("v70 boat TPL quote matches the source without local notes", () => {
   const source = read("./boat-tpl-quote.ts");
   it("removes reference and price notes instead of showing them", () => {
-    expect(source).toContain('"[data-local-price-note]")\n    .forEach(node => node.remove())');
-    expect(source).toContain('"[data-local-reference-note]")\n    .forEach(node => node.remove())');
-    expect(source).toContain('referenceCoverage: "الضرر الذي تسببه أنت"');
-    expect(source).toContain('referenceCoverage: "Damage caused by you"');
+    expect(source).toContain(
+      '"[data-local-price-note]")\n    .forEach(node => node.remove())'
+    );
+    expect(source).toContain(
+      '"[data-local-reference-note]")\n    .forEach(node => node.remove())'
+    );
+    expect(source).toContain('.closest(".quote__list")');
   });
   it("never renders a unit suffix alone when a vessel value is empty", () => {
     expect(source).toContain("if (!raw) continue;");
