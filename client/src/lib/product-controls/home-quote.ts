@@ -26,6 +26,7 @@ import {
   type HomeCoverageType,
 } from "./home-coverage";
 import { installHomePhoneInput, type HomePhoneInput } from "./home-phone-input";
+import { installHomeQuotePayment } from "./home-quote-payment";
 
 type ProductControlContext = Omit<FullContext, "productId">;
 type Locale = "ar" | "en";
@@ -40,8 +41,8 @@ type Cleanup = () => void;
  * sidebar totals and the UserDetails modal (masks, calendars, gender cards,
  * Qatar phone, email, consent and vuelidate-style errors). Every value lives
  * in module RAM only: nothing is stored, no URL is changed and no request is
- * sent. The source payment panel needs the remote quote, so a valid save
- * shows a local notice instead.
+ * sent. A valid save reveals the source-shaped payment panel; payment clicks
+ * only show a local-preview notice, with no wallet SDK or payment transport.
  */
 
 export const HOME_QUOTE_ROUTE = HOME_TENANT_QUOTE_ROUTE;
@@ -89,7 +90,10 @@ const PHONE_ICON =
 const TEXT = {
   ar: {
     base: [
-      ["تغطية الأغراض المستأجرة", "يحميك من المسؤولية المالية في حالة تلف ممتلكات المالك"],
+      [
+        "تغطية الأغراض المستأجرة",
+        "يحميك من المسؤولية المالية في حالة تلف ممتلكات المالك",
+      ],
       [
         "ضرر الممتلكات",
         "يغطي الممتلكات الشخصية في منزلك، مثل المجوهرات والأجهزة الإلكترونية والمقتنيات",
@@ -101,7 +105,8 @@ const TEXT = {
       ],
       ["ممتلكات الضيوف", "يحمي أغراض الضيوف مثل الهواتف والأجهزة الأخرى"],
     ] as Array<[string, string]>,
-    domesticDesc: "دفعة لمرة واحدة في حالة تعرض العامل لإصابة خطيرة أو فقدان حياته",
+    domesticDesc:
+      "دفعة لمرة واحدة في حالة تعرض العامل لإصابة خطيرة أو فقدان حياته",
     pvTitle: "العنف السياسي",
     pvDesc: "يغطي الأضرار الناجمة عن الحرب والإرهاب وأعمال الشغب.",
     cyberTitle: "التغطية السيبرانية",
@@ -127,8 +132,6 @@ const TEXT = {
     starts23: "يجب أن يبدأ بالرقم 2 أو 3",
     gender: "يرجى تحديد الجنس",
     emailFormat: "صيغة غير صالحة",
-    savedNotice:
-      "معاينة محلية: تم تحديث معلومات صاحب الوثيقة في هذه الصفحة فقط. في الأصل تظهر بعدها خطوة الدفع لإصدار الوثيقة؛ هنا لم يُرسل أي شيء ولم تُحفظ أي بيانات ولم تُصدر أي وثيقة.",
   },
   en: {
     base: [
@@ -140,11 +143,21 @@ const TEXT = {
         "Damage to your items",
         "Covers personal belongings you keep at home, such as jewelry, electronics, and collections",
       ],
-      ["Policyholder injury", "A one-time payment in case of an injury or loss of life"],
-      ["Temporary stay", "If your home is unlivable, we’ll partially cover a stay elsewhere"],
-      ["Guests’ belongings", "Protects visitors’ items, like phones and other devices"],
+      [
+        "Policyholder injury",
+        "A one-time payment in case of an injury or loss of life",
+      ],
+      [
+        "Temporary stay",
+        "If your home is unlivable, we’ll partially cover a stay elsewhere",
+      ],
+      [
+        "Guests’ belongings",
+        "Protects visitors’ items, like phones and other devices",
+      ],
     ] as Array<[string, string]>,
-    domesticDesc: "A one-time payment in case of a worker’s serious injury or loss of life",
+    domesticDesc:
+      "A one-time payment in case of a worker’s serious injury or loss of life",
     pvTitle: "Political violence",
     pvDesc: "Covers damage caused by war, terrorism, and riots.",
     cyberTitle: "Cyber security",
@@ -170,8 +183,6 @@ const TEXT = {
     starts23: "It has to start with 2 or 3",
     gender: "Choose gender",
     emailFormat: "Invalid format",
-    savedNotice:
-      "Local preview: the policyholder details were updated on this page only. On the source, the payment step follows to issue the policy; here nothing was sent, no data was stored and no policy was issued.",
   },
 };
 
@@ -287,14 +298,18 @@ export function homeQuoteCoverageItems(
     "tenant_alt_accomodation",
     "tenant_guests",
   ];
-  const items: HomeQuoteCoverageItem[] = t.base.map(([title, description], index) => ({
-    id: ids[index],
-    title,
-    description,
-    badge: amount(baseBadges[index]),
-  }));
-  const countItems = (code: string) => state.items.filter(item => item.code === code).length;
-  const itemsBadge = (count: number) => (count === 1 ? ct.oneItem : ct.items(count));
+  const items: HomeQuoteCoverageItem[] = t.base.map(
+    ([title, description], index) => ({
+      id: ids[index],
+      title,
+      description,
+      badge: amount(baseBadges[index]),
+    })
+  );
+  const countItems = (code: string) =>
+    state.items.filter(item => item.code === code).length;
+  const itemsBadge = (count: number) =>
+    count === 1 ? ct.oneItem : ct.items(count);
   if (state.withSpouse)
     items.push({
       id: "spouse-injury",
@@ -359,11 +374,19 @@ function neutralBadge(text: string): string {
   return `<div ${S.badge}="" ${ACC}="" class="ds-base-badge ds-base-badge--neutral ds-base-badge--medium ds-base-badge--rounded"><!----><!----><span ${S.badge}="" class="text-small-medium ds-base-badge__text">${escapeHtml(text)}</span><!----></div>`;
 }
 
-export function homeQuoteAccordionItemHtml(item: HomeQuoteCoverageItem, open: boolean): string {
-  const icon = homeCoverageIcon("chevron-down", 24, "var(--colorIcnSrfTertiary)", {
-    scope: ACC,
-    cls: `what-covered-accordion__icon${open ? " what-covered-accordion__icon--rotated" : ""}`,
-  });
+export function homeQuoteAccordionItemHtml(
+  item: HomeQuoteCoverageItem,
+  open: boolean
+): string {
+  const icon = homeCoverageIcon(
+    "chevron-down",
+    24,
+    "var(--colorIcnSrfTertiary)",
+    {
+      scope: ACC,
+      cls: `what-covered-accordion__icon${open ? " what-covered-accordion__icon--rotated" : ""}`,
+    }
+  );
   return (
     `<li ${ACC}="" class="what-covered-accordion__item${open ? " what-covered-accordion__item--open" : ""}">` +
     `<button ${ACC}="" class="what-covered-accordion__button" data-test="coverage-toggle"><span ${ACC}="" class="what-covered-accordion__title text-medium">${escapeHtml(item.title)}</span>${icon}</button>` +
@@ -407,7 +430,9 @@ function textFieldHtml(o: {
   fieldClass?: string;
 }): string {
   const error = !!o.errors?.length;
-  const fieldClass = o.fieldClass ?? "ds-base-input__field ds-base-input__field--default text-medium";
+  const fieldClass =
+    o.fieldClass ??
+    "ds-base-input__field ds-base-input__field--default text-medium";
   return (
     `<div ${FORM}="" class="form-el"><div ${S.input}="" ${FORM}="" class="ds-base-input" style="--v0a5c99de: auto;"><div ${S.input}="" class="${wrapperClass(error)}"><!----><!----><div ${S.input}="" class="ds-base-input__inner">${labelHtml(o.label, error)}` +
     `<div ${S.input}="" class="ds-base-input__inner-value ds-base-input__inner"><div ${S.input}="" class="ds-base-input__inner-value ds-base-input__inner ds-base-input__inner-scroll">` +
@@ -484,14 +509,43 @@ export function homeQuoteModalHtml(
   errors: Partial<Record<HomeQuoteField, string[]>> = {}
 ): string {
   const t = TEXT[locale];
-  const date = (value: Date | null) => (value ? formatHomePolicyDate(value, locale) : "");
+  const date = (value: Date | null) =>
+    value ? formatHomePolicyDate(value, locale) : "";
   const genderError = !!errors.gender?.length;
   const fields =
-    textFieldHtml({ label: t.firstName, dataTest: "first-name-input", value: form.first, errors: errors.first }) +
-    textFieldHtml({ label: t.familyName, dataTest: "family-name-input", value: form.family, errors: errors.family }) +
-    textFieldHtml({ label: t.qid, dataTest: "qid-number-input", value: form.qid, errors: errors.qid, maxlength: 11 }) +
-    calendarFieldHtml({ locale, label: t.qidExpiry, dataTest: "civil-id-expiry-date-input", value: date(form.expiry), errors: errors.expiry }) +
-    calendarFieldHtml({ locale, label: t.dob, dataTest: "date-of-birth-input", value: date(form.dob), errors: errors.dob }) +
+    textFieldHtml({
+      label: t.firstName,
+      dataTest: "first-name-input",
+      value: form.first,
+      errors: errors.first,
+    }) +
+    textFieldHtml({
+      label: t.familyName,
+      dataTest: "family-name-input",
+      value: form.family,
+      errors: errors.family,
+    }) +
+    textFieldHtml({
+      label: t.qid,
+      dataTest: "qid-number-input",
+      value: form.qid,
+      errors: errors.qid,
+      maxlength: 11,
+    }) +
+    calendarFieldHtml({
+      locale,
+      label: t.qidExpiry,
+      dataTest: "civil-id-expiry-date-input",
+      value: date(form.expiry),
+      errors: errors.expiry,
+    }) +
+    calendarFieldHtml({
+      locale,
+      label: t.dob,
+      dataTest: "date-of-birth-input",
+      value: date(form.dob),
+      errors: errors.dob,
+    }) +
     `<div ${FORM}="" class="form-el form-el--radio">` +
     `<div ${FORM}="" class="user-details-form__radio-container">${radioHtml({ dataTest: "male-gender-radio", value: "1", text: t.male, checked: form.gender === "1", error: genderError })}${genderError ? errorsHtml(FORM, errors.gender!) : "<!---->"}</div>` +
     `<div ${FORM}="" class="user-details-form__radio-container">${radioHtml({ dataTest: "female-gender-radio", value: "0", text: t.female, checked: form.gender === "0", error: genderError })}</div></div>`;
@@ -503,7 +557,8 @@ export function homeQuoteModalHtml(
       dataTest: "email-input",
       value: form.email,
       errors: errors.email,
-      fieldClass: "ds-base-input__field text-medium ds-base-input__field--default text-medium",
+      fieldClass:
+        "ds-base-input__field text-medium ds-base-input__field--default text-medium",
     }) +
     "</div></div>";
   const checkbox =
@@ -536,7 +591,10 @@ function startOfDay(date: Date): Date {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate());
 }
 
-export function installHomeQuote(main: HTMLElement, context: ProductControlContext): Cleanup {
+export function installHomeQuote(
+  main: HTMLElement,
+  context: ProductControlContext
+): Cleanup {
   const locale: Locale = context.locale === "en" ? "en" : "ar";
   const t = TEXT[locale];
   const doc = main.ownerDocument;
@@ -555,58 +613,90 @@ export function installHomeQuote(main: HTMLElement, context: ProductControlConte
     options?: AddEventListenerOptions | boolean
   ) => {
     target.addEventListener(type, handler as EventListener, options);
-    cleanups.push(() => target.removeEventListener(type, handler as EventListener, options));
+    cleanups.push(() =>
+      target.removeEventListener(type, handler as EventListener, options)
+    );
   };
 
   /* ---------------- page ---------------- */
   const details = main.querySelector<HTMLElement>(".insurance-details");
-  const moneyEl = details?.querySelector<HTMLElement>(".insurance-details__discount-price");
+  const payment = details
+    ? installHomeQuotePayment(details, locale, context.onNotice)
+    : null;
+  if (payment) cleanups.push(payment.cleanup);
+  const moneyEl = details?.querySelector<HTMLElement>(
+    ".insurance-details__discount-price"
+  );
   const moneyPrefix = (moneyEl?.textContent ?? "").replace(/[\d,]+\s*$/, "");
   const money = (value: number) => `${moneyPrefix}${formatHomeAmount(value)}`;
 
   const list = main.querySelector<HTMLElement>(".what-covered-accordion__list");
   const items = homeQuoteCoverageItems(locale, cost, coverage, pricing);
   let openIndex = -1;
-  if (list) list.innerHTML = items.map(item => homeQuoteAccordionItemHtml(item, false)).join("");
+  if (list)
+    list.innerHTML = items
+      .map(item => homeQuoteAccordionItemHtml(item, false))
+      .join("");
   const toggleItem = (index: number) => {
     openIndex = openIndex === index ? -1 : index;
-    list?.querySelectorAll<HTMLElement>(":scope > .what-covered-accordion__item").forEach((li, i) => {
-      const open = i === openIndex;
-      li.className = `what-covered-accordion__item${open ? " what-covered-accordion__item--open" : ""}`;
-      li.querySelector(".what-covered-accordion__icon")?.setAttribute(
-        "class",
-        `what-covered-accordion__icon${open ? " what-covered-accordion__icon--rotated" : ""}`
-      );
-      li.querySelector(".what-covered-accordion__content")?.setAttribute("style", open ? "" : "display: none;");
-    });
+    list
+      ?.querySelectorAll<HTMLElement>(":scope > .what-covered-accordion__item")
+      .forEach((li, i) => {
+        const open = i === openIndex;
+        li.className = `what-covered-accordion__item${open ? " what-covered-accordion__item--open" : ""}`;
+        li.querySelector(".what-covered-accordion__icon")?.setAttribute(
+          "class",
+          `what-covered-accordion__icon${open ? " what-covered-accordion__icon--rotated" : ""}`
+        );
+        li.querySelector(".what-covered-accordion__content")?.setAttribute(
+          "style",
+          open ? "" : "display: none;"
+        );
+      });
   };
 
   const setText = (selector: string, value: string) => {
     const el = main.querySelector<HTMLElement>(selector);
     if (el && el.textContent !== value) el.textContent = value;
   };
-  if (property.address) setText('[data-test="property-details-address"]', property.address);
+  if (property.address)
+    setText('[data-test="property-details-address"]', property.address);
   setText('[data-test="property-details-home-content"]', money(cost));
   if (moneyEl) moneyEl.textContent = money(pricing.total);
-  const cells = Array.from(details?.querySelectorAll<HTMLElement>(".insurance-details__price > .ds-cell") ?? []);
+  const cells = Array.from(
+    details?.querySelectorAll<HTMLElement>(
+      ".insurance-details__price > .ds-cell"
+    ) ?? []
+  );
   const datesValue = cells[0]?.querySelector<HTMLElement>(".ds-cell__value");
   if (datesValue)
     datesValue.textContent = `${formatHomePolicyDate(startDate, locale)} – ${formatHomePolicyDate(homeValidUntil(startDate), locale)}`;
-  const inclusive = cells[1]?.querySelector<HTMLElement>(".ds-cell__value span");
+  const inclusive = cells[1]?.querySelector<HTMLElement>(
+    ".ds-cell__value span"
+  );
   if (inclusive) inclusive.textContent = money(pricing.basePremium);
   if (cells[1] && pricing.addonsTotal > 0)
-    cells[1].after(parseFragment(doc, homeQuoteAddonsCellHtml(locale, money(pricing.addonsTotal))));
+    cells[1].after(
+      parseFragment(
+        doc,
+        homeQuoteAddonsCellHtml(locale, money(pricing.addonsTotal))
+      )
+    );
 
   const alert = main.querySelector<HTMLElement>(".user-empty-alert");
   const alertSlot = doc.createComment("");
   const renderPolicyholder = () => {
     const p = policyholder;
     const value = (text: string) => text || t.empty;
-    const date = (d: Date | null) => (d ? formatHomePolicyDate(d, locale) : t.empty);
+    const date = (d: Date | null) =>
+      d ? formatHomePolicyDate(d, locale) : t.empty;
     const fullName = p && (p.first || p.family) ? `${p.first} ${p.family}` : "";
     setText('[data-test="policyholder-full-name"]', value(fullName));
     setText('[data-test="policyholder-qid"]', value(p?.qid ?? ""));
-    setText('[data-test="policyholder-qid-expiry-date"]', date(p?.expiry ?? null));
+    setText(
+      '[data-test="policyholder-qid-expiry-date"]',
+      date(p?.expiry ?? null)
+    );
     setText('[data-test="policyholder-date-of-birth"]', date(p?.dob ?? null));
     setText(
       '[data-test="policyholder-gender"]',
@@ -614,15 +704,20 @@ export function installHomeQuote(main: HTMLElement, context: ProductControlConte
     );
     setText('[data-test="policyholder-mobile-number"]', value(p?.phone ?? ""));
     setText('[data-test="policyholder-email"]', value(p?.email ?? ""));
-    if (!alert) return;
-    if (p && alert.parentNode) alert.replaceWith(alertSlot);
-    if (!p && alertSlot.parentNode) alertSlot.replaceWith(alert);
+    if (p) payment?.show();
+    if (p && alert?.parentNode) alert.replaceWith(alertSlot);
+    if (!p && alert && alertSlot.parentNode) alertSlot.replaceWith(alert);
   };
   renderPolicyholder();
 
-  const cards = Array.from(main.querySelectorAll<HTMLElement>(".quote-container__inner > .home-card"));
+  const cards = Array.from(
+    main.querySelectorAll<HTMLElement>(".quote-container__inner > .home-card")
+  );
   const container = main.querySelector<HTMLElement>(".quote-container");
-  const modalSlot = container?.nextSibling?.nodeType === 8 ? (container.nextSibling as Comment) : null;
+  const modalSlot =
+    container?.nextSibling?.nodeType === 8
+      ? (container.nextSibling as Comment)
+      : null;
   const modalMarker = doc.createTextNode("");
 
   /* ---------------- modal ---------------- */
@@ -645,45 +740,70 @@ export function installHomeQuote(main: HTMLElement, context: ProductControlConte
     floating?.remove();
     floating = null;
   };
-  const field = <T extends HTMLElement>(selector: string) => modal?.el.querySelector<T>(selector) ?? null;
-  const dateInput = (key: DateField) => field<HTMLInputElement>(`[data-test="${CALENDAR_TEST[key]}"] input`);
+  const field = <T extends HTMLElement>(selector: string) =>
+    modal?.el.querySelector<T>(selector) ?? null;
+  const dateInput = (key: DateField) =>
+    field<HTMLInputElement>(`[data-test="${CALENDAR_TEST[key]}"] input`);
 
-  const setList = (anchor: Element | null, scope: string, messages: string[]) => {
+  const setList = (
+    anchor: Element | null,
+    scope: string,
+    messages: string[]
+  ) => {
     if (!anchor) return;
     const next = anchor.nextSibling;
-    const existing = next instanceof Element && next.classList.contains("ds-errors-list") ? next : null;
+    const existing =
+      next instanceof Element && next.classList.contains("ds-errors-list")
+        ? next
+        : null;
     if (!messages.length) {
       if (existing) existing.replaceWith(doc.createComment(""));
       return;
     }
     const html = errorsHtml(scope, messages);
     if (existing) {
-      if (existing.outerHTML !== html) existing.replaceWith(parseFragment(doc, html));
+      if (existing.outerHTML !== html)
+        existing.replaceWith(parseFragment(doc, html));
       return;
     }
     const el = parseFragment(doc, html);
     if (next && next.nodeType === 8) next.replaceWith(el);
     else anchor.after(el);
   };
-  const setInputErrors = (input: HTMLInputElement | null, messages: string[]) => {
+  const setInputErrors = (
+    input: HTMLInputElement | null,
+    messages: string[]
+  ) => {
     const base = input?.closest<HTMLElement>(".ds-base-input");
     const wrapper = base?.querySelector<HTMLElement>(".ds-base-input__wrapper");
     if (!wrapper) return;
-    wrapper.classList.toggle("ds-base-input__wrapper--error", messages.length > 0);
-    wrapper.querySelector(".ds-base-input__label")?.classList.toggle("ds-base-input__label--error", messages.length > 0);
+    wrapper.classList.toggle(
+      "ds-base-input__wrapper--error",
+      messages.length > 0
+    );
+    wrapper
+      .querySelector(".ds-base-input__label")
+      ?.classList.toggle("ds-base-input__label--error", messages.length > 0);
     setList(wrapper, S.input, messages);
   };
   const syncErrors = () => {
     if (!modal || !modal.submitted) return;
     const errors = homePolicyholderErrors(locale, modal.form);
     setInputErrors(field('[data-test="first-name-input"]'), errors.first ?? []);
-    setInputErrors(field('[data-test="family-name-input"]'), errors.family ?? []);
+    setInputErrors(
+      field('[data-test="family-name-input"]'),
+      errors.family ?? []
+    );
     setInputErrors(field('[data-test="qid-number-input"]'), errors.qid ?? []);
     setInputErrors(dateInput("expiry"), errors.expiry ?? []);
     setInputErrors(dateInput("dob"), errors.dob ?? []);
     const gender = errors.gender ?? [];
-    const radios = Array.from(modal.el.querySelectorAll<HTMLElement>("label.ds-base-radio-button"));
-    radios.forEach(label => label.classList.toggle("ds-base-radio-button--error", gender.length > 0));
+    const radios = Array.from(
+      modal.el.querySelectorAll<HTMLElement>("label.ds-base-radio-button")
+    );
+    radios.forEach(label =>
+      label.classList.toggle("ds-base-radio-button--error", gender.length > 0)
+    );
     setList(radios[0] ?? null, FORM, gender);
     const phoneInput = modal.phone?.phone ?? null;
     const phoneErrors = errors.phone ?? [];
@@ -694,7 +814,10 @@ export function installHomeQuote(main: HTMLElement, context: ProductControlConte
     phoneInput
       ?.closest(".ds-base-phone-input")
       ?.querySelector(".ds-base-phone-input__country-select")
-      ?.classList.toggle("ds-base-phone-input__country-select--error", phoneErrors.length > 0);
+      ?.classList.toggle(
+        "ds-base-phone-input__country-select--error",
+        phoneErrors.length > 0
+      );
     setInputErrors(field('[data-test="email-input"]'), errors.email ?? []);
   };
 
@@ -705,8 +828,17 @@ export function installHomeQuote(main: HTMLElement, context: ProductControlConte
     main.append(el);
     if (modalSlot?.parentNode) modalSlot.replaceWith(modalMarker);
     lockBody(true);
-    modal = { el, form, submitted: false, open: null, cursor: new Date(), phone: null };
-    const phoneInput = el.querySelector<HTMLInputElement>('[data-test="phone-input"] input');
+    modal = {
+      el,
+      form,
+      submitted: false,
+      open: null,
+      cursor: new Date(),
+      phone: null,
+    };
+    const phoneInput = el.querySelector<HTMLInputElement>(
+      '[data-test="phone-input"] input'
+    );
     if (phoneInput) {
       const controller = installHomePhoneInput(phoneInput, locale, value => {
         if (!modal) return;
@@ -741,7 +873,6 @@ export function installHomeQuote(main: HTMLElement, context: ProductControlConte
     policyholder = { ...modal.form };
     closeModal();
     renderPolicyholder();
-    context.onNotice(t.savedNotice);
   };
 
   /* ---------------- calendars ---------------- */
@@ -752,7 +883,8 @@ export function installHomeQuote(main: HTMLElement, context: ProductControlConte
       if (!input) return;
       const open = name === key;
       const wrapper = input.closest<HTMLElement>(".ds-base-input__wrapper");
-      const error = wrapper?.classList.contains("ds-base-input__wrapper--error") ?? false;
+      const error =
+        wrapper?.classList.contains("ds-base-input__wrapper--error") ?? false;
       if (wrapper) wrapper.className = wrapperClass(error, open);
       input.className = `ds-base-input__field ds-base-input__field--default text-medium${open ? " ds-base-input__field--placeholder" : ""} ds-base-input__field--is-ltr${open ? " ds-base-input__field--focus" : ""}`;
       input.setAttribute("placeholder", open ? "dd/mm/yyyy" : " ");
@@ -768,7 +900,9 @@ export function installHomeQuote(main: HTMLElement, context: ProductControlConte
   const renderCalendar = () => {
     if (!modal || !modal.open) return;
     const key = modal.open;
-    const anchor = dateInput(key)?.closest<HTMLElement>(".ds-base-input__wrapper");
+    const anchor = dateInput(key)?.closest<HTMLElement>(
+      ".ds-base-input__wrapper"
+    );
     if (!anchor) return;
     const rect = anchor.getBoundingClientRect();
     const width = doc.documentElement.clientWidth;
@@ -785,8 +919,13 @@ export function installHomeQuote(main: HTMLElement, context: ProductControlConte
         max: bounds.max,
         today: new Date(),
         top: Math.round(rect.bottom + 4 + win.scrollY),
-        left: Math.round(locale === "ar" ? width - centered - menuWidth : centered + win.scrollX),
-        arrowLeft: rect.width >= 448 ? "50%" : `${Math.round(rect.width / 2)}px`,
+        left: Math.round(
+          locale === "ar"
+            ? width - centered - menuWidth
+            : centered + win.scrollX
+        ),
+        arrowLeft:
+          rect.width >= 448 ? "50%" : `${Math.round(rect.width / 2)}px`,
       })
     );
     if (floating) floating.replaceWith(el);
@@ -810,11 +949,17 @@ export function installHomeQuote(main: HTMLElement, context: ProductControlConte
   const setHover = (target: Element, hovered: boolean) => {
     const base = modal && target.closest(".ds-base-input");
     if (!base || !modal?.el.contains(base)) return;
-    base.querySelectorAll(".ds-base-input__content-after svg path").forEach(path => {
-      const fill = path.getAttribute("fill");
-      const color = hovered ? INPUT_ICON_HOVER : INPUT_ICON_DEFAULT;
-      if ((fill === INPUT_ICON_DEFAULT || fill === INPUT_ICON_HOVER) && fill !== color) path.setAttribute("fill", color);
-    });
+    base
+      .querySelectorAll(".ds-base-input__content-after svg path")
+      .forEach(path => {
+        const fill = path.getAttribute("fill");
+        const color = hovered ? INPUT_ICON_HOVER : INPUT_ICON_DEFAULT;
+        if (
+          (fill === INPUT_ICON_DEFAULT || fill === INPUT_ICON_HOVER) &&
+          fill !== color
+        )
+          path.setAttribute("fill", color);
+      });
   };
 
   /* ---------------- handlers ---------------- */
@@ -840,20 +985,30 @@ export function installHomeQuote(main: HTMLElement, context: ProductControlConte
       }
       const cell = target.closest<HTMLElement>(".dp__calendar_item");
       if (cell && cell.getAttribute("aria-disabled") !== "true") {
-        const [y, m, d] = (cell.id || "").replace(/^dp-/, "").split("-").map(Number);
-        if (y && cell.querySelector(".ds-base-calendar-menu-day")) pickDate(new Date(y, m - 1, d));
+        const [y, m, d] = (cell.id || "")
+          .replace(/^dp-/, "")
+          .split("-")
+          .map(Number);
+        if (y && cell.querySelector(".ds-base-calendar-menu-day"))
+          pickDate(new Date(y, m - 1, d));
       }
       return;
     }
     if (modal && modal.el.contains(target)) {
       const calendar = target.closest<HTMLElement>(".ds-base-calendar");
       if (floating && !calendar) setCalendarOpen(null);
-      if (target.closest(".ds-modal__close-btn") || target.closest(".ds-modal__backdrop")) {
+      if (
+        target.closest(".ds-modal__close-btn") ||
+        target.closest(".ds-modal__backdrop")
+      ) {
         closeModal();
         return;
       }
       if (calendar) {
-        const key: DateField = calendar.getAttribute("data-test") === CALENDAR_TEST.dob ? "dob" : "expiry";
+        const key: DateField =
+          calendar.getAttribute("data-test") === CALENDAR_TEST.dob
+            ? "dob"
+            : "expiry";
         if (modal.open !== key) setCalendarOpen(key);
         calendar.querySelector("input")?.focus();
         return;
@@ -881,7 +1036,9 @@ export function installHomeQuote(main: HTMLElement, context: ProductControlConte
       openModal();
       return;
     }
-    const footerButton = target.closest<HTMLElement>(".home-card__footer button");
+    const footerButton = target.closest<HTMLElement>(
+      ".home-card__footer button"
+    );
     if (footerButton) {
       const card = footerButton.closest<HTMLElement>(".home-card");
       if (card && card === cards[0]) {
@@ -895,7 +1052,12 @@ export function installHomeQuote(main: HTMLElement, context: ProductControlConte
   };
   const onInput = (event: Event) => {
     const input = event.target;
-    if (!(input instanceof HTMLInputElement) || !modal || !modal.el.contains(input)) return;
+    if (
+      !(input instanceof HTMLInputElement) ||
+      !modal ||
+      !modal.el.contains(input)
+    )
+      return;
     if (input === modal.phone?.phone) return;
     const form = modal.form;
     const dt = input.getAttribute("data-test");
@@ -912,12 +1074,19 @@ export function installHomeQuote(main: HTMLElement, context: ProductControlConte
     } else if (dt === "email-input") {
       form.email = input.value;
     } else if (calendar) {
-      const key: DateField = calendar.getAttribute("data-test") === CALENDAR_TEST.dob ? "dob" : "expiry";
+      const key: DateField =
+        calendar.getAttribute("data-test") === CALENDAR_TEST.dob
+          ? "dob"
+          : "expiry";
       const clean = input.value.replace(/[^\d/]/g, "").slice(0, 10);
       if (clean !== input.value) input.value = clean;
       const typed = parseHomeTypedDate(clean);
       const bounds = homeWorkerDateBounds(key);
-      if (typed && typed >= bounds.min && (!bounds.max || typed <= bounds.max)) {
+      if (
+        typed &&
+        typed >= bounds.min &&
+        (!bounds.max || typed <= bounds.max)
+      ) {
         form[key] = typed;
         modal.cursor = new Date(typed.getFullYear(), typed.getMonth(), 1);
         if (modal.open === key) renderCalendar();
@@ -925,21 +1094,31 @@ export function installHomeQuote(main: HTMLElement, context: ProductControlConte
         form[key] = null;
       }
     } else return;
-    if (input.getAttribute("value") !== input.value) input.setAttribute("value", input.value);
+    if (input.getAttribute("value") !== input.value)
+      input.setAttribute("value", input.value);
     syncErrors();
   };
   const onChange = (event: Event) => {
     const input = event.target;
-    if (!(input instanceof HTMLInputElement) || !modal || !modal.el.contains(input)) return;
+    if (
+      !(input instanceof HTMLInputElement) ||
+      !modal ||
+      !modal.el.contains(input)
+    )
+      return;
     if (input.type === "radio" && input.name === "gender" && input.checked) {
       modal.form.gender = input.value === "1" ? "1" : "0";
-      modal.el.querySelectorAll<HTMLInputElement>('input[name="gender"]').forEach(radio => {
-        const checked = radio === input;
-        radio.checked = checked;
-        if (checked) radio.setAttribute("checked", "");
-        else radio.removeAttribute("checked");
-        radio.closest("label")?.classList.toggle("ds-base-radio-button--checked", checked);
-      });
+      modal.el
+        .querySelectorAll<HTMLInputElement>('input[name="gender"]')
+        .forEach(radio => {
+          const checked = radio === input;
+          radio.checked = checked;
+          if (checked) radio.setAttribute("checked", "");
+          else radio.removeAttribute("checked");
+          radio
+            .closest("label")
+            ?.classList.toggle("ds-base-radio-button--checked", checked);
+        });
       syncErrors();
       return;
     }
@@ -957,16 +1136,25 @@ export function installHomeQuote(main: HTMLElement, context: ProductControlConte
     !input.closest(".ds-base-phone-input");
   const onFocusIn = (event: FocusEvent) => {
     if (!editableText(event.target)) return;
-    event.target.closest(".ds-base-input__wrapper")?.classList.add("ds-base-input__wrapper--focus");
+    event.target
+      .closest(".ds-base-input__wrapper")
+      ?.classList.add("ds-base-input__wrapper--focus");
     event.target.classList.add("ds-base-input__field--focus");
   };
   const onFocusOut = (event: FocusEvent) => {
     if (!editableText(event.target)) return;
-    event.target.closest(".ds-base-input__wrapper")?.classList.remove("ds-base-input__wrapper--focus");
+    event.target
+      .closest(".ds-base-input__wrapper")
+      ?.classList.remove("ds-base-input__wrapper--focus");
     event.target.classList.remove("ds-base-input__field--focus");
   };
   const onSubmit = (event: Event) => {
-    if (!modal || !(event.target instanceof Element) || !modal.el.contains(event.target)) return;
+    if (
+      !modal ||
+      !(event.target instanceof Element) ||
+      !modal.el.contains(event.target)
+    )
+      return;
     event.preventDefault();
     save();
   };
@@ -978,7 +1166,10 @@ export function installHomeQuote(main: HTMLElement, context: ProductControlConte
     }
     if (event.key === "Enter" && !modal) {
       const target = event.target;
-      if (target instanceof Element && target.closest(".base-card__header .back-btn")) {
+      if (
+        target instanceof Element &&
+        target.closest(".base-card__header .back-btn")
+      ) {
         event.preventDefault();
         context.navigate(`/${locale}/${HOME_TENANT_COVERAGE_ROUTE}`);
       }
@@ -986,7 +1177,8 @@ export function installHomeQuote(main: HTMLElement, context: ProductControlConte
   };
   const onPointerDown = (event: PointerEvent) => {
     const target = event.target;
-    if (!(target instanceof Node) || !floating || floating.contains(target)) return;
+    if (!(target instanceof Node) || !floating || floating.contains(target))
+      return;
     const element = target instanceof Element ? target : target.parentElement;
     if (element?.closest(".ds-base-calendar")) return;
     setCalendarOpen(null);
