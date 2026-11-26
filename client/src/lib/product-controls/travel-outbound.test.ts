@@ -25,6 +25,16 @@ import {
   calendarMonthCells,
   calendarMonthName,
   calendarYears,
+  formatQuotePrice,
+  quoteDestination,
+  quoteHolderRows,
+  quoteLoaderText,
+  quotePeople,
+  quotePeriod,
+  quotePlanName,
+  quoteTotals,
+  quoteTravelerRows,
+  quoteWinterPrice,
 } from "./travel-outbound";
 import { travelSummaryDestination } from "./travel";
 
@@ -42,10 +52,15 @@ describe("travel outbound routes", () => {
     expect(
       outboundPageForRoute("/en/travel-insurance/outbound/insured-travelers/")
     ).toBe("insured-travelers");
+    expect(
+      outboundPageForRoute(
+        "/ar/travel-insurance/outbound/quote?tripType=single"
+      )
+    ).toBe("quote");
     expect(outboundPageForRoute("/en/travel-insurance")).toBeNull();
   });
 
-  it("chains contacts -> select-plans -> personal-information -> insured-travelers", () => {
+  it("chains contacts -> select-plans -> personal-information -> insured-travelers -> quote", () => {
     type Entry = {
       productId: string;
       locale: string;
@@ -73,6 +88,12 @@ describe("travel outbound routes", () => {
       );
       expect(find("insured-travelers")?.previousRoute).toBe(
         "travel-insurance/outbound/personal-information"
+      );
+      expect(find("insured-travelers")?.nextRoute).toBe(
+        "travel-insurance/outbound/quote"
+      );
+      expect(find("quote")?.previousRoute).toBe(
+        "travel-insurance/outbound/insured-travelers"
       );
     }
   });
@@ -252,5 +273,84 @@ describe("outbound calendar menu (source vue-datepicker)", () => {
     expect(expiry.at(-1)).toBe(2096);
     expect(calendarMonthName("ar", 0)).toBe("يناير");
     expect(calendarMonthName("en", 8)).toBe("September");
+  });
+});
+
+describe("travel outbound quote", () => {
+  it("uses the source loader texts in order", () => {
+    expect(quoteLoaderText("ar", 0)).toBe("جاري تجهيز جميع مستلزمات السفر...");
+    expect(quoteLoaderText("ar", 5000)).toBe("جاري إضافة بعض الأمور لراحتك...");
+    expect(quoteLoaderText("en", 10000)).toBe(
+      "A little longer than expected, but the suitcase is almost ready…"
+    );
+  });
+  it("formats plan, destination, period, people and prices like the source", () => {
+    expect(quotePlanName("ar", "worldwideexcl")).toBe("تغطية متكاملة");
+    expect(quotePlanName("en", "worldwide")).toBe(
+      "Total protection\n+ USA & Canada"
+    );
+    expect(quoteDestination("ar", "worldwide")).toBe("جميع دول العالم");
+    expect(quoteDestination("en", "gcc")).toBe("GCC");
+    expect(quoteDestination("ar", null)).toBe("");
+    expect(
+      quotePeriod("ar", {
+        tripType: "single",
+        departure: "2026-12-20",
+        returnDate: "2026-12-31",
+      })
+    ).toBe("\u200f20 ديسمبر 2026 - \u200f31 ديسمبر 2026");
+    expect(
+      quotePeriod("en", {
+        tripType: "multi",
+        departure: "2026-12-20",
+        returnDate: null,
+      })
+    ).toBe("20 Dec 2026 - 19 Dec 2027");
+    expect(quotePeople("ar", 2)).toBe("شخصان 2");
+    expect(quotePeople("ar", 3)).toBe("أشخاص 3");
+    expect(quotePeople("en", 2)).toBe("2 people");
+    expect(formatQuotePrice("ar", 336)).toBe("ر.ق\u200e 336");
+    expect(formatQuotePrice("en", 1336)).toBe("QAR 1,336");
+    expect(quoteWinterPrice(12)).toBe(180);
+    expect(quoteTotals(168, 180, [true])).toEqual({ addons: 180, total: 348 });
+    expect(quoteTotals(336, 180, [false, false])).toEqual({
+      addons: 0,
+      total: 336,
+    });
+  });
+  it("lists the source quote rows in order", () => {
+    const holder = {
+      firstName: "A",
+      lastName: "B",
+      dob: "1990-01-01",
+      gender: "1" as const,
+      qid: "21111111111",
+      qidExpiry: "2029-01-01",
+      nationalityCode: outboundNationalities("ar", false)[0].code,
+      passport: "P1",
+    };
+    expect(
+      quoteHolderRows("ar", holder, "a@b.co", "33333333").map(r => r.title)
+    ).toEqual([
+      "تاريخ الميلاد",
+      "ملصق",
+      "رقم البطاقة القطرية",
+      "تاريخ صلاحية البطاقة القطرية",
+      "الجنسية",
+      "رقم جواز السفر",
+      "البريد الإلكتروني",
+      "رقم الجوال",
+    ]);
+    expect(
+      quoteTravelerRows("en", {
+        id: 1,
+        relationCode: outboundRelations("en")[0].code,
+        firstName: "C",
+        lastName: "D",
+        dob: "2015-01-01",
+        nationalityCode: holder.nationalityCode,
+        passport: "P2",
+      }).map(r => r.title)
+    ).toEqual(["Date of birth", "Nationality", "Passport number"]);
   });
 });

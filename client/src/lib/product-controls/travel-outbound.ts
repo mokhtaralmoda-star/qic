@@ -4,7 +4,8 @@ import type { TravelLocale, TravelPublicState } from "./travel";
 import lists from "./travel-outbound-lists.json";
 
 /**
- * v78 travel outbound: select-plans -> personal-information -> insured-travelers.
+ * v78 travel outbound: select-plans -> personal-information -> insured-travelers
+ * -> (v80) plane loader -> quote.
  * Every typed value lives in this module's RAM only (no storage, URL or network).
  * No quote, payment or policy is requested; prices are local estimates.
  */
@@ -12,7 +13,8 @@ export type OutboundPage =
   | "contacts"
   | "select-plans"
   | "personal-information"
-  | "insured-travelers";
+  | "insured-travelers"
+  | "quote";
 export type OutboundPlan = "worldwide" | "worldwideexcl";
 export type OutboundHolder = {
   firstName: string;
@@ -85,7 +87,7 @@ export function outboundPageForRoute(route: string): OutboundPage | null {
     .replace(/^(?:ar|en)\//, "")
     .replace(/\/+$/, "");
   const match = path.match(
-    /^travel-insurance\/outbound\/(contacts|select-plans|personal-information|insured-travelers)$/
+    /^travel-insurance\/outbound\/(contacts|select-plans|personal-information|insured-travelers|quote)$/
   );
   return match ? (match[1] as OutboundPage) : null;
 }
@@ -127,7 +129,7 @@ const COPY = {
         "الرعاية الطبية الطارئة في المستشفيات، والإخلاء الطبي، ورعاية الأطفال حديثي الولادة، وإدخال الأطفال إلى المستشفى، والإعادة إلى الوطن، والمساعدة الطبية على مدار الساعة",
     },
     boundary:
-      "توقفت النسخة المحلية عند صفحة المؤمن عليهم: صفحة عرض السعر غير مبنية محلياً، ولم يُطلب عرض سعر ولم تُرسل أي بيانات.",
+      "توقفت النسخة المحلية عند صفحة عرض السعر: لا يوجد دفع أو إصدار وثيقة محلياً، ولم يُطلب عرض سعر ولم تُرسل أي بيانات.",
   },
   en: {
     fill: "Fill in the field",
@@ -158,7 +160,7 @@ const COPY = {
         "Emergency hospital care, medical evacuation, newborn care, child hospitalization, repatriation, and 24/7\u00a0medical assistance",
     },
     boundary:
-      "The local version stops at insured travelers: the quote page is not built locally, no quote was requested and no data was sent.",
+      "The local version stops at the quote page: there is no local payment or policy, no quote was requested and no data was sent.",
   },
 } as const;
 
@@ -2178,13 +2180,509 @@ function installInsuredTravelers(env: Env, context: OutboundContext): void {
       }
       if (target.closest('[data-test="proceed-button"]')) {
         stop();
-        context.onNotice(COPY[locale].boundary);
+        context.navigate(
+          `/${locale}/travel-insurance/outbound/quote${context.query}`
+        );
         return;
       }
       if (target.closest(".back-button-qc")) {
         stop();
         context.navigate(
           `/${locale}/travel-insurance/outbound/personal-information${context.query}`
+        );
+      }
+    },
+    true
+  );
+}
+
+/* -------------------------------------------------------------------- quote */
+const QUOTE_COPY = {
+  ar: {
+    loader: [
+      "جاري تجهيز جميع مستلزمات السفر...",
+      "جاري إضافة بعض الأمور لراحتك...",
+      "استغرق الأمر وقتاً أطول قليلاً من المتوقع، لكن أوشكت حقيبة سفرك أن تجهز...",
+    ],
+    plans: {
+      worldwide: "تغطية متكاملة \n+ أمريكا وكندا",
+      worldwideexcl: "تغطية متكاملة",
+    },
+    destinations: {
+      worldwide: "جميع دول العالم",
+      "worldwide-all": "جميع دول العالم",
+      schengen: "دول شنغن",
+      gcc: "دول مجلس التعاون الخليجي",
+      "gcc-countries": "دول مجلس التعاون الخليجي",
+      georgia: "جورجيا",
+      usa: "الولايات المتحدة الأمريكية",
+      uk: "المملكة المتحدة",
+    },
+    traveler: "المسافر المؤمن عليه",
+    travelers: "المؤمن عليهم",
+    people: [
+      "شخص",
+      "شخص واحد",
+      "شخصان {n}",
+      "أشخاص {n}",
+      "شخص {n}",
+      "أشخاص {n}",
+    ],
+    policyholder: "الشخص المؤمن عليه",
+    qid: "رقم البطاقة القطرية",
+    priceFor: "السعر إلى {n} أفراد",
+    forName: "إلى {name}",
+    price: (value: string) => `ر.ق\u200e ${value}`,
+  },
+  en: {
+    loader: [
+      "Packing all your travel essentials…",
+      "Adding a few extra things for comfort…",
+      "A little longer than expected, but the suitcase is almost ready…",
+    ],
+    plans: {
+      worldwide: "Total protection\n+ USA & Canada",
+      worldwideexcl: "Total protection",
+    },
+    destinations: {
+      worldwide: "Worldwide",
+      "worldwide-all": "Worldwide",
+      schengen: "Schengen",
+      gcc: "GCC",
+      "gcc-countries": "GCC",
+      georgia: "Georgia",
+      usa: "United States of America",
+      uk: "United Kingdom",
+    },
+    traveler: "Insured traveler",
+    travelers: "Insured travelers",
+    people: ["{n} person", "{n} people"],
+    policyholder: "Policyholder",
+    qid: "QID number",
+    priceFor: "Price for {n} people",
+    forName: "for {name}",
+    price: (value: string) => `QAR ${value}`,
+  },
+} as const;
+
+/** Loader stays like a quote request in flight; texts switch at 5 s / 10 s. */
+export const QUOTE_LOADER_MS = 4000;
+export const QUOTE_LOADER_STEPS_MS = [5000, 10000] as const;
+
+export function quoteLoaderText(locale: TravelLocale, elapsedMs: number) {
+  const index = QUOTE_LOADER_STEPS_MS.filter(step => elapsedMs >= step).length;
+  return QUOTE_COPY[locale].loader[index];
+}
+
+export function quotePlanName(locale: TravelLocale, plan: OutboundPlan) {
+  return QUOTE_COPY[locale].plans[plan];
+}
+
+export function quoteDestination(
+  locale: TravelLocale,
+  destination: TravelPublicState["destination"]
+): string {
+  return destination ? QUOTE_COPY[locale].destinations[destination] : "";
+}
+
+export function quotePeople(locale: TravelLocale, count: number): string {
+  const forms = QUOTE_COPY[locale].people;
+  const index =
+    locale === "ar" ? Math.min(Math.max(0, count), 5) : count === 1 ? 0 : 1;
+  return forms[index].replace("{n}", String(count));
+}
+
+export function formatQuotePrice(locale: TravelLocale, value: number) {
+  return QUOTE_COPY[locale].price(value.toLocaleString("en-US"));
+}
+
+function addDaysIso(iso: string, days: number): string {
+  const [y, m, d] = isoParts(iso);
+  const date = new Date(Date.UTC(y, m - 1, d + days));
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${date.getUTCFullYear()}-${pad(date.getUTCMonth() + 1)}-${pad(date.getUTCDate())}`;
+}
+
+/** Source rule: a one-year (multi-trip) policy ends departure + 364 days. */
+export function quotePeriod(
+  locale: TravelLocale,
+  state: Pick<TravelPublicState, "tripType" | "departure" | "returnDate">
+): string {
+  if (!state.departure) return "";
+  const end =
+    state.tripType === "multi" || !state.returnDate
+      ? addDaysIso(state.departure, 364)
+      : state.returnDate;
+  return `${formatOutboundDate(locale, state.departure)} - ${formatOutboundDate(locale, end)}`;
+}
+
+/**
+ * Local estimate for the winter-sports add-on (per traveler), anchored on the
+ * source page value for a 12-day trip (180 QAR). Not a QIC tariff.
+ */
+export function quoteWinterPrice(days: number): number {
+  return Math.round(180 * Math.pow(Math.max(1, days) / 12, 0.7));
+}
+
+export function quoteTotals(
+  planPrice: number,
+  winterPrice: number,
+  winterOn: boolean[]
+): { addons: number; total: number } {
+  const addons = winterOn.filter(Boolean).length * winterPrice;
+  return { addons, total: planPrice + addons };
+}
+
+export function quoteHolderRows(
+  locale: TravelLocale,
+  holder: OutboundHolder,
+  email: string,
+  phone: string
+): Row[] {
+  const rows = COPY[locale].rows;
+  return [
+    {
+      title: rows.dob,
+      value: holder.dob ? formatOutboundDate(locale, holder.dob) : "",
+    },
+    {
+      title: rows.gender,
+      value: holder.gender === "2" ? COPY[locale].female : COPY[locale].male,
+    },
+    { title: QUOTE_COPY[locale].qid, value: holder.qid },
+    {
+      title: rows.qidExpiry,
+      value: holder.qidExpiry
+        ? formatOutboundDate(locale, holder.qidExpiry)
+        : "",
+    },
+    {
+      title: rows.nationality,
+      value: nationalityLabel(locale, holder.nationalityCode),
+    },
+    { title: rows.passport, value: holder.passport },
+    { title: rows.email, value: email },
+    {
+      title: rows.phone,
+      value: phone ? formatQatarPhone(phone) : "",
+      ltr: true,
+    },
+  ].filter(row => row.value);
+}
+
+export function quoteTravelerRows(
+  locale: TravelLocale,
+  traveler: OutboundTraveler
+): Row[] {
+  const rows = COPY[locale].rows;
+  return [
+    {
+      title: rows.dob,
+      value: traveler.dob ? formatOutboundDate(locale, traveler.dob) : "",
+    },
+    {
+      title: rows.nationality,
+      value: nationalityLabel(locale, traveler.nationalityCode),
+    },
+    { title: rows.passport, value: traveler.passport },
+  ].filter(row => row.value);
+}
+
+function installQuote(env: Env, context: OutboundContext): void {
+  const { scope, locale } = env;
+  const state = outboundSession(locale);
+  const holder = state.holder;
+  if (!holder) {
+    context.navigate(
+      `/${locale}/travel-insurance/outbound/personal-information${context.query}`
+    );
+    return;
+  }
+  const copy = QUOTE_COPY[locale];
+  const quote = q<HTMLElement>(scope, ".quote-qc");
+  if (!quote) return;
+  const plan: OutboundPlan = state.plan ?? "worldwide";
+  const people = [
+    {
+      name: `${holder.firstName} ${holder.lastName}`,
+      desc: copy.policyholder,
+      rows: quoteHolderRows(locale, holder, state.email, state.phone),
+    },
+    ...state.travelers.map(traveler => ({
+      name: `${traveler.firstName} ${traveler.lastName}`,
+      desc: relationDisplay(locale, traveler.relationCode),
+      rows: quoteTravelerRows(locale, traveler),
+    })),
+  ];
+  const count = people.length;
+  const days = outboundTripDays(
+    context.state.departure,
+    context.state.tripType === "multi" ? null : context.state.returnDate
+  );
+  const planPrice = outboundPlanPrice(plan, days, count);
+  const winterPrice = quoteWinterPrice(days);
+  const winterOn = people.map(() => false);
+  const setText = (element: Element | null, text: string) => {
+    if (element) element.textContent = text;
+  };
+
+  /* info card */
+  setText(
+    q(quote, '[data-test="information-card-qc-title"]'),
+    copy.plans[plan]
+  );
+  const infoValues = quote.querySelectorAll(
+    ".info-card__content .ds-cell__value"
+  );
+  setText(infoValues[0] ?? null, quotePeriod(locale, context.state));
+  setText(
+    infoValues[1] ?? null,
+    quoteDestination(locale, context.state.destination)
+  );
+
+  /* insured travelers accordion */
+  const travelersCard = q<HTMLElement>(quote, ".insured-travelers");
+  const wrapper = travelersCard?.querySelector<HTMLElement>(
+    ".insured-travelers__wrapper"
+  );
+  const accordion = travelersCard?.querySelector<HTMLElement>(".accordion-qc");
+  const header = accordion?.querySelector<HTMLElement>(".accordion-qc__header");
+  setText(
+    travelersCard?.querySelector(".insured-travelers__title") ?? null,
+    count === 1 ? copy.traveler : copy.travelers
+  );
+  setText(
+    travelersCard?.querySelector(".insured-travelers__desc") ?? null,
+    count === 1 ? people[0].name : quotePeople(locale, count)
+  );
+  let openContent: HTMLElement | null = null;
+  const setOpen = (open: boolean) => {
+    wrapper?.classList.toggle("is-open", open);
+    header?.classList.toggle("is-open", open);
+    openContent?.remove();
+    openContent = null;
+    if (!open || !accordion) return;
+    const content = cloneTemplate(scope, "accordion-content");
+    if (!content) return;
+    people.forEach(person => {
+      const item = cloneTemplate(scope, "content-item");
+      if (!item) return;
+      setText(
+        item.querySelector(".insured-travelers__content-title"),
+        person.name
+      );
+      setText(
+        item.querySelector(".insured-travelers__content-desc"),
+        person.desc
+      );
+      item.querySelector(".insured-travelers-options")?.replaceChildren(
+        ...person.rows.map(row => {
+          const cell = cloneTemplate(scope, "content-row");
+          if (!cell) return document.createElement("div");
+          setText(cell.querySelector(".ds-cell__title"), row.title);
+          const value = cell.querySelector<HTMLElement>(
+            ".ds-cell__value > div"
+          );
+          if (value) {
+            value.textContent = row.value;
+            value.className = row.ltr ? "ltr" : "";
+          }
+          return cell;
+        })
+      );
+      content.appendChild(item);
+    });
+    const footer = cloneTemplate(scope, "content-footer");
+    if (footer) content.appendChild(footer);
+    accordion.appendChild(content);
+    openContent = content;
+  };
+
+  /* coverage price */
+  setText(
+    q(quote, ".quote-coverage-qc__price"),
+    formatQuotePrice(locale, planPrice)
+  );
+  if (count > 1) {
+    const desc = cloneTemplate(scope, "price-desc");
+    if (desc) {
+      desc.textContent = copy.priceFor.replace("{n}", String(count));
+      q(quote, ".quote-coverage-qc__footer")?.appendChild(desc);
+    }
+  }
+
+  /* winter sports */
+  const winterList = q<HTMLElement>(quote, ".addons-block-qc__winter-sports");
+  winterList?.replaceChildren(
+    ...people.map((person, index) => {
+      const item = cloneTemplate(scope, "winter-item");
+      if (!item) return document.createElement("div");
+      setText(
+        item.querySelector(".addons-block-qc__price"),
+        formatQuotePrice(locale, winterPrice)
+      );
+      setText(
+        item.querySelector(".addons-block-qc__price-description"),
+        copy.forName.replace("{name}", person.name)
+      );
+      const label = item.querySelector<HTMLElement>("label.ds-base-toggle");
+      label?.setAttribute("data-test", `winter-sports-toggle-${index}`);
+      const input = item.querySelector<HTMLInputElement>("input");
+      input?.setAttribute("data-test", `winter-sports-toggle-${index}-input`);
+      if (input) input.checked = false;
+      return item;
+    })
+  );
+
+  /* payment rows */
+  const paymentItems = quote.querySelectorAll<HTMLElement>(
+    ".quote-payment-qc__inner-item"
+  );
+  const inclusiveItem = paymentItems[0];
+  setText(
+    inclusiveItem?.querySelector(".ds-cell__value > div") ?? null,
+    formatQuotePrice(locale, planPrice)
+  );
+  const totalValue =
+    paymentItems[1]?.querySelector(".ds-cell__value > div") ?? null;
+  let addonRow: HTMLElement | null = null;
+  const renderTotals = () => {
+    const { addons, total } = quoteTotals(planPrice, winterPrice, winterOn);
+    setText(totalValue, formatQuotePrice(locale, total));
+    if (addons > 0) {
+      addonRow ??= cloneTemplate(scope, "addon-row");
+      if (addonRow) {
+        setText(
+          addonRow.querySelector(".ds-cell__value > div"),
+          formatQuotePrice(locale, addons)
+        );
+        if (!addonRow.isConnected) inclusiveItem?.appendChild(addonRow);
+      }
+    } else addonRow?.remove();
+  };
+  renderTotals();
+
+  /* payment selector + terms */
+  const radios = Array.from(
+    quote.querySelectorAll<HTMLInputElement>(
+      '.ds-payment-selector input[type="radio"]'
+    )
+  );
+  const syncRadios = () =>
+    radios.forEach(radio =>
+      radio
+        .closest(".ds-base-radio-button")
+        ?.classList.toggle("ds-base-radio-button--checked", radio.checked)
+    );
+  radios.forEach((radio, index) => (radio.checked = index === 0));
+  syncRadios();
+  const terms = q<HTMLInputElement>(quote, "#acceptCheck");
+  const termsLabel = q<HTMLElement>(quote, ".ds-payment-block__terms");
+  const checkmark = q<HTMLElement>(quote, ".ds-base-checkbox__checkmark");
+  const syncTerms = (clearError: boolean) => {
+    if (!terms) return;
+    if (checkmark) {
+      const svg = terms.checked ? cloneTemplate(scope, "checkmark") : null;
+      checkmark.replaceChildren(...(svg ? [svg] : []));
+    }
+    if (terms.checked || clearError) {
+      termsLabel?.classList.remove("ds-payment-block__terms--error");
+      terms.classList.remove("ds-base-checkbox__input--error");
+    }
+  };
+  if (terms) terms.checked = true;
+  syncTerms(true);
+
+  on(env, quote, "change", (event: Event) => {
+    const input = event.target as HTMLInputElement;
+    if (input.matches(".ds-base-toggle__input")) {
+      const index = Number(
+        input
+          .closest("label")
+          ?.getAttribute("data-test")
+          ?.replace("winter-sports-toggle-", "")
+      );
+      if (Number.isInteger(index) && index < winterOn.length) {
+        winterOn[index] = input.checked;
+        input
+          .closest("label")
+          ?.classList.toggle("ds-base-toggle--on", input.checked);
+        renderTotals();
+      }
+    } else if (input.type === "radio") syncRadios();
+    else if (input === terms) syncTerms(false);
+  });
+
+  /* loader */
+  const loader = cloneTemplate(scope, "loader");
+  const loaderText = loader?.querySelector("p") ?? null;
+  const timers: number[] = [];
+  const finish = () => {
+    timers.forEach(timer => window.clearTimeout(timer));
+    loader?.remove();
+    quote.removeAttribute("loading");
+    quote.style.setProperty("display", "flex");
+  };
+  if (loader) {
+    setText(loaderText, quoteLoaderText(locale, 0));
+    quote.setAttribute("loading", "true");
+    quote.style.setProperty("display", "none");
+    quote.before(loader);
+    QUOTE_LOADER_STEPS_MS.forEach(step =>
+      timers.push(
+        window.setTimeout(
+          () => setText(loaderText, quoteLoaderText(locale, step)),
+          step
+        )
+      )
+    );
+    timers.push(window.setTimeout(finish, QUOTE_LOADER_MS));
+    env.signal.addEventListener("abort", finish);
+  }
+
+  on(
+    env,
+    scope,
+    "click",
+    (event: MouseEvent) => {
+      const target = event.target as Element;
+      const stop = () => {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      };
+      if (target.closest('[data-test="insured-travelers-edit"]')) {
+        stop();
+        context.navigate(
+          `/${locale}/travel-insurance/outbound/insured-travelers${context.query}`
+        );
+        return;
+      }
+      if (
+        header &&
+        target.closest(".insured-travelers .accordion-qc__header")
+      ) {
+        stop();
+        setOpen(!header.classList.contains("is-open"));
+        return;
+      }
+      if (target.closest('[data-test="checkout-button"]')) {
+        stop();
+        if (terms && !terms.checked) {
+          termsLabel?.classList.add("ds-payment-block__terms--error");
+          terms.classList.add("ds-base-checkbox__input--error");
+          return;
+        }
+        context.onNotice(COPY[locale].boundary);
+        return;
+      }
+      if (target.closest('[data-test="quote-payment-acceptance-link"]')) {
+        stop();
+        return;
+      }
+      if (target.closest(".back-button-qc")) {
+        stop();
+        context.navigate(
+          `/${locale}/travel-insurance/outbound/insured-travelers${context.query}`
         );
       }
     },
@@ -2217,6 +2715,7 @@ export function installTravelOutboundControls(
   if (page === "select-plans") installSelectPlans(env, context);
   else if (page === "personal-information")
     installPersonalInformation(env, context);
-  else installInsuredTravelers(env, context);
+  else if (page === "insured-travelers") installInsuredTravelers(env, context);
+  else installQuote(env, context);
   return () => controller.abort();
 }

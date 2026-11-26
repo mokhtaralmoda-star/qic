@@ -1339,6 +1339,21 @@
       "sourceUrl": "https://qic.online/ar/travel-insurance/outbound/insured-travelers",
       "blocker": "قيم المعاينة تبقى في ذاكرة الصفحة فقط؛ لا يُصدر عرض سعر أو وثيقة ولا تُرسل بيانات. الأسعار تقدير محلي.",
       "previousRoute": "travel-insurance/outbound/personal-information",
+      "nextRoute": "travel-insurance/outbound/quote",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "travel",
+      "locale": "ar",
+      "route": "travel-insurance/outbound/quote",
+      "entryRoute": "travel-insurance/flow",
+      "title": "قطر للتأمين | اشترِ تأمين السفر في دقيقتين🧳",
+      "htmlKey": "travel/ar-quote.html",
+      "styleHref": "/qic-pages/travel-flow-contacts-ar.css",
+      "sourceUrl": "https://qic.online/ar/travel-insurance/outbound/quote",
+      "blocker": "معاينة محلية لخطوة عرض السعر: بيانات التدفق تبقى في ذاكرة الصفحة فقط؛ لا يوجد دفع أو إصدار وثيقة حقيقي ولا تُرسل بيانات. الأسعار تقدير محلي.",
+      "previousRoute": "travel-insurance/outbound/insured-travelers",
       "entry": false,
       "sourceFailures": []
     },
@@ -1397,6 +1412,21 @@
       "sourceUrl": "https://qic.online/en/travel-insurance/outbound/insured-travelers",
       "blocker": "Preview values stay in page memory only; no quote or policy is issued and no data is sent. Prices are local estimates.",
       "previousRoute": "travel-insurance/outbound/personal-information",
+      "nextRoute": "travel-insurance/outbound/quote",
+      "entry": false,
+      "sourceFailures": []
+    },
+    {
+      "productId": "travel",
+      "locale": "en",
+      "route": "travel-insurance/outbound/quote",
+      "entryRoute": "travel-insurance/flow",
+      "title": "🧳 Buy Travel Insurance Policy in 2 Mins | QIC",
+      "htmlKey": "travel/en-quote.html",
+      "styleHref": "/qic-pages/travel-flow-contacts-en.css",
+      "sourceUrl": "https://qic.online/en/travel-insurance/outbound/quote",
+      "blocker": "Local preview of the quote step: flow data stays in page memory only; there is no real payment or policy issuance and no data is sent. Prices are local estimates.",
+      "previousRoute": "travel-insurance/outbound/insured-travelers",
       "entry": false,
       "sourceFailures": []
     },

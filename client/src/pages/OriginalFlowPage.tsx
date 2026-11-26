@@ -419,6 +419,15 @@ export default function OriginalFlowPage({
       const local = localHref(anchor.getAttribute("href") ?? "", locale);
       if (!local) return;
       anchor.href = local;
+      // Travel source PDFs open in a new tab; keep that so the RAM flow survives.
+      if (
+        product.id === "travel" &&
+        /\.pdf(?:[?#]|$)/i.test(local) &&
+        anchor.getAttribute("target") === "_blank"
+      ) {
+        anchor.setAttribute("rel", "noopener noreferrer");
+        return;
+      }
       anchor.removeAttribute("target");
       anchor.removeAttribute("rel");
       anchor.dataset.localLink = "";
