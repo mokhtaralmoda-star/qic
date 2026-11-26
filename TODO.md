@@ -806,3 +806,4 @@
 - v76: golf flow: removed the "quote step stays protected" notice on Get Your Quote (no navigation, no data sent). Local, not published.
 
 - v78: travel outbound contacts «متابعة» enabled (email/phone validation) -> select-plans (summary, local price estimate 168/115 per 12 days x (days/12)^0.7 x travelers, tooltips, covers modal) -> personal-information (holder form, date mask, nationality dropdown, source errors) -> insured-travelers (cards accordion, delete confirm, add/edit traveler, edit holder); AR/EN; RAM-only, no quote/policy/network.
+- v79: travel outbound date fields open the source vue-datepicker menu from the calendar icon (holder DOB today-70..today-18 start 1991-01, QID expiry today..+70y, traveler DOB today-70..today): six-week grid, prev/next, month/year overlays, day pick formats and closes, outside click/Escape close; AR/EN screenshots match the original captures; RAM-only.

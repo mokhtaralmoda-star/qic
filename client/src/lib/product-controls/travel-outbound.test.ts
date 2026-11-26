@@ -20,6 +20,11 @@ import {
   relationDisplay,
   resetTravelOutboundSession,
   travelerAgeError,
+  addYearsIso,
+  calendarCellState,
+  calendarMonthCells,
+  calendarMonthName,
+  calendarYears,
 } from "./travel-outbound";
 import { travelSummaryDestination } from "./travel";
 
@@ -194,5 +199,58 @@ describe("travel outbound fields", () => {
     expect(outboundSession("ar").email).toBe("a@b.co");
     expect(outboundSession("en").email).toBe("");
     resetTravelOutboundSession();
+  });
+});
+
+describe("outbound calendar menu (source vue-datepicker)", () => {
+  it("renders six Sunday-first weeks", () => {
+    const cells = calendarMonthCells(1991, 0);
+    expect(cells).toHaveLength(42);
+    expect(cells[0]).toBe("1990-12-30");
+    expect(cells[2]).toBe("1991-01-01");
+    expect(cells[41]).toBe("1991-02-09");
+    expect(calendarMonthCells(2023, 9)[0]).toBe("2023-10-01");
+  });
+
+  it("uses the source cell classes", () => {
+    const range = { min: "2026-11-26", max: "2096-11-26" };
+    const today = "2026-11-26";
+    expect(calendarCellState("2026-11-01", 10, range, null, today)).toEqual({
+      inMonth: true,
+      disabled: true,
+      active: false,
+      inner: "dp__cell_inner dp__cell_disabled dp--past",
+    });
+    expect(calendarCellState("2026-11-26", 10, range, null, today).inner).toBe(
+      "dp__cell_inner dp__pointer dp__date_hover"
+    );
+    expect(calendarCellState("2026-11-27", 10, range, null, today).inner).toBe(
+      "dp__cell_inner dp__pointer dp--future dp__date_hover"
+    );
+    expect(calendarCellState("2026-12-01", 10, range, null, today).inner).toBe(
+      "dp__cell_inner"
+    );
+    const dob = { min: "1956-11-26", max: "2008-11-26" };
+    expect(
+      calendarCellState("1990-04-15", 3, dob, "1990-04-15", today)
+    ).toMatchObject({
+      active: true,
+      inner: "dp__cell_inner dp__pointer dp--past dp__active_date",
+    });
+  });
+
+  it("lists the source year ranges and month names", () => {
+    const today = "2026-11-26";
+    const holder = calendarYears({
+      min: addYearsIso(today, -70),
+      max: addYearsIso(today, -18),
+    });
+    expect(holder[0]).toBe(1956);
+    expect(holder.at(-1)).toBe(2008);
+    const expiry = calendarYears({ min: today, max: addYearsIso(today, 70) });
+    expect(expiry).toHaveLength(71);
+    expect(expiry.at(-1)).toBe(2096);
+    expect(calendarMonthName("ar", 0)).toBe("يناير");
+    expect(calendarMonthName("en", 8)).toBe("September");
   });
 });

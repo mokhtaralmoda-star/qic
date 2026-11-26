@@ -247,7 +247,7 @@ export function todayIso(now = new Date()): string {
   return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 }
 
-function addYearsIso(iso: string, years: number): string {
+export function addYearsIso(iso: string, years: number): string {
   const [y, m, d] = isoParts(iso);
   const pad = (n: number) => String(n).padStart(2, "0");
   return `${y + years}-${pad(m)}-${pad(d)}`;
@@ -561,28 +561,421 @@ function bindText(
   return { value: () => input.value };
 }
 
+/* ----------------------------------------------------- calendar (dp menu) */
+export type CalendarRange = { min: string; max: string; start: string };
+
+const EN_MONTHS_FULL = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+export function calendarMonthName(locale: TravelLocale, month0: number) {
+  return (locale === "ar" ? AR_MONTHS : EN_MONTHS_FULL)[month0];
+}
+
+const isoOf = (y: number, m0: number, d: number) =>
+  `${y}-${String(m0 + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+
+/** Source grid: always six weeks, Sunday first, starting on/before the 1st. */
+export function calendarMonthCells(year: number, month0: number): string[] {
+  const first = new Date(Date.UTC(year, month0, 1));
+  const start = Date.UTC(year, month0, 1 - first.getUTCDay());
+  return Array.from({ length: 42 }, (_, i) => {
+    const d = new Date(start + i * 86_400_000);
+    return isoOf(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+  });
+}
+
+/** Inner cell classes in the exact order rendered by the source datepicker. */
+export function calendarCellState(
+  iso: string,
+  month0: number,
+  range: { min: string; max: string },
+  selected: string | null,
+  today: string
+): { inMonth: boolean; disabled: boolean; active: boolean; inner: string } {
+  const inMonth = isoParts(iso)[1] - 1 === month0;
+  if (!inMonth)
+    return { inMonth, disabled: false, active: false, inner: "dp__cell_inner" };
+  const disabled = iso < range.min || iso > range.max;
+  const active = !disabled && iso === selected;
+  const time = iso < today ? "dp--past" : iso > today ? "dp--future" : "";
+  const list = ["dp__cell_inner"];
+  if (disabled) list.push("dp__cell_disabled");
+  else list.push("dp__pointer");
+  if (time) list.push(time);
+  if (!disabled) list.push(active ? "dp__active_date" : "dp__date_hover");
+  return { inMonth, disabled, active, inner: list.join(" ") };
+}
+
+export function calendarYears(range: { min: string; max: string }): number[] {
+  const a = isoParts(range.min)[0];
+  const b = isoParts(range.max)[0];
+  return Array.from({ length: Math.max(0, b - a + 1) }, (_, i) => a + i);
+}
+
+const monthKey = (y: number, m0: number) => y * 12 + m0;
+
+function attachCalendar(
+  env: Env,
+  input: HTMLInputElement,
+  cal: CalendarRange,
+  selected: () => string | null,
+  hooks: { open: () => void; pick: (iso: string) => void; close: () => void }
+): { isOpen: () => boolean } {
+  const { locale, scope } = env;
+  const main = input.closest<HTMLElement>(".dp__main");
+  const icon = parts(input).wrapper?.querySelector<SVGElement>(
+    ".ds-base-input__content-after svg"
+  );
+  if (!main || !icon) return { isOpen: () => false };
+  const [minY, minM] = isoParts(cal.min);
+  const [maxY, maxM] = isoParts(cal.max);
+  let holder: HTMLElement | null = null;
+  let view = { y: 0, m0: 0 };
+  let overlay: "month" | "year" | null = null;
+
+  const clampView = () => {
+    const key = monthKey(view.y, view.m0);
+    if (key < monthKey(minY, minM - 1)) view = { y: minY, m0: minM - 1 };
+    if (key > monthKey(maxY, maxM - 1)) view = { y: maxY, m0: maxM - 1 };
+  };
+  const comment = () => document.createComment("");
+
+  const renderGrid = (menu: HTMLElement) => {
+    const group = menu.querySelector<HTMLElement>(
+      '.dp__calendar[role="rowgroup"]'
+    );
+    if (!group) return;
+    const today = todayIso();
+    const cells = calendarMonthCells(view.y, view.m0);
+    const rows: HTMLElement[] = [];
+    for (let r = 0; r < 6; r += 1) {
+      const row = document.createElement("div");
+      row.className = "dp__calendar_row";
+      row.setAttribute("role", "row");
+      row.append(comment());
+      cells.slice(r * 7, r * 7 + 7).forEach(iso => {
+        const state = calendarCellState(iso, view.m0, cal, selected(), today);
+        const item = document.createElement("div");
+        item.id = `dp-${iso}`;
+        item.setAttribute("role", "gridcell");
+        item.className = "dp__calendar_item";
+        if (state.active) item.setAttribute("aria-selected", "true");
+        if (state.disabled) item.setAttribute("aria-disabled", "true");
+        if (state.inMonth) item.tabIndex = 0;
+        item.setAttribute("data-test-id", `dp-${iso}`);
+        const inner = document.createElement("div");
+        inner.className = state.inner;
+        if (state.inMonth) {
+          const span = document.createElement("span");
+          span.setAttribute("data-v-f0d0aab0", "");
+          span.className = "ds-base-calendar-menu-day text-regular";
+          span.textContent = String(isoParts(iso)[2]);
+          inner.append(span);
+        } else inner.append(comment());
+        inner.append(comment(), comment(), comment());
+        item.append(inner);
+        if (state.inMonth && !state.disabled)
+          on(env, item, "click", (event: Event) => {
+            event.stopPropagation();
+            close();
+            hooks.pick(iso);
+          });
+        row.append(item);
+      });
+      rows.push(row);
+    }
+    group.replaceChildren(...rows);
+  };
+
+  const renderOverlay = (menu: HTMLElement) => {
+    const monthBtn = menu.querySelector<HTMLElement>(
+      '[data-dp-element="overlay-month"]'
+    );
+    const yearBtn = menu.querySelector<HTMLElement>(
+      '[data-dp-element="overlay-year"]'
+    );
+    menu.querySelectorAll(".dp__overlay").forEach(node => node.remove());
+    monthBtn?.classList.toggle("dp--hidden-el", Boolean(overlay));
+    yearBtn?.classList.toggle("dp--hidden-el", Boolean(overlay));
+    if (!overlay) return;
+    const panel = cloneTemplate(scope, `cal-${overlay}-overlay`);
+    const container = panel?.querySelector<HTMLElement>(
+      ".dp__overlay_container"
+    );
+    if (!panel || !container) return;
+    const items =
+      overlay === "month"
+        ? Array.from({ length: 12 }, (_, m0) => {
+            const first = monthKey(view.y, m0);
+            return {
+              label: calendarMonthName(locale, m0),
+              active: m0 === view.m0,
+              disabled:
+                first < monthKey(minY, minM - 1) ||
+                first > monthKey(maxY, maxM - 1),
+              apply: () => (view = { y: view.y, m0 }),
+            };
+          })
+        : calendarYears(cal).map(y => ({
+            label: String(y),
+            active: y === view.y,
+            disabled: false,
+            apply: () => {
+              view = { y, m0: view.m0 };
+              clampView();
+            },
+          }));
+    let activeCol: HTMLElement | null = null;
+    for (let i = 0; i < items.length; i += 3) {
+      const row = document.createElement("div");
+      row.className = "dp__overlay_row dp__flex_row";
+      row.setAttribute("role", "row");
+      items.slice(i, i + 3).forEach(entry => {
+        const col = document.createElement("div");
+        col.setAttribute("role", "gridcell");
+        col.className = "dp__overlay_col";
+        if (entry.active) col.setAttribute("aria-selected", "true");
+        if (entry.disabled) col.setAttribute("aria-disabled", "true");
+        col.tabIndex = 0;
+        col.setAttribute("data-test-id", entry.label);
+        const cell = document.createElement("div");
+        cell.className = [
+          entry.active ? "dp__overlay_cell_active" : "dp__overlay_cell",
+          entry.disabled ? "dp__overlay_cell_disabled" : "",
+          "dp__overlay_cell_pad",
+        ]
+          .filter(Boolean)
+          .join(" ");
+        cell.append(comment(), entry.label);
+        col.append(cell);
+        if (entry.active) activeCol = col;
+        if (!entry.disabled)
+          on(env, col, "click", (event: Event) => {
+            event.stopPropagation();
+            entry.apply();
+            overlay = null;
+            render();
+          });
+        row.append(col);
+      });
+      container.append(row);
+    }
+    const toggle = panel.querySelector<HTMLElement>(".dp__overlay_action");
+    if (toggle)
+      on(env, toggle, "click", (event: Event) => {
+        event.stopPropagation();
+        overlay = null;
+        render();
+      });
+    (overlay === "month" ? monthBtn : yearBtn)?.insertAdjacentElement(
+      "afterend",
+      panel
+    );
+    panel.focus({ preventScroll: true });
+    const target = activeCol as HTMLElement | null;
+    if (target && container.scrollHeight > container.clientHeight) {
+      // source: containerHeight is --dp-overlay-height (234px), not the box
+      const overlayHeight =
+        parseFloat(container.style.getPropertyValue("--dp-overlay-height")) ||
+        container.getBoundingClientRect().height;
+      const half = overlayHeight / 2 - target.getBoundingClientRect().height;
+      container.scrollTop =
+        target.offsetTop -
+        container.offsetTop -
+        half -
+        (toggle?.getBoundingClientRect().height ?? 0);
+    }
+  };
+
+  const render = () => {
+    const menu = holder?.querySelector<HTMLElement>(".dp__menu");
+    if (!menu) return;
+    const monthBtn = menu.querySelector<HTMLElement>(
+      '[data-dp-element="overlay-month"]'
+    );
+    const yearBtn = menu.querySelector<HTMLElement>(
+      '[data-dp-element="overlay-year"]'
+    );
+    const name = calendarMonthName(locale, view.m0);
+    if (monthBtn) {
+      monthBtn.setAttribute("aria-label", `${name}-Open months overlay`);
+      monthBtn.replaceChildren(comment(), name);
+    }
+    if (yearBtn) {
+      yearBtn.setAttribute("aria-label", `${view.y}-Open years overlay`);
+      yearBtn.replaceChildren(comment(), String(view.y));
+    }
+    const key = monthKey(view.y, view.m0);
+    const nav = (selector: string, disabled: boolean): HTMLElement | null => {
+      const btn = menu.querySelector<HTMLElement>(selector);
+      if (!btn) return null;
+      if (disabled) btn.setAttribute("aria-disabled", "true");
+      else btn.removeAttribute("aria-disabled");
+      btn
+        .querySelector(".dp__inner_nav")
+        ?.classList.toggle("dp__inner_nav_disabled", disabled);
+      return btn;
+    };
+    nav('[data-dp-element="action-prev"]', key <= monthKey(minY, minM - 1));
+    nav('[data-dp-element="action-next"]', key >= monthKey(maxY, maxM - 1));
+    renderGrid(menu);
+    renderOverlay(menu);
+  };
+
+  const place = () => {
+    const wrap = holder?.querySelector<HTMLElement>(".dp__outer_menu_wrap");
+    const field = parts(input).wrapper;
+    if (!wrap || !field) return;
+    const width = main.getBoundingClientRect().width;
+    const top =
+      field.getBoundingClientRect().bottom - main.getBoundingClientRect().top;
+    const calendarWidth = Math.round(width - 32);
+    wrap.setAttribute(
+      "style",
+      `top: ${Math.round(top + 4)}px; left: 16px; --calendar-width: ${calendarWidth}px;`
+    );
+    holder
+      ?.querySelector<HTMLElement>('[style*="--dp-menu-width"]')
+      ?.style.setProperty("--dp-menu-width", `${calendarWidth - 50}px`);
+  };
+
+  const open = () => {
+    if (holder) return;
+    const menu = cloneTemplate(scope, "cal-menu");
+    if (!menu) return;
+    const [y, m] = isoParts(selected() ?? cal.start);
+    view = { y, m0: m - 1 };
+    clampView();
+    overlay = null;
+    holder = document.createElement("div");
+    holder.append(menu);
+    const first = main.firstElementChild;
+    if (first) first.insertAdjacentElement("afterend", holder);
+    else main.append(holder);
+    const inner = holder.querySelector<HTMLElement>(".dp__menu");
+    if (inner) {
+      on(env, inner, "keydown", (event: KeyboardEvent) => {
+        if (event.key !== "Escape") return;
+        event.stopPropagation();
+        if (overlay) {
+          const kind = overlay;
+          overlay = null;
+          render();
+          inner
+            .querySelector<HTMLElement>(`[data-dp-element="overlay-${kind}"]`)
+            ?.focus();
+          return;
+        }
+        close();
+        hooks.close();
+      });
+      const step = (delta: number) => (event: Event) => {
+        event.stopPropagation();
+        const btn = event.currentTarget as HTMLElement;
+        if (btn.getAttribute("aria-disabled") === "true") return;
+        const next = monthKey(view.y, view.m0) + delta;
+        view = { y: Math.floor(next / 12), m0: next % 12 };
+        render();
+      };
+      const prev = inner.querySelector('[data-dp-element="action-prev"]');
+      const nextBtn = inner.querySelector('[data-dp-element="action-next"]');
+      if (prev) on(env, prev, "click", step(-1));
+      if (nextBtn) on(env, nextBtn, "click", step(1));
+      const overlayBtn = (kind: "month" | "year") => (event: Event) => {
+        event.stopPropagation();
+        overlay = overlay === kind ? null : kind;
+        render();
+      };
+      const mBtn = inner.querySelector('[data-dp-element="overlay-month"]');
+      const yBtn = inner.querySelector('[data-dp-element="overlay-year"]');
+      if (mBtn) on(env, mBtn, "click", overlayBtn("month"));
+      if (yBtn) on(env, yBtn, "click", overlayBtn("year"));
+    }
+    place();
+    render();
+    hooks.open();
+    // the source moves focus to the menu (not the input) when it opens
+    inner?.focus({ preventScroll: true });
+  };
+
+  const close = () => {
+    if (!holder) return;
+    holder.remove();
+    holder = null;
+    overlay = null;
+  };
+
+  on(env, icon, "click", (event: Event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    open();
+  });
+  // source icon colour follows the pointer over the field
+  const wrapper = parts(input).wrapper;
+  const tint = (hover: boolean) =>
+    icon
+      .querySelectorAll("path")
+      .forEach(path =>
+        path.setAttribute("fill", hover ? "#303036" : "#636570")
+      );
+  if (wrapper) {
+    on(env, wrapper, "mouseenter", () => tint(true));
+    on(env, wrapper, "mouseleave", () => tint(false));
+  }
+  on(
+    env,
+    document,
+    "mousedown",
+    (event: Event) => {
+      if (!holder) return;
+      const target = event.target as Node | null;
+      if (target && main.contains(target)) return;
+      close();
+      hooks.close();
+    },
+    true
+  );
+  env.signal.addEventListener("abort", () => close());
+  return { isOpen: () => Boolean(holder) };
+}
+
 function bindDate(
   env: Env,
   input: HTMLInputElement,
   initial: string | null,
   range: { min: string; max: string },
-  onChange: () => void
+  onChange: () => void,
+  calendar?: CalendarRange
 ): { iso: () => string | null } {
   enableInput(input);
   input.inputMode = "numeric";
   let raw = initial ? isoToDmy(initial) : "";
   let iso: string | null = initial;
   let focused = false;
+  let menu: { isOpen: () => boolean } | null = null;
+  const active = () => focused || Boolean(menu?.isOpen());
   const inRange = (value: string | null) =>
     value && value >= range.min && value <= range.max ? value : null;
   const paint = () => {
-    if (focused) {
+    if (active()) {
       input.placeholder = "DD/MM/YYYY";
       input.classList.toggle(
         "ds-base-input__field--placeholder",
         input.value.length < 10
       );
-      setFilled(input, false);
+      setFilled(input, Boolean(iso));
     } else {
       input.placeholder = " ";
       input.classList.remove("ds-base-input__field--placeholder");
@@ -592,6 +985,7 @@ function bindDate(
   };
   paint();
   on(env, input, "focus", () => {
+    if (focused) return;
     focused = true;
     input.value = raw;
     setFocus(input, true);
@@ -599,6 +993,7 @@ function bindDate(
   });
   on(env, input, "blur", () => {
     focused = false;
+    if (active()) return;
     setFocus(input, false);
     paint();
   });
@@ -610,13 +1005,36 @@ function bindDate(
     paint();
     onChange();
   });
-  const icon = parts(input).wrapper?.querySelector(
-    ".ds-input-date__calendar-icon"
-  );
-  if (icon)
-    on(env, icon, "click", () => {
-      input.focus();
+  if (calendar)
+    menu = attachCalendar(env, input, calendar, () => iso, {
+      open: () => {
+        if (!focused) input.value = raw;
+        setFocus(input, true);
+        paint();
+      },
+      pick: value => {
+        iso = value;
+        raw = isoToDmy(value);
+        input.value = raw;
+        focused = false;
+        input.blur();
+        setFocus(input, false);
+        paint();
+        onChange();
+      },
+      close: () => {
+        if (document.activeElement === input) return;
+        focused = false;
+        setFocus(input, false);
+        paint();
+      },
     });
+  else {
+    const icon = parts(input).wrapper?.querySelector(
+      ".ds-input-date__calendar-icon"
+    );
+    if (icon) on(env, icon, "click", () => input.focus());
+  }
   return { iso: () => iso };
 }
 
@@ -910,7 +1328,12 @@ function bindHolderForm(
         dobInput,
         initial?.dob ?? null,
         { min: "1900-01-01", max: today },
-        () => touch.dob?.()
+        () => touch.dob?.(),
+        {
+          min: addYearsIso(today, -70),
+          max: addYearsIso(today, -18),
+          start: "1991-01-01",
+        }
       )
     : null;
   const qidField = qid
@@ -927,8 +1350,9 @@ function bindHolderForm(
         env,
         expiryInput,
         initial?.qidExpiry ?? null,
-        { min: today, max: addYearsIso(today, 30) },
-        () => touch.expiry?.()
+        { min: today, max: addYearsIso(today, 70) },
+        () => touch.expiry?.(),
+        { min: today, max: addYearsIso(today, 70), start: today }
       )
     : null;
   const nationality = nationalitySelect
@@ -1106,7 +1530,8 @@ function bindTravelerForm(
         dobInput,
         initial?.dob ?? null,
         { min: "1900-01-01", max: today },
-        () => touch.dob?.()
+        () => touch.dob?.(),
+        { min: addYearsIso(today, -70), max: today, start: "1991-01-01" }
       )
     : null;
   const nationality = nationalitySelect
