@@ -697,3 +697,5 @@ CSS e6cdd2e8658a223521B وكامل421/6d/0c2/0064 immutable، hashجديدوحف
 - v76: golf flow: removed the "quote step stays protected" notice on Get Your Quote (no navigation, no data sent). Local, not published.
 
 - v77: education landing «اطلب عرض السعر» now swaps the form in place for the source success card (تم إرسال طلب معاودة الاتصال / إغلاق); close clears values; local no-request note kept inside the card.
+
+- v78: travel outbound contacts «متابعة» enabled (email/phone validation) -> select-plans (summary, local price estimate 168/115 per 12 days x (days/12)^0.7 x travelers, tooltips, covers modal) -> personal-information (holder form, date mask, nationality dropdown, source errors) -> insured-travelers (cards accordion, delete confirm, add/edit traveler, edit holder); AR/EN; RAM-only, no quote/policy/network.

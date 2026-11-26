@@ -12,6 +12,11 @@ import {
 } from "./travel-scroll-layout";
 import { isTravelCalendarMobile } from "./travel-calendar-mobile";
 import {
+  installOutboundContacts,
+  installTravelOutboundControls,
+  outboundPageForRoute,
+} from "./travel-outbound";
+import {
   changeTravelParty,
   makeTravelersPopup,
   syncTravelersPopup,
@@ -216,6 +221,16 @@ function parseQuery(route: string): URLSearchParams {
   return new URLSearchParams();
 }
 
+/** Source summary label on select-plans (worldwide-all reads "Worldwide" in EN). */
+export function travelSummaryDestination(
+  locale: TravelLocale,
+  destination: TravelDestination | null
+): string {
+  if (!destination) return "";
+  if (destination === "worldwide-all")
+    return locale === "ar" ? "جميع دول العالم" : "Worldwide";
+  return DESTINATIONS.find(item => item.key === destination)?.[locale] ?? "";
+}
 function validTripType(value: string | null): TravelTripType {
   return value === "multi" || value === "visit" ? value : "single";
 }
@@ -801,6 +816,29 @@ export function installTravelControls(
 ): () => void {
   const previous = installedRoots.get(root);
   if (previous) previous();
+  const outboundPage = outboundPageForRoute(context.route);
+  if (outboundPage && outboundPage !== "contacts") {
+    const outboundScope = scopeFor(root);
+    if (!outboundScope) return () => {};
+    const outboundState = travelStateFromQuery(
+      parseQuery(context.route).toString()
+    );
+    const outboundCleanup = installTravelOutboundControls(outboundScope, {
+      ...context,
+      state: outboundState,
+      query: `?${travelQueryFromState(outboundState)}`,
+      destinationLabel: travelSummaryDestination(
+        context.locale,
+        outboundState.destination
+      ),
+    });
+    const cleanupOutbound = () => {
+      outboundCleanup();
+      installedRoots.delete(root);
+    };
+    installedRoots.set(root, cleanupOutbound);
+    return cleanupOutbound;
+  }
   if (
     !isTravelLandingRoute(context.route) &&
     !isTravelContactsRoute(context.route)
@@ -881,8 +919,18 @@ export function installTravelControls(
     if (promoToggle)
       promoToggle.setAttribute("aria-expanded", open ? "true" : "false");
   };
+  let contactsForm: ReturnType<typeof installOutboundContacts> | null = null;
+  const submitContacts = () => {
+    if (!contactsForm?.submit()) return;
+    context.navigate(
+      `/${context.locale}/travel-insurance/outbound/select-plans?${travelQueryFromState(queryState)}`
+    );
+  };
   if (isTravelContactsRoute(context.route)) {
     setContactsBoundary(scope, actions);
+    contactsForm = installOutboundContacts(scope, context.locale);
+    const form = contactsForm;
+    actions.push(() => form.cleanup());
     if (promoRoot && promoToggle) {
       rememberAttribute(promoRoot, "data-local-travel-promo-state", actions);
       rememberClass(promoRoot, actions);
@@ -913,9 +961,9 @@ export function installTravelControls(
       );
       rememberAttribute(continueButton, "aria-disabled", actions);
       (continueButton as HTMLButtonElement).disabled = false;
-      continueButton.setAttribute("aria-disabled", "true");
-      rememberAttribute(continueButton, "data-local-travel-boundary", actions);
-      continueButton.setAttribute("data-local-travel-boundary", "true");
+      continueButton.removeAttribute("aria-disabled");
+      rememberAttribute(continueButton, "data-local-travel-continue", actions);
+      continueButton.setAttribute("data-local-travel-continue", "true");
     }
   } else {
     landingInputs(scope, context.locale, state, actions);
@@ -1175,12 +1223,12 @@ export function installTravelControls(
         return;
       }
       const continueButton = target.closest<HTMLElement>(
-        '[data-local-action="preview-no-submit"], [data-local-travel-boundary="true"]'
+        '[data-local-action="preview-no-submit"], [data-local-travel-continue="true"], [data-test="flow-contacts-proceed"]'
       );
       if (continueButton) {
         event.preventDefault();
         event.stopImmediatePropagation();
-        context.onNotice(COPY[context.locale].boundary);
+        submitContacts();
         return;
       }
       return;
@@ -1441,7 +1489,7 @@ export function installTravelControls(
     event.preventDefault();
     event.stopImmediatePropagation();
     if (isTravelLandingRoute(context.route)) validateLanding();
-    else context.onNotice(COPY[context.locale].boundary);
+    else submitContacts();
   };
 
   root.addEventListener("click", handleClick, true);

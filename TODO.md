@@ -804,3 +804,5 @@
 - v75: boat material: aluminium/steel/wooden now land on the populated type page (public label list) instead of an empty page. Local, not published.
 
 - v76: golf flow: removed the "quote step stays protected" notice on Get Your Quote (no navigation, no data sent). Local, not published.
+
+- v78: travel outbound contacts «متابعة» enabled (email/phone validation) -> select-plans (summary, local price estimate 168/115 per 12 days x (days/12)^0.7 x travelers, tooltips, covers modal) -> personal-information (holder form, date mask, nationality dropdown, source errors) -> insured-travelers (cards accordion, delete confirm, add/edit traveler, edit holder); AR/EN; RAM-only, no quote/policy/network.
