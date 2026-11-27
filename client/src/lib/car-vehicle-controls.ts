@@ -1294,9 +1294,10 @@ export function installCarVehicleControls(
       rememberAttribute(wrapper, "class", attributeSnapshots);
       wrapper.classList.toggle("ds-base-input__wrapper--disabled", !enabled);
     }
-    const overlay = input.parentElement?.querySelector<HTMLElement>(
-      ".ds-base-input__disabled-overlay"
-    );
+    // The overlay is a child of the wrapper, not of the input's inner box.
+    const overlay = (
+      wrapper ?? input.closest(".ds-base-input")
+    )?.querySelector<HTMLElement>(".ds-base-input__disabled-overlay");
     if (overlay) {
       rememberProperty(
         () => overlay.hidden,
@@ -1304,9 +1305,41 @@ export function installCarVehicleControls(
           overlay.hidden = value;
         }
       );
+      rememberProperty(
+        () => overlay.style.display,
+        value => {
+          overlay.style.display = value;
+        }
+      );
       overlay.hidden = enabled;
+      overlay.style.display = enabled ? "none" : "";
     }
 
+    // Same enabled/disabled icon colours as the source: the arrow and the "?"
+    // button only look disabled while the field itself is disabled.
+    const fieldRoot = wrapper ?? input.closest<HTMLElement>(".ds-base-input");
+    const fieldHost =
+      fieldRoot?.closest<HTMLElement>(".ds-base-select") ?? fieldRoot;
+    const arrowPath = fieldHost?.querySelector<SVGPathElement>(
+      ".ds-base-select__arrow path"
+    );
+    if (arrowPath) {
+      rememberAttribute(arrowPath, "fill", attributeSnapshots);
+      arrowPath.setAttribute(
+        "fill",
+        enabled ? "var(--colorIcnInputHover)" : "var(--colorIcnInputDisabled)"
+      );
+    }
+    const questionIcon = fieldHost?.querySelector<SVGElement>(
+      ".question-button__icon"
+    );
+    if (questionIcon) {
+      rememberAttribute(questionIcon, "class", attributeSnapshots);
+      questionIcon.classList.toggle(
+        "question-button__icon--disabled",
+        !enabled
+      );
+    }
     const chevron = scope.querySelector<HTMLButtonElement>(
       `[data-test="${FIELD_TESTS[field]}-chevron"]`
     );

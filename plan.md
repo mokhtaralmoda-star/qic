@@ -728,3 +728,5 @@ CSS e6cdd2e8658a223521B وكامل421/6d/0c2/0064 immutable، hashجديدوحف
 - Registered 20 captures/routes (register3.py); counts 150/214; tests 935 pass.
 
 - v86 (2026-11-28): car more-details inputs matched to the source: QID/company number field is now editable (digits only incl. Arabic-Indic conversion, max 11, numeric keypad, caret kept, focus ring, RAM only); loading-state disabled overlays removed from the vehicle type, registration date and QID fields. Browser-checked ar/en; tsc clean, 935 vitest, build OK. Not published.
+
+- v87 (2026-11-28): car chassis-number manual tab: fields enabled by the cascade (model, year, seats, cylinders) were still covered by the disabled overlay (looked up in the wrong parent) so they could not be clicked; overlay now hidden when enabled, arrow and "?" icons switch from disabled to enabled colours. Browser-checked ar/en, full flow -> more-details. tsc clean, 935 vitest, build OK. Not published.
