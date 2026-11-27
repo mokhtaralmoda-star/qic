@@ -713,3 +713,4 @@ CSS e6cdd2e8658a223521B وكامل421/6d/0c2/0064 immutable، hashجديدوحف
 
 ## v83 (2026-11-27) Home owner Continue -> Your coverage (user-requested)
 - User: «ما بدي نفس الاصل بدي تروح على اللي ارفقتلك صورتها». owner-about-property Continue now navigates to /home-insurance/coverage (source sends a callback -> RequestReceived; nothing is sent locally). Coverage prices owner contents with the tenant table capped at 500,000 and its Back returns to owner-about-property.
+- v83b: removed «المستأجرة» from the AR coverage card title («تغطية الأغراض») per user screenshot.
