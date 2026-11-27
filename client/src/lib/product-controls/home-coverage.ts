@@ -399,6 +399,17 @@ const TEXT = {
       "يحمي ممتلكاتك الثمينة من الحوادث اليومية، لكن من الأحداث الخارجية",
     itemsTitle: "أغراض السفر",
     itemsDesc: "يغطي الأغراض التي تحملها معك في قطر وخارجها",
+    ownerCardTitle: "معلومات عن العقار",
+    ownerCardDesc: "كم تقدر قيمة المبنى فقط؟ بدون حساب محتويات المنزل",
+    buildingBadge: (label: string) => `قيمة المبنى: ${label}`,
+    buildingLabels: [
+      "1 – 75,000 ر.ق",
+      "75,001 – 150,000 ر.ق",
+      "150,001 – 250,000 ر.ق",
+      "250,001 – 350,000 ر.ق",
+      "350,001 – 500,000 ر.ق",
+      "أكثر من 500,000 ر.ق",
+    ],
     domesticTitle: "إصابة عاملي المنازل",
     domesticDesc:
       "دفعة لمرة واحدة في حالة تعرض العامل لإصابة خطيرة أو فقدان حياته. التغطية لكل شخص هي",
@@ -483,6 +494,17 @@ const TEXT = {
       "Protects your valuable belongings from everyday accidents, not external events",
     itemsTitle: "Items you carry",
     itemsDesc: "Covers items you take with you in Qatar and abroad",
+    ownerCardTitle: "About property",
+    ownerCardDesc: "What's your building's value in QAR? Without home contents",
+    buildingBadge: (label: string) => `Building value: ${label}`,
+    buildingLabels: [
+      "QAR 1–75,000",
+      "QAR 75,001–150,000",
+      "QAR 150,001–250,000",
+      "QAR 250,001–350,000",
+      "QAR 350,001–500,000",
+      "above QAR 500,000",
+    ],
     domesticTitle: "Domestic staff injury",
     domesticDesc:
       "A one-time payment in case of a worker’s injury or loss of life. Coverage per person is ",
@@ -1915,6 +1937,46 @@ export function installHomeCoverage(
   const policyholderEdit = policyholderCard?.querySelector<HTMLElement>(
     '[data-test="tenant_policyholder-edit"]'
   );
+  /* Owner (user-requested): the rented-items card becomes "About property". */
+  const ownerCard = isOwner ? cardByIcon("reted-home") : undefined;
+  if (ownerCard) {
+    const title = ownerCard.querySelector(".coverage-card__title");
+    const desc = ownerCard.querySelector(".coverage-card__desc");
+    const amount = ownerCard.querySelector<HTMLElement>(
+      ".coverage-card__amount"
+    );
+    const originalTitle = title?.textContent ?? "";
+    const originalDesc = desc?.textContent ?? "";
+    if (title) title.textContent = t.ownerCardTitle;
+    if (desc) desc.textContent = t.ownerCardDesc;
+    if (amount) {
+      const bucket = Number(snapshot.building) || 0;
+      const label = t.buildingLabels[bucket - 1] ?? "";
+      const footer = parseFragment(
+        doc,
+        `<div ${S.coverageCard}="" class="ds-wrapper coverage-card__footer" style="gap: var(--spacing-3); display: flex;"><div data-v-56f2170a="" ${S.coverageCard}="" class="ds-base-badge ds-base-badge--neutral ds-base-badge--medium ds-base-badge--rounded"><!----><!----><span data-v-56f2170a="" class="text-small-medium ds-base-badge__text"></span><!----></div></div>`
+      ) as HTMLElement;
+      const badgeText = footer.querySelector(".ds-base-badge__text");
+      if (badgeText) badgeText.textContent = t.buildingBadge(label);
+      if (!label) footer.firstElementChild?.remove();
+      if (policyholderEdit) {
+        const edit = policyholderEdit.cloneNode(true) as HTMLElement;
+        edit.setAttribute("data-test", "owner_property-edit");
+        footer.append(edit);
+        listen(edit, "click", (event: MouseEvent) => {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          context.navigate(`/${locale}/${HOME_OWNER_PROPERTY_ROUTE}`);
+        });
+      }
+      amount.replaceWith(footer);
+      cleanups.push(() => footer.replaceWith(amount));
+    }
+    cleanups.push(() => {
+      if (title) title.textContent = originalTitle;
+      if (desc) desc.textContent = originalDesc;
+    });
+  }
   const policyholderEditSlot = doc.createComment("");
   const policyholderCornerSlot = policyholderCard?.firstChild ?? null;
   const policyholderCorner = parseFragment(

@@ -18,4 +18,11 @@ describe("home owner continue (user-requested)", () => {
     );
     expect(coverage).toContain("context.navigate(`/${locale}/${backRoute}`)");
   });
+  it("owner coverage card shows About property with building value and Edit", () => {
+    const coverage = src("home-coverage.ts");
+    expect(coverage).toContain('ownerCardTitle: "معلومات عن العقار"');
+    expect(coverage).toContain('"أكثر من 500,000 ر.ق"');
+    expect(coverage).toContain('cardByIcon("reted-home")');
+    expect(coverage).toContain('"owner_property-edit"');
+  });
 });
