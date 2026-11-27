@@ -483,14 +483,71 @@ export function installCarMoreDetailsControls(
       }
     );
     rememberAttribute(qid, "aria-disabled", attributeSnapshots);
-    rememberAttribute(qid, "data-private", attributeSnapshots);
+    rememberAttribute(qid, "inputmode", attributeSnapshots);
+    rememberAttribute(qid, "maxlength", attributeSnapshots);
+    // The captured template was frozen in its loading state (disabled, not
+    // editable). The source field is a normal 11-digit numeric input.
     qid.value = "";
-    qid.disabled = true;
-    qid.readOnly = true;
-    qid.setAttribute("aria-disabled", "true");
+    qid.disabled = false;
+    qid.readOnly = false;
+    qid.removeAttribute("aria-disabled");
+    qid.setAttribute("inputmode", "numeric");
+    qid.setAttribute("maxlength", "11");
+    qid.setAttribute("autocomplete", "off");
     qid.setAttribute("data-private", "true");
   }
-
+  // Remove the loading-state overlay of every enabled field so they look and
+  // behave like the source (white field, text cursor, pointer on the selects).
+  (
+    [
+      "vehicle-type-select-input-root",
+      "first-reg-date-select-input-root",
+      "qid-input-root",
+    ] as const
+  ).forEach(test => {
+    const root = scope.querySelector<HTMLElement>(`[data-test="${test}"]`);
+    root
+      ?.querySelector(".ds-base-input__wrapper--disabled")
+      ?.classList.remove("ds-base-input__wrapper--disabled");
+    root?.querySelector(".ds-base-input__disabled-overlay")?.remove();
+  });
+  if (qid) {
+    const wrapper = qid
+      .closest(".ds-base-input")
+      ?.querySelector(".ds-base-input__wrapper");
+    const setFocus = (focused: boolean) => {
+      qid.classList.toggle("ds-base-input__field--focus", focused);
+      wrapper?.classList.toggle("ds-base-input__wrapper--focus", focused);
+    };
+    const onQidInput = () => {
+      const caret = qid.selectionStart ?? qid.value.length;
+      const before = qid.value.slice(0, caret).replace(/\D/g, "").length;
+      const digits = qid.value
+        .replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660))
+        .replace(/[\u06f0-\u06f9]/g, d => String(d.charCodeAt(0) - 0x06f0))
+        .replace(/\D/g, "")
+        .slice(0, 11);
+      if (digits !== qid.value) {
+        qid.value = digits;
+        const at = Math.min(before, digits.length);
+        try {
+          qid.setSelectionRange(at, at);
+        } catch {
+          /* no caret on this input type */
+        }
+      }
+    };
+    const onQidFocus = () => setFocus(true);
+    const onQidBlur = () => setFocus(false);
+    qid.addEventListener("input", onQidInput);
+    qid.addEventListener("focus", onQidFocus);
+    qid.addEventListener("blur", onQidBlur);
+    listeners.push(() => {
+      qid.removeEventListener("input", onQidInput);
+      qid.removeEventListener("focus", onQidFocus);
+      qid.removeEventListener("blur", onQidBlur);
+    });
+  }
   installField("vehicleType");
   installField("registrationYear");
   updateSummary(scope, context.locale);

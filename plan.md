@@ -726,3 +726,5 @@ CSS e6cdd2e8658a223521B وكامل421/6d/0c2/0064 immutable، hashجديدوحف
 - Added the 9 original cover-detail pages (property-all-risks, cybersecurity, third-party-liability, business-interruption, money-insurance, fidelity-guarantee, group-personal-accident, workmen-compensation, other) and the result page «We got your info!» in ar+en (original is English-only), chained addons → covers (per selected covers, master order) → result. Turnover > 20M goes straight to result.
 - Controller business/cover.ts (RAM only): formats, required/optional rules, accident Yes block, property add/save/edit/remove, safes, tooltips, downloads, fidelity limit rule, spinner on last Continue (no send).
 - Registered 20 captures/routes (register3.py); counts 150/214; tests 935 pass.
+
+- v86 (2026-11-28): car more-details inputs matched to the source: QID/company number field is now editable (digits only incl. Arabic-Indic conversion, max 11, numeric keypad, caret kept, focus ring, RAM only); loading-state disabled overlays removed from the vehicle type, registration date and QID fields. Browser-checked ar/en; tsc clean, 935 vitest, build OK. Not published.
