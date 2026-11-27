@@ -1,0 +1,510 @@
+{
+ "Shops": {
+  "type": "Shops",
+  "url": "https://b2b.qic.online/en/bs-inquiry/coverage/selection",
+  "cnt": "2 of 10 added",
+  "cards": [
+   [
+    "Property all risk",
+    "Inclusive"
+   ],
+   [
+    "Cyber insurance",
+    "Added"
+   ],
+   [
+    "Third party liability",
+    "Add"
+   ],
+   [
+    "Business Interruption",
+    "Add"
+   ],
+   [
+    "Money in safe & transit",
+    "Add"
+   ],
+   [
+    "Fidelity guarantee",
+    "Add"
+   ],
+   [
+    "Group personal accident",
+    "Add"
+   ],
+   [
+    "Workmen compensation",
+    "Add"
+   ],
+   [
+    "Machinery breakdown",
+    "Add"
+   ],
+   [
+    "Electronic equipment breakdown",
+    "Add"
+   ]
+  ],
+  "addons_url": "https://b2b.qic.online/en/bs-inquiry/coverage/addons",
+  "addons": [
+   [
+    "Business bikes & scooter",
+    "Protects company bicycles and e-scooters against theft or work accidents"
+   ],
+   [
+    "Stock spoilage",
+    "Covers perishable goods (food, drinks) if refrigerators fails"
+   ]
+  ],
+  "addons_cnt": "0 of 2 added"
+ },
+ "Restaurants": {
+  "type": "Restaurants",
+  "url": "https://b2b.qic.online/en/bs-inquiry/coverage/selection",
+  "cnt": "2 of 10 added",
+  "cards": [
+   [
+    "Property all risk",
+    "Inclusive"
+   ],
+   [
+    "Cyber insurance",
+    "Added"
+   ],
+   [
+    "Third party liability",
+    "Add"
+   ],
+   [
+    "Business Interruption",
+    "Add"
+   ],
+   [
+    "Money in safe & transit",
+    "Add"
+   ],
+   [
+    "Fidelity guarantee",
+    "Add"
+   ],
+   [
+    "Group personal accident",
+    "Add"
+   ],
+   [
+    "Workmen compensation",
+    "Add"
+   ],
+   [
+    "Machinery breakdown",
+    "Add"
+   ],
+   [
+    "Electronic equipment breakdown",
+    "Add"
+   ]
+  ],
+  "addons_url": "https://b2b.qic.online/en/bs-inquiry/coverage/addons",
+  "addons": [
+   [
+    "Stock spoilage",
+    "Covers perishable goods (food, drinks) if refrigerators fails"
+   ],
+   [
+    "Food poisoning liability",
+    "Pays claims if customers get sick from your food"
+   ],
+   [
+    "Liquor liability",
+    "Covers incidents involving alcohol served at your business"
+   ],
+   [
+    "Hibachi cooking risks",
+    "Specialized coverage for restaurants with live flame cooking shows at tables"
+   ],
+   [
+    "Entertainment liability",
+    "Protects against injuries during shows or events"
+   ]
+  ],
+  "addons_cnt": "0 of 5 added"
+ },
+ "Offices": {
+  "type": "Offices",
+  "url": "https://b2b.qic.online/en/bs-inquiry/coverage/selection",
+  "cnt": "2 of 11 added",
+  "cards": [
+   [
+    "Property all risk",
+    "Inclusive"
+   ],
+   [
+    "Cyber insurance",
+    "Added"
+   ],
+   [
+    "Third party liability",
+    "Add"
+   ],
+   [
+    "Business Interruption",
+    "Add"
+   ],
+   [
+    "Money in safe & transit",
+    "Add"
+   ],
+   [
+    "Fidelity guarantee",
+    "Add"
+   ],
+   [
+    "Group personal accident",
+    "Add"
+   ],
+   [
+    "Workmen compensation",
+    "Add"
+   ],
+   [
+    "Machinery breakdown",
+    "Add"
+   ],
+   [
+    "Electronic equipment breakdown",
+    "Add"
+   ],
+   [
+    "Professional indemnity",
+    "Add"
+   ]
+  ],
+  "addons_url": "https://b2b.qic.online/en/bs-inquiry/coverage/addons",
+  "addons": [
+   [
+    "Portable equipment",
+    "Covers laptops, phones, and tools taken off-site"
+   ],
+   [
+    "Staff belongings",
+    "Insures staff belongings (phones, bags, etc.) at work from theft and damage"
+   ],
+   [
+    "Customer property",
+    "Insures client goods temporarily in your care for repairs or storage"
+   ]
+  ],
+  "addons_cnt": "0 of 3 added"
+ },
+ "Contractors": {
+  "type": "Contractors",
+  "url": "https://b2b.qic.online/en/bs-inquiry/coverage/selection",
+  "cnt": "2 of 11 added",
+  "cards": [
+   [
+    "Property all risk",
+    "Inclusive"
+   ],
+   [
+    "Cyber insurance",
+    "Added"
+   ],
+   [
+    "Third party liability",
+    "Add"
+   ],
+   [
+    "Business Interruption",
+    "Add"
+   ],
+   [
+    "Money in safe & transit",
+    "Add"
+   ],
+   [
+    "Fidelity guarantee",
+    "Add"
+   ],
+   [
+    "Group personal accident",
+    "Add"
+   ],
+   [
+    "Workmen compensation",
+    "Add"
+   ],
+   [
+    "Machinery breakdown",
+    "Add"
+   ],
+   [
+    "Electronic equipment breakdown",
+    "Add"
+   ],
+   [
+    "Contractors plant & equipment",
+    "Add"
+   ]
+  ],
+  "addons_url": "https://b2b.qic.online/en/bs-inquiry/coverage/addons",
+  "addons": [
+   [
+    "Offshore work & equipment",
+    "Here is a brief but informative description that summarizes what this cover includes"
+   ],
+   [
+    "Offshore workmen",
+    "Extends worker injury coverage for employees on ships/oil rigs"
+   ],
+   [
+    "Offshore liability",
+    "Covers legal risks for injuries, pollution, or damage during marine/oilfield projects"
+   ],
+   [
+    "Client site property",
+    "Covers damage to client's buildings/structures near your work site"
+   ],
+   [
+    "Equipment liability",
+    "Extra protection for equipment-related injuries or damage to third parties"
+   ]
+  ],
+  "addons_cnt": "0 of 5 added"
+ },
+ "Schools": {
+  "type": "Schools",
+  "url": "https://b2b.qic.online/en/bs-inquiry/coverage/selection",
+  "cnt": "2 of 11 added",
+  "cards": [
+   [
+    "Property all risk",
+    "Inclusive"
+   ],
+   [
+    "Cyber insurance",
+    "Added"
+   ],
+   [
+    "Third party liability",
+    "Add"
+   ],
+   [
+    "Business Interruption",
+    "Add"
+   ],
+   [
+    "Money in safe & transit",
+    "Add"
+   ],
+   [
+    "Fidelity guarantee",
+    "Add"
+   ],
+   [
+    "Group personal accident",
+    "Add"
+   ],
+   [
+    "Workmen compensation",
+    "Add"
+   ],
+   [
+    "Machinery breakdown",
+    "Add"
+   ],
+   [
+    "Electronic equipment breakdown",
+    "Add"
+   ],
+   [
+    "Professional indemnity",
+    "Add"
+   ]
+  ],
+  "addons_url": "https://b2b.qic.online/en/bs-inquiry/coverage/addons",
+  "addons": [
+   [
+    "Portable equipment",
+    "Covers laptops, phones, and tools taken off-site"
+   ],
+   [
+    "Student injury",
+    "Protects schools/trainers if students are injured during courses or activities"
+   ],
+   [
+    "School trip accidents",
+    "Accident coverage for students during school-organized trips or events"
+   ],
+   [
+    "Media liability",
+    "Protects against lawsuits over ads or social media posts"
+   ]
+  ],
+  "addons_cnt": "0 of 4 added"
+ },
+ "Garages": {
+  "type": "Garages",
+  "url": "https://b2b.qic.online/en/bs-inquiry/coverage/selection",
+  "cnt": "2 of 4 added",
+  "cards": [
+   [
+    "Property all risk",
+    "Inclusive"
+   ],
+   [
+    "Cyber insurance",
+    "Added"
+   ],
+   [
+    "Third party liability",
+    "Add"
+   ],
+   [
+    "Workmen compensation",
+    "Add"
+   ]
+  ],
+  "addons_url": "https://b2b.qic.online/en/bs-inquiry/coverage/addons",
+  "addons": [
+   [
+    "Customer vehicles",
+    "Insures customer vehicles temporarily in your garage/storage (mechanics, valet)"
+   ]
+  ],
+  "addons_cnt": "0 of 1 added"
+ },
+ "Saloons": {
+  "type": "Saloons",
+  "url": "https://b2b.qic.online/en/bs-inquiry/coverage/selection",
+  "cnt": "2 of 8 added",
+  "cards": [
+   [
+    "Property all risk",
+    "Inclusive"
+   ],
+   [
+    "Cyber insurance",
+    "Added"
+   ],
+   [
+    "Third party liability",
+    "Add"
+   ],
+   [
+    "Business Interruption",
+    "Add"
+   ],
+   [
+    "Money in safe & transit",
+    "Add"
+   ],
+   [
+    "Fidelity guarantee",
+    "Add"
+   ],
+   [
+    "Group personal accident",
+    "Add"
+   ],
+   [
+    "Workmen compensation",
+    "Add"
+   ]
+  ],
+  "addons_url": "https://b2b.qic.online/en/bs-inquiry/coverage/addons",
+  "addons": [],
+  "addons_cnt": "0 of 0 added"
+ },
+ "Gyms": {
+  "type": "Gyms",
+  "url": "https://b2b.qic.online/en/bs-inquiry/coverage/selection",
+  "cnt": "2 of 8 added",
+  "cards": [
+   [
+    "Property all risk",
+    "Inclusive"
+   ],
+   [
+    "Cyber insurance",
+    "Added"
+   ],
+   [
+    "Third party liability",
+    "Add"
+   ],
+   [
+    "Business Interruption",
+    "Add"
+   ],
+   [
+    "Money in safe & transit",
+    "Add"
+   ],
+   [
+    "Fidelity guarantee",
+    "Add"
+   ],
+   [
+    "Group personal accident",
+    "Add"
+   ],
+   [
+    "Workmen compensation",
+    "Add"
+   ]
+  ],
+  "addons_url": "https://b2b.qic.online/en/bs-inquiry/coverage/addons",
+  "addons": [],
+  "addons_cnt": "0 of 0 added"
+ },
+ "Clinics": {
+  "type": "Clinics",
+  "url": "https://b2b.qic.online/en/bs-inquiry/coverage/selection",
+  "cnt": "2 of 10 added",
+  "cards": [
+   [
+    "Property all risk",
+    "Inclusive"
+   ],
+   [
+    "Cyber insurance",
+    "Added"
+   ],
+   [
+    "Third party liability",
+    "Add"
+   ],
+   [
+    "Business Interruption",
+    "Add"
+   ],
+   [
+    "Money in safe & transit",
+    "Add"
+   ],
+   [
+    "Fidelity guarantee",
+    "Add"
+   ],
+   [
+    "Group personal accident",
+    "Add"
+   ],
+   [
+    "Workmen compensation",
+    "Add"
+   ],
+   [
+    "Machinery breakdown",
+    "Add"
+   ],
+   [
+    "Electronic equipment breakdown",
+    "Add"
+   ]
+  ],
+  "addons_url": "https://b2b.qic.online/en/bs-inquiry/coverage/addons",
+  "addons": [],
+  "addons_cnt": "0 of 0 added"
+ }
+}

@@ -5,9 +5,16 @@ import {
 } from "../source-phone-rules";
 import { qatarPhoneDigits } from "../local-phone";
 import {
+  BUSINESS_TYPE_OPTIONS,
+  type BusinessTypeOption,
+} from "./business-options";
+import {
   BUSINESS_COVERAGE_DETAILS,
   businessCoverageDetails,
 } from "./business/coverage-data";
+import { installBusinessCoverage } from "./business/coverage";
+import { installBusinessDetails } from "./business/details";
+import { seedBusinessDetailsDraft } from "./business/details-store";
 
 export { BUSINESS_COVERAGE_DETAILS, businessCoverageDetails };
 
@@ -20,25 +27,8 @@ export interface BusinessControlContext {
   onNotice: (text: string) => void;
 }
 
-export type BusinessTypeOption = {
-  value: string;
-  ar: string;
-  en: string;
-};
-
-/** The nine options published by OfferBusinessShield, in source order. */
-export const BUSINESS_TYPE_OPTIONS: readonly BusinessTypeOption[] = [
-  { value: "shops", ar: "المتاجر", en: "Shops" },
-  { value: "restaurants", ar: "المطاعم", en: "Restaurants" },
-  { value: "offices", ar: "المكاتب", en: "Offices" },
-  { value: "contractors", ar: "المقاولات", en: "Contractors" },
-  { value: "schools", ar: "المدارس", en: "Schools" },
-  { value: "garages", ar: "الكراجات", en: "Garages" },
-  { value: "saloons", ar: "الصالونات", en: "Saloons" },
-  { value: "gyms", ar: "الصالات الرياضية", en: "Gyms" },
-  { value: "clinics", ar: "العيادات", en: "Clinics" },
-];
-
+export { BUSINESS_TYPE_OPTIONS };
+export type { BusinessTypeOption };
 export const BUSINESS_PREVIEW_NOTICE = {
   ar: "معاينة محلية — لم يتم إرسال طلب فعلي",
   en: "Local preview — no request was sent",
@@ -169,7 +159,8 @@ function restoreField(snapshot: FieldSnapshot): void {
   field.readOnly = snapshot.readOnly;
   field.type = snapshot.type;
   field.inputMode = snapshot.inputMode;
-  field.maxLength = snapshot.maxLength;
+  if (snapshot.maxLength >= 0) field.maxLength = snapshot.maxLength;
+  else field.removeAttribute("maxlength");
   field.placeholder = snapshot.placeholder;
   for (const name of editableAttributes)
     restoreAttribute(field, name, snapshot.attrs[name]);
@@ -528,7 +519,19 @@ function installBusinessLanding(
       firstInvalid.focus({ preventScroll: true });
       return;
     }
-    context.onNotice(BUSINESS_PREVIEW_NOTICE[context.locale]);
+    // Source: «متابعة» opens b2b.qic.online/en/bs-inquiry/details prefilled
+    // from the form. Locally the values travel in module memory only.
+    const chosen = BUSINESS_TYPE_OPTIONS.find(
+      item => item.value === (businessType?.dataset.businessTypeValue ?? "")
+    );
+    seedBusinessDetailsDraft({
+      companyName: values.companyName.trim(),
+      businessType: chosen?.en ?? "",
+      officeAddress: address?.value ?? "",
+      email: email?.value.trim() ?? "",
+      phone: qatarPhoneDigits(values.phone),
+    });
+    context.navigate(`/${context.locale}/bs-inquiry/details`);
   };
 
   company?.addEventListener("input", onCompanyInput);
@@ -627,6 +630,20 @@ export function installBusinessControls(
   context: BusinessControlContext
 ): Cleanup {
   installedRoots.get(root)?.();
+  const detailsSelector = 'main[data-product-id="business-flow-details"]';
+  const details = root.matches(detailsSelector)
+    ? root
+    : root.querySelector<HTMLElement>(detailsSelector);
+  if (details) {
+    const detailsCleanup = details.dataset.businessStep
+      ? installBusinessCoverage(details, context)
+      : installBusinessDetails(details, context);
+    installedRoots.set(root, detailsCleanup);
+    return () => {
+      detailsCleanup();
+      installedRoots.delete(root);
+    };
+  }
   const main = root.matches('main[data-product-id="business"]')
     ? root
     : root.querySelector<HTMLElement>('main[data-product-id="business"]');

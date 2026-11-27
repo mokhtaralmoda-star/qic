@@ -1,0 +1,17 @@
+# v84 business-shield «متابعة» -> Company details (user 2026-11-27 20:56)
+User screenshot: /ar/business-shield "طلب معاودة الاتصال" form (company name, phone, business type, address, email) circled «متابعة»; wants the next page = original https://b2b.qic.online/en/bs-inquiry/details/?companyName=..&phone=..&businessType=..&officeAddress=..&email=.. (personal values NOT copied; fake data used for captures).
+App: https://static.qic.online/apps/business-shield-flow/8d58aac4/assets/index-CcEfaVba.js + index-DZRQTJql.css (bundle copy in reference/v76-business-shield-flow). English-only: /ar/... renders the same English page (lang=en, ltr). curl is WAF-blocked for pages; Playwright chromium works (cap*.py).
+Captured DOM (#app inner): empty.html (blank form), errors.html (empty Continue), dropdown.html, cal-open/ov-year/ov-month/cal-dec/cal-reopen/date-picked.html, ph-valid.html, cb-on.html.
+Behaviour (from bundle CompanyDetailsWidget OV):
+- query prefill: companyName, businessType (must equal option `name`: Shops/Restaurants/Offices/Contractors/Schools/Garages/Saloons/Gyms/Clinics; else empty), officeAddress, email, phone (digits incl 974). Locally: RAM only, no URL.
+- fields/maxlength: company name 100, P.O. box 200, office address 200 (mask regex [\u0600-\u06FFa-zA-Z0-9\s&\-.,'] ), annual turnover digits only with thousands commas, max 100; date of establishment readonly calendar min today-100y max today, display "10 Dec 2025", opens at min-date month (1926 Nov) when empty, years overlay 1926.., months overlay; email regex /[A-Za-z0-9_\-\.]+@[A-Za-z0-9_\-\.]+\.[A-Za-z]{2,4}/; phone locked QA flag, "+974 0000 0000" placeholder letters, green check when complete (8 digits).
+- Errors on Continue: text/date/turnover "Fill in the field", business type "Choose an option", email empty "Fill in the field" / bad "Invalid format", phone incomplete "Invalid format". Checkbox marketing consent optional.
+- Continue valid: store details, turnover>20,000,000 -> POST sendCompanyDetails (not locally), else next step "Covers & add-ons" (not built yet).
+- Texts: heading "Company details"; "Contact details"; right card "What can be covered?" / "Available coverages vary by business type" + 11 bullets; footer "Need help? Contact us"; progress: Company details / Covers & add-ons / Cover details.
+
+## Progress (v84 session)
+- Captured next step: after valid Continue the source goes to /en/bs-inquiry/coverage/selection ("Choose coverage"; cards Property all risk (Inclusive), Cyber (Added), Third party liability, Business Interruption, Money in safe & transit, Fidelity guarantee, Group personal accident, Workmen compensation, Machinery breakdown, Electronic equipment breakdown; summary card: company name/type/office address/email/phone, "Coverage overview 2 of 10 added", Continue). DOM in next.html, screenshot s-next.png. Only GET api/v2/getcontacts was requested (no POST).
+- Need help modal ("Get in touch", WhatsApp 97433524252 link, Call 8 000 742) = help-body.html.
+- Built: build-templates.py -> original-flows/business/{ar,en}-details.html; register.py; CSS business-flow-details-{en,ar}.css scoped; controller client/src/lib/product-controls/business/details.ts (+details-store.ts, business-options.ts); business.ts onCallback seeds RAM draft and navigates to /${locale}/bs-inquiry/details.
+- Bug found: business.ts restoreField sets maxLength=-1 on cleanup -> IndexSizeError when leaving landing; fix needed.
+- Probe script: /tmp/v84/t1.py (select form button by `.property-offer__form button`).

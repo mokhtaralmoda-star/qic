@@ -1,0 +1,25 @@
+from playwright.sync_api import sync_playwright
+import re
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path="/usr/bin/chromium")
+    pg=b.new_page(viewport={"width":1440,"height":900})
+    pg.goto("https://b2b.qic.online/en/bs-inquiry/details/",wait_until="domcontentloaded")
+    pg.wait_for_timeout(4000)
+    root='[data-test="company-details-date-of-establishment-input"]'
+    pg.click('[data-test="InputQC"]'); pg.wait_for_timeout(400)
+    pg.click('[data-dp-element="overlay-year"]'); pg.wait_for_timeout(400)
+    open("ov-year.html","w").write(pg.inner_html(root)); pg.screenshot(path="s-ovyear.png")
+    print("years:",pg.locator('.dp__overlay_cell').all_inner_texts()[:12], pg.locator('.dp__overlay_cell').count())
+    pg.locator('.dp__overlay_cell:has-text("2025")').first.click(); pg.wait_for_timeout(400)
+    pg.click('[data-dp-element="overlay-month"]'); pg.wait_for_timeout(400)
+    open("ov-month.html","w").write(pg.inner_html(root)); pg.screenshot(path="s-ovmonth.png")
+    print("months:",pg.locator('.dp__overlay_cell').all_inner_texts())
+    pg.locator('.dp__overlay_cell:has-text("December")').first.click(); pg.wait_for_timeout(400)
+    open("cal-dec.html","w").write(pg.inner_html(root)); pg.screenshot(path="s-dec.png")
+    pg.locator('[data-test-id="dp-2025-12-10"]').click(); pg.wait_for_timeout(500)
+    print("DATE VAL:",repr(pg.input_value('[data-test="InputQC"]')))
+    open("date-picked.html","w").write(pg.inner_html(root)); pg.screenshot(path="s-datepicked.png")
+    pg.click('[data-test="InputQC"]'); pg.wait_for_timeout(400)
+    open("cal-reopen.html","w").write(pg.inner_html(root)); pg.screenshot(path="s-reopen.png")
+    print("hdr after reopen:",pg.locator('.dp__menu').inner_text()[:40].replace("\n"," | "))
+    b.close()

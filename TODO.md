@@ -822,3 +822,9 @@
 - User: «ما بدي نفس الاصل بدي تروح على اللي ارفقتلك صورتها». owner-about-property Continue now navigates to /home-insurance/coverage (source sends a callback -> RequestReceived; nothing is sent locally). Coverage prices owner contents with the tenant table capped at 500,000 and its Back returns to owner-about-property.
 - v83b: removed «المستأجرة» from the AR coverage card title («تغطية الأغراض») per user screenshot.
 - v83c: user «انسى الاصل»: for owner, the coverage rented-items card becomes «معلومات عن العقار» / "About property" (desc = building value question, badge = selected building range, «تعديل» -> owner-about-property). Tenant card unchanged. Price unchanged (premium_plus default, no tabs for owner).
+
+## v84 (2026-11-27) business-shield «متابعة» -> Company details -> Choose coverage -> Choose add-ons
+- Landing callback «متابعة» now opens /bs-inquiry/details (English-only source page, RAM draft, no URL/sending). Details Continue -> coverage/selection -> coverage/addons; Back links; need-help modal.
+- Cards/add-ons per business type captured from the source (Shops/Restaurants 10, Offices/Schools 11, Contractors 11+plant, Garages 4, Saloons/Gyms 8, Clinics 10; add-ons per type). Unknown type -> 4 cards.
+- Add-ons Continue -> local notice (Cover details pages captured by the user screenshots: property-all-risks, cybersecurity, third-party-liability, workmen-compensation, result; not built yet).
+- Fix: restoreField maxLength -1 crash when leaving the landing.
