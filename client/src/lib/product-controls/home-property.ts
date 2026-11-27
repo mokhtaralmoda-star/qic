@@ -86,8 +86,12 @@ const TEXT = {
     role: "للمتابعة، حدد ما إذا كنت مالكاً أو مستأجراً",
     building: "اختر القيمة",
     validUntil: "صالح حتى ",
-    overlimitNotice:
-      "معاينة محلية: قيمة المحتويات تتجاوز 500,000 ر.ق، وفي الأصل يُعرض طلب معاودة الاتصال. لم يُرسل أي شيء.",
+    overlimitHeader:
+      "اطلب معاودة الاتصال لتأمين ممتلكاتك التي تتجاوز قيمتها 500,000 ر.ق",
+    overlimitAnnotation:
+      "سنتواصل معك قريباً باستخدام المعلومات التي قدمتها لتوضيح بعض النقاط وإتمام عملية شراء التأمين",
+    overlimitChange: "تغيير القيمة",
+    overlimitCallback: "معاودة الاتصال",
     ownerNotice:
       "معاينة محلية: في الأصل يُرسل طلب معاودة اتصال إلى قطر للتأمين. هنا لم يُرسل أي شيء ولم تُحفظ أي بيانات.",
   },
@@ -96,12 +100,35 @@ const TEXT = {
     role: "Choose your ownership type to continue",
     building: "Choose the value",
     validUntil: "Valid until ",
-    overlimitNotice:
-      "Local preview: contents above QAR 500,000 open a callback request on the source. Nothing was sent.",
+    overlimitHeader:
+      "Request a callback to insure belongings worth over QAR 500,000",
+    overlimitAnnotation:
+      "We’ll contact you soon using the details you provided to clarify some information and complete your policy purchase",
+    overlimitChange: "Change value",
+    overlimitCallback: "Call me back",
     ownerNotice:
       "Local preview: the source sends a callback request to QIC here. Nothing was sent and no data was stored.",
   },
 } as const;
+
+const MODAL_CLOSE_ICON =
+  '<svg data-v-1c6a711f="" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" style="display: inline-block; min-width: 24px; min-height: 24px;" viewBox="0 0 24 24" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M5.29289 5.29289C5.68342 4.90237 6.31658 4.90237 6.70711 5.29289L12 10.5858L17.2929 5.29289C17.6834 4.90237 18.3166 4.90237 18.7071 5.29289C19.0976 5.68342 19.0976 6.31658 18.7071 6.70711L13.4142 12L18.7071 17.2929C19.0976 17.6834 19.0976 18.3166 18.7071 18.7071C18.3166 19.0976 17.6834 19.0976 17.2929 18.7071L12 13.4142L6.70711 18.7071C6.31658 19.0976 5.68342 19.0976 5.29289 18.7071C4.90237 18.3166 4.90237 17.6834 5.29289 17.2929L10.5858 12L5.29289 6.70711C4.90237 6.31658 4.90237 5.68342 5.29289 5.29289Z" fill="#858899"></path></svg>';
+
+/** Source AboutProperty overlimit popup inside ModalQC (hide-controls). */
+export function homeOverlimitModalMarkup(locale: Locale): string {
+  const text = TEXT[locale];
+  const rtl = locale === "ar" ? " ds-modal--rtl rtl" : "";
+  const button = (variant: string, label: string, action: string) =>
+    `<button data-v-3b2692f3="" data-v-f904b6b5="" type="button" class="ds-base-button ds-base-button--large ds-base-button--${variant} text-medium" style="width: 100%;" data-local-home-overlimit="${action}"><!----><div data-v-3b2692f3="" class="ds-base-button__content"><!----><!----><span data-v-3b2692f3="" class="ds-base-button__content-inner">${label}</span><!----></div></button>`;
+  return (
+    `<div data-v-1c6a711f="" class="ds-modal ds-modal--center${rtl}" data-local-home-overlimit-modal="" role="dialog" aria-modal="true" aria-labelledby="home-overlimit-title">` +
+    `<div data-v-1c6a711f="" class="ds-modal__backdrop" data-local-home-overlimit="close"></div>` +
+    `<div data-v-1c6a711f="" class="ds-modal__inner" data-local-home-overlimit-inner=""><div data-v-1c6a711f="" class="ds-modal__root"><!----><!---->` +
+    `<div data-v-1c6a711f="" class="ds-modal__content"><div data-v-f904b6b5="" class="modal-request"><div data-v-f904b6b5="" class="modal-request__text"><h4 data-v-f904b6b5="" class="heading-4" id="home-overlimit-title">${text.overlimitHeader}</h4><span data-v-f904b6b5="" class="text-medium">${text.overlimitAnnotation}</span></div>` +
+    `<div data-v-f904b6b5="" class="modal-request__actions">${button("secondary", text.overlimitChange, "close")}${button("primary", text.overlimitCallback, "callback")}</div></div></div><!---->` +
+    `</div><button data-v-1c6a711f="" type="button" class="ds-modal__close-btn" aria-label="${locale === "ar" ? "إغلاق" : "Close"}" data-local-home-overlimit="close">${MODAL_CLOSE_ICON}</button></div></div>`
+  );
+}
 
 const ALERT_ICON =
   '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" class="ds-alert__icon" style="display: inline-block; min-width: 24px; min-height: 24px;" viewBox="0 0 24 24" fill="none"><path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM11 16C11 15.4477 11.4477 15 12 15C12.5523 15 13 15.4477 13 16C13 16.5523 12.5523 17 12 17C11.4477 17 11 16.5523 11 16ZM11 8C11 7.44772 11.4477 7 12 7C12.5523 7 13 7.44772 13 8V12C13 12.5523 12.5523 13 12 13C11.4477 13 11 12.5523 11 12V8Z" fill="#C11414"></path></svg>';
@@ -622,6 +649,51 @@ function installAboutProperty(
     setOpen(false);
   };
 
+  /* Source overlimit popup (ModalQC). Callback sends nothing locally. */
+  let overlimit: HTMLElement | null = null;
+  const bodyOverflow = doc.body.style.overflow;
+  const onOverlimitKey = (event: KeyboardEvent) => {
+    if (event.key !== "Escape") return;
+    event.preventDefault();
+    closeOverlimit();
+  };
+  const onOverlimitClick = (event: MouseEvent) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    if (target.matches("[data-local-home-overlimit-inner]")) {
+      closeOverlimit();
+      return;
+    }
+    const action = target
+      .closest<HTMLElement>("[data-local-home-overlimit]")
+      ?.getAttribute("data-local-home-overlimit");
+    if (!action) return;
+    event.preventDefault();
+    event.stopPropagation();
+    closeOverlimit();
+    if (action === "callback") context.onNotice(text.ownerNotice);
+  };
+  function closeOverlimit() {
+    if (!overlimit) return;
+    overlimit.removeEventListener("click", onOverlimitClick);
+    overlimit.remove();
+    overlimit = null;
+    doc.body.classList.remove("ds-overflow-hidden");
+    doc.body.style.overflow = bodyOverflow;
+    doc.removeEventListener("keydown", onOverlimitKey, true);
+  }
+  const openOverlimit = () => {
+    closeOverlimit();
+    overlimit = parseFragment(
+      doc,
+      homeOverlimitModalMarkup(locale)
+    ) as HTMLElement;
+    overlimit.addEventListener("click", onOverlimitClick);
+    main.append(overlimit);
+    doc.body.classList.add("ds-overflow-hidden");
+    doc.body.style.overflow = "hidden";
+    doc.addEventListener("keydown", onOverlimitKey, true);
+  };
   const onContinue = (event: MouseEvent) => {
     event.preventDefault();
     event.stopImmediatePropagation();
@@ -641,7 +713,7 @@ function installAboutProperty(
     const value = homeCostNumber(store.cost);
     if (store.role === "tenant") {
       // Source: up to QAR 500,000 the tenant continues to "Your coverage".
-      if (value > HOME_TENANT_OVERLIMIT) context.onNotice(text.overlimitNotice);
+      if (value > HOME_TENANT_OVERLIMIT) openOverlimit();
       else context.navigate(`/${locale}/${HOME_TENANT_COVERAGE_ROUTE}`);
       return;
     }
@@ -666,6 +738,7 @@ function installAboutProperty(
     calendar?.removeEventListener("keydown", onCalendarKey);
     doc.removeEventListener("pointerdown", onDocumentPointer, true);
     continueButton.removeEventListener("click", onContinue);
+    closeOverlimit();
     cleanupFocus();
     setOpen(false);
     if (menuHost) menuHost.innerHTML = originalMenuHost;

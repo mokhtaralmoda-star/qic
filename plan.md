@@ -707,3 +707,6 @@ CSS e6cdd2e8658a223521B وكامل421/6d/0c2/0064 immutable، hashجديدوحف
 - Classic More dialog: الوفاة المفاجئة + الوفاة لأسباب طبيعية; Basic 100,000/50,000 observed; Plus/Ideal/Full use the same 2:1 split (local reference until their original dialogs are seen).
 - More dialog top X: visible and clickable (z-index/pointer-events), larger icon; CSS limits-v13-r3.
 - Personal-details summary total follows the selected plan/limit price.
+
+## v82 (2026-11-27) Home tenant overlimit popup
+- about-property tenant Continue with contents > 500,000 now opens the source ModalQC callback popup (AR/EN copy from source bundle, «تغيير القيمة» closes, X/backdrop/Esc close); «معاودة الاتصال» sends nothing (local notice). ≤ 500,000 still goes to /home-insurance/coverage (250,000 → 1,125 as in the original screenshot).
