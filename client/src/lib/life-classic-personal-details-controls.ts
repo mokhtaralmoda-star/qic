@@ -2,6 +2,7 @@ import type { LifeClassicFlowPlansContext } from "./life-classic-flow-plans-cont
 import { installLifeClassicDatepicker } from "./life-classic-datepicker";
 import { installLifeClassicPersonalFilePicker } from "./life-classic-personal-file-picker";
 import { personalDetailsOptions } from "./life-classic-personal-options";
+import { lifeClassicLimitOptions } from "./life-classic-limit-cover-reference";
 import {
   isLifeClassicPersonalDetailsRoute,
   lifeClassicLimitsPreviewPath,
@@ -149,8 +150,16 @@ export function installLifeClassicPersonalDetailsControls(
   rememberText(total);
   if (total) {
     rememberAttribute(total, "data-reference-status");
-    total.textContent = PERSONAL_DETAILS_REFERENCE_TOTAL.toFixed(2);
-    total.dataset.referenceStatus = "independent-user-screenshot";
+    const selection = lifeClassicReferenceSelection();
+    // Classic Plus (655) is the screenshot total; others follow the limits row.
+    const price =
+      lifeClassicLimitOptions[selection.plan][selection.limit]?.price ??
+      PERSONAL_DETAILS_REFERENCE_TOTAL;
+    total.textContent = new Intl.NumberFormat("en-US", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    }).format(price);
+    total.dataset.referenceStatus = "selected-limit-reference";
   }
   const dateSummary = scope.querySelector<HTMLElement>(
     "[data-local-summary-dates]"

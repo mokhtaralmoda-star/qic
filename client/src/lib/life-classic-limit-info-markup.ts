@@ -11,7 +11,8 @@ const text = (value: string) =>
     .replace(/'/g, "&#39;");
 
 /** Source PolicyLimitDescription table + ModalQC side/outline chrome.
- * Only observed Plus amounts are shown; unknown/Classic data are not guessed.
+ * Plus and Classic cover rows come from life-classic-limit-cover-reference;
+ * an unknown total keeps the explicit unavailable note.
  */
 export function lifeClassicLimitInfoMarkup(
   locale: LifeClassicCoverageLocale,
@@ -31,8 +32,8 @@ export function lifeClassicLimitInfoMarkup(
   const close = ar ? "إغلاق" : "Close";
   const covers = lifeClassicLimitCoverRows(locale, amount, plan);
   const unavailable = ar
-    ? "تفاصيل كل تغطية ومبلغها غير متاحة لهذا الخيار في المرجع الحالي. المعروض هو الحد الإجمالي من لقطة بلس فقط، وليس تسعيراً لكلاسيك أو عرضاً حياً."
-    : "Individual cover details and amounts are not available for this option in the current reference. This is only the total from the Plus screenshot, not Classic pricing or a live quote.";
+    ? "تفاصيل كل تغطية ومبلغها غير متاحة لهذا الخيار في المرجع الحالي."
+    : "Individual cover details and amounts are not available for this option in the current reference.";
   const coverMarkup =
     covers
       ?.map(
@@ -57,14 +58,14 @@ export function lifeClassicLimitInfoMarkup(
         <span class="plan__description text-small-regular" data-local-limit-info-maximum>${subtitle}</span>
       </header>
       <div class="ds-modal__content qic-life-classic-coverage__content">
-        <div class="covers" id="life-classic-limit-info-covers" data-local-limit-info-covers data-reference-status="${covers ? "source-backed-reference" : "service-data-unavailable"}"${covers ? ` data-reference-plan="plus" data-reference-copy-source="${ar ? "observed-original-dialog" : "public-qic-translation-pair"}"` : ""}>${coverMarkup}</div>
+        <div class="covers" id="life-classic-limit-info-covers" data-local-limit-info-covers data-reference-status="${covers ? "source-backed-reference" : "service-data-unavailable"}"${covers ? ` data-reference-plan="${plan}" data-reference-copy-source="${ar ? "observed-original-dialog" : "public-qic-translation-pair"}"` : ""}>${coverMarkup}</div>
         ${covers ? "" : `<p class="qic-life-classic-limit-info__unavailable text-medium" id="life-classic-limit-info-unavailable" role="note">${unavailable}</p>`}
       </div>
       <footer class="ds-modal__footer qic-life-classic-limit-info__footer">
         <button class="ds-base-button ds-base-button--large ds-base-button--outline ds-modal__footer-close" data-local-limit-info-close type="button"><span class="ds-base-button__content-inner">${close}</span></button>
       </footer>
     </section>
-    <button class="ds-modal__close-btn qic-life-classic-coverage__top-close" data-local-limit-info-close type="button" aria-label="${close}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="m8.5 8.5 7 7m0-7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>
+    <button class="ds-modal__close-btn qic-life-classic-coverage__top-close" data-local-limit-info-close type="button" aria-label="${close}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 6 18 18M18 6 6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg></button>
   </div>
 </div>`;
 }

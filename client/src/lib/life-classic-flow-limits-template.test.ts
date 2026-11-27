@@ -54,7 +54,7 @@ describe("Source-backed local limits page", () => {
         '@import url("/qic-pages/life-classic-flow-coverage.css?v=limits-v12-r2");'
       );
       expect(css).toContain(
-        '@import url("/qic-pages/life-classic-flow-limit-info.css?v=limits-v13-r2");'
+        '@import url("/qic-pages/life-classic-flow-limit-info.css?v=limits-v13-r3");'
       );
       expect(css).toContain('main[data-product-id="life-classic-flow-limits"]');
       expect(css).not.toContain(

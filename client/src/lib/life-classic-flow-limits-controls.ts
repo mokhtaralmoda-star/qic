@@ -3,6 +3,7 @@ import {
   type LifeClassicFlowPlansContext,
 } from "./life-classic-flow-plans-controls";
 import { lifeClassicLimitInfoMarkup } from "./life-classic-limit-info-markup";
+import { lifeClassicLimitOptions } from "./life-classic-limit-cover-reference";
 import {
   chooseLifeClassicReferenceLimit,
   isLifeClassicFlowLimitsRoute,
@@ -67,6 +68,35 @@ export function installLifeClassicFlowLimitsControls(
     });
     // OriginalFlowPage disables unowned inputs first; these are public UI radios only.
     input.disabled = false;
+  });
+  const formatNumber = (value: number) =>
+    new Intl.NumberFormat("en-US").format(value);
+  const setText = (element: HTMLElement, value: string) => {
+    const old = element.textContent;
+    restores.push(() => {
+      element.textContent = old;
+    });
+    element.textContent = value;
+  };
+  // The static template carries the Plus rows; Classic swaps totals and prices.
+  const options = lifeClassicLimitOptions[lifeClassicReferenceSelection().plan];
+  rows.forEach(row => {
+    const key = row.dataset.localLimitRow;
+    if (!validLimit(key)) return;
+    const option = options[key];
+    const swaps: [string, number][] = [
+      ["data-reference-coverage", option.coverage],
+      ["data-reference-price", option.price],
+    ];
+    swaps.forEach(([name, value]) => {
+      const element = row.querySelector<HTMLElement>(`[${name}]`);
+      if (!element) return;
+      const label = (element.textContent ?? "")
+        .trim()
+        .replace(/\d[\d,]*/, formatNumber(value));
+      attribute(element, name, String(value));
+      setText(element, label);
+    });
   });
   const renderSelection = () => {
     const selected = lifeClassicReferenceSelection().limit;

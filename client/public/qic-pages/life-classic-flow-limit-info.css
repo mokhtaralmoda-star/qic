@@ -83,3 +83,10 @@ main[data-product-id="life-classic-flow-limits"]
   font-weight: 500;
   cursor: pointer;
 }
+/* ModalQC close icon sits above the teleported header, as in the original. */
+main[data-product-id="life-classic-flow-limits"]
+  .qic-life-classic-limit-info
+  .qic-life-classic-coverage__top-close {
+  z-index: 2;
+  pointer-events: auto;
+}

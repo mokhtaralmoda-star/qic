@@ -45,7 +45,7 @@ describe("Classic landing to local reference plans navigation", () => {
       expect(capture?.locale).toBe(locale);
       expect(capture?.entry).toBe(false);
       expect(capture?.styleHref).toBe(
-        `/qic-pages/life-classic-flow-limits-${locale}.css?v=limits-v13-r2`
+        `/qic-pages/life-classic-flow-limits-${locale}.css?v=limits-v13-r3`
       );
       expect(productForPath(path)?.id).toBe("life-health");
       expect(
