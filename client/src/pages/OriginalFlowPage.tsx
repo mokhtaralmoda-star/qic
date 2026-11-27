@@ -19,6 +19,8 @@ import { enableLocalPreviewControls } from "@/lib/local-form-controls";
 import { installCarVehicleControls } from "@/lib/car-vehicle-controls";
 import { installCarMoreDetailsControls } from "@/lib/car-more-details-controls";
 import { installCarDownstreamControls } from "@/lib/car-downstream-controls";
+import { installCarPlansControls } from "@/lib/car-plans-controls";
+import { clearCarQuoteState } from "@/lib/car-quote-state";
 import { installCarCalendarControls } from "@/lib/car-calendar-controls";
 import { installCarCompletionControls } from "@/lib/car-completion-controls";
 import { installObservedCarInsuredCompanyControls } from "@/lib/car-insured-observed-controls";
@@ -274,6 +276,7 @@ export default function OriginalFlowPage({
       capture.route === "car-insurance/flow/phone"
     ) {
       clearCarPublicVehicleSelection();
+      clearCarQuoteState();
     }
 
     const previous = {
@@ -348,6 +351,11 @@ export default function OriginalFlowPage({
       route: capture.route,
       navigate,
       onNotice: setStatusNote,
+    });
+    const cleanupCarPlans = installCarPlansControls(main, {
+      locale,
+      route: capture.route,
+      navigate,
     });
     const cleanupQuoteError = installCarQuoteErrorControls(main, {
       locale,
@@ -686,6 +694,7 @@ export default function OriginalFlowPage({
       cleanupCar();
       cleanupCarDetails();
       cleanupCarDownstream();
+      cleanupCarPlans();
       cleanupQuoteError();
       cleanupCarCalendar();
       cleanupCarCompletion();

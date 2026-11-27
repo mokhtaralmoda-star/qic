@@ -1,5 +1,6 @@
 import type { CarLocale } from "./car-vehicle-controls";
 import { getCarPublicVehicleSelection } from "./car-vehicle-state";
+import { patchCarQuoteState } from "./car-quote-state";
 import { captureForPath } from "./original-flow-pages";
 
 type GlobValue = string | { default?: unknown } | undefined;
@@ -420,6 +421,15 @@ export function installCarMoreDetailsControls(
       option.getAttribute("data-id") ??
       option.getAttribute("data-option-id");
     if (id) input.setAttribute("data-local-car-option-id", id);
+    if (field === "vehicleType") {
+      // Public dropdown position only (same order in ar/en); used by the local price estimate.
+      const position = Number(
+        (option.getAttribute("data-test") ?? "").match(/-(\d+)$/)?.[1]
+      );
+      patchCarQuoteState({
+        vehicleTypeIndex: Number.isInteger(position) ? position : null,
+      });
+    }
     input.setCustomValidity("");
     input.removeAttribute("aria-invalid");
     closePopup();
