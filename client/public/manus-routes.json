@@ -775,6 +775,86 @@
     {
       "path": "/en/bs-inquiry/coverage/addons",
       "title": "Choose add-ons | QIC"
+    },
+    {
+      "path": "/ar/bs-inquiry/coverage/property-all-risks",
+      "title": "Property all risks | QIC"
+    },
+    {
+      "path": "/en/bs-inquiry/coverage/property-all-risks",
+      "title": "Property all risks | QIC"
+    },
+    {
+      "path": "/ar/bs-inquiry/coverage/cybersecurity",
+      "title": "Cybersecurity | QIC"
+    },
+    {
+      "path": "/en/bs-inquiry/coverage/cybersecurity",
+      "title": "Cybersecurity | QIC"
+    },
+    {
+      "path": "/ar/bs-inquiry/coverage/third-party-liability",
+      "title": "Third-party liability | QIC"
+    },
+    {
+      "path": "/en/bs-inquiry/coverage/third-party-liability",
+      "title": "Third-party liability | QIC"
+    },
+    {
+      "path": "/ar/bs-inquiry/coverage/business-interruption",
+      "title": "Business interruption | QIC"
+    },
+    {
+      "path": "/en/bs-inquiry/coverage/business-interruption",
+      "title": "Business interruption | QIC"
+    },
+    {
+      "path": "/ar/bs-inquiry/coverage/money-insurance",
+      "title": "Money insurance | QIC"
+    },
+    {
+      "path": "/en/bs-inquiry/coverage/money-insurance",
+      "title": "Money insurance | QIC"
+    },
+    {
+      "path": "/ar/bs-inquiry/coverage/fidelity-guarantee",
+      "title": "Fidelity guarantee | QIC"
+    },
+    {
+      "path": "/en/bs-inquiry/coverage/fidelity-guarantee",
+      "title": "Fidelity guarantee | QIC"
+    },
+    {
+      "path": "/ar/bs-inquiry/coverage/group-personal-accident",
+      "title": "Group personal accident | QIC"
+    },
+    {
+      "path": "/en/bs-inquiry/coverage/group-personal-accident",
+      "title": "Group personal accident | QIC"
+    },
+    {
+      "path": "/ar/bs-inquiry/coverage/workmen-compensation",
+      "title": "Workmen compensation | QIC"
+    },
+    {
+      "path": "/en/bs-inquiry/coverage/workmen-compensation",
+      "title": "Workmen compensation | QIC"
+    },
+    {
+      "path": "/ar/bs-inquiry/coverage/other",
+      "title": "Other coverage | QIC"
+    },
+    {
+      "path": "/en/bs-inquiry/coverage/other",
+      "title": "Other coverage | QIC"
+    },
+    {
+      "path": "/ar/bs-inquiry/coverage/result",
+      "title": "We got your info! | QIC"
+    },
+    {
+      "path": "/en/bs-inquiry/coverage/result",
+      "title": "We got your info! | QIC"
     }
   ]
 }

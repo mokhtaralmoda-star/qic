@@ -171,6 +171,36 @@ export function businessCoverageFor(type: string): CoverageKey[] {
 export function businessAddonsFor(type: string): BusinessAddon[] {
   return BUSINESS_TYPE_ADDONS[type] ?? [];
 }
+/** Router page of every cover (source map: ids 9-12 share the «Other coverage» page). */
+export const BUSINESS_COVER_ROUTE: Record<string, string> = {
+  "property-all-risk": "property-all-risks",
+  cyber: "cybersecurity",
+  "third-party": "third-party-liability",
+  interruption: "business-interruption",
+  money: "money-insurance",
+  fidelity: "fidelity-guarantee",
+  "group-accident": "group-personal-accident",
+  workmen: "workmen-compensation",
+  machinery: "other",
+  electronic: "other",
+  professional: "other",
+  "contractors-plant": "other",
+};
+/** Selected covers in master order. */
+export function businessSelectedCovers(): ReadonlyArray<{
+  key: string;
+  name: string;
+}> {
+  const picked = businessCoverageSelection();
+  return BUSINESS_COVERAGE_ITEMS.filter(item => picked.includes(item.key));
+}
+/** Unique cover pages of the selected covers, in master order. */
+export function businessCoverRoutes(): string[] {
+  const routes = businessSelectedCovers().map(
+    item => BUSINESS_COVER_ROUTE[item.key]
+  );
+  return Array.from(new Set(routes));
+}
 export const BUSINESS_COVERAGE_NOTICE = {
   ar: "معاينة محلية: خطوة «Cover details» (تفاصيل كل تغطية) في الأصل غير مضافة بعد، ولم يُرسل أي شيء ولم تُحفظ أي بيانات.",
   en: "Local preview: the source «Cover details» step (per-coverage details) is not added yet. Nothing was sent and no data was stored.",
@@ -194,7 +224,7 @@ function typeName(draft: { businessType: string }): string {
       ?.en ?? draft.businessType
   );
 }
-function fillSummary(main: HTMLElement): void {
+export function fillSummary(main: HTMLElement): void {
   const draft = businessDetailsDraft();
   const set = (selector: string, text: string) => {
     const node = main.querySelector<HTMLElement>(selector);
@@ -209,7 +239,7 @@ function fillSummary(main: HTMLElement): void {
     draft.phone ? formatBusinessPhone(draft.phone) : ""
   );
 }
-function installHelp(main: HTMLElement, disposers: Cleanup[]): void {
+export function installHelp(main: HTMLElement, disposers: Cleanup[]): void {
   const modal = main.querySelector<HTMLElement>("[data-local-help-modal]");
   const button = main.querySelector<HTMLElement>(
     '[data-test="need-help-button"]'
@@ -381,7 +411,10 @@ export function installBusinessCoverage(
       if (target.closest(".company-bar__footer-action button")) {
         stop();
         if (isSelection) context.navigate(`${base}/coverage/addons`);
-        else context.onNotice(BUSINESS_COVERAGE_NOTICE[context.locale]);
+        else
+          context.navigate(
+            `${base}/coverage/${businessCoverRoutes()[0] ?? "property-all-risks"}`
+          );
       }
     },
     true

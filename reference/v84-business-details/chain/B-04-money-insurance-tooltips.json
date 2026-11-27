@@ -1,0 +1,23 @@
+[
+ {
+  "i": 0,
+  "label": "Maximum cash in safe, QAR",
+  "html": "<div data-v-7def5537=\"\" data-v-8d0740c3=\"\" class=\"ds-tooltip__container ds-tooltip__container--top\" style=\"--v66c5616d: var(--colorBgSrfPrimary); --v2b80272a: 360px; --v7b8f320a: var(--colorTxtSrfPrimary); --e3b7846a: var(--colorTxtSrfSecondary); top: 335.5px; inset-inline-start: 284.5px;\"><div data-v-7def5537=\"\" class=\"ds-tooltip__inner\"><div data-v-7def5537=\"\" class=\"ds-tooltip__header text-small-medium\">The highest amount expected in your safe at any time</div><!----></div><div data-v-7def5537=\"\" class=\"ds-tooltip__arrow\"></div></div>",
+  "text": "The highest amount expected in your safe at any time",
+  "style": "--v66c5616d: var(--colorBgSrfPrimary); --v2b80272a: 360px; --v7b8f320a: var(--colorTxtSrfPrimary); --e3b7846a: var(--colorTxtSrfSecondary); top: 335.5px; inset-inline-start: 284.5px;"
+ },
+ {
+  "i": 1,
+  "label": "Maximum cash in transit, QAR",
+  "html": "<div data-v-7def5537=\"\" data-v-8d0740c3=\"\" class=\"ds-tooltip__container ds-tooltip__container--top\" style=\"--v66c5616d: var(--colorBgSrfPrimary); --v2b80272a: 360px; --v7b8f320a: var(--colorTxtSrfPrimary); --e3b7846a: var(--colorTxtSrfSecondary); top: 315.5px; inset-inline-start: 659px;\"><div data-v-7def5537=\"\" class=\"ds-tooltip__inner\"><div data-v-7def5537=\"\" class=\"ds-tooltip__header text-small-medium\">The highest amount expected during transport at any time</div><!----></div><div data-v-7def5537=\"\" class=\"ds-tooltip__arrow\"></div></div>",
+  "text": "The highest amount expected during transport at any time",
+  "style": "--v66c5616d: var(--colorBgSrfPrimary); --v2b80272a: 360px; --v7b8f320a: var(--colorTxtSrfPrimary); --e3b7846a: var(--colorTxtSrfSecondary); top: 315.5px; inset-inline-start: 659px;"
+ },
+ {
+  "i": 2,
+  "label": "Estimated Annual Carrying, QAR",
+  "html": "<div data-v-7def5537=\"\" data-v-8d0740c3=\"\" class=\"ds-tooltip__container ds-tooltip__container--top\" style=\"--v66c5616d: var(--colorBgSrfPrimary); --v2b80272a: 360px; --v7b8f320a: var(--colorTxtSrfPrimary); --e3b7846a: var(--colorTxtSrfSecondary); top: 407.5px; inset-inline-start: 292.5px;\"><div data-v-7def5537=\"\" class=\"ds-tooltip__inner\"><div data-v-7def5537=\"\" class=\"ds-tooltip__header text-small-medium\">Total cash handled across all transactions in a year</div><!----></div><div data-v-7def5537=\"\" class=\"ds-tooltip__arrow\"></div></div>",
+  "text": "Total cash handled across all transactions in a year",
+  "style": "--v66c5616d: var(--colorBgSrfPrimary); --v2b80272a: 360px; --v7b8f320a: var(--colorTxtSrfPrimary); --e3b7846a: var(--colorTxtSrfSecondary); top: 407.5px; inset-inline-start: 292.5px;"
+ }
+]

@@ -1,3 +1,4 @@
+import { resetBusinessCover } from "./cover-store";
 /**
  * RAM-only draft shared by the business-shield landing form and the
  * «Company details» step. Nothing here touches storage, the URL or the
@@ -82,4 +83,5 @@ export function toggleBusinessAddon(key: string): void {
 export function resetBusinessCoverage(): void {
   coverage = [...DEFAULT_COVERAGE];
   addons = [];
+  resetBusinessCover();
 }

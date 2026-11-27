@@ -1,0 +1,8 @@
+{
+ "chain": [
+  "DIV.ds-tooltip__header text-small-medium",
+  "DIV.ds-tooltip__inner",
+  "DIV.ds-tooltip__container ds-tooltip__container--top"
+ ],
+ "html": "<div data-v-7def5537=\"\" class=\"ds-tooltip__header text-small-medium\">How to calculate loss ratio</div>"
+}

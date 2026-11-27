@@ -13,6 +13,7 @@ import {
   businessCoverageDetails,
 } from "./business/coverage-data";
 import { installBusinessCoverage } from "./business/coverage";
+import { installBusinessCover } from "./business/cover";
 import { installBusinessDetails } from "./business/details";
 import { seedBusinessDetailsDraft } from "./business/details-store";
 
@@ -635,9 +636,13 @@ export function installBusinessControls(
     ? root
     : root.querySelector<HTMLElement>(detailsSelector);
   if (details) {
-    const detailsCleanup = details.dataset.businessStep
-      ? installBusinessCoverage(details, context)
-      : installBusinessDetails(details, context);
+    const detailsStep = details.dataset.businessStep;
+    const detailsCleanup =
+      detailsStep === "cover" || detailsStep === "result"
+        ? installBusinessCover(details, context)
+        : detailsStep
+          ? installBusinessCoverage(details, context)
+          : installBusinessDetails(details, context);
     installedRoots.set(root, detailsCleanup);
     return () => {
       detailsCleanup();

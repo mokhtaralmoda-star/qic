@@ -5,6 +5,7 @@ import {
   resetBusinessCoverage,
   saveBusinessDetailsDraft,
 } from "./details-store";
+import { setBusinessLeadMode } from "./cover-store";
 
 /**
  * Local copy of the English-only «Company details» step of the business
@@ -50,7 +51,7 @@ const MONTHS = [
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const CHECK_SVG =
   '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" style="display: inline-block; min-width: 24px; min-height: 24px;" viewBox="0 0 24 24" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M18.2071 7.29289C18.5976 7.68342 18.5976 8.31658 18.2071 8.70711L11.2071 15.7071C10.8166 16.0976 10.1834 16.0976 9.79289 15.7071L5.79289 11.7071C5.40237 11.3166 5.40237 10.6834 5.79289 10.2929C6.18342 9.90237 6.81658 9.90237 7.20711 10.2929L10.5 13.5858L16.7929 7.29289C17.1834 6.90237 17.8166 6.90237 18.2071 7.29289Z" fill="var(--colorIcnSrfAction)"></path></svg>';
-const CHECKBOX_SVG =
+export const CHECKBOX_SVG =
   '<svg data-v-5ddfac09="" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" width="12" height="12" class="" style="display: inline-block; min-width: 12px; min-height: 12px;"><path fill-rule="evenodd" clip-rule="evenodd" d="M18.2071 7.29289C18.5976 7.68342 18.5976 8.31658 18.2071 8.70711L11.2071 15.7071C10.8166 16.0976 10.1834 16.0976 9.79289 15.7071L5.79289 11.7071C5.40237 11.3166 5.40237 10.6834 5.79289 10.2929C6.18342 9.90237 6.81658 9.90237 7.20711 10.2929L10.5 13.5858L16.7929 7.29289C17.1834 6.90237 17.8166 6.90237 18.2071 7.29289Z" fill="var(--colorIcnCheckboxOnHover)"></path></svg>';
 const CHEVRON_LEFT =
   '<svg data-v-58b4563f="" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" style="display: inline-block; min-width: 24px; min-height: 24px;" viewBox="0 0 24 24" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M15.7071 5.29289C16.0976 5.68342 16.0976 6.31658 15.7071 6.70711L10.4142 12L15.7071 17.2929C16.0976 17.6834 16.0976 18.3166 15.7071 18.7071C15.3166 19.0976 14.6834 19.0976 14.2929 18.7071L8.29289 12.7071C7.90237 12.3166 7.90237 11.6834 8.29289 11.2929L14.2929 5.29289C14.6834 4.90237 15.3166 4.90237 15.7071 5.29289Z" fill="#1C1C1C"></path></svg>';
@@ -150,21 +151,21 @@ function q<T extends Element>(root: ParentNode, selector: string): T | null {
   return root.querySelector<T>(selector);
 }
 
-function wrapperOf(field: HTMLElement): HTMLElement | null {
+export function wrapperOf(field: HTMLElement): HTMLElement | null {
   return field.closest<HTMLElement>(".ds-base-input__wrapper");
 }
 
-function rootOf(field: HTMLElement): HTMLElement | null {
+export function rootOf(field: HTMLElement): HTMLElement | null {
   return field.closest<HTMLElement>(".ds-base-input");
 }
 
-function syncFilled(field: HTMLInputElement): void {
+export function syncFilled(field: HTMLInputElement): void {
   const filled = field.value.length > 0;
   field.classList.toggle("ds-base-input__field--filled", filled);
   wrapperOf(field)?.classList.toggle("ds-base-input__wrapper--filled", filled);
 }
 
-function clearError(field: HTMLElement): void {
+export function clearError(field: HTMLElement): void {
   const root = rootOf(field);
   if (!root) return;
   root
@@ -177,7 +178,7 @@ function clearError(field: HTMLElement): void {
   field.removeAttribute("aria-invalid");
 }
 
-function setError(field: HTMLElement, message: string): void {
+export function setError(field: HTMLElement, message: string): void {
   clearError(field);
   const root = rootOf(field);
   if (!root) return;
@@ -300,12 +301,16 @@ export function businessCalendarMenuHtml(options: {
   );
 }
 
-function dropdownHtml(selected: string, width: number): string {
+export function businessDropdownHtml(
+  selected: string,
+  width: number,
+  dataTest = "company-details-business-type-select-dropdown"
+): string {
   const options = BUSINESS_TYPE_OPTIONS.map((option, i) => {
     const on = option.en === selected;
     return `<div class="ds-dropdown-option text-small-medium${on ? " ds-dropdown-option--selected" : ""} ds-base-dropdown__option ds-base-dropdown__option--divider" data-test="DropdownOptionQC-${i}" data-value="${option.en}" role="option" aria-selected="${on}" tabindex="-1"><span class="ds-dropdown-option__inner"><!----><!----><!----><span class="ds-dropdown-option__label">${option.en}<!----></span><!----><div class="ds-dropdown-option__end"><!----><!----><div class="ds-dropdown-option__after-text">${on ? CHECK_SVG : '<div class="ds-dropdown-option__icon-placeholder"></div>'}</div></div></span></div>`;
   }).join("");
-  return `<div class="ds-base-dropdown ds-base-dropdown--with-scroll ds-base-select__dropdown" data-test="company-details-business-type-select-dropdown" data-local-business-dropdown="" role="listbox" style="--v2f8120d8: 246px; width: ${width}px; position: absolute; z-index: 10000; inset-inline-start: 0px;"><div class="ds-base-dropdown__inner">${options}</div></div>`;
+  return `<div class="ds-base-dropdown ds-base-dropdown--with-scroll ds-base-select__dropdown" data-test="${dataTest}" data-local-business-dropdown="" role="listbox" style="--v2f8120d8: 246px; width: ${width}px; position: absolute; z-index: 10000; inset-inline-start: 0px;"><div class="ds-base-dropdown__inner">${options}</div></div>`;
 }
 
 export function installBusinessDetails(
@@ -556,7 +561,10 @@ export function installBusinessDetails(
     const wrap = wrapperOf(type);
     const top = (wrap?.offsetTop ?? 0) + (wrap?.offsetHeight ?? 56) + 4;
     const holder = document.createElement("div");
-    holder.innerHTML = dropdownHtml(state.businessType, selectHost.offsetWidth);
+    holder.innerHTML = businessDropdownHtml(
+      state.businessType,
+      selectHost.offsetWidth
+    );
     dropdown = holder.firstElementChild as HTMLElement;
     dropdown.style.top = `${top}px`;
     selectHost.append(dropdown);
@@ -916,9 +924,12 @@ export function installBusinessDetails(
       return;
     }
     if (Number(values.turnover) > BUSINESS_DETAILS_MAX_TURNOVER) {
-      context.onNotice(BUSINESS_DETAILS_NOTICE[context.locale]);
+      // the source sends the company details for a callback and ends the flow
+      setBusinessLeadMode(true);
+      context.navigate(`/${context.locale}/bs-inquiry/coverage/result`);
       return;
     }
+    setBusinessLeadMode(false);
     context.navigate(`/${context.locale}/bs-inquiry/coverage/selection`);
   };
   listen(form, "submit", onSubmit, true);

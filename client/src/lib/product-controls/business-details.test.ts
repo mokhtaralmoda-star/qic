@@ -14,8 +14,20 @@ import {
   BUSINESS_COVERAGE_ITEMS,
   BUSINESS_FALLBACK_COVERAGE,
   businessAddonsFor,
+  businessCoverRoutes,
   businessCoverageFor,
 } from "./business/coverage";
+import {
+  businessLeadMode,
+  businessProperties,
+  emptyBusinessProperty,
+  emptyBusinessSafe,
+  resetBusinessCover,
+  saveBusinessCoverPage,
+  businessCoverPage,
+  setBusinessLeadMode,
+  setBusinessProperties,
+} from "./business/cover-store";
 import {
   BUSINESS_REQUIRED_COVERAGE,
   businessAddonSelection,
@@ -27,6 +39,17 @@ import {
   toggleBusinessCoverage,
 } from "./business/details-store";
 
+const COVER_ROUTES = [
+  "property-all-risks",
+  "cybersecurity",
+  "third-party-liability",
+  "business-interruption",
+  "money-insurance",
+  "fidelity-guarantee",
+  "group-personal-accident",
+  "workmen-compensation",
+  "other",
+];
 const read = (path: string) => readFileSync(resolve(__dirname, path), "utf8");
 const captures: Array<Record<string, string>> = JSON.parse(
   read("../original-flow-pages.json")
@@ -169,11 +192,100 @@ describe("business flow capture chain", () => {
         expect(paths).toContain(`/${locale}/${route}`);
   });
   it("embeds no personal sample values in the templates", () => {
-    for (const name of ["details", "coverage-selection", "coverage-addons"])
+    for (const name of [
+      "details",
+      "coverage-selection",
+      "coverage-addons",
+      "result",
+      ...COVER_ROUTES.map(route => `cover-${route}`),
+    ])
       for (const locale of ["ar", "en"]) {
         const html = read(`../original-flows/business/${locale}-${name}.html`);
         expect(html).not.toContain("@example.com");
         expect(html).not.toContain("Test Co");
       }
+  });
+});
+
+describe("business cover-details chain and result", () => {
+  it("chains add-ons → every cover page → result in order", () => {
+    for (const locale of ["ar", "en"]) {
+      const get = (route: string) =>
+        captures.find(c => c.locale === locale && c.route === route);
+      const order = [
+        "bs-inquiry/coverage/addons",
+        ...COVER_ROUTES.map(route => `bs-inquiry/coverage/${route}`),
+        "bs-inquiry/coverage/result",
+      ];
+      order.forEach((route, at) => {
+        const capture = get(route);
+        expect(capture, route).toBeTruthy();
+        if (at > 0) expect(capture?.previousRoute).toBe(order[at - 1]);
+        if (at < order.length - 1)
+          expect(capture?.nextRoute).toBe(order[at + 1]);
+      });
+      expect(get("bs-inquiry/coverage/result")?.htmlKey).toBe(
+        `business/${locale}-result.html`
+      );
+    }
+    const manifest = JSON.parse(read("../../../public/manus-routes.json"));
+    const paths = manifest.routes.map((r: { path: string }) => r.path);
+    for (const locale of ["ar", "en"])
+      for (const route of [...COVER_ROUTES, "result"])
+        expect(paths).toContain(`/${locale}/bs-inquiry/coverage/${route}`);
+  });
+  it("marks every cover and result template for the controller", () => {
+    for (const locale of ["ar", "en"]) {
+      for (const route of COVER_ROUTES) {
+        const html = read(
+          `../original-flows/business/${locale}-cover-${route}.html`
+        );
+        expect(html).toContain('data-business-step="cover"');
+        expect(html).toContain(`data-business-cover="${route}"`);
+        expect(html).toContain("data-local-cover-list");
+      }
+      const result = read(`../original-flows/business/${locale}-result.html`);
+      expect(result).toContain('data-business-step="result"');
+      expect(result).toContain("We got your info!");
+      expect(result).toContain("Call 8 000 742");
+    }
+    const property = read(
+      "../original-flows/business/en-cover-property-all-risks.html"
+    );
+    for (const name of ["form", "row", "header", "removebar", "stock", "other"])
+      expect(property).toContain(`data-local-tpl="${name}"`);
+    expect(property).toContain("property-other-item-description-input-0");
+  });
+  it("lists the unique cover pages of the selected covers in master order", () => {
+    seedBusinessDetailsDraft({ businessType: "Contractors" });
+    resetBusinessDetailsDraft();
+    seedBusinessDetailsDraft({ businessType: "Contractors" });
+    const routes = businessCoverRoutes();
+    expect(routes[0]).toBe("property-all-risks");
+    expect(new Set(routes).size).toBe(routes.length);
+    toggleBusinessCoverage("machinery");
+    toggleBusinessCoverage("electronic");
+    const withOther = businessCoverRoutes();
+    expect(withOther.filter(route => route === "other")).toHaveLength(
+      businessCoverRoutes().includes("other") ? 1 : 0
+    );
+  });
+  it("keeps cover drafts in RAM and resets with the coverage selection", () => {
+    saveBusinessCoverPage("cybersecurity", {
+      fields: {},
+      radios: { a: "no" },
+      checks: {},
+    });
+    expect(businessCoverPage("cybersecurity")?.radios.a).toBe("no");
+    setBusinessProperties([emptyBusinessProperty("Offices")]);
+    expect(businessProperties()).toHaveLength(1);
+    expect(emptyBusinessProperty("Offices").fire).toHaveLength(8);
+    expect(emptyBusinessSafe().different).toBe(false);
+    setBusinessLeadMode(true);
+    expect(businessLeadMode()).toBe(true);
+    resetBusinessCover();
+    expect(businessCoverPage("cybersecurity")).toBeNull();
+    expect(businessProperties()).toHaveLength(0);
+    expect(businessLeadMode()).toBe(false);
   });
 });

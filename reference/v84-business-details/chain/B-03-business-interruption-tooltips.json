@@ -1,0 +1,9 @@
+[
+ {
+  "i": 0,
+  "label": "Indemnity period required, Months",
+  "html": "<div data-v-7def5537=\"\" data-v-8d0740c3=\"\" class=\"ds-tooltip__container ds-tooltip__container--top\" style=\"--v66c5616d: var(--colorBgSrfPrimary); --v2b80272a: 360px; --v7b8f320a: var(--colorTxtSrfPrimary); --e3b7846a: var(--colorTxtSrfSecondary); top: 299.5px; inset-inline-start: 659px;\"><div data-v-7def5537=\"\" class=\"ds-tooltip__inner\"><div data-v-7def5537=\"\" class=\"ds-tooltip__header text-small-medium\">How long should we cover your lost income after a disaster? For instance, 12 months for a quick recovery, or 24 months for a slower recovery</div><!----></div><div data-v-7def5537=\"\" class=\"ds-tooltip__arrow\"></div></div>",
+  "text": "How long should we cover your lost income after a disaster? For instance, 12 months for a quick recovery, or 24 months for a slower recovery",
+  "style": "--v66c5616d: var(--colorBgSrfPrimary); --v2b80272a: 360px; --v7b8f320a: var(--colorTxtSrfPrimary); --e3b7846a: var(--colorTxtSrfSecondary); top: 299.5px; inset-inline-start: 659px;"
+ }
+]

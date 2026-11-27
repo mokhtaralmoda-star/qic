@@ -828,3 +828,8 @@
 - Cards/add-ons per business type captured from the source (Shops/Restaurants 10, Offices/Schools 11, Contractors 11+plant, Garages 4, Saloons/Gyms 8, Clinics 10; add-ons per type). Unknown type -> 4 cards.
 - Add-ons Continue -> local notice (Cover details pages captured by the user screenshots: property-all-risks, cybersecurity, third-party-liability, workmen-compensation, result; not built yet).
 - Fix: restoreField maxLength -1 crash when leaving the landing.
+
+## v85 (2026-11-27) — business shield: cover-details pages + result
+- Added the 9 original cover-detail pages (property-all-risks, cybersecurity, third-party-liability, business-interruption, money-insurance, fidelity-guarantee, group-personal-accident, workmen-compensation, other) and the result page «We got your info!» in ar+en (original is English-only), chained addons → covers (per selected covers, master order) → result. Turnover > 20M goes straight to result.
+- Controller business/cover.ts (RAM only): formats, required/optional rules, accident Yes block, property add/save/edit/remove, safes, tooltips, downloads, fidelity limit rule, spinner on last Continue (no send).
+- Registered 20 captures/routes (register3.py); counts 150/214; tests 935 pass.

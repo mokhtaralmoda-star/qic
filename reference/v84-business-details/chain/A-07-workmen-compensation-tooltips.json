@@ -1,0 +1,9 @@
+[
+ {
+  "i": 0,
+  "label": "Estimated annual payroll, QAR",
+  "html": "<div data-v-7def5537=\"\" data-v-8d0740c3=\"\" class=\"ds-tooltip__container ds-tooltip__container--top\" style=\"--v66c5616d: var(--colorBgSrfPrimary); --v2b80272a: 360px; --v7b8f320a: var(--colorTxtSrfPrimary); --e3b7846a: var(--colorTxtSrfSecondary); top: 287.5px; inset-inline-start: 296px;\"><div data-v-7def5537=\"\" class=\"ds-tooltip__inner\"><div data-v-7def5537=\"\" class=\"ds-tooltip__header text-small-medium\">Estimated annual salary budget for all employees</div><!----></div><div data-v-7def5537=\"\" class=\"ds-tooltip__arrow\"></div></div>",
+  "text": "Estimated annual salary budget for all employees",
+  "style": "--v66c5616d: var(--colorBgSrfPrimary); --v2b80272a: 360px; --v7b8f320a: var(--colorTxtSrfPrimary); --e3b7846a: var(--colorTxtSrfSecondary); top: 287.5px; inset-inline-start: 296px;"
+ }
+]
