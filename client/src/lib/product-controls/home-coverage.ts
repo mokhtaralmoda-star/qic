@@ -2,6 +2,7 @@ import type { ProductControlContext as FullContext } from "./types";
 import { HOME_COVERAGE_ICON_PATHS } from "./home-coverage-icons";
 import {
   HOME_ABOUT_PROPERTY_ROUTE,
+  HOME_OWNER_PROPERTY_ROUTE,
   HOME_PROPERTY_ROOT_SELECTOR,
   HOME_TENANT_COVERAGE_ROUTE,
   HOME_TENANT_QUOTE_ROUTE,
@@ -114,7 +115,9 @@ const GUESTS_LIMIT: Record<HomeCoverageType, number> = {
 /* RAM state                                                           */
 /* ------------------------------------------------------------------ */
 
-export type HomeBelongingCode = typeof HOME_ACCIDENTAL_CODE | typeof HOME_ITEMS_CODE;
+export type HomeBelongingCode =
+  | typeof HOME_ACCIDENTAL_CODE
+  | typeof HOME_ITEMS_CODE;
 export type HomeBelongingItem = {
   id: number;
   code: HomeBelongingCode;
@@ -223,7 +226,9 @@ export function homeBasePremium(cost: number, type: HomeCoverageType): number {
   return next?.premium[type] || 0;
 }
 export function homeItemsBandPrice(sum: number): number {
-  return ITEMS_BANDS.find(band => band.min <= sum && sum <= band.max)?.premium || 0;
+  return (
+    ITEMS_BANDS.find(band => band.min <= sum && sum <= band.max)?.premium || 0
+  );
 }
 function levelPrice(levels: Level[], limit: number | null): number {
   return levels.find(level => level.coverageLimit === limit)?.premium ?? 0;
@@ -297,7 +302,9 @@ export function homeCoveragePricing(
   };
   const spouseInjury = {
     fromPrice: HOME_SPOUSE_LEVELS[0].premium,
-    addedPrice: s.withSpouse ? levelPrice(HOME_SPOUSE_LEVELS, s.spouseLimit) : 0,
+    addedPrice: s.withSpouse
+      ? levelPrice(HOME_SPOUSE_LEVELS, s.spouseLimit)
+      : 0,
     coverageSum: s.spouseLimit ?? HOME_SPOUSE_LEVELS[0].coverageLimit,
     visible: true,
   };
@@ -312,7 +319,8 @@ export function homeCoveragePricing(
   const domesticStaffInjury = {
     fromPrice: HOME_DOMESTIC_LEVELS[0].premium,
     addedPrice: s.withDomestic
-      ? levelPrice(HOME_DOMESTIC_LEVELS, s.domesticLimit) * (s.countWorkers ?? 1)
+      ? levelPrice(HOME_DOMESTIC_LEVELS, s.domesticLimit) *
+        (s.countWorkers ?? 1)
       : 0,
     coverageSum: s.domesticLimit ?? HOME_DOMESTIC_LEVELS[0].coverageLimit,
     visible: true,
@@ -412,7 +420,8 @@ const TEXT = {
     fill: "املأ الخانة",
     qid11: "يجب أن يتكون من 11 رقم",
     qid23: "يجب أن يبدأ بالرقم 2 أو 3",
-    itemsInfo: (limit: string) => `يمكنك تأمين أغراضك بمبلغ يصل إلى ${limit} ر.ق`,
+    itemsInfo: (limit: string) =>
+      `يمكنك تأمين أغراضك بمبلغ يصل إلى ${limit} ر.ق`,
     addItem: "إضافة غرض",
     // Source string uses {amount} while the view passes {limit}: renders empty.
     maxValue: (_limit: string) => "الحد الأقصى هو  ر.ق",
@@ -495,7 +504,8 @@ const TEXT = {
     fill: "Fill in the field",
     qid11: "It has to consist of 11 digits",
     qid23: "It has to start with 2 or 3",
-    itemsInfo: (limit: string) => `You can insure your items for up to QAR ${limit}`,
+    itemsInfo: (limit: string) =>
+      `You can insure your items for up to QAR ${limit}`,
     addItem: "Add item",
     maxValue: (limit: string) => `The maximum value is QAR\u00A0${limit}`,
     itemSubtitle: (category: string, amount: string) =>
@@ -514,7 +524,13 @@ const TEXT = {
       `The total value of selected items can’t exceed QAR ${limit}. Try lowering their value or picking fewer items`,
     removeItemConfirm: "Remove the item?",
     deleteItem: "Remove",
-    itemTypes: ["Fancy items", "Kitchen appliances", "Furniture", "Electronics", "Others"],
+    itemTypes: [
+      "Fancy items",
+      "Kitchen appliances",
+      "Furniture",
+      "Electronics",
+      "Others",
+    ],
     cyberTooltip:
       "Excess: USD 100. Claims under USD 100 aren't covered. For larger claims, USD 100 comes off the total",
     continueNotice:
@@ -637,7 +653,9 @@ function modalShell(o: ModalShell): string {
     `<div ${S.modal}="" class="ds-modal ds-modal--center${rtl} ${o.cls}"><div ${S.modal}="" class="ds-modal__backdrop"></div><div ${S.modal}="" class="ds-modal__inner"><div ${S.modal}="" class="ds-modal__root"><!---->` +
     `<div ${S.modal}="" class="ds-modal__header">${o.beforeTitle ?? ""}<div ${S.modal}="" class="ds-modal__header-title heading-4">${o.title}</div>${o.afterTitle ?? ""}<!----></div>` +
     `<div ${S.modal}="" class="ds-modal__content">${o.content}</div>` +
-    (o.footer ? `<div ${S.modal}="" class="ds-modal__footer">${o.footer}</div>` : "<!---->") +
+    (o.footer
+      ? `<div ${S.modal}="" class="ds-modal__footer">${o.footer}</div>`
+      : "<!---->") +
     `</div><button ${S.modal}="" class="ds-modal__close-btn">${closeIcon()}</button></div></div>`
   );
 }
@@ -775,7 +793,9 @@ export function homeInjuryPopupHtml(
           variant: "ghost",
           cls: "popup-footer__remove",
           dataTest: "injury-popup-remove",
-          icon: homeCoverageIcon("delete-bin", 24, "#6568F4", { scope: S.button }),
+          icon: homeCoverageIcon("delete-bin", 24, "#6568F4", {
+            scope: S.button,
+          }),
           text: t.removeAddon,
         })
       : "<!---->") +
@@ -912,7 +932,9 @@ export function homeDomesticListHtml(
           variant: "ghost",
           cls: "domestic-staff__footer-remove",
           dataTest: "domestic-staff-remove-addon",
-          icon: homeCoverageIcon("delete-bin", 24, "#6568F4", { scope: S.button }),
+          icon: homeCoverageIcon("delete-bin", 24, "#6568F4", {
+            scope: S.button,
+          }),
           text: t.removeAddon,
         }) +
           button({
@@ -1135,7 +1157,10 @@ export function homeDomesticFormHtml(
 
 /* Belongings popup --------------------------------------------------- */
 
-export function homeBelongingsLimit(cost: number, code: HomeBelongingCode): number {
+export function homeBelongingsLimit(
+  cost: number,
+  code: HomeBelongingCode
+): number {
   return cost * (code === HOME_ACCIDENTAL_CODE ? ACCIDENTAL_RATE : ITEMS_RATE);
 }
 
@@ -1172,7 +1197,11 @@ export function homeBelongingsListHtml(
                     S.belongings,
                     "remove-window__actions",
                     {},
-                    button({ parent: S.belongings, size: "small", text: t.cancel }) +
+                    button({
+                      parent: S.belongings,
+                      size: "small",
+                      text: t.cancel,
+                    }) +
                       button({
                         parent: S.belongings,
                         size: "small",
@@ -1246,7 +1275,9 @@ export function homeBelongingsListHtml(
               variant: "ghost",
               cls: "belongings-footer__remove",
               dataTest: "belongings-popup-remove",
-              icon: homeCoverageIcon("delete-bin", 24, "#6568F4", { scope: S.button }),
+              icon: homeCoverageIcon("delete-bin", 24, "#6568F4", {
+                scope: S.button,
+              }),
               text: t.removeAddon,
             })
           : "<!---->") +
@@ -1350,7 +1381,12 @@ export function homeItemFormHtml(
       : "<!---->");
   const content =
     `<div ${S.form}="" ${S.belongings}="" class="belongings-form">` +
-    ot(S.form, "belongings-form__inputs", { column: true, gap: "var(--spacing-6)" }, inputs) +
+    ot(
+      S.form,
+      "belongings-form__inputs",
+      { column: true, gap: "var(--spacing-6)" },
+      inputs
+    ) +
     button({
       parent: S.form,
       dataTest: "belongings-item-submit",
@@ -1466,7 +1502,9 @@ export function homeCoverageCalendarHtml(o: {
   arrowLeft: string;
 }): string {
   const today = startOfDay(o.today);
-  const month = (o.locale === "ar" ? AR_MONTHS : EN_MONTHS)[o.cursor.getMonth()];
+  const month = (o.locale === "ar" ? AR_MONTHS : EN_MONTHS)[
+    o.cursor.getMonth()
+  ];
   const year = o.cursor.getFullYear();
   const prevDisabled = !!o.min && monthIndex(o.cursor) <= monthIndex(o.min);
   const nextDisabled = !!o.max && monthIndex(o.cursor) >= monthIndex(o.max);
@@ -1477,7 +1515,8 @@ export function homeCoverageCalendarHtml(o: {
     const id = `dp-${isoDate(date)}`;
     if (date.getMonth() !== o.cursor.getMonth())
       return `<div id="${id}" role="gridcell" class="dp__calendar_item" data-test-id="${id}"><div class="dp__cell_inner"><!----><!----><!----><!----></div></div>`;
-    const timing = date < today ? " dp--past" : date > today ? " dp--future" : "";
+    const timing =
+      date < today ? " dp--past" : date > today ? " dp--future" : "";
     const disabled = (!!o.min && date < o.min) || (!!o.max && date > o.max);
     let attrs = "";
     let inner = "dp__cell_inner";
@@ -1544,7 +1583,9 @@ export function homeCarouselControlsHtml(locale: Locale): string {
   const prev = locale === "ar" ? "chevron-right" : "chevron-left";
   const next = locale === "ar" ? "chevron-left" : "chevron-right";
   const icon = (name: string) =>
-    homeCoverageIcon(name, 20, "var(--colorIcnSrfPrimary)", { scope: S.carousel });
+    homeCoverageIcon(name, 20, "var(--colorIcnSrfPrimary)", {
+      scope: S.carousel,
+    });
   return `<div ${S.carousel}="" class="addon-carousel__controls"><button ${S.carousel}="" type="button" class="addon-carousel__btn" aria-label="${t.back}">${icon(prev)}</button><button ${S.carousel}="" type="button" class="addon-carousel__btn" aria-label="${t.next}">${icon(next)}</button></div>`;
 }
 
@@ -1612,7 +1653,8 @@ function addonCountBadge(
     return n ? (n > 1 ? t.workers(n) : t.oneWorker) : "";
   }
   if (id === "accidental_damage" || id === "items_you_carry") {
-    const code = id === "accidental_damage" ? HOME_ACCIDENTAL_CODE : HOME_ITEMS_CODE;
+    const code =
+      id === "accidental_damage" ? HOME_ACCIDENTAL_CODE : HOME_ITEMS_CODE;
     const n = s.items.filter(item => item.code === code).length;
     return n ? (n > 1 ? t.items(n) : t.oneItem) : "";
   }
@@ -1631,7 +1673,8 @@ export function homeAddonFooterHtml(
   const coverage = selected
     ? t.coverageBadge(formatHomeAmount(addonPricing(pricing, id).coverageSum))
     : "";
-  const badgeCls = "ds-base-badge--neutral ds-base-badge--medium ds-base-badge--rounded";
+  const badgeCls =
+    "ds-base-badge--neutral ds-base-badge--medium ds-base-badge--rounded";
   const badges =
     selected && (coverage || count)
       ? ot(
@@ -1643,10 +1686,24 @@ export function homeAddonFooterHtml(
         )
       : "<!---->";
   const action = !selected
-    ? { kind: "select", icon: homeCoverageIcon("add-circle", 20, "#FFFFFF", { scope: S.card }), text: t.select }
+    ? {
+        kind: "select",
+        icon: homeCoverageIcon("add-circle", 20, "#FFFFFF", { scope: S.card }),
+        text: t.select,
+      }
     : REMOVABLE.includes(id)
-      ? { kind: "remove", icon: homeCoverageIcon("delete-bin", 20, "#FFFFFF", { scope: S.card }), text: t.remove }
-      : { kind: "edit", icon: homeCoverageIcon("edit", 16, "#FFFFFF", { scope: S.card }), text: t.edit };
+      ? {
+          kind: "remove",
+          icon: homeCoverageIcon("delete-bin", 20, "#FFFFFF", {
+            scope: S.card,
+          }),
+          text: t.remove,
+        }
+      : {
+          kind: "edit",
+          icon: homeCoverageIcon("edit", 16, "#FFFFFF", { scope: S.card }),
+          text: t.edit,
+        };
   return (
     `<div ${S.card}="" class="ds-wrapper addon-card__footer${count ? " addon-card__footer--with-count-badge" : ""}" style="gap: var(--spacing-3); display: flex;">` +
     badges +
@@ -1662,7 +1719,9 @@ export function homeAddonCornerText(
 ): string {
   const t = texts(locale);
   const p = addonPricing(pricing, id);
-  return addonSelected(s, id) ? t.priceAdd(p.addedPrice) : t.priceFrom(p.fromPrice);
+  return addonSelected(s, id)
+    ? t.priceAdd(p.addedPrice)
+    : t.priceFrom(p.fromPrice);
 }
 
 /* ------------------------------------------------------------------ */
@@ -1680,7 +1739,9 @@ function parseFragment(doc: Document, html: string): HTMLElement {
 
 function setInputError(input: HTMLInputElement, message: string | null): void {
   const container = input.closest<HTMLElement>(".ds-base-input");
-  const wrapper = container?.querySelector<HTMLElement>(".ds-base-input__wrapper");
+  const wrapper = container?.querySelector<HTMLElement>(
+    ".ds-base-input__wrapper"
+  );
   if (!container || !wrapper) return;
   const label = wrapper.querySelector(".ds-base-input__label");
   wrapper.classList.toggle("ds-base-input__wrapper--error", !!message);
@@ -1689,7 +1750,8 @@ function setInputError(input: HTMLInputElement, message: string | null): void {
     child.classList.contains("ds-errors-list")
   );
   if (!message) {
-    if (existing) existing.replaceWith(container.ownerDocument.createComment(""));
+    if (existing)
+      existing.replaceWith(container.ownerDocument.createComment(""));
     return;
   }
   if (existing) {
@@ -1710,7 +1772,10 @@ export function sanitizeHomeWorkerName(value: string): string {
     .join("");
 }
 function formatValueInput(value: string): string {
-  return value.replace(/\D/g, "").slice(0, 11).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return value
+    .replace(/\D/g, "")
+    .slice(0, 11)
+    .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 }
 /** Manual date entry `dd/mm/yyyy`. */
 export function parseHomeTypedDate(value: string): Date | null {
@@ -1720,7 +1785,11 @@ export function parseHomeTypedDate(value: string): Date | null {
   const month = Number(match[2]) - 1;
   const year = Number(match[3]);
   const date = new Date(year, month, day);
-  if (date.getFullYear() !== year || date.getMonth() !== month || date.getDate() !== day)
+  if (
+    date.getFullYear() !== year ||
+    date.getMonth() !== month ||
+    date.getDate() !== day
+  )
     return null;
   return date;
 }
@@ -1730,7 +1799,14 @@ export function parseHomeTypedDate(value: string): Date | null {
 /* ------------------------------------------------------------------ */
 
 type ModalState =
-  | { kind: "injury"; injury: HomeInjuryKind; limit: number; count: number; el: HTMLElement; slot: number }
+  | {
+      kind: "injury";
+      injury: HomeInjuryKind;
+      limit: number;
+      count: number;
+      el: HTMLElement;
+      slot: number;
+    }
   | {
       kind: "domestic";
       view: HomeDomesticView;
@@ -1778,7 +1854,15 @@ export function installHomeCoverage(
   const win = doc.defaultView ?? window;
   const snapshot = homePropertyStoreSnapshot();
   const costText = snapshot.cost || CAPTURED_COST;
-  const cost = costNumber(costText);
+  // Owner (user-requested route): priced like the tenant table, capped at
+  // the table maximum because the source has no owner quote.
+  const isOwner = snapshot.role === "owner";
+  const cost = isOwner
+    ? Math.min(costNumber(costText), TENANT_OVERLIMIT)
+    : costNumber(costText);
+  const backRoute = isOwner
+    ? HOME_OWNER_PROPERTY_ROUTE
+    : HOME_ABOUT_PROPERTY_ROUTE;
   const startDate = snapshot.policyDate ?? startOfDay(new Date());
   const cleanups: Cleanup[] = [];
   const timers = new Set<number>();
@@ -1797,22 +1881,35 @@ export function installHomeCoverage(
   const details = main.querySelector<HTMLElement>(".insurance-details");
   if (!details) return () => {};
   const slots: Comment[] = [];
-  for (let node = details.nextSibling; node && slots.length < 7; node = node.nextSibling)
+  for (
+    let node = details.nextSibling;
+    node && slots.length < 7;
+    node = node.nextSibling
+  )
     if (node.nodeType === 8) slots.push(node as Comment);
 
   /* ---------------- static references ---------------- */
-  const moneyEl = details.querySelector<HTMLElement>(".insurance-details__discount-price");
+  const moneyEl = details.querySelector<HTMLElement>(
+    ".insurance-details__discount-price"
+  );
   const moneyPrefix = (moneyEl?.textContent ?? "").replace(/[\d,]+\s*$/, "");
   const money = (value: number) => `${moneyPrefix}${formatHomeAmount(value)}`;
   const cells = Array.from(
-    details.querySelectorAll<HTMLElement>(".insurance-details__price .ds-cell__value")
+    details.querySelectorAll<HTMLElement>(
+      ".insurance-details__price .ds-cell__value"
+    )
   );
   const addonsCell = cells[2];
   const addonsCta = addonsCell?.innerHTML ?? "";
-  const coverageCards = Array.from(main.querySelectorAll<HTMLElement>(".coverage-card"));
+  const coverageCards = Array.from(
+    main.querySelectorAll<HTMLElement>(".coverage-card")
+  );
   const cardByIcon = (name: string) =>
     coverageCards.find(card =>
-      card.querySelector<HTMLImageElement>(".coverage-card__icon")?.getAttribute("src")?.endsWith(`/${name}.svg`)
+      card
+        .querySelector<HTMLImageElement>(".coverage-card__icon")
+        ?.getAttribute("src")
+        ?.endsWith(`/${name}.svg`)
     );
   const policyholderCard = cardByIcon("policyholder-injury");
   const policyholderEdit = policyholderCard?.querySelector<HTMLElement>(
@@ -1824,7 +1921,9 @@ export function installHomeCoverage(
     doc,
     `<div ${S.coverageCard}="" class="coverage-card__corner-badge text-medium"></div>`
   );
-  const tabs = Array.from(main.querySelectorAll<HTMLElement>('[data-test^="coverage-tabs-"]'));
+  const tabs = Array.from(
+    main.querySelectorAll<HTMLElement>('[data-test^="coverage-tabs-"]')
+  );
 
   const cardFor = (id: HomeAddonId) =>
     main
@@ -1834,10 +1933,12 @@ export function installHomeCoverage(
   let itemsCard: HTMLElement | null = null;
   if (accidentalCard) {
     itemsCard = accidentalCard.cloneNode(true) as HTMLElement;
-    itemsCard.querySelector(".addon-card__icon")?.setAttribute(
-      "src",
-      "https://webcdn.static.qic.online/qatar/home/images/item.svg"
-    );
+    itemsCard
+      .querySelector(".addon-card__icon")
+      ?.setAttribute(
+        "src",
+        "https://webcdn.static.qic.online/qatar/home/images/item.svg"
+      );
     const title = itemsCard.querySelector(".addon-card__title");
     if (title) title.textContent = t.itemsTitle;
     const desc = itemsCard.querySelector(".addon-card__desc");
@@ -1882,27 +1983,43 @@ export function installHomeCoverage(
   const renderPage = () => {
     const pricing = pricingNow();
     tabs.forEach((tab, index) =>
-      tab.classList.toggle("ds-tab--active", HOME_COVERAGE_TYPES[index] === state.coverageType)
+      tab.classList.toggle(
+        "ds-tab--active",
+        HOME_COVERAGE_TYPES[index] === state.coverageType
+      )
     );
     const setBadge = (card: HTMLElement | undefined, value: string) => {
-      const span = card?.querySelector(".coverage-card__footer .ds-base-badge__text");
+      const span = card?.querySelector(
+        ".coverage-card__footer .ds-base-badge__text"
+      );
       if (span && span.textContent !== value) span.textContent = value;
     };
-    setBadge(cardByIcon("vase"), t.coverageBadge(costText));
-    setBadge(cardByIcon("temporary-stay"), t.coverageBadge(formatHomeAmount(Math.round(cost * 0.2))));
-    setBadge(cardByIcon("guest-belongings"), t.coverageBadge(formatHomeAmount(GUESTS_LIMIT[state.coverageType])));
-    setBadge(policyholderCard, t.coverageBadge(formatHomeAmount(resolvedPabSelfLimit(state))));
+    setBadge(cardByIcon("vase"), t.coverageBadge(formatHomeAmount(cost)));
+    setBadge(
+      cardByIcon("temporary-stay"),
+      t.coverageBadge(formatHomeAmount(Math.round(cost * 0.2)))
+    );
+    setBadge(
+      cardByIcon("guest-belongings"),
+      t.coverageBadge(formatHomeAmount(GUESTS_LIMIT[state.coverageType]))
+    );
+    setBadge(
+      policyholderCard,
+      t.coverageBadge(formatHomeAmount(resolvedPabSelfLimit(state)))
+    );
     if (policyholderCard) {
       const added = pricing.policyholderInjury.addedPrice;
       if (added > 0) {
         policyholderCorner.textContent = t.priceAdd(added);
-        if (policyholderCornerSlot?.parentNode) policyholderCornerSlot.replaceWith(policyholderCorner);
+        if (policyholderCornerSlot?.parentNode)
+          policyholderCornerSlot.replaceWith(policyholderCorner);
       } else if (policyholderCorner.parentNode && policyholderCornerSlot) {
         policyholderCorner.replaceWith(policyholderCornerSlot);
       }
       if (policyholderEdit) {
         if (pricing.policyholderInjury.visible) {
-          if (policyholderEditSlot.parentNode) policyholderEditSlot.replaceWith(policyholderEdit);
+          if (policyholderEditSlot.parentNode)
+            policyholderEditSlot.replaceWith(policyholderEdit);
         } else if (policyholderEdit.parentNode) {
           policyholderEdit.replaceWith(policyholderEditSlot);
         }
@@ -1920,10 +2037,12 @@ export function installHomeCoverage(
       card.className = `addon-card${selected ? " addon-card--selected" : ""}`;
       const corner = card.querySelector(".addon-card__corner-badge");
       const cornerText = homeAddonCornerText(locale, id, state, pricing);
-      if (corner && corner.textContent !== cornerText) corner.textContent = cornerText;
+      if (corner && corner.textContent !== cornerText)
+        corner.textContent = cornerText;
       const footer = card.querySelector(".addon-card__footer");
       const html = homeAddonFooterHtml(locale, id, state, pricing);
-      if (footer && footer.outerHTML !== html) footer.replaceWith(parseFragment(doc, html));
+      if (footer && footer.outerHTML !== html)
+        footer.replaceWith(parseFragment(doc, html));
     });
     if (moneyEl) moneyEl.textContent = money(pricing.total);
     if (cells[0])
@@ -1941,19 +2060,31 @@ export function installHomeCoverage(
   };
 
   /* ---------------- carousels ---------------- */
-  type Carousel = { update: () => void; move: (delta: number) => void; root: HTMLElement };
+  type Carousel = {
+    update: () => void;
+    move: (delta: number) => void;
+    root: HTMLElement;
+  };
   const carousels: Carousel[] = [];
-  const ResizeObserverCtor = (win as unknown as { ResizeObserver?: typeof ResizeObserver }).ResizeObserver;
+  const ResizeObserverCtor = (
+    win as unknown as { ResizeObserver?: typeof ResizeObserver }
+  ).ResizeObserver;
   main.querySelectorAll<HTMLElement>(".addon-carousel").forEach(root => {
     const header = root.querySelector<HTMLElement>(".addon-carousel__header");
     const viewport = root.querySelector<HTMLElement>(".ds-carousel__viewport");
-    const container = root.querySelector<HTMLElement>(".ds-carousel__container");
+    const container = root.querySelector<HTMLElement>(
+      ".ds-carousel__container"
+    );
     if (!header || !viewport || !container) return;
     const controlsSlot = doc.createComment("");
-    let controls = header.querySelector<HTMLElement>(".addon-carousel__controls");
+    let controls = header.querySelector<HTMLElement>(
+      ".addon-carousel__controls"
+    );
     if (!controls) {
       controls = parseFragment(doc, homeCarouselControlsHtml(locale));
-      const comment = Array.from(header.childNodes).find(node => node.nodeType === 8);
+      const comment = Array.from(header.childNodes).find(
+        node => node.nodeType === 8
+      );
       if (comment) comment.replaceWith(controlsSlot);
       else header.append(controlsSlot);
     }
@@ -1979,7 +2110,10 @@ export function installHomeCoverage(
         const rect = slide.getBoundingClientRect();
         const pos = Math.min(
           max,
-          Math.max(0, locale === "ar" ? first.right - rect.right : rect.left - first.left)
+          Math.max(
+            0,
+            locale === "ar" ? first.right - rect.right : rect.left - first.left
+          )
         );
         if (!list.some(value => Math.abs(value - pos) < 1)) list.push(pos);
       });
@@ -2010,8 +2144,10 @@ export function installHomeCoverage(
     };
     const update = () => {
       const overflow = container.scrollWidth > viewport.clientWidth + 1;
-      if (overflow && !controlsEl.parentNode) controlsSlot.replaceWith(controlsEl);
-      if (!overflow && controlsEl.parentNode) controlsEl.replaceWith(controlsSlot);
+      if (overflow && !controlsEl.parentNode)
+        controlsSlot.replaceWith(controlsEl);
+      if (!overflow && controlsEl.parentNode)
+        controlsEl.replaceWith(controlsSlot);
       const list = snaps();
       if (!overflow) {
         index = 0;
@@ -2028,10 +2164,16 @@ export function installHomeCoverage(
       }
     };
     // Drag (Embla-style) with snap.
-    let drag: { x: number; start: number; moved: boolean; id: number } | null = null;
+    let drag: { x: number; start: number; moved: boolean; id: number } | null =
+      null;
     listen(viewport, "pointerdown", (event: PointerEvent) => {
       if (event.button !== 0 || !controlsEl.parentNode) return;
-      drag = { x: event.clientX, start: offset, moved: false, id: event.pointerId };
+      drag = {
+        x: event.clientX,
+        start: offset,
+        moved: false,
+        id: event.pointerId,
+      };
     });
     listen(win, "pointermove", (event: PointerEvent) => {
       if (!drag || event.pointerId !== drag.id) return;
@@ -2059,8 +2201,14 @@ export function installHomeCoverage(
         event.stopPropagation();
         event.preventDefault();
       };
-      viewport.addEventListener("click", swallow, { capture: true, once: true });
-      win.setTimeout(() => viewport.removeEventListener("click", swallow, true), 0);
+      viewport.addEventListener("click", swallow, {
+        capture: true,
+        once: true,
+      });
+      win.setTimeout(
+        () => viewport.removeEventListener("click", swallow, true),
+        0
+      );
     });
     if (ResizeObserverCtor) {
       const observer = new ResizeObserverCtor(() => update());
@@ -2174,22 +2322,32 @@ export function installHomeCoverage(
   let hoveredInput = -1;
   const applyInputHover = () => {
     if (!modal) return;
-    modal.el.querySelectorAll<HTMLElement>(".ds-base-input").forEach((input, index) => {
-      const color = index === hoveredInput ? INPUT_ICON_HOVER : INPUT_ICON_DEFAULT;
-      input
-        .querySelectorAll<SVGPathElement>(".ds-base-input__content-after svg path")
-        .forEach(path => {
-          const fill = path.getAttribute("fill");
-          if ((fill === INPUT_ICON_DEFAULT || fill === INPUT_ICON_HOVER) && fill !== color)
-            path.setAttribute("fill", color);
-        });
-    });
+    modal.el
+      .querySelectorAll<HTMLElement>(".ds-base-input")
+      .forEach((input, index) => {
+        const color =
+          index === hoveredInput ? INPUT_ICON_HOVER : INPUT_ICON_DEFAULT;
+        input
+          .querySelectorAll<SVGPathElement>(
+            ".ds-base-input__content-after svg path"
+          )
+          .forEach(path => {
+            const fill = path.getAttribute("fill");
+            if (
+              (fill === INPUT_ICON_DEFAULT || fill === INPUT_ICON_HOVER) &&
+              fill !== color
+            )
+              path.setAttribute("fill", color);
+          });
+      });
   };
   const setInputHover = (target: Element, hovered: boolean) => {
     if (!modal) return;
     const input = target.closest(".ds-base-input");
     if (!input || !modal.el.contains(input)) return;
-    const index = Array.from(modal.el.querySelectorAll(".ds-base-input")).indexOf(input);
+    const index = Array.from(
+      modal.el.querySelectorAll(".ds-base-input")
+    ).indexOf(input);
     hoveredInput = hovered ? index : -1;
     applyInputHover();
   };
@@ -2199,7 +2357,11 @@ export function installHomeCoverage(
       limit: m.limit,
       count: m.count,
       removable:
-        m.injury === "spouse" ? state.withSpouse : m.injury === "child" ? state.withChildren : false,
+        m.injury === "spouse"
+          ? state.withSpouse
+          : m.injury === "child"
+            ? state.withChildren
+            : false,
     });
   const openInjury = (injury: HomeInjuryKind) => {
     const limit =
@@ -2209,12 +2371,22 @@ export function installHomeCoverage(
           ? (state.spouseLimit ?? 5e4)
           : (state.childrenLimit ?? 5e4);
     const slot = injury === "policyholder" ? 0 : injury === "spouse" ? 1 : 2;
-    const draft = { kind: "injury" as const, injury, limit, count: state.countChildren, slot };
-    modal = { ...draft, el: mountModal(injuryHtml({ ...draft, el: doc.body }), slot) };
+    const draft = {
+      kind: "injury" as const,
+      injury,
+      limit,
+      count: state.countChildren,
+      slot,
+    };
+    modal = {
+      ...draft,
+      el: mountModal(injuryHtml({ ...draft, el: doc.body }), slot),
+    };
   };
 
   const domesticHtml = (m: Extract<ModalState, { kind: "domestic" }>) => {
-    if (m.view === "amount") return homeDomesticAmountHtml(locale, m.amountDraft);
+    if (m.view === "amount")
+      return homeDomesticAmountHtml(locale, m.amountDraft);
     if (m.view === "list")
       return homeDomesticListHtml(locale, {
         limit: m.limit,
@@ -2250,7 +2422,10 @@ export function installHomeCoverage(
       cursor: new Date(),
       slot: 3,
     };
-    modal = { ...draft, el: mountModal(domesticHtml({ ...draft, el: doc.body }), 3) };
+    modal = {
+      ...draft,
+      el: mountModal(domesticHtml({ ...draft, el: doc.body }), 3),
+    };
   };
   const workerCountChanged = () => {
     const count = state.workers.length;
@@ -2266,9 +2441,16 @@ export function installHomeCoverage(
   const belongingsHtml = (m: Extract<ModalState, { kind: "belongings" }>) => {
     const limit = homeBelongingsLimit(cost, m.code);
     const items = state.items.filter(item => item.code === m.code);
-    const enabled = m.code === HOME_ACCIDENTAL_CODE ? state.withAccidental : state.withItems;
+    const enabled =
+      m.code === HOME_ACCIDENTAL_CODE ? state.withAccidental : state.withItems;
     if (m.view === "list")
-      return homeBelongingsListHtml(locale, { code: m.code, limit, items, enabled, confirmId: m.confirmId });
+      return homeBelongingsListHtml(locale, {
+        code: m.code,
+        limit,
+        items,
+        enabled,
+        confirmId: m.confirmId,
+      });
     return homeItemFormHtml(locale, {
       edit: m.view === "edit",
       form: m.form,
@@ -2278,7 +2460,9 @@ export function installHomeCoverage(
       open: m.dropdown,
     });
   };
-  const itemLimitExceeded = (m: Extract<ModalState, { kind: "belongings" }>) => {
+  const itemLimitExceeded = (
+    m: Extract<ModalState, { kind: "belongings" }>
+  ) => {
     const limit = homeBelongingsLimit(cost, m.code);
     const others = state.items
       .filter(item => item.code === m.code && item.id !== m.editId)
@@ -2297,7 +2481,10 @@ export function installHomeCoverage(
       dropdown: false,
       slot: code === HOME_ACCIDENTAL_CODE ? 4 : 5,
     };
-    modal = { ...draft, el: mountModal(belongingsHtml({ ...draft, el: doc.body }), draft.slot) };
+    modal = {
+      ...draft,
+      el: mountModal(belongingsHtml({ ...draft, el: doc.body }), draft.slot),
+    };
   };
   const rerender = () => {
     if (!modal) return;
@@ -2351,11 +2538,21 @@ export function installHomeCoverage(
     if (!modal || modal.kind !== "domestic") return null;
     const el = modal.el;
     return {
-      first: el.querySelector<HTMLInputElement>('[data-test="worker-first-name-input"]'),
-      family: el.querySelector<HTMLInputElement>('[data-test="worker-family-name-input"]'),
-      dob: el.querySelector<HTMLInputElement>('[data-test="worker-date-of-birth-input"] input'),
-      qid: el.querySelector<HTMLInputElement>('[data-test="worker-qid-number-input"]'),
-      expiry: el.querySelector<HTMLInputElement>('[data-test="worker-contract-expiry-date-input"] input'),
+      first: el.querySelector<HTMLInputElement>(
+        '[data-test="worker-first-name-input"]'
+      ),
+      family: el.querySelector<HTMLInputElement>(
+        '[data-test="worker-family-name-input"]'
+      ),
+      dob: el.querySelector<HTMLInputElement>(
+        '[data-test="worker-date-of-birth-input"] input'
+      ),
+      qid: el.querySelector<HTMLInputElement>(
+        '[data-test="worker-qid-number-input"]'
+      ),
+      expiry: el.querySelector<HTMLInputElement>(
+        '[data-test="worker-contract-expiry-date-input"] input'
+      ),
     };
   };
   const syncWorkerErrors = () => {
@@ -2376,7 +2573,9 @@ export function installHomeCoverage(
       if (!input) return;
       const open = key === field;
       const wrapper = input.closest<HTMLElement>(".ds-base-input__wrapper");
-      const errorClass = wrapper?.classList.contains("ds-base-input__wrapper--error");
+      const errorClass = wrapper?.classList.contains(
+        "ds-base-input__wrapper--error"
+      );
       if (wrapper)
         wrapper.className = `ds-base-input__wrapper ds-base-input__wrapper--loading-overlay${open ? " ds-base-input__wrapper--focus" : ""}${errorClass ? " ds-base-input__wrapper--error" : ""}`;
       input.className = `ds-base-input__field ds-base-input__field--default text-medium${open ? " ds-base-input__field--placeholder" : ""} ds-base-input__field--is-ltr${open ? " ds-base-input__field--focus" : ""}`;
@@ -2413,7 +2612,9 @@ export function installHomeCoverage(
       max: bounds.max,
       today: new Date(),
       top: Math.round(rect.bottom + 4 + win.scrollY),
-      left: Math.round(locale === "ar" ? width - centered - menuWidth : centered + win.scrollX),
+      left: Math.round(
+        locale === "ar" ? width - centered - menuWidth : centered + win.scrollX
+      ),
       arrowLeft: rect.width >= 448 ? "50%" : `${Math.round(rect.width / 2)}px`,
     });
     const el = parseFragment(doc, html);
@@ -2440,31 +2641,51 @@ export function installHomeCoverage(
     const el = modal.el;
     return {
       select: el.querySelector<HTMLElement>(".ds-base-select"),
-      description: el.querySelector<HTMLInputElement>('[data-test="belongings-item-description-input"]'),
-      value: el.querySelector<HTMLInputElement>('[data-test="belongings-item-value-input"]'),
+      description: el.querySelector<HTMLInputElement>(
+        '[data-test="belongings-item-description-input"]'
+      ),
+      value: el.querySelector<HTMLInputElement>(
+        '[data-test="belongings-item-value-input"]'
+      ),
       inputs: el.querySelector<HTMLElement>(".belongings-form__inputs"),
-      submit: el.querySelector<HTMLButtonElement>('[data-test="belongings-item-submit"]'),
+      submit: el.querySelector<HTMLButtonElement>(
+        '[data-test="belongings-item-submit"]'
+      ),
     };
   };
   const syncItemForm = () => {
     if (!modal || modal.kind !== "belongings" || modal.view === "list") return;
     const els = itemFormEls();
     if (!els) return;
-    const errors = modal.submitted ? homeItemFormErrors(locale, modal.form) : {};
+    const errors = modal.submitted
+      ? homeItemFormErrors(locale, modal.form)
+      : {};
     if (els.select) {
-      const html = selectFieldHtml(locale, modal.form, errors.type, modal.dropdown);
+      const html = selectFieldHtml(
+        locale,
+        modal.form,
+        errors.type,
+        modal.dropdown
+      );
       if (els.select.outerHTML !== html) {
         els.select.replaceWith(parseFragment(doc, html));
         applyInputHover();
       }
     }
-    if (els.description) setInputError(els.description, errors.description ?? null);
+    if (els.description)
+      setInputError(els.description, errors.description ?? null);
     if (els.value) setInputError(els.value, errors.value ?? null);
     const exceeded = itemLimitExceeded(modal);
     const last = els.inputs?.lastChild ?? null;
-    const hasAlert = last instanceof HTMLElement && last.classList.contains("ds-alert");
+    const hasAlert =
+      last instanceof HTMLElement && last.classList.contains("ds-alert");
     if (exceeded && !hasAlert && last)
-      last.replaceWith(parseFragment(doc, homeItemLimitAlertHtml(locale, homeBelongingsLimit(cost, modal.code))));
+      last.replaceWith(
+        parseFragment(
+          doc,
+          homeItemLimitAlertHtml(locale, homeBelongingsLimit(cost, modal.code))
+        )
+      );
     if (!exceeded && hasAlert && last) last.replaceWith(doc.createComment(""));
     if (els.submit) {
       if (exceeded) els.submit.setAttribute("disabled", "");
@@ -2478,7 +2699,9 @@ export function installHomeCoverage(
     syncItemForm();
     if (!open) return;
     const select = itemFormEls()?.select;
-    const anchor = select?.querySelector<HTMLElement>(".ds-base-input__wrapper");
+    const anchor = select?.querySelector<HTMLElement>(
+      ".ds-base-input__wrapper"
+    );
     if (!select || !anchor) return;
     const rect = anchor.getBoundingClientRect();
     const width = doc.documentElement.clientWidth;
@@ -2498,8 +2721,13 @@ export function installHomeCoverage(
   /* ---------------- modal click routing ---------------- */
   const onModalClick = (target: Element, event: MouseEvent) => {
     if (!modal) return;
-    const dt = target.closest<HTMLElement>("[data-test]")?.getAttribute("data-test") ?? "";
-    if (target.closest(".ds-modal__close-btn") || target.closest(".ds-modal__backdrop")) {
+    const dt =
+      target.closest<HTMLElement>("[data-test]")?.getAttribute("data-test") ??
+      "";
+    if (
+      target.closest(".ds-modal__close-btn") ||
+      target.closest(".ds-modal__backdrop")
+    ) {
       dismissModal();
       return;
     }
@@ -2532,7 +2760,10 @@ export function installHomeCoverage(
         if (m.injury === "policyholder") {
           setPabSelfCoverageLimit(m.limit);
           closeModal();
-          notifySaved(state.withPabSelf, pricingNow().policyholderInjury.addedPrice);
+          notifySaved(
+            state.withPabSelf,
+            pricingNow().policyholderInjury.addedPrice
+          );
         } else if (m.injury === "spouse") {
           setPabSpouse(m.limit, true);
           closeModal();
@@ -2564,7 +2795,9 @@ export function installHomeCoverage(
       if (m.view === "amount") {
         const option = target.closest<HTMLElement>(".option-card");
         if (option) {
-          m.amountDraft = Number(option.getAttribute("data-test")?.split("-").pop());
+          m.amountDraft = Number(
+            option.getAttribute("data-test")?.split("-").pop()
+          );
           rerender();
           return;
         }
@@ -2575,7 +2808,10 @@ export function installHomeCoverage(
         }
         return;
       }
-      if (dt === "domestic-staff-add-worker" || dt === "domestic-staff-list-add-worker") {
+      if (
+        dt === "domestic-staff-add-worker" ||
+        dt === "domestic-staff-list-add-worker"
+      ) {
         if (state.workers.length >= MAX_WORKERS) return;
         m.view = "add";
         m.form = emptyWorkerForm();
@@ -2585,7 +2821,9 @@ export function installHomeCoverage(
         return;
       }
       const li = target.closest<HTMLElement>(".domestic-staff__worker");
-      const index = li ? Array.from(li.parentElement?.children ?? []).indexOf(li) : -1;
+      const index = li
+        ? Array.from(li.parentElement?.children ?? []).indexOf(li)
+        : -1;
       if (dt === "worker-item-edit" && index >= 0) {
         const worker = state.workers[index];
         m.view = "edit";
@@ -2628,14 +2866,19 @@ export function installHomeCoverage(
       if (dt === "domestic-staff-save") {
         setPabDomesticStaff(m.limit, state.workers.length, true);
         closeModal();
-        notifySaved(state.withDomestic, pricingNow().domesticStaffInjury.addedPrice);
+        notifySaved(
+          state.withDomestic,
+          pricingNow().domesticStaffInjury.addedPrice
+        );
         renderPage();
         return;
       }
       const calendar = target.closest<HTMLElement>(".ds-base-calendar");
       if (calendar && (m.view === "add" || m.view === "edit")) {
         const field =
-          calendar.getAttribute("data-test") === "worker-date-of-birth-input" ? "dob" : "expiry";
+          calendar.getAttribute("data-test") === "worker-date-of-birth-input"
+            ? "dob"
+            : "expiry";
         if (m.open !== field) setCalendarOpen(field);
         calendar.querySelector("input")?.focus();
         return;
@@ -2655,7 +2898,10 @@ export function installHomeCoverage(
       rerender();
       return;
     }
-    if (dt === "belongings-empty-add-item" || dt === "belongings-list-add-item") {
+    if (
+      dt === "belongings-empty-add-item" ||
+      dt === "belongings-list-add-item"
+    ) {
       m.view = "add";
       m.editId = null;
       m.form = { type: "", description: "", value: "" };
@@ -2676,14 +2922,20 @@ export function installHomeCoverage(
       m.view = "edit";
       m.editId = id;
       m.submitted = false;
-      m.form = { type: item.type, description: item.description, value: formatHomeAmount(item.value) };
+      m.form = {
+        type: item.type,
+        description: item.description,
+        value: formatHomeAmount(item.value),
+      };
       rerender();
       return;
     }
     const actions = target.closest(".remove-window__actions");
     if (actions) {
       const buttonEl = target.closest("button");
-      const position = buttonEl ? Array.from(actions.children).indexOf(buttonEl) : -1;
+      const position = buttonEl
+        ? Array.from(actions.children).indexOf(buttonEl)
+        : -1;
       if (position === 0) m.confirmId = null;
       if (position === 1 && m.confirmId !== null) {
         const id = m.confirmId;
@@ -2704,7 +2956,10 @@ export function installHomeCoverage(
     if (dt === "belongings-popup-save") {
       if (m.code === HOME_ACCIDENTAL_CODE) state.withAccidental = true;
       else state.withItems = true;
-      const id: HomeAddonId = m.code === HOME_ACCIDENTAL_CODE ? "accidental_damage" : "items_you_carry";
+      const id: HomeAddonId =
+        m.code === HOME_ACCIDENTAL_CODE
+          ? "accidental_damage"
+          : "items_you_carry";
       closeModal();
       notifySaved(true, addonPricing(pricingNow(), id).addedPrice);
       renderPage();
@@ -2722,7 +2977,12 @@ export function installHomeCoverage(
       const value = costNumber(m.form.value);
       if (m.view === "edit" && m.editId !== null) {
         const item = state.items.find(entry => entry.id === m.editId);
-        if (item) Object.assign(item, { type: m.form.type, description: m.form.description, value });
+        if (item)
+          Object.assign(item, {
+            type: m.form.type,
+            description: m.form.description,
+            value,
+          });
       } else {
         state.items.push({
           id: nextItemId++,
@@ -2753,7 +3013,8 @@ export function installHomeCoverage(
       qid: m.form.qid,
       contractExpiry: m.form.expiry as Date,
     };
-    if (m.view === "edit" && m.editIndex >= 0) state.workers[m.editIndex] = worker;
+    if (m.view === "edit" && m.editIndex >= 0)
+      state.workers[m.editIndex] = worker;
     else state.workers.push(worker);
     setCalendarOpen(null);
     m.view = "list";
@@ -2789,24 +3050,36 @@ export function installHomeCoverage(
         if (cell && cell.getAttribute("aria-disabled") !== "true") {
           const iso = (cell.id || "").replace(/^dp-/, "");
           const [y, mo, d] = iso.split("-").map(Number);
-          if (y && cell.querySelector(".ds-base-calendar-menu-day")) pickDate(new Date(y, mo - 1, d));
+          if (y && cell.querySelector(".ds-base-calendar-menu-day"))
+            pickDate(new Date(y, mo - 1, d));
         }
         return;
       }
       if (modal?.kind === "belongings") {
         const option = target.closest<HTMLElement>(".ds-dropdown-option");
         if (option) {
-          const index = Number(option.getAttribute("data-test")?.split("-").pop());
+          const index = Number(
+            option.getAttribute("data-test")?.split("-").pop()
+          );
           modal.form.type = HOME_ITEM_TYPE_CODES[index] ?? "";
           toggleDropdown(false);
         }
       }
       return;
     }
-    if (tooltipEl && tooltipOwner && !tooltipOwner.contains(target) && !tooltipEl.contains(target))
+    if (
+      tooltipEl &&
+      tooltipOwner &&
+      !tooltipOwner.contains(target) &&
+      !tooltipEl.contains(target)
+    )
       hideTooltip();
     if (modal && modal.el.contains(target)) {
-      if (floating && !target.closest(".ds-base-calendar") && !target.closest(".ds-base-select")) {
+      if (
+        floating &&
+        !target.closest(".ds-base-calendar") &&
+        !target.closest(".ds-base-select")
+      ) {
         if (modal.kind === "domestic") setCalendarOpen(null);
         if (modal.kind === "belongings") toggleDropdown(false);
       }
@@ -2833,27 +3106,36 @@ export function installHomeCoverage(
     }
     if (target.closest('[data-test="tenant_policyholder-edit"]')) {
       event.preventDefault();
-      before = { selected: state.withPabSelf, price: pricingNow().policyholderInjury.addedPrice };
+      before = {
+        selected: state.withPabSelf,
+        price: pricingNow().policyholderInjury.addedPrice,
+      };
       openInjury("policyholder");
       return;
     }
     const action = target.closest<HTMLElement>(".addon-card__action");
     if (action) {
       event.preventDefault();
-      const match = /^(.+)-(select|edit|remove)$/.exec(action.getAttribute("data-test") ?? "");
+      const match = /^(.+)-(select|edit|remove)$/.exec(
+        action.getAttribute("data-test") ?? ""
+      );
       if (match) addonAction(match[1] as HomeAddonId, match[2]);
       return;
     }
     const carouselBtn = target.closest<HTMLElement>(".addon-carousel__btn");
     if (carouselBtn) {
-      const carousel = carousels.find(entry => entry.root.contains(carouselBtn));
+      const carousel = carousels.find(entry =>
+        entry.root.contains(carouselBtn)
+      );
       const buttons = Array.from(carouselBtn.parentElement?.children ?? []);
       carousel?.move(buttons.indexOf(carouselBtn) === 0 ? -1 : 1);
       return;
     }
     if (target.closest(".insurance-details__price-cta")) {
       event.preventDefault();
-      main.querySelector(".addons-stack")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      main
+        .querySelector(".addons-stack")
+        ?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     if (target.closest(".coverage-toast .ds-alert__close button")) {
@@ -2862,7 +3144,7 @@ export function installHomeCoverage(
     }
     if (target.closest(".base-card__header .back-btn")) {
       event.preventDefault();
-      context.navigate(`/${locale}/${HOME_ABOUT_PROPERTY_ROUTE}`);
+      context.navigate(`/${locale}/${backRoute}`);
       return;
     }
     if (target.closest(".insurance-details__footer button")) {
@@ -2873,15 +3155,24 @@ export function installHomeCoverage(
 
   const onInput = (event: Event) => {
     const input = event.target;
-    if (!(input instanceof HTMLInputElement) || !modal || !modal.el.contains(input)) return;
+    if (
+      !(input instanceof HTMLInputElement) ||
+      !modal ||
+      !modal.el.contains(input)
+    )
+      return;
     // The source BaseInput reflects the current value into the `value` attribute.
     const mirror = () => {
-      if (input.getAttribute("value") !== input.value) input.setAttribute("value", input.value);
+      if (input.getAttribute("value") !== input.value)
+        input.setAttribute("value", input.value);
     };
     if (modal.kind === "domestic") {
       const dt = input.getAttribute("data-test");
       const calendar = input.closest<HTMLElement>(".ds-base-calendar");
-      if (dt === "worker-first-name-input" || dt === "worker-family-name-input") {
+      if (
+        dt === "worker-first-name-input" ||
+        dt === "worker-family-name-input"
+      ) {
         const clean = sanitizeHomeWorkerName(input.value);
         if (clean !== input.value) input.value = clean;
         if (dt === "worker-first-name-input") modal.form.first = clean;
@@ -2892,12 +3183,18 @@ export function installHomeCoverage(
         modal.form.qid = clean;
       } else if (calendar) {
         const field =
-          calendar.getAttribute("data-test") === "worker-date-of-birth-input" ? "dob" : "expiry";
+          calendar.getAttribute("data-test") === "worker-date-of-birth-input"
+            ? "dob"
+            : "expiry";
         const clean = input.value.replace(/[^\d/]/g, "").slice(0, 10);
         if (clean !== input.value) input.value = clean;
         const typed = parseHomeTypedDate(clean);
         const bounds = homeWorkerDateBounds(field);
-        if (typed && typed >= bounds.min && (!bounds.max || typed <= bounds.max)) {
+        if (
+          typed &&
+          typed >= bounds.min &&
+          (!bounds.max || typed <= bounds.max)
+        ) {
           modal.form[field] = typed;
           modal.cursor = new Date(typed.getFullYear(), typed.getMonth(), 1);
           if (modal.open === field) renderCalendar();
@@ -2911,7 +3208,8 @@ export function installHomeCoverage(
     }
     if (modal.kind === "belongings") {
       const dt = input.getAttribute("data-test");
-      if (dt === "belongings-item-description-input") modal.form.description = input.value.slice(0, 240);
+      if (dt === "belongings-item-description-input")
+        modal.form.description = input.value.slice(0, 240);
       if (dt === "belongings-item-value-input") {
         const formatted = formatValueInput(input.value);
         if (formatted !== input.value) {
@@ -2926,20 +3224,41 @@ export function installHomeCoverage(
   };
   const onFocusIn = (event: FocusEvent) => {
     const input = event.target;
-    if (!(input instanceof HTMLInputElement) || !modal || !modal.el.contains(input)) return;
-    if (input.closest(".ds-base-calendar") || input.closest(".ds-base-select")) return;
-    input.closest(".ds-base-input__wrapper")?.classList.add("ds-base-input__wrapper--focus");
+    if (
+      !(input instanceof HTMLInputElement) ||
+      !modal ||
+      !modal.el.contains(input)
+    )
+      return;
+    if (input.closest(".ds-base-calendar") || input.closest(".ds-base-select"))
+      return;
+    input
+      .closest(".ds-base-input__wrapper")
+      ?.classList.add("ds-base-input__wrapper--focus");
     input.classList.add("ds-base-input__field--focus");
   };
   const onFocusOut = (event: FocusEvent) => {
     const input = event.target;
-    if (!(input instanceof HTMLInputElement) || !modal || !modal.el.contains(input)) return;
-    if (input.closest(".ds-base-calendar") || input.closest(".ds-base-select")) return;
-    input.closest(".ds-base-input__wrapper")?.classList.remove("ds-base-input__wrapper--focus");
+    if (
+      !(input instanceof HTMLInputElement) ||
+      !modal ||
+      !modal.el.contains(input)
+    )
+      return;
+    if (input.closest(".ds-base-calendar") || input.closest(".ds-base-select"))
+      return;
+    input
+      .closest(".ds-base-input__wrapper")
+      ?.classList.remove("ds-base-input__wrapper--focus");
     input.classList.remove("ds-base-input__field--focus");
   };
   const onSubmit = (event: Event) => {
-    if (!modal || !(event.target instanceof Element) || !modal.el.contains(event.target)) return;
+    if (
+      !modal ||
+      !(event.target instanceof Element) ||
+      !modal.el.contains(event.target)
+    )
+      return;
     event.preventDefault();
     if (modal.kind === "domestic") submitWorker();
   };
@@ -2955,9 +3274,12 @@ export function installHomeCoverage(
     }
     if (event.key === "Enter" && !modal) {
       const target = event.target;
-      if (target instanceof Element && target.closest(".base-card__header .back-btn")) {
+      if (
+        target instanceof Element &&
+        target.closest(".base-card__header .back-btn")
+      ) {
         event.preventDefault();
-        context.navigate(`/${locale}/${HOME_ABOUT_PROPERTY_ROUTE}`);
+        context.navigate(`/${locale}/${backRoute}`);
       }
     }
   };
@@ -2966,7 +3288,11 @@ export function installHomeCoverage(
     if (!(target instanceof Node) || !floating) return;
     if (floating.contains(target)) return;
     const element = target instanceof Element ? target : target.parentElement;
-    if (element?.closest(".ds-base-calendar") || element?.closest(".ds-base-select")) return;
+    if (
+      element?.closest(".ds-base-calendar") ||
+      element?.closest(".ds-base-select")
+    )
+      return;
     if (modal?.kind === "domestic") setCalendarOpen(null);
     if (modal?.kind === "belongings") toggleDropdown(false);
   };
@@ -2976,10 +3302,16 @@ export function installHomeCoverage(
   const onMouseOver = (event: MouseEvent) => {
     const target = event.target;
     if (target instanceof Element) setInputHover(target, true);
-    if (!(target instanceof Element) || !modal || modal.kind !== "belongings") return;
+    if (!(target instanceof Element) || !modal || modal.kind !== "belongings")
+      return;
     const trigger = target.closest(".ds-tooltip");
     if (trigger && trigger !== tooltipOwner)
-      showTooltip(trigger, t.descriptionTooltip, 250, locale === "ar" ? "left" : "right");
+      showTooltip(
+        trigger,
+        t.descriptionTooltip,
+        250,
+        locale === "ar" ? "left" : "right"
+      );
   };
   const onMouseOut = (event: MouseEvent) => {
     const target = event.target;
@@ -2987,7 +3319,11 @@ export function installHomeCoverage(
     if (!(target instanceof Element) || !tooltipOwner) return;
     const trigger = target.closest(".ds-tooltip");
     const related = event.relatedTarget;
-    if (trigger && trigger === tooltipOwner && !(related instanceof Node && trigger.contains(related)))
+    if (
+      trigger &&
+      trigger === tooltipOwner &&
+      !(related instanceof Node && trigger.contains(related))
+    )
       hideTooltip();
   };
 
@@ -3003,7 +3339,9 @@ export function installHomeCoverage(
   listen(doc, "scroll", onScroll, { capture: true, passive: true });
 
   renderPage();
-  win.requestAnimationFrame(() => carousels.forEach(carousel => carousel.update()));
+  win.requestAnimationFrame(() =>
+    carousels.forEach(carousel => carousel.update())
+  );
 
   return () => {
     cleanups.forEach(cleanup => cleanup());

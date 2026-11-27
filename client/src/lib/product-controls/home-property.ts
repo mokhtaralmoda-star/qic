@@ -814,7 +814,9 @@ function installOwnerProperty(
     touched = true;
     renderErrors();
     if (!store.address || !store.building) return;
-    context.onNotice(text.ownerNotice);
+    // User-requested (2026-11-27): continue to "Your coverage" like the
+    // tenant step instead of the source callback (nothing is sent).
+    context.navigate(`/${locale}/${HOME_TENANT_COVERAGE_ROUTE}`);
   };
   const onBack = (event: MouseEvent) => {
     event.preventDefault();

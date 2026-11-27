@@ -817,3 +817,6 @@
 
 ## v82 (2026-11-27) Home tenant overlimit popup
 - about-property tenant Continue with contents > 500,000 now opens the source ModalQC callback popup (AR/EN copy from source bundle, «تغيير القيمة» closes, X/backdrop/Esc close); «معاودة الاتصال» sends nothing (local notice). ≤ 500,000 still goes to /home-insurance/coverage (250,000 → 1,125 as in the original screenshot).
+
+## v83 (2026-11-27) Home owner Continue -> Your coverage (user-requested)
+- User: «ما بدي نفس الاصل بدي تروح على اللي ارفقتلك صورتها». owner-about-property Continue now navigates to /home-insurance/coverage (source sends a callback -> RequestReceived; nothing is sent locally). Coverage prices owner contents with the tenant table capped at 500,000 and its Back returns to owner-about-property.
