@@ -105,7 +105,8 @@ const FIELD_DEPENDENCIES: Record<CarVehicleField, readonly CarVehicleField[]> =
     // Model year is nullable in the public schema. A catalog may still have no
     // entries for a null year, but the optional field must not be made required.
     seats: ["make", "model"],
-    cylinders: ["make", "model", "seats"],
+    // The source enables cylinders once a model is chosen (props list).
+    cylinders: ["make", "model"],
   };
 
 const installedRoots = new WeakMap<HTMLElement, () => void>();
@@ -1093,12 +1094,13 @@ export function defaultCatalogOption(
   field: "seats" | "cylinders",
   options: readonly CarCatalogOption[]
 ): CarCatalogOption | null {
+  // Source rule (CarDetailsForm): the value is the first option flagged
+  // `popular`, otherwise empty; the shared select additionally auto-selects an
+  // option when it is the only one. No invented fallback (e.g. 7 seats).
+  void field;
   const popular = options.find(option => option.popular);
   if (popular) return popular;
-  const preferred = field === "seats" ? "7" : "6";
-  return (
-    options.find(option => normalizedText(option.name) === preferred) ?? null
-  );
+  return options.length === 1 ? options[0] : null;
 }
 
 type SelectedCatalogOptions = Record<CarVehicleField, CarCatalogOption | null>;
@@ -1356,11 +1358,18 @@ export function installCarVehicleControls(
 
   const syncFields = () => {
     FIELD_ORDER.forEach(field => {
+      // Source: year/seats/cylinders are disabled when they only have one
+      // option (it is auto-selected) and enabled otherwise once a model exists.
+      const singleLocked =
+        (field === "modelYear" || field === "seats" || field === "cylinders") &&
+        available[field].length === 1 &&
+        Boolean(selected[field]);
       const enabled =
-        field === "make" ||
-        FIELD_DEPENDENCIES[field].every(dependency =>
-          Boolean(selected[dependency])
-        );
+        !singleLocked &&
+        (field === "make" ||
+          FIELD_DEPENDENCIES[field].every(dependency =>
+            Boolean(selected[dependency])
+          ));
       setSafeFieldEnabled(field, enabled);
       const input = fieldInput(scope, field);
       if (!input) return;
@@ -1562,6 +1571,28 @@ export function installCarVehicleControls(
         options.map(option => option.name)
       );
       decorateCatalogOptions(nextDropdown, options);
+      if (field === "modelYear" || field === "seats" || field === "cylinders") {
+        // Keep the catalog order (the captured panels list a few popular values
+        // first, but the source select shows the list exactly as returned).
+        const inner =
+          nextDropdown.querySelector<HTMLElement>(".ds-base-dropdown__inner") ??
+          nextDropdown;
+        const rank = new Map(
+          options.map((option, index) => [normalizedText(option.name), index])
+        );
+        Array.from(
+          inner.querySelectorAll<HTMLElement>(
+            '.ds-dropdown-option, [data-test^="DropdownOptionQC-"]'
+          )
+        )
+          .filter(option => !isSectionElement(option) && !option.hidden)
+          .sort(
+            (a, b) =>
+              (rank.get(normalizedText(optionLabel(a))) ?? 0) -
+              (rank.get(normalizedText(optionLabel(b))) ?? 0)
+          )
+          .forEach(option => inner.appendChild(option));
+      }
       const queryKey = normalizedText(query);
       nextDropdown
         .querySelectorAll<HTMLElement>(
@@ -1687,15 +1718,15 @@ export function installCarVehicleControls(
         const defaultSeats = defaultCatalogOption("seats", seats);
         selected.seats = defaultSeats;
         selection.seats = defaultSeats?.name ?? null;
-        selected.cylinders = null;
-        selection.cylinders = null;
-        setAvailable(
-          "cylinders",
-          defaultSeats
-            ? `model-props-cylinders:${model.id}`
-            : `model-cylinders-pending:${model.id}:${year.id}`,
-          defaultSeats ? (modelProps.get(model.id)?.cylinders ?? []) : []
-        );
+        if (defaultSeats) {
+          selected.cylinders = null;
+          selection.cylinders = null;
+          setAvailable(
+            "cylinders",
+            `model-props-cylinders:${model.id}`,
+            modelProps.get(model.id)?.cylinders ?? []
+          );
+        }
         syncFields();
         if (!defaultSeats) return;
         const cylinders = await catalogClient.getCylinders(

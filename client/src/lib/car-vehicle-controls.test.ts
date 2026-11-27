@@ -130,19 +130,24 @@ describe("local car vehicle catalog dependencies", () => {
   });
 
   it("reproduces model-props defaults without requiring extra user selections", () => {
+    // No invented 7-seat / 6-cylinder fallback: without a popular flag the
+    // source leaves the value empty unless there is exactly one option.
     expect(
       defaultCatalogOption("seats", [
         { id: "2", name: "2", label: "2" },
         { id: "7", name: "7", label: "7" },
         { id: "9", name: "9", label: "9" },
       ])
-    ).toMatchObject({ id: "7", name: "7" });
+    ).toBeNull();
     expect(
       defaultCatalogOption("cylinders", [
         { id: "1004", name: "4", label: "4" },
         { id: "1006", name: "6", label: "6" },
       ])
-    ).toMatchObject({ id: "1006", name: "6" });
+    ).toBeNull();
+    expect(
+      defaultCatalogOption("cylinders", [{ id: "1003", name: "3", label: "3" }])
+    ).toMatchObject({ id: "1003", name: "3" });
     expect(
       defaultCatalogOption("seats", [
         { id: "8", name: "8", label: "8", popular: true },
