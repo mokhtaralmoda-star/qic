@@ -475,6 +475,14 @@ export default function Home({
     );
     const onClick = (event: MouseEvent) => {
       const target = event.target as Element;
+      // User request: the three City services cards stay on this page.
+      const cityCard = target.closest<HTMLElement>(
+        ".city_services a.city-services__item"
+      );
+      if (cityCard && element.contains(cityCard)) {
+        event.preventDefault();
+        return;
+      }
       const faqMore = target.closest<HTMLElement>(
         '[data-test="faq-more-button"], [data-local-action="faq-more"]'
       );
@@ -745,11 +753,20 @@ export default function Home({
       languageButton.setAttribute("aria-label", text.language);
       languageButton.title = text.language;
     }
+    // Middle-click would still open the source card link in a new tab.
+    const onAuxClick = (event: MouseEvent) => {
+      const cityCard = (event.target as Element).closest(
+        ".city_services a.city-services__item"
+      );
+      if (cityCard && element.contains(cityCard)) event.preventDefault();
+    };
     element.addEventListener("click", onClick);
+    element.addEventListener("auxclick", onAuxClick);
     element.addEventListener("keydown", onKey);
     return () => {
       cleanups.forEach(cleanup => cleanup());
       element.removeEventListener("click", onClick);
+      element.removeEventListener("auxclick", onAuxClick);
       element.removeEventListener("keydown", onKey);
     };
   }, [locale, navigate, text.language, viewKey, product, location]);

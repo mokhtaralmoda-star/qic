@@ -768,3 +768,6 @@ CSS e6cdd2e8658a223521B وكامل421/6d/0c2/0064 immutable، hashجديدوحف
 ## v99 - accidents quote insured list and per-person price
 - [x] Insured People accordion shows each person (name, policy holder/relation, DOB dd.MM.yyyy, QID/passport, gender, nationality) per source QuoteInsuredMember instead of dashes; session now keeps gender, nationality and accepted members.
 - [x] Policy price = selected plan x insured persons on payment-select-plan buttons and quote (inclusive, quote row, total). Verified ar/en with 2 persons: 400 plan -> 800.
+
+## v100 - home City services cards stay on page
+- [x] Clicking (or middle-clicking) the three City services cards (market, events, blog) on /ar and /en no longer navigates or opens a tab, per user request.
