@@ -4,6 +4,7 @@ import {
   isObservedInsuredEmail,
   normalizeObservedInsuredEmail,
   normalizeObservedInsuredVin,
+  normalizeObservedFullName,
   formatObservedExpiry,
   observedInsuredExpiryError,
   parseObservedExpiry,
@@ -85,6 +86,16 @@ describe("observed car insured-info individual captures", () => {
       expect(html).toContain('name="civilIdExpiryDate"');
       expect(html).toContain('data-local-field="expiry"');
       expect(html).toContain('data-local-modal="insured-expiry-help"');
+      // Gender + Full name are revealed after the first valid Continue (hidden until then)
+      expect(html).toContain('data-local-field="gender"');
+      expect(html).toContain('name="fullName"');
+      expect(html).toContain('data-test="insured-info-gender-chevron"');
+      expect(html).toMatch(/data-local-reveal="personal-extra"[^>]*hidden/);
+      expect(html).toContain(
+        locale === "ar"
+          ? 'data-local-gender-options="ذكر|أنثى"'
+          : 'data-local-gender-options="Male|Female"'
+      );
       expect(html).not.toContain('name="companyName"');
       expect(html).not.toContain("data-v-4df7f4c6");
       // no copied identity values
@@ -118,6 +129,13 @@ describe("observed car insured-info individual captures", () => {
     );
     expect(observedInsuredExpiryError("28/11/2026", "en", today)).toBeNull();
     expect(observedInsuredExpiryError("01/01/2029", "en", today)).toBeNull();
+  });
+});
+describe("observed full-name mask", () => {
+  it("keeps only letters, spaces, dash and apostrophe", () => {
+    expect(normalizeObservedFullName("john smith 123")).toBe("john smith ");
+    expect(normalizeObservedFullName("محمد علي٣")).toBe("محمد علي");
+    expect(normalizeObservedFullName("O'Neil-Smith @#")).toBe("O'Neil-Smith ");
   });
 });
 describe("observed public validation rules", () => {

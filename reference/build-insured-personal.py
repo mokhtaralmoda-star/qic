@@ -69,6 +69,44 @@ for loc in ("ar", "en"):
     hint["aria-label"] = qid_label_modal[loc][0]
     hint["role"] = "button"
     hint["tabindex"] = "0"
+    # v94: Gender + Full name, revealed after the first valid Continue (source behaviour).
+    after = BeautifulSoup(open("/tmp/v89/ins-o-after.html").read().replace("<!---->", "").replace("data-v-4df7f4c6", "data-v-1dccb1eb"), "html.parser")
+    gender = BeautifulSoup(str(after.select_one('[data-test="insured-info-gender"]')), "html.parser").find()
+    name = BeautifulSoup(str(after.select_one('[data-test="personal-information-name-root"]')), "html.parser").find()
+    labels = {"ar": ("الجنس", "اسمك الكامل", ("ذكر", "أنثى")), "en": ("Gender", "Full name", ("Male", "Female"))}[loc]
+    for el in (gender, name):
+        for tag in [el] + el.find_all(True):
+            if tag.name == "input":
+                tag.attrs.pop("value", None)
+                tag.attrs.pop("style", None)
+            tag.attrs.pop("style", None) if tag.name != "input" else None
+            cls = tag.get("class")
+            if cls:
+                tag["class"] = [c for c in cls if "loading-overlay" not in c and not c.endswith("--error")]
+        for ul in el.select("ul.ds-errors-list"):
+            ul.decompose()
+    gender.select_one("label").string = labels[0]
+    name.select_one("label").string = labels[1]
+    ginput = gender.select_one("input")
+    ginput["data-local-field"] = "gender"
+    ginput["data-private"] = "true"
+    ninput = name.select_one("input")
+    ninput["data-local-field"] = "fullName"
+    ninput["data-private"] = "true"
+    ninput["maxlength"] = "60"
+    gender["data-local-reveal"] = "personal-extra"
+    gender["hidden"] = ""
+    gender["style"] = "display:none"
+    gender.select_one(".ds-base-select__arrow")["data-local-gender-arrow"] = ""
+    for i, text in enumerate(labels[2]):
+        pass
+    # name block: the source nests it in sentry-mask wrappers; keep only the field root.
+    name["data-local-reveal"] = "personal-extra"
+    name["hidden"] = ""
+    name["style"] = "display:none;--v737d2f34:auto"
+    gender["data-local-gender-options"] = "|".join(labels[2])
+    expiry_clone.insert_after(gender)
+    gender.insert_after(name)
     out = str(soup)
     open(BASE + f"observed-{loc}-insured-personal.html", "w").write(out)
     print(loc, len(out), qid_label)

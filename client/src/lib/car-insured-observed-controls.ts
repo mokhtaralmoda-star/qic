@@ -17,7 +17,13 @@ export type ObservedInsuredCompanyControlsContext = {
   isRouteRegistered?: (path: string) => boolean;
 };
 
-type ObservedFieldName = "companyName" | "expiry" | "email" | "vin";
+type ObservedFieldName =
+  | "companyName"
+  | "expiry"
+  | "gender"
+  | "fullName"
+  | "email"
+  | "vin";
 type ObservedBranch = "company" | "personal";
 type ObservedField = HTMLInputElement;
 
@@ -113,7 +119,7 @@ function branchOf(main: HTMLElement): ObservedBranch {
 }
 function fieldsOf(branch: ObservedBranch): ObservedFieldName[] {
   return branch === "personal"
-    ? ["expiry", "email", "vin"]
+    ? ["expiry", "gender", "fullName", "email", "vin"]
     : ["companyName", "email", "vin"];
 }
 
@@ -311,6 +317,18 @@ function validateExpiry(
   setError(input, error ?? "");
   return !error;
 }
+/** Source full-name mask: letters, spaces, dash and apostrophe only. */
+export function normalizeObservedFullName(value: string): string {
+  return value.replace(/[^\p{L}\p{M} '\-]/gu, "");
+}
+function validateRequired(
+  input: ObservedField,
+  locale: ObservedInsuredCompanyLocale
+): boolean {
+  const error = input.value.trim() ? null : COPY[locale].required;
+  setError(input, error ?? "");
+  return !error;
+}
 function validateEmail(
   input: ObservedField,
   locale: ObservedInsuredCompanyLocale
@@ -397,6 +415,10 @@ function installFieldListeners(
       if (input.ownerDocument.activeElement === input)
         input.setSelectionRange(edit.start, edit.end);
     }
+    if (input.dataset.localField === "fullName") {
+      const normalized = normalizeObservedFullName(input.value);
+      if (normalized !== input.value) input.value = normalized;
+    }
     if (input.dataset.localField === "vin") {
       const normalized = normalizeObservedInsuredVin(input.value);
       if (normalized !== input.value) input.value = normalized;
@@ -411,25 +433,143 @@ function installFieldListeners(
   void main;
 }
 
+function isRevealed(main: HTMLElement): boolean {
+  return main.dataset.localExtraRevealed === "true";
+}
+function revealExtra(main: HTMLElement): void {
+  main.dataset.localExtraRevealed = "true";
+  main
+    .querySelectorAll<HTMLElement>('[data-local-reveal="personal-extra"]')
+    .forEach(node => {
+      node.hidden = false;
+      node.style.removeProperty("display");
+    });
+}
+/**
+ * Returns true only when the page may move on. Like the source, the first valid
+ * Continue of an unknown individual reveals Gender + Full name (both empty and
+ * flagged) instead of navigating.
+ */
 function validateAll(
   main: HTMLElement,
   locale: ObservedInsuredCompanyLocale
 ): boolean {
   enforceCivilIdDisabled(main);
-  const first = field(
-    main,
-    branchOf(main) === "personal" ? "expiry" : "companyName"
-  );
+  const personal = branchOf(main) === "personal";
+  const first = field(main, personal ? "expiry" : "companyName");
   const email = field(main, "email");
   const vin = field(main, "vin");
   if (!first || !email || !vin) return false;
-  const firstValid =
-    branchOf(main) === "personal"
-      ? validateExpiry(first, locale)
-      : validateCompany(first, locale);
+  const firstValid = personal
+    ? validateExpiry(first, locale)
+    : validateCompany(first, locale);
+  const gender = personal ? field(main, "gender") : null;
+  const fullName = personal ? field(main, "fullName") : null;
+  const extraShown = personal && isRevealed(main);
+  const genderValid =
+    extraShown && gender ? validateRequired(gender, locale) : true;
+  const nameValid =
+    extraShown && fullName ? validateRequired(fullName, locale) : true;
   const emailValid = validateEmail(email, locale);
   const vinValid = validateVin(vin, locale);
-  return firstValid && emailValid && vinValid;
+  const valid =
+    firstValid && genderValid && nameValid && emailValid && vinValid;
+  if (valid && personal && !extraShown && gender && fullName) {
+    revealExtra(main);
+    validateRequired(gender, locale);
+    validateRequired(fullName, locale);
+    return false;
+  }
+  return valid;
+}
+/** Source-like Male/Female dropdown for the readonly Gender input. */
+function installGender(
+  main: HTMLElement,
+  input: ObservedField,
+  locale: ObservedInsuredCompanyLocale,
+  listeners: Array<() => void>
+): void {
+  const select = input.closest<HTMLElement>(".ds-base-select");
+  if (!select) return;
+  input.disabled = false;
+  input.removeAttribute("aria-disabled");
+  const options = (select.dataset.localGenderOptions ?? "").split("|");
+  const arrow = select.querySelector<SVGElement>(".ds-base-select__arrow");
+  let popup: HTMLElement | null = null;
+  const close = () => {
+    popup?.remove();
+    popup = null;
+    arrow?.classList.remove("ds-base-select__arrow--active");
+    updateFocusState(input, false);
+  };
+  const choose = (label: string) => {
+    input.value = label;
+    updateVisualState(input);
+    clearError(input);
+    close();
+  };
+  const open = () => {
+    if (popup) return close();
+    const next = document.createElement("div");
+    next.className = `ds-base-dropdown ds-base-select__dropdown${locale === "ar" ? " ds-base-dropdown--rtl" : ""}`;
+    next.dataset.test = "insured-info-gender-dropdown";
+    next.style.setProperty("--v2f8120d8", `${options.length * 49 + 1}px`);
+    next.style.marginTop = "4px";
+    next.style.marginBottom = "-5px";
+    const inner = document.createElement("div");
+    inner.className = "ds-base-dropdown__inner";
+    options.forEach((label, index) => {
+      const row = document.createElement("div");
+      row.className =
+        "ds-dropdown-option text-small-medium ds-base-dropdown__option ds-base-dropdown__option--divider";
+      row.dataset.test = `DropdownOptionQC-${index}`;
+      row.setAttribute("role", "option");
+      const innerSpan = document.createElement("span");
+      innerSpan.className = "ds-dropdown-option__inner";
+      const text = document.createElement("span");
+      text.className = "ds-dropdown-option__label";
+      text.textContent = label;
+      innerSpan.append(text);
+      row.append(innerSpan);
+      row.addEventListener("click", event => {
+        event.stopPropagation();
+        choose(label);
+      });
+      inner.append(row);
+    });
+    next.append(inner);
+    select.append(next);
+    popup = next;
+    arrow?.classList.add("ds-base-select__arrow--active");
+    updateFocusState(input, true);
+    clearError(input);
+  };
+  const wrapper = fieldWrapper(input);
+  const onWrapperClick = () => open();
+  const onOutside = (event: Event) => {
+    const target = event.target;
+    if (popup && target instanceof Node && !select.contains(target)) close();
+  };
+  const onKey = (event: KeyboardEvent) => {
+    if (event.key === "Escape") close();
+    else if (
+      event.target === input &&
+      (event.key === "Enter" || event.key === " " || event.key === "ArrowDown")
+    ) {
+      event.preventDefault();
+      if (!popup) open();
+    }
+  };
+  wrapper?.addEventListener("click", onWrapperClick);
+  document.addEventListener("pointerdown", onOutside, true);
+  input.addEventListener("keydown", onKey);
+  listeners.push(() => {
+    wrapper?.removeEventListener("click", onWrapperClick);
+    document.removeEventListener("pointerdown", onOutside, true);
+    input.removeEventListener("keydown", onKey);
+    close();
+  });
+  void main;
 }
 /** Calendar-icon picker and mask for the individual QID expiry date. */
 function installExpiry(
@@ -521,6 +661,13 @@ export function installObservedCarInsuredCompanyControls(
   });
   const expiry = branch === "personal" ? field(main, "expiry") : null;
   if (expiry) installExpiry(main, expiry, context.locale, listeners);
+  const gender = branch === "personal" ? field(main, "gender") : null;
+  if (gender) installGender(main, gender, context.locale, listeners);
+  const fullName = branch === "personal" ? field(main, "fullName") : null;
+  if (fullName) {
+    fullName.disabled = false;
+    fullName.removeAttribute("aria-disabled");
+  }
 
   const add = (type: string, handler: EventListener) => {
     main.addEventListener(type, handler, true);
@@ -605,6 +752,13 @@ export function installObservedCarInsuredCompanyControls(
       updateFocusState(input, false);
       updateVisualState(input);
     });
+    delete main.dataset.localExtraRevealed;
+    main
+      .querySelectorAll<HTMLElement>('[data-local-reveal="personal-extra"]')
+      .forEach(node => {
+        node.hidden = true;
+        node.style.display = "none";
+      });
     enforceCivilIdDisabled(main);
     installedRoots.delete(root);
   };
