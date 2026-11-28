@@ -10,6 +10,7 @@ import {
   saveAccidentsQid,
 } from "./accidents-flow-session";
 import {
+  accidentsQuoteTotal,
   clearAccidentsQuoteContext,
   saveAccidentsQuotePeriod,
   saveAccidentsQuotePersonCount,
@@ -18,6 +19,7 @@ import {
 import {
   accidentsQuoteBackPath,
   accidentsQuoteEndDate,
+  accidentsQuoteInsuredRows,
   accidentsQuoteOwnerValues,
   formatAccidentsQuoteDate,
   installAccidentsQuoteControls,
@@ -316,5 +318,59 @@ domDescribe("accidents quote native DOM controller", () => {
     expect(root.textContent).not.toContain("example@example.com");
     expect(root.querySelector(".quote__info-copy")?.textContent).toBe("—");
     root.remove();
+  });
+});
+
+describe("accidents quote insured list (source QuoteInsuredMember)", () => {
+  const primary = {
+    firstName: "Ali",
+    lastName: "Saleh",
+    dateOfBirth: new Date(1990, 0, 2),
+    qid: "28763400001",
+    expiry: null,
+    phone: "",
+    email: "",
+    gender: "1",
+    nationalityCode: "153",
+  };
+  const member = {
+    firstName: "Sara",
+    lastName: "Ali",
+    dateOfBirth: new Date(2015, 4, 6),
+    passportNo: "P123",
+    relationCode: "001",
+    gender: "2",
+    nationalityCode: "082",
+  };
+  it("shows each insured person's entered data instead of dashes", () => {
+    const en = accidentsQuoteInsuredRows("en", primary, [member], 2);
+    expect(en[0]).toMatchObject({
+      name: "Ali Saleh",
+      relation: "Policy Holder",
+      dob: "02.01.1990",
+      qid: "28763400001",
+      gender: "Male",
+      nationality: "Saudi Arabia",
+    });
+    expect(en[1]).toMatchObject({
+      name: "Sara Ali",
+      dob: "06.05.2015",
+      qid: "P123",
+      gender: "Female",
+      nationality: "India",
+    });
+    const ar = accidentsQuoteInsuredRows("ar", primary, [member], 2);
+    expect(ar[0].relation).toBe("الشخص المؤمن");
+    expect(ar[1].relation).toBe("أخ");
+    expect(ar[1].gender).toBe("أنثى");
+  });
+});
+
+describe("accidents policy price by insured persons", () => {
+  it("multiplies the selected plan by every insured person", () => {
+    expect(accidentsQuoteTotal(400, 2)).toBe(800);
+    expect(accidentsQuoteTotal(700, 3)).toBe(2100);
+    expect(accidentsQuoteTotal(200, 1)).toBe(200);
+    expect(accidentsQuoteTotal(200, 0)).toBe(200);
   });
 });

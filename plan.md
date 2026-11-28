@@ -764,3 +764,7 @@ CSS e6cdd2e8658a223521B وكامل421/6d/0c2/0064 immutable، hashجديدوحف
 - v97 (2026-11-28): Visitors quote payment card matched to observed qic.online (ar/en): heading, Health+Total summary (no estimate paragraph), 4 methods Apple/Google/Card(default)/NAPS with selected icon fills, terms checkbox (checked) + error state, Buy Now/متابعة, black Apple/Google Pay buttons, Payment Terms modal, notes + SSL. Card gap/min-height fixed. Payment shows local notice only. styleHref quote-v33-r1.
 
 - v98 (2026-11-28): Life Classic check-out: credit card + terms now shows the "Confirm and pay"/«تأكيد وإتمام الدفع» action (card SDK is never mounted locally) and the terms checkbox stays editable instead of a disabled ghost box; removed the desktop bottom policy-summary sheet and the preview badge on check-out (user request «حذف»). styleHref checkout-v23-r1.
+
+## v99 - accidents quote insured list and per-person price
+- [x] Insured People accordion shows each person (name, policy holder/relation, DOB dd.MM.yyyy, QID/passport, gender, nationality) per source QuoteInsuredMember instead of dashes; session now keeps gender, nationality and accepted members.
+- [x] Policy price = selected plan x insured persons on payment-select-plan buttons and quote (inclusive, quote row, total). Verified ar/en with 2 persons: 400 plan -> 800.

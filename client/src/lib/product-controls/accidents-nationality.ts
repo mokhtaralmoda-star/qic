@@ -1,6 +1,7 @@
 import type { AccidentsControlContext, AccidentsLocale } from "./accidents";
 import catalog from "./accidents-nationalities.json";
 import { accidentsNationalityIdPath } from "./accidents-user-id";
+import { saveAccidentsNationality } from "./accidents-flow-session";
 import {
   accidentsNationalityScrollTarget,
   installAccidentsNationalityScrollbar,
@@ -301,7 +302,8 @@ export function installAccidentsNationalityControls(
       error(true);
       return;
     }
-    // Locale-only continuation; no nationality or personal data is carried.
+    // Kept only in the temporary in-memory flow session for the quote list.
+    saveAccidentsNationality(context.locale, selected!);
     context.navigate(accidentsNationalityIdPath(context.locale));
   };
   const onMouseDown = (event: MouseEvent) => {

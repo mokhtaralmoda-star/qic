@@ -1,4 +1,5 @@
 import type { AccidentsControlContext, AccidentsLocale } from "./accidents";
+import { saveAccidentsGender } from "./accidents-flow-session";
 
 // Public UserGender 5504.01227661.js: native chip DOM order and payload codes.
 // Open only the captured local nationality page. Never simulate the QIC loader,
@@ -64,6 +65,7 @@ export function installAccidentsGenderControls(
     chips.forEach(item =>
       item.setAttribute("aria-pressed", String(item === chip))
     );
+    saveAccidentsGender(context.locale, chip.dataset.accidentsGender);
     context.navigate(accidentsGenderNationalityPath(context.locale));
   };
   const onClick = (event: MouseEvent) => {

@@ -120,3 +120,16 @@ export function getAccidentsQuoteContext(
     periodYears: value?.periodYears ?? 1,
   };
 }
+
+/**
+ * Local premium rule: the selected plan price is per insured person, so the
+ * policy price is plan x insured persons (policy holder + accepted members).
+ */
+export function accidentsQuoteTotal(
+  planPrice: number,
+  personCount: number
+): number {
+  const count =
+    Number.isSafeInteger(personCount) && personCount > 0 ? personCount : 1;
+  return planPrice * count;
+}

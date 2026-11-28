@@ -9,12 +9,26 @@ export type AccidentsPrimary = {
   expiry: Date | null;
   phone: string;
   email: string;
+  gender: string | null;
+  nationalityCode: string | null;
+};
+
+/** Accepted additional insured persons, in the order the members page shows them. */
+export type AccidentsStoredMember = {
+  firstName: string;
+  lastName: string;
+  dateOfBirth: Date | null;
+  passportNo: string;
+  relationCode: string | null;
+  gender: string | null;
+  nationalityCode: string | null;
 };
 
 type FlowSession = {
   locale: AccidentsLocale;
   choice: AccidentsProtectionChoice | null;
   primary: AccidentsPrimary;
+  members: AccidentsStoredMember[];
 };
 
 // Temporary, per-realm RAM only: no storage, URL/history payload, transport,
@@ -28,13 +42,15 @@ const emptyPrimary = (): AccidentsPrimary => ({
   expiry: null,
   phone: "",
   email: "",
+  gender: null,
+  nationalityCode: null,
 });
 const cloneDate = (date: Date | null): Date | null =>
   date && Number.isFinite(date.getTime()) ? new Date(date.getTime()) : null;
 
 function current(locale: AccidentsLocale): FlowSession {
   if (!session || session.locale !== locale)
-    session = { locale, choice: null, primary: emptyPrimary() };
+    session = { locale, choice: null, primary: emptyPrimary(), members: [] };
   return session;
 }
 
@@ -47,7 +63,7 @@ export function beginAccidentsFlow(
   choice: AccidentsProtectionChoice
 ): void {
   clearAccidentsQuoteContext();
-  session = { locale, choice, primary: emptyPrimary() };
+  session = { locale, choice, primary: emptyPrimary(), members: [] };
 }
 
 /** Keep values only while the same-language captured personal flow is active. */
@@ -76,11 +92,14 @@ export function saveAccidentsName(
   const flow = current(locale);
   clearAccidentsQuoteContext();
   flow.primary = { ...emptyPrimary(), firstName, lastName };
+  flow.members = [];
 }
 
 export function saveAccidentsDob(locale: AccidentsLocale, date: Date): void {
   const primary = current(locale).primary;
   primary.dateOfBirth = cloneDate(date);
+  primary.gender = null;
+  primary.nationalityCode = null;
   primary.qid = "";
   primary.expiry = null;
   primary.phone = "";
@@ -99,6 +118,42 @@ export function saveAccidentsQid(
   primary.email = "";
 }
 
+export function saveAccidentsGender(
+  locale: AccidentsLocale,
+  gender: string
+): void {
+  current(locale).primary.gender = gender;
+}
+export function saveAccidentsNationality(
+  locale: AccidentsLocale,
+  nationalityCode: string
+): void {
+  current(locale).primary.nationalityCode = nationalityCode;
+}
+/** Called when the members page continues; replaces any earlier list. */
+export function saveAccidentsMembers(
+  locale: AccidentsLocale,
+  members: readonly AccidentsStoredMember[]
+): void {
+  current(locale).members = members.map(member => ({
+    firstName: member.firstName,
+    lastName: member.lastName,
+    dateOfBirth: cloneDate(member.dateOfBirth),
+    passportNo: member.passportNo,
+    relationCode: member.relationCode,
+    gender: member.gender,
+    nationalityCode: member.nationalityCode,
+  }));
+}
+export function getAccidentsMembers(
+  locale: AccidentsLocale
+): AccidentsStoredMember[] {
+  if (!session || session.locale !== locale) return [];
+  return session.members.map(member => ({
+    ...member,
+    dateOfBirth: cloneDate(member.dateOfBirth),
+  }));
+}
 /** Called only after the contact page's existing validation accepts both fields. */
 export function saveAccidentsContacts(
   locale: AccidentsLocale,

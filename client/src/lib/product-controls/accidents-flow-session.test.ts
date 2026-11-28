@@ -3,10 +3,14 @@ import {
   beginAccidentsFlow,
   clearAccidentsFlowSession,
   getAccidentsFlowChoice,
+  getAccidentsMembers,
   getAccidentsPrimary,
   saveAccidentsContacts,
   saveAccidentsDob,
+  saveAccidentsGender,
+  saveAccidentsMembers,
   saveAccidentsName,
+  saveAccidentsNationality,
   saveAccidentsQid,
   syncAccidentsFlowRoute,
 } from "./accidents-flow-session";
@@ -23,7 +27,10 @@ describe("temporary same-language accidents summary", () => {
       expiry: null,
       phone: "",
       email: "",
+      gender: null,
+      nationalityCode: null,
     });
+    expect(getAccidentsMembers("ar")).toEqual([]);
     expect(getAccidentsFlowChoice("ar")).toBeNull();
   });
   it("keeps only the locally accepted values across captured routes", () => {
@@ -112,5 +119,33 @@ describe("temporary same-language accidents summary", () => {
     expect(getAccidentsFlowChoice("ar")).toBe("individual");
     beginAccidentsFlow("ar", "family");
     expect(getAccidentsPrimary("ar").firstName).toBe("");
+  });
+  it("keeps the accepted gender, nationality and added insured persons", () => {
+    beginAccidentsFlow("ar", "family");
+    saveAccidentsName("ar", "Ali", "Saleh");
+    saveAccidentsDob("ar", new Date(1990, 0, 2));
+    saveAccidentsGender("ar", "1");
+    saveAccidentsNationality("ar", "634");
+    saveAccidentsMembers("ar", [
+      {
+        firstName: "Sara",
+        lastName: "Ali",
+        dateOfBirth: new Date(2015, 4, 6),
+        passportNo: "P123",
+        relationCode: "003",
+        gender: "2",
+        nationalityCode: "634",
+      },
+    ]);
+    expect(getAccidentsPrimary("ar")).toMatchObject({
+      gender: "1",
+      nationalityCode: "634",
+    });
+    const members = getAccidentsMembers("ar");
+    expect(members).toHaveLength(1);
+    expect(members[0]).toMatchObject({ firstName: "Sara", passportNo: "P123" });
+    expect(getAccidentsMembers("en")).toEqual([]);
+    saveAccidentsName("ar", "Ali", "Saleh");
+    expect(getAccidentsMembers("ar")).toEqual([]);
   });
 });

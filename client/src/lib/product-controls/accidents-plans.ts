@@ -1,5 +1,6 @@
 import type { AccidentsControlContext, AccidentsLocale } from "./accidents";
 import {
+  accidentsQuoteTotal,
   getAccidentsQuoteContext,
   saveAccidentsQuotePlan,
 } from "./accidents-quote-context";
@@ -196,9 +197,19 @@ export function installAccidentsPlansControls(
   if (accordionRefs.length !== ACCIDENTS_PLAN_700_GROUPS.length)
     return () => {};
 
-  let selected: AccidentsPlanPrice = getAccidentsQuoteContext(
-    context.locale
-  ).planPrice;
+  const planContext = getAccidentsQuoteContext(context.locale);
+  let selected: AccidentsPlanPrice = planContext.planPrice;
+  // Each scheme button shows the policy price for every insured person.
+  radios.forEach(radio => {
+    const value = planPrice(radio.dataset.planPrice);
+    const label = radio.id
+      ? form.querySelector<HTMLLabelElement>(`label[for="${radio.id}"]`)
+      : null;
+    if (value && label)
+      label.textContent = `\u200e${formatAccidentsPlanPrice(
+        accidentsQuoteTotal(value, planContext.personCount)
+      )}`;
+  });
   let activeContext: AccidentsControlContext | null = context;
   let disposed = false;
 

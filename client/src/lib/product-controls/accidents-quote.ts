@@ -2,10 +2,15 @@ import { format } from "date-fns";
 import { ar, enUS } from "date-fns/locale";
 import type { AccidentsControlContext, AccidentsLocale } from "./accidents";
 import {
+  getAccidentsMembers,
   getAccidentsPrimary,
   type AccidentsPrimary,
+  type AccidentsStoredMember,
 } from "./accidents-flow-session";
+import nationalityCatalog from "./accidents-nationalities.json";
+import membersCatalog from "./accidents-members-catalog.json";
 import {
+  accidentsQuoteTotal,
   getAccidentsQuoteContext,
   getOrCreateAccidentsLocalQuoteReference,
 } from "./accidents-quote-context";
@@ -292,10 +297,67 @@ function makeAccordionHeader(
   return header;
 }
 
-function makePlaceholderList(
+type InsuredRow = {
+  readonly name: string;
+  readonly relation: string;
+  readonly dob: string;
+  readonly qid: string;
+  readonly gender: string;
+  readonly nationality: string;
+};
+
+function catalogLabel(
+  options: readonly { code: string; label: string }[],
+  code: string | null
+): string {
+  return (code && options.find(option => option.code === code)?.label) || "";
+}
+
+/** Source QuoteInsuredMember rows: only accepted local inputs, never provider data. */
+export function accidentsQuoteInsuredRows(
+  locale: AccidentsLocale,
+  primary: AccidentsPrimary,
+  members: readonly AccidentsStoredMember[],
+  count: number
+): InsuredRow[] {
+  const copy = accidentsQuoteCopy(locale);
+  const nationalities = (
+    nationalityCatalog as Record<
+      AccidentsLocale,
+      { code: string; label: string }[]
+    >
+  )[locale];
+  const people = membersCatalog[locale];
+  const fullName = (first: string, last: string) =>
+    [first.trim(), last.trim()].filter(Boolean).join(" ");
+  const date = (value: Date | null) =>
+    value ? formatAccidentsQuoteDate(value, locale, true) : "";
+  const rows: InsuredRow[] = [
+    {
+      name: fullName(primary.firstName, primary.lastName),
+      relation: copy.policyHolder,
+      dob: date(primary.dateOfBirth),
+      qid: primary.qid.trim(),
+      gender: catalogLabel(people.genders, primary.gender),
+      nationality: catalogLabel(nationalities, primary.nationalityCode),
+    },
+    ...members.map(member => ({
+      name: fullName(member.firstName, member.lastName),
+      relation: catalogLabel(people.relations, member.relationCode),
+      dob: date(member.dateOfBirth),
+      qid: member.passportNo.trim(),
+      gender: catalogLabel(people.genders, member.gender),
+      nationality: catalogLabel(nationalities, member.nationalityCode),
+    })),
+  ];
+  return rows.slice(0, Math.max(count, 1));
+}
+
+function makeInsuredList(
   document: Document,
   locale: AccidentsLocale,
-  count: number
+  count: number,
+  rows: readonly InsuredRow[]
 ): HTMLDivElement {
   const list = document.createElement("div");
   list.className = "quote__list-insured";
@@ -315,25 +377,32 @@ function makePlaceholderList(
   content.className = "accordion-content";
   content.style.display = "none";
   for (let index = 0; index < count; index += 1) {
+    const row = rows[index];
     const member = document.createElement("div");
     member.className = "quote__invent";
+    member.setAttribute("data-private", "true");
+    member.setAttribute("data-hj-suppress", "");
     const name = document.createElement("p");
     const nameSpan = document.createElement("span");
-    nameSpan.textContent = PLACEHOLDER;
+    nameSpan.textContent = row?.name || PLACEHOLDER;
     name.appendChild(nameSpan);
     member.appendChild(name);
     const fields = document.createElement("ul");
     const relation = document.createElement("li");
-    relation.textContent = index === 0 ? copy.policyHolder : PLACEHOLDER;
+    relation.textContent = ` ${row?.relation || (index === 0 ? copy.policyHolder : PLACEHOLDER)} `;
     fields.appendChild(relation);
-    [
-      copy.dob,
-      `${copy.memberQid}`,
-      copy.memberGender,
-      copy.memberNationality,
-    ].forEach(label => {
+    (
+      [
+        [copy.dob, row?.dob],
+        [copy.memberQid, row?.qid],
+        [copy.memberGender, row?.gender],
+        [copy.memberNationality, row?.nationality],
+      ] as const
+    ).forEach(([label, value]) => {
+      // Source renders each detail line only when that value exists.
+      if (!value) return;
       const field = document.createElement("li");
-      field.textContent = `${label}: ${PLACEHOLDER}`;
+      field.textContent = `${label}: ${value}`;
       fields.appendChild(field);
     });
     member.appendChild(fields);
@@ -459,6 +528,10 @@ export function installAccidentsQuoteControls(
     context.locale
   );
   const copy = accidentsQuoteCopy(context.locale);
+  const policyPrice = accidentsQuoteTotal(
+    quoteContext.planPrice,
+    quoteContext.personCount
+  );
   const initialQuoteMarkup = quote.innerHTML;
   const documentRoot = scope.ownerDocument.documentElement;
   const documentQuoteScope = attributeSnapshot(
@@ -498,10 +571,16 @@ export function installAccidentsQuoteControls(
   const checkout = quote.querySelector<HTMLElement>(".quote-checkout");
   if (quoteContext.personCount > 1 && !memberList && checkout)
     quote.insertBefore(
-      makePlaceholderList(
+      makeInsuredList(
         quote.ownerDocument,
         context.locale,
-        quoteContext.personCount
+        quoteContext.personCount,
+        accidentsQuoteInsuredRows(
+          context.locale,
+          getAccidentsPrimary(context.locale),
+          getAccidentsMembers(context.locale),
+          quoteContext.personCount
+        )
       ),
       checkout
     );
@@ -563,20 +642,20 @@ export function installAccidentsQuoteControls(
     inclusivePrice.replaceChildren(
       ...(noDiscount ? [noDiscount] : []),
       quote.ownerDocument.createTextNode(
-        ` ${copy.qar} ${accidentsQuotePrice(quoteContext.planPrice)} `
+        ` ${copy.qar} ${accidentsQuotePrice(policyPrice)} `
       )
     );
-    inclusivePrice.dataset.localPrice = String(quoteContext.planPrice);
+    inclusivePrice.dataset.localPrice = String(policyPrice);
   }
   // Checkout.getFixedPrice uses two decimals, unlike QuoteInclusive. Both
-  // amounts still equal the user's selected plan, never people/year scaling.
+  // amounts are the selected plan price multiplied by the insured persons.
   quote
     .querySelectorAll<HTMLElement>(
       "[data-local='selected-premium'],[data-local='total-premium']"
     )
     .forEach(node => {
-      node.textContent = ` ${copy.qar} ${Number(quoteContext.planPrice).toFixed(2)} `;
-      node.dataset.localPrice = String(quoteContext.planPrice);
+      node.textContent = ` ${copy.qar} ${Number(policyPrice).toFixed(2)} `;
+      node.dataset.localPrice = String(policyPrice);
     });
   const personTitle = quote.querySelector<HTMLElement>(
     "[data-local='person-title']"
