@@ -2,6 +2,8 @@ import arHolder from "./original-flows/visitors/ar-holder-info.html?raw";
 import enHolder from "./original-flows/visitors/en-holder-info.html?raw";
 import arSupport from "./original-flows/visitors/ar-holder-support.html?raw";
 import enSupport from "./original-flows/visitors/en-holder-support.html?raw";
+import arPaymentTerms from "./original-flows/visitors/ar-payment-terms.html?raw";
+import enPaymentTerms from "./original-flows/visitors/en-payment-terms.html?raw";
 import copyData from "./visitor-quote-copy.json";
 import relations from "./visitor-quote-relations.json";
 import {
@@ -91,6 +93,13 @@ function nativeButton(
   return button;
 }
 
+const PAYMENT_ICON_ON = "#1C1C1C";
+const PAYMENT_ICON_OFF = "#C5C1DB";
+const PAYMENT_NOTICE = {
+  ar: "هذه المعاينة لا تنفذ أي دفع ولا ترسل أي بيانات.",
+  en: "This preview does not take payments or send any data.",
+} as const;
+
 /** All source service/analytics/payment operations are deliberately absent. */
 export function installVisitorQuoteControls(
   main: HTMLElement,
@@ -116,6 +125,10 @@ export function installVisitorQuoteControls(
     children: DocumentFragment;
   } | null = null;
   let addonSelected = false;
+  // Observed QIC defaults: credit/debit card selected and terms accepted.
+  let paymentMethod = "0";
+  let paymentAccepted = true;
+  let paymentTermsError = false;
   let modal: HTMLElement | null = null;
   let previousOverflow = "";
   let modalTrigger: HTMLElement | null = null;
@@ -155,25 +168,6 @@ export function installVisitorQuoteControls(
     formIndex = null;
     main.removeAttribute("data-local-visitor-holder-info");
     main.innerHTML = quoteMarkup;
-    // Generic template hydration unlocks controls and removes disabled classes.
-    // This service-unavailable preview must retain both native disabled styling
-    // and effective inertness on initial render and after Add/Edit returns.
-    const paymentBoundary = main.querySelector<HTMLFieldSetElement>(
-      "[data-local-quote-payment-boundary]"
-    );
-    if (paymentBoundary) {
-      paymentBoundary.disabled = true;
-      paymentBoundary
-        .querySelectorAll<HTMLInputElement>('input[type="radio"]')
-        .forEach(radio => {
-          radio.disabled = true;
-          radio.checked = false;
-          const label = radio.closest("label");
-          label?.classList.add("ds-base-radio-button--disabled");
-          label?.classList.remove("ds-base-radio-button--checked");
-          label?.setAttribute("aria-disabled", "true");
-        });
-    }
     const list = main.querySelector<HTMLElement>("[data-local-quote-visitors]");
     const template = main.querySelector<HTMLTemplateElement>(
       "[data-local-quote-visitor-template]"
@@ -243,6 +237,7 @@ export function installVisitorQuoteControls(
       )
       .forEach(node => (node.hidden = data.visitors.length <= 1));
     syncAddon();
+    syncPayment();
     titleSize();
     supportCleanup = installVisitorHolderSupport(
       main,
@@ -274,34 +269,81 @@ export function installVisitorQuoteControls(
         host.dataset.localValueState =
           amount === null ? "unavailable" : "market-estimate";
       });
-    let formula = main.querySelector<HTMLElement>(
-      "[data-local-market-formula]"
+    // The observed QIC payment card has no explanatory formula paragraph.
+    main.querySelector("[data-local-market-formula]")?.remove();
+  };
+  const syncPayment = () => {
+    const block = main.querySelector<HTMLElement>(
+      "[data-local-quote-payment-block]"
     );
-    const summary = main.querySelector<HTMLElement>(
-      '[data-source-component="PriceSummary"]'
+    if (!block) return;
+    block
+      .querySelectorAll<HTMLInputElement>('input[type="radio"][name="card"]')
+      .forEach(radio => {
+        const on = radio.value === paymentMethod;
+        radio.disabled = false;
+        radio.checked = on;
+        const label = radio.closest("label");
+        label?.classList.toggle("ds-base-radio-button--checked", on);
+        label?.classList.remove("ds-base-radio-button--disabled");
+        label?.removeAttribute("aria-disabled");
+        // Source colours: icn.srf.primary when selected, icn.srf.ghost otherwise.
+        label
+          ?.querySelectorAll(".ds-payment-selector__radio-icons [fill]")
+          .forEach(node => {
+            const fill = node.getAttribute("fill")?.toUpperCase();
+            if (fill === PAYMENT_ICON_ON || fill === PAYMENT_ICON_OFF)
+              node.setAttribute(
+                "fill",
+                on ? PAYMENT_ICON_ON : PAYMENT_ICON_OFF
+              );
+          });
+      });
+    const wallet = paymentMethod === "2" || paymentMethod === "3";
+    const checkout = block.querySelector<HTMLElement>(
+      '[data-local-quote-pay="checkout"]'
     );
-    if (!formula && summary) {
-      formula = document.createElement("p");
-      formula.className = "quote-market-formula text-small-medium";
-      formula.dataset.localMarketFormula = "";
-      formula.setAttribute("aria-live", "polite");
-      summary.before(formula);
+    if (checkout) checkout.hidden = wallet;
+    const apple = block.querySelector<HTMLElement>("[data-local-quote-apple]");
+    if (apple) apple.hidden = paymentMethod !== "2";
+    const appleButton = block.querySelector<HTMLElement>(
+      '[data-local-quote-pay="apple"]'
+    );
+    if (appleButton) appleButton.hidden = paymentMethod !== "2";
+    const google = block.querySelector<HTMLElement>(
+      "[data-local-quote-google]"
+    );
+    if (google) google.hidden = paymentMethod !== "3";
+    const accept = block.querySelector<HTMLInputElement>("#acceptCheck");
+    if (accept) {
+      accept.disabled = false;
+      accept.checked = paymentAccepted;
+      accept.classList.toggle(
+        "ds-base-checkbox__input--error",
+        paymentTermsError && !paymentAccepted
+      );
     }
-    if (formula) {
-      formula.textContent =
-        price.months === null
-          ? locale === "ar"
-            ? "أكمل مدة التأمين وبيانات الزوار لحساب التقدير المحلي."
-            : "Complete the policy duration and visitors to calculate the local estimate."
-          : locale === "ar"
-            ? `تقدير الصحي: 50 ر.ق × ${price.months} شهر × ${data.visitors.length} زائر = ${formatVisitorMarketAmount(price.healthTotal)} ر.ق. دون رسوم أو خصومات مفترضة.`
-            : `Health estimate: QAR 50 × ${price.months} month(s) × ${data.visitors.length} visitor(s) = QAR ${formatVisitorMarketAmount(price.healthTotal)}. No assumed fees or discounts.`;
-      if (addonSelected && price.months !== null)
-        formula.textContent +=
-          locale === "ar"
-            ? ` تقدير الإضافة: 25 ر.ق × ${price.months} شهر × ${data.visitors.length} زائر = ${formatVisitorMarketAmount(price.addonTotal)} ر.ق (افتراض محلي، وليس تعرفة سوقية موثقة). الإجمالي مع الإضافة: ${formatVisitorMarketAmount(price.total)} ر.ق.`
-            : ` Add-on estimate: QAR 25 × ${price.months} month(s) × ${data.visitors.length} visitor(s) = QAR ${formatVisitorMarketAmount(price.addonTotal)} (a local assumption, not a verified market tariff). Total with add-on: QAR ${formatVisitorMarketAmount(price.total)}.`;
-    }
+    block
+      .querySelector(".ds-payment-block__terms")
+      ?.classList.toggle(
+        "ds-payment-block__terms--error",
+        paymentTermsError && !paymentAccepted
+      );
+  };
+  const paymentChange = (event: Event) => {
+    const target = event.target;
+    if (
+      !(target instanceof HTMLInputElement) ||
+      !target.closest("[data-local-quote-payment-block]")
+    )
+      return;
+    if (target.type === "radio" && target.name === "card") {
+      paymentMethod = target.value;
+    } else if (target.id === "acceptCheck") {
+      paymentAccepted = target.checked;
+      if (paymentAccepted) paymentTermsError = false;
+    } else return;
+    syncPayment();
   };
   const syncAddon = () => {
     syncPrices();
@@ -615,10 +657,31 @@ export function installVisitorQuoteControls(
     titleSize();
     close.focus({ preventScroll: true });
   };
+  /** Source ModalQC opened by quote-payment-acceptance-link (static text only). */
+  const openPaymentTerms = (trigger: HTMLElement) => {
+    closeModal(false);
+    const holder = document.createElement("div");
+    holder.innerHTML = locale === "ar" ? arPaymentTerms : enPaymentTerms;
+    modal = holder.firstElementChild as HTMLElement;
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.tabIndex = -1;
+    modal.setAttribute(
+      "aria-label",
+      locale === "ar" ? "الشروط والأحكام" : "Terms & Conditions"
+    );
+    previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    modalTrigger = trigger;
+    document.body.append(modal);
+    modal
+      .querySelector<HTMLButtonElement>(".ds-modal__close-btn")
+      ?.focus({ preventScroll: true });
+  };
   const click = (event: MouseEvent) => {
     if (!(event.target instanceof Element)) return;
     const target = event.target.closest<HTMLElement>(
-      "[data-local-quote-action], [data-local-visitor-quote-back]"
+      "[data-local-quote-action], [data-local-quote-pay], [data-local-visitor-quote-back]"
     );
     if (!target || (!main.contains(target) && !modal?.contains(target))) return;
     event.preventDefault();
@@ -626,6 +689,16 @@ export function installVisitorQuoteControls(
     if (target.hasAttribute("data-local-visitor-quote-back")) {
       persist();
       context.navigate(`/${locale}/visitors/holder-info`);
+      return;
+    }
+    if (target.hasAttribute("data-local-quote-pay")) {
+      // Source v(): without acceptance only the terms error is shown.
+      if (!paymentAccepted) {
+        paymentTermsError = true;
+        syncPayment();
+        return;
+      }
+      context.onNotice(PAYMENT_NOTICE[locale]);
       return;
     }
     const action = target.dataset.localQuoteAction;
@@ -663,6 +736,7 @@ export function installVisitorQuoteControls(
     } else if (action === "health-more") openModal("health", target);
     else if (action === "inbound-more") openModal("inbound", target);
     else if (action === "close-modal") closeModal();
+    else if (action === "payment-terms") openPaymentTerms(target);
   };
   const dialogClick = (event: MouseEvent) => {
     if (
@@ -712,6 +786,7 @@ export function installVisitorQuoteControls(
     }
   };
   main.addEventListener("click", click, true);
+  main.addEventListener("change", paymentChange);
   document.addEventListener("click", dialogClick, true);
   document.addEventListener("keydown", keydown, true);
   document.defaultView?.addEventListener("resize", titleSize);
@@ -722,6 +797,7 @@ export function installVisitorQuoteControls(
     closeModal(false);
     cleanForm();
     main.removeEventListener("click", click, true);
+    main.removeEventListener("change", paymentChange);
     document.removeEventListener("click", dialogClick, true);
     document.removeEventListener("keydown", keydown, true);
     document.defaultView?.removeEventListener("resize", titleSize);

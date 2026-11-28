@@ -2490,3 +2490,11 @@ main[data-local-visitor-quote] .quote-market-notice,
 main[data-local-visitor-quote] .quote-market-formula{font-size:14px;line-height:20px;color:var(--colorTxtSrfSecondary);overflow-wrap:anywhere}
 main[data-local-visitor-quote] .quote-market-notice{margin:8px 0 0}
 main[data-local-visitor-quote] .quote-market-formula{margin:8px 0 12px}
+/* v97 observed QIC payment block: wallet buttons replace the SDK widgets locally. */
+main[data-local-visitor-quote] .quote-form--payment [hidden]{display:none!important}
+main[data-local-visitor-quote] .local-apple-pay-button{box-sizing:border-box;width:100%;max-width:none;height:64px;margin:0 auto;padding:15px 0;border:0;border-radius:12px;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;gap:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;font-size:16px;font-weight:500;line-height:1;letter-spacing:-.01em;cursor:pointer;direction:ltr}
+main[data-local-visitor-quote] .local-apple-pay-button__logo{width:14px;height:17px;margin:0 1px 3px 5px;flex:none}
+main[data-local-visitor-quote] .google-pay .gpay-button-fill{width:100%;height:100%}
+main[data-local-visitor-quote] .google-pay .gpay-button.black.short{box-sizing:border-box;width:100%;height:100%;min-height:40px;padding:12px 15% 10px;border:0;outline:1px solid #757575;outline-offset:-1px;box-shadow:none;cursor:pointer;background:#000 url(/qic-quote-assets/dark_gpay.svg) center center/66px no-repeat;background-origin:content-box}
+/* Source cascade: QuoteSection's .quote-form--payment gap wins over BaseCard; the card is not a full-height flow. */
+main[data-local-visitor-quote] .base-card.quote-form.quote-form--payment[data-v-7fd564f5]{gap:var(--spacing-5);min-height:0}

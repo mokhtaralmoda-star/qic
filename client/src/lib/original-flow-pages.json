@@ -453,9 +453,7 @@
           "styleHref": "/qic-pages/car-quote-load-error-ar.css",
           "provenance": "observed",
           "blocker": "حالة خطأ المصدر المرصودة؛ لا إعادة تسعير أو سجلات خطأ أو تواصل من النسخة.",
-          "sourceUrls": [
-            "https://qic.online/ar/car-insurance/flow/quote"
-          ],
+          "sourceUrls": ["https://qic.online/ar/car-insurance/flow/quote"],
           "missingRuntime": [
             "Actual source returned error before summary loading; details and quote retries were not opened or submitted.",
             "English labels derive from public i18n, not a live English quote reload.",
@@ -719,9 +717,7 @@
           "styleHref": "/qic-pages/car-quote-load-error-en.css",
           "provenance": "public-template",
           "blocker": "Observed Arabic error structure with public English source copy; no quote retry, error logs or contact from this preview.",
-          "sourceUrls": [
-            "https://qic.online/ar/car-insurance/flow/quote"
-          ],
+          "sourceUrls": ["https://qic.online/ar/car-insurance/flow/quote"],
           "missingRuntime": [
             "Actual source returned error before summary loading; details and quote retries were not opened or submitted.",
             "English labels derive from public i18n, not a live English quote reload.",
@@ -1638,7 +1634,7 @@
       "entryRoute": "visitors/quote",
       "title": "عرض سعرك",
       "htmlKey": "visitors/ar-quote.html",
-      "styleHref": "/qic-pages/visitors-quote.css?v=quote-v32-r1",
+      "styleHref": "/qic-pages/visitors-quote.css?v=quote-v33-r1",
       "sourceUrl": "https://qic.online/ar/visitors/quote",
       "blocker": "حاسبة تقديرية محلية للصحي والإضافة؛ سعر QIC الفعلي والدفع غير مرتبطين.",
       "entry": false,
@@ -1670,7 +1666,7 @@
       "entryRoute": "visitors/quote",
       "title": "Your quote",
       "htmlKey": "visitors/en-quote.html",
-      "styleHref": "/qic-pages/visitors-quote.css?v=quote-v32-r1",
+      "styleHref": "/qic-pages/visitors-quote.css?v=quote-v33-r1",
       "sourceUrl": "https://qic.online/en/visitors/quote",
       "blocker": "Local health and add-on estimates; live QIC premium and payment are not connected.",
       "entry": false,

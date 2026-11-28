@@ -162,7 +162,7 @@ describe("Visitors quote source contract", () => {
         locale,
         route: "visitors/quote",
         htmlKey: `visitors/${locale}-quote.html`,
-        styleHref: "/qic-pages/visitors-quote.css?v=quote-v32-r1",
+        styleHref: "/qic-pages/visitors-quote.css?v=quote-v33-r1",
         provenance: "public-template",
       });
       expect(productForPath(path)?.id).toBe("visitors");
@@ -199,9 +199,10 @@ describe("Visitors quote source contract", () => {
         ...renderedQuoteLabelStrings(locale),
         ...quoteSourceCopy(locale),
       ]) {
-        expect(source, `${locale} missing source copy: ${value}`).toContain(
-          value
-        );
+        expect(
+          source.replace(/&nbsp;|\u00a0/g, " "),
+          `${locale} missing source copy: ${value}`
+        ).toContain(value);
       }
 
       expect(health).toContain(localized.quote.mandatory_block.annotation_1);
@@ -314,12 +315,11 @@ describe("Visitors quote source contract", () => {
     expect(controllerSource).not.toMatch(
       /\bfetch\s*\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|document\.cookie|navigator\.sendBeacon|https?:\/\//i
     );
-    expect(controllerSource).toContain("paymentBoundary.disabled = true");
-    expect(controllerSource).toContain("radio.disabled = true");
-    expect(controllerSource).toContain("radio.checked = false");
+    expect(controllerSource).not.toContain("paymentBoundary");
     expect(controllerSource).toContain(
-      'label?.classList.add("ds-base-radio-button--disabled")'
+      "context.onNotice(PAYMENT_NOTICE[locale])"
     );
+    expect(controllerSource).toContain("syncPayment()");
     expect(controllerSource).toContain(
       'quote.inbound_block.button.${addonSelected ? "on" : "off"}'
     );
@@ -357,7 +357,9 @@ describe("Visitors quote source contract", () => {
     expect(controllerSource).toContain('"addon-premium": price.addonTotal');
     expect(controllerSource).toContain('"total-premium": price.total');
     expect(controllerSource).toContain('"market-estimate"');
-    expect(controllerSource).toContain("summary.before(formula)");
+    expect(controllerSource).not.toContain("summary.before(formula)");
+    for (const locale of locales)
+      expect(template(locale)).not.toContain("data-local-market-formula");
   });
 
   it("keeps the five fixed belongings and trip payout limits separate from premiums in both languages", () => {
@@ -458,103 +460,98 @@ describe("Visitors quote source contract", () => {
     );
   });
 
-  it("renders the native payment selector, title scope, and source-sized icon order in both locales", () => {
+  it("renders the observed payment card: title, summary, then PaymentBlockQC with four methods in source order", () => {
+    const expected = {
+      en: {
+        title: "Select payment method",
+        labels: [
+          "Apple Pay",
+          "Google Pay",
+          "Credit or&nbsp;debit&nbsp;card",
+          "Qatari debit card",
+        ],
+        terms: "Terms &amp; Conditions,",
+        checkout: "Buy Now",
+        below: "By continuing, you agree to our",
+      },
+      ar: {
+        title: "إختر طريقة الدفع",
+        labels: [
+          "Apple Pay",
+          "Google Pay",
+          "بطاقة ائتمان أو خصم",
+          "بطاقة خصم قطرية",
+        ],
+        terms: "الشروط والأحكام",
+        checkout: "متابعة",
+        below: "بمتابعتك فإنك توافق على",
+      },
+    } as const;
     for (const locale of locales) {
       const source = template(locale);
-      const start = source.indexOf(
-        '<section class="base-card quote-form quote-form--payment"'
-      );
-      const payment = source.slice(start, source.indexOf("</section>", start));
+      const start = source.indexOf('data-source-component="QuotePayment"');
       expect(start).toBeGreaterThan(0);
+      const payment = source.slice(start);
+      const e = expected[locale];
       expect(payment).toMatch(
-        /<h3[^>]*class="heading-6 payment-title"[^>]*data-v-7fd564f5=""/
+        /<h3[^>]*class="heading-6 payment-title"[^>]*>\s*/
       );
-      expect(payment).not.toContain("<h2");
-      expect(payment).not.toContain("<legend");
+      expect(payment).toContain(e.title);
       expect(payment.indexOf("payment-title")).toBeLessThan(
         payment.indexOf('data-source-component="PriceSummary"')
       );
       expect(
         payment.indexOf('data-source-component="PriceSummary"')
       ).toBeLessThan(payment.indexOf('data-source-component="PaymentBlockQC"'));
-      for (const className of [
-        "ds-payment-selector",
-        "ds-payment-selector__item",
-        "ds-payment-selector__radio",
-        "ds-payment-selector__radio-inner",
-        "ds-payment-selector__radio-icons",
-      ]) {
-        const nodes = [...payment.matchAll(/<[a-z][^>]*>/gi)]
-          .map(match => match[0])
-          .filter(tag =>
-            tag
-              .match(/class="([^"]*)"/)?.[1]
-              .split(/\s+/)
-              .includes(className)
-          );
-        expect(nodes.length, `${locale} ${className}`).toBeGreaterThan(0);
-        for (const node of nodes) expect(node).toContain('data-v-afce24fc=""');
-      }
-      expect(
-        countMatches(payment, /class="ds-base-radio-button__checkmark"/g)
-      ).toBe(2);
-      expect(
-        [...payment.matchAll(/data-source-icon="([^"]*)"/g)].map(
-          match => match[1]
-        )
-      ).toEqual(["visa", "master-card", "american-express", "naps"]);
-      expect(
-        countMatches(payment, /data-source-icon="[^"]*"[^>]*width="40"/g)
-      ).toBe(4);
-      expect(payment).not.toContain("quote-payment-boundary__item");
-    }
-    const css = readFileSync(
-      new URL("../../public/qic-pages/visitors-quote.css", import.meta.url),
-      "utf8"
-    );
-    expect(css).toContain(
-      ".ds-payment-selector[data-v-afce24fc]{background:var(--colorBgSrfSecondaryAlpha);border-radius:var(--radius-5)}"
-    );
-    expect(css).toContain(
-      "fieldset.quote-payment-boundary{border:0;min-width:0;margin:0;padding:0}"
-    );
-    expect(css).toContain(
-      ".quote-icon--payment{width:40px;height:24px;color:var(--colorIcnSrfGhost)}"
-    );
-  });
-
-  it("keeps payment methods disabled and unselected without terms, wallets, card fields, or checkout routes", () => {
-    for (const locale of locales) {
-      const source = template(locale);
-      const start = source.indexOf(
-        '<fieldset class="ds-payment-block quote-payment-boundary"'
-      );
-      const payment = source.slice(start, source.indexOf("</fieldset>", start));
-      expect(start).toBeGreaterThan(0);
-      expect(payment).toMatch(
-        /<fieldset[^>]*data-local-quote-payment-boundary="service-unavailable"[^>]*disabled=""/
-      );
-      expect(payment).toContain(
-        `aria-labelledby="visitor-quote-payment-title-${locale}"`
-      );
-      const inputs = [...payment.matchAll(/<input\b[^>]*>/g)].map(
-        match => match[0]
-      );
-      expect(inputs).toHaveLength(2);
+      const inputs = [
+        ...payment.matchAll(/<input\b[^>]*name="card"[^>]*>/g),
+      ].map(match => match[0]);
       expect(inputs.map(input => input.match(/value="([^"]*)"/)?.[1])).toEqual([
+        "2",
+        "3",
         "0",
         "1",
       ]);
-      for (const input of inputs) {
-        expect(input).toContain('type="radio"');
-        expect(input).toContain('disabled=""');
-        expect(input).toContain('tabindex="-1"');
-        expect(input).not.toContain("checked");
+      for (const input of inputs) expect(input).not.toContain("disabled");
+      expect(inputs.filter(input => input.includes("checked"))).toEqual([
+        inputs[2],
+      ]);
+      let cursor = 0;
+      for (const label of e.labels) {
+        const at = payment.indexOf(label, cursor);
+        expect(at, `${locale} ${label}`).toBeGreaterThan(cursor);
+        cursor = at;
       }
-      expect(countMatches(payment, /ds-base-radio-button--disabled/g)).toBe(2);
-      expect(payment).not.toMatch(
-        /<form|<button|<a\b|checkout-button|apple-pay|google-pay|paydcc|paydc|card-number|cvv|ds-base-radio-button--checked/i
+      expect(payment).toMatch(/<input[^>]*id="acceptCheck"[^>]*checked=""/);
+      expect(payment).toContain(
+        'href="/pdf/visitors/terms-and-conditions.pdf"'
       );
+      expect(payment).toContain(e.terms);
+      expect(payment).toContain(e.checkout);
+      expect(payment).toContain(e.below);
+      expect(payment).toContain('data-local-quote-pay="checkout"');
+      expect(payment).toContain('data-local-quote-pay="apple"');
+      expect(payment).toContain('data-local-quote-pay="google"');
+      expect(payment).toContain('data-local-quote-action="payment-terms"');
+      expect(payment).not.toMatch(
+        /quote-payment-boundary|data-local-market-formula|<form|card-number|cvv|https?:\/\/[^"]*(dibsy|checkout|pay\.)/i
+      );
+      const terms = readFileSync(
+        new URL(
+          `./original-flows/visitors/${locale}-payment-terms.html`,
+          import.meta.url
+        ),
+        "utf8"
+      );
+      expect(terms).toContain("ds-modal--center");
+      expect(terms).toContain(locale === "ar" ? "إغلاق" : "Close");
     }
+    for (const asset of [
+      "/pdf/visitors/terms-and-conditions.pdf",
+      "/qic-quote-assets/dark_gpay.svg",
+    ])
+      expect(existsSync(publicAssetPath(asset)), asset).toBe(true);
+    expect(controllerSource).toContain('paymentMethod = "0"');
+    expect(controllerSource).toContain("ds-payment-block__terms--error");
   });
 });
