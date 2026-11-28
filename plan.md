@@ -741,3 +741,8 @@ CSS e6cdd2e8658a223521B وكامل421/6d/0c2/0064 immutable، hashجديدوحف
 - Comprehensive = value x measured model rate (13 measured models, median 2.4% otherwise); excess tiers 0/500/1500; value range 80%-120%.
 - Excess page: default tab is the cheapest, deductible QAR 0 shown, six included covers (as the original).
 - Tests: car-market-price.test.ts compares the model with the real quotes (36 tests); suite 971 passed.
+
+## v91 - Comprehensive shown for every model year
+- The source quotes Comprehensive only for model year current/previous; per user request it is now shown for all models.
+- Older cars: measured model rate x age loading (1.1 to 1.7), QAR 1,100 floor, excess tiers limited to 15% of the value; equal prices keep the lowest excess.
+- Tests 972 passed; build OK; browser-checked Camry 2024 (3 tiers) and Tiida 2011 (single tariff, skips excess page).

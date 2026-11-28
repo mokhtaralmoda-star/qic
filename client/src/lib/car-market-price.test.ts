@@ -240,8 +240,14 @@ describe("car price model calibrated on the real qic.online quotes", () => {
     });
     it(`${name}: comprehensive availability and prices`, () => {
       const quote = quoteCarPlans(input);
-      expect(quote.comprehensive.available).toBe(row.comp !== null);
-      if (!row.comp) return;
+      expect(quote.comprehensive.available).toBe(true);
+      if (!row.comp) {
+        // not quoted by the source: estimated, loaded for age, never below the floor
+        expect(quote.comprehensive.cheapest.annual).toBeGreaterThanOrEqual(
+          1100
+        );
+        return;
+      }
       // car value is the measured market value
       expect(quote.carValue).toBe(row.value);
       const byDeductible = new Map(
@@ -263,16 +269,25 @@ describe("car price model calibrated on the real qic.online quotes", () => {
     expect(quote.tplPlus.coins).toBe(20);
     expect(quote.comprehensive.coins).toBe(50);
   });
-  it("offers comprehensive only for the current and the previous model year", () => {
-    expect(
-      quoteCarPlans(car({ modelYear: 2026 })).comprehensive.available
-    ).toBe(true);
-    expect(
-      quoteCarPlans(car({ modelYear: 2025 })).comprehensive.available
-    ).toBe(true);
-    expect(
-      quoteCarPlans(car({ modelYear: 2024 })).comprehensive.available
-    ).toBe(false);
+  it("shows comprehensive for every model year, loading older cars", () => {
+    const fresh = quoteCarPlans(car({ make: "Toyota", model: "Camry" }));
+    const old = quoteCarPlans(
+      car({ make: "Toyota", model: "Camry", modelYear: 2016 })
+    );
+    expect(old.comprehensive.available).toBe(true);
+    expect(old.comprehensive.tariffs.length).toBeGreaterThan(0);
+    const rate = (q: typeof fresh) =>
+      (q.comprehensive.tariffs.find(t => t.deductible === 0)?.annual ?? 0) /
+      q.carValue;
+    expect(rate(old)).toBeGreaterThan(rate(fresh));
+  });
+  it("floors cheap old cars at QAR 1,100 and keeps the lowest excess at that price", () => {
+    const tiida = quoteCarPlans(
+      car({ make: "Nissan", model: "Tiida", modelYear: 2011 })
+    );
+    expect(tiida.comprehensive.cheapest.annual).toBe(1100);
+    const floor = tiida.comprehensive.tariffs.filter(t => t.annual === 1100);
+    expect(floor).toHaveLength(1);
   });
   it("uses 80% and 120% of the market value as the car value range", () => {
     expect(carValueBounds(62800)).toEqual({

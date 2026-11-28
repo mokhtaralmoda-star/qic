@@ -7,8 +7,9 @@
  *  - TPL: 400 (4 cyl sedan), 500 (4 cyl crossover / SUV), 600 (6 cyl), 800 (8 cyl),
  *    pickup up to 1 t 750 and over 1 t 850. TPL Plus is always TPL + 600.
  *  - Coins: 20 for TPL and TPL Plus, 50 for Comprehensive.
- *  - Comprehensive is offered online only for cars up to one year old (model year
- *    current or previous). Older cars get just TPL and TPL Plus.
+ *  - The source offers Comprehensive online only for cars up to one year old (model year
+ *    current or previous). We show it for every model; older cars use an estimated age
+ *    loading on the measured rate (x1.1 to x1.7) and a QAR 1,100 floor.
  *  - The insured value is min / medium / max = 80% / 100% / 120% of the market value.
  *  - Comprehensive is a model-specific share of the value (1.5% to 5%); the excess
  *    tiers are 0 / 500 / 1,500 (about -8% and -15%). A typical 8 cylinder car has no tiers.
@@ -20,8 +21,22 @@ export const TPL_MINIMUM = 400;
 export const TPL_PLUS_EXTRA = 600;
 export const TPL_PLUS_OWN_DAMAGE_LIMIT = 5000;
 export const TPL_PLUS_DEDUCTIBLE = 350;
-/** Comprehensive is quoted online only when the car is at most this many years old. */
-export const COMPREHENSIVE_MAX_AGE = 1;
+/**
+ * The source quotes Comprehensive online only for cars up to this many years old. Here
+ * Comprehensive is shown for every model; older cars use an estimated age loading.
+ */
+export const SOURCE_COMPREHENSIVE_MAX_AGE = 1;
+/** Lowest comprehensive price we show for old, low-value cars (published QIC online minimum). */
+export const COMPREHENSIVE_MINIMUM = 1100;
+/** Estimated loading on the measured rate for cars older than the source quotes (market practice). */
+function ageRateFactor(age: number): number {
+  if (age <= SOURCE_COMPREHENSIVE_MAX_AGE) return 1;
+  if (age <= 3) return 1.1;
+  if (age <= 5) return 1.2;
+  if (age <= 8) return 1.35;
+  if (age <= 11) return 1.5;
+  return 1.7;
+}
 export const COINS = { comprehensive: 50, tplPlus: 20, tpl: 20 } as const;
 export type CarBodyClass = "standard" | "suv" | "sport" | "commercial";
 export type CarMakeTier = "economy" | "mid" | "premium" | "ultra";
@@ -370,23 +385,33 @@ export function comprehensiveTariffs(
   input: CarPriceInput,
   carValue: number
 ): CarComprehensiveTariff[] {
-  const base = carValue * comprehensiveRate(input);
+  const age = carAge(input.modelYear, input.currentYear);
+  const base = carValue * comprehensiveRate(input) * ageRateFactor(age);
   // 8+ cylinder cars were quoted with a single (no excess) tariff.
-  const tiers =
+  const tiers = (
     (input.cylinders ?? 4) >= 8
       ? DEDUCTIBLE_TIERS.slice(0, 1)
-      : DEDUCTIBLE_TIERS;
-  return tiers
-    .map(tier => {
-      const annual = Math.round(base * tier.factor);
-      return {
+      : DEDUCTIBLE_TIERS
+  ).filter(
+    tier =>
+      tier.deductible === 0 || tier.deductible <= Math.max(500, carValue * 0.15)
+  );
+  const byPrice = new Map<number, CarComprehensiveTariff>();
+  tiers.forEach(tier => {
+    const annual = Math.max(
+      COMPREHENSIVE_MINIMUM,
+      Math.round(base * tier.factor)
+    );
+    // Equal price (the minimum): keep the lower excess, it is strictly better for the customer.
+    if (!byPrice.has(annual))
+      byPrice.set(annual, {
         id: `deductible-${tier.deductible}`,
         deductible: tier.deductible,
         annual,
         installments: splitInstallments(annual),
-      };
-    })
-    .sort((a, b) => a.annual - b.annual);
+      });
+  });
+  return Array.from(byPrice.values()).sort((a, b) => a.annual - b.annual);
 }
 export function quoteCarPlans(input: CarPriceInput): CarPlanQuote {
   const age = carAge(input.modelYear, input.currentYear);
@@ -416,7 +441,7 @@ export function quoteCarPlans(input: CarPriceInput): CarPlanQuote {
       cheapest: tariffs[0],
       coins: COINS.comprehensive,
       ownDamageLimit: carValue,
-      available: age <= COMPREHENSIVE_MAX_AGE,
+      available: true,
     },
   };
 }
