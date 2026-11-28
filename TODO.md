@@ -884,3 +884,6 @@
 
 ## v102 - block tel/mailto/WhatsApp hand-offs too
 - [x] External guard now blocks every non-same-origin target (tel:, mailto:, WhatsApp, app links, external sites); business help/result call buttons no longer set location to tel:. Verified 370 non-local links on 7 pages: all prevented.
+
+## v103 – Netlify readiness
+- Added netlify.toml: build `pnpm run build:static`, publish `dist/public`, proxy `/api/vehicle-catalog/*` to the public catalog, SPA fallback. Clean-clone build verified.

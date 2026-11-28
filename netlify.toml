@@ -1,0 +1,23 @@
+# Netlify static deployment for the QIC rebuild.
+# The site is a single-page app built by Vite into dist/public.
+
+[build]
+  command = "pnpm run build:static"
+  publish = "dist/public"
+
+[build.environment]
+  NODE_VERSION = "22"
+  PNPM_VERSION = "10.18.0"
+
+# Car make/model lists: same public read-only catalog the Node server proxies.
+[[redirects]]
+  from = "/api/vehicle-catalog/*"
+  to = "https://qic.online/api/v3/:splat"
+  status = 200
+  force = true
+
+# Single-page app fallback: every route (ar/en pages) loads index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
