@@ -733,3 +733,11 @@ CSS e6cdd2e8658a223521B وكامل421/6d/0c2/0064 immutable، hashجديدوحف
 
 - v88 (2026-11-28): car manual vehicle auto-fill aligned with the real source code (reference/motor-public/assets/CarDetailsForm-fPF8sU_s.js): seats/cylinders default = first catalog option flagged popular, otherwise empty (removed the invented 7 seats / 6 cylinders fallback); a single option is auto-selected and the field locked like the source; cylinders enable after the model; year/seats/cylinders lists keep catalog order (EN year list was mis-ordered). Verified in browser (BMW i8 -> 2 seats/3 cyl, Toyota Land Cruiser 2022 -> 7/6, Honda City -> 5/4, Mini Aceman needs manual choice). Not published.
 - v89: car plans/select-insurance-plan local Qatar-market pricing model (car-market-price.ts): TPL by engine+body (QIC min 400), TPL Plus = TPL + own-damage share by age, Comprehensive = car value x age/engine/body/make rate x 0.9 online discount, floor 1,100, excess tiers 500/1000/1500/2500 (cheapest = 'from'), installments 12 payments, editable car value with min/max clamp, TPL-not-covered modal, deductible tabs (default most expensive), EN leftover Arabic cover texts translated. Local estimate, not a QIC tariff; RAM-only. Local, not published.
+
+## v90 - Car prices calibrated on the real qic.online quote engine
+- Drove the public original flow (no OTP, dummy data) for 25 car/type combinations; real quotes saved in reference/v89-original-quotes.jsonl.
+- TPL by engine/type (400/500/600/800, pickups 750/850), TPL Plus = TPL + 600, coins 20/20/50.
+- Comprehensive only for model year current or previous; older cars show two plans (TPL, TPL Plus) with a shorter compare table.
+- Comprehensive = value x measured model rate (13 measured models, median 2.4% otherwise); excess tiers 0/500/1500; value range 80%-120%.
+- Excess page: default tab is the cheapest, deductible QAR 0 shown, six included covers (as the original).
+- Tests: car-market-price.test.ts compares the model with the real quotes (36 tests); suite 971 passed.

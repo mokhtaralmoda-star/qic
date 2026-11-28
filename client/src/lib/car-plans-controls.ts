@@ -29,10 +29,11 @@ const MAIN_SELECTOR = [
 const FLOW = "car-insurance/flow";
 const installed = new WeakMap<HTMLElement, () => void>();
 
-/** The captured template shows this car; direct visits without a chosen car price it. */
+/** Direct visits without a chosen car are priced as a new Nissan Sunny (all three plans show). */
 const TEMPLATE_CAR: CarPriceInput = {
   make: "Nissan",
-  modelYear: 2011,
+  model: "Sunny",
+  modelYear: new Date().getFullYear(),
   cylinders: 4,
   seats: 5,
 };
@@ -118,31 +119,28 @@ function translateLeftoverArabic(main: HTMLElement): void {
     }
   });
 }
+/** Covers listed by the source for every excess tab of the comprehensive quote (all included). */
 const DEDUCTIBLE_COPY = {
   ar: {
     qar: "ر.ق",
     covers: [
       ["أضرار سيارتك", true],
       ["أضرار السيارات الأخرى", true],
-      ["إصابة أو فقدان حياة السائق والركاب", true],
-      ["السرقة", true],
-      ["حريق أو تخريب", true],
-      ["أضرار فيلم حماية الطلاء وتظليل النوافذ", false],
-      ["المساعدة على الطريق 24/7", false],
-      ["سيارة بديلة لمدة تصل إلى 10 أيام", false],
+      ["إصابة أو وفاة السائق والراكب", true],
+      ["الإصلاح لدى الوكيل", true],
+      ["قطع غيار جديدة دون تكلفة إضافية", true],
+      ["الحوادث مجهولة الفاعل وأضرار الوقوف", true],
     ],
   },
   en: {
     qar: "QAR",
     covers: [
       ["Your car damage", true],
-      ["Damage to other cars", true],
-      ["Injury or loss of life of the driver and passengers", true],
-      ["Theft", true],
-      ["Fire or vandalism", true],
-      ["Paint protection film and window tint damage", false],
-      ["24/7 roadside assistance", false],
-      ["Replacement car for up to 10 days", false],
+      ["Other cars damage", true],
+      ["Driver & passenger injury or loss of life", true],
+      ["Dealer repairs", true],
+      ["New parts at no extra cost", true],
+      ["Hit-and-run & parking damage", true],
     ],
   },
 } as const;
@@ -190,10 +188,12 @@ export function currentCarPriceInput(): {
     usesTemplateCar,
     input: {
       make: selection.make?.label ?? null,
+      model: selection.model?.label ?? null,
       modelYear: parseCount(selection.modelYear?.label),
       cylinders: parseCount(selection.cylinders?.label),
       seats: parseCount(selection.seats?.label),
       body: bodyClassFromVehicleTypeIndex(state.vehicleTypeIndex),
+      vehicleTypeIndex: state.vehicleTypeIndex,
       carValue: state.carValue,
     },
   };
@@ -449,6 +449,7 @@ function installPlans(
     }
 
     syncCarValueDialog(quote, false);
+    applyComprehensiveAvailability(main, quote.comprehensive.available);
   };
 
   const input = () =>
@@ -498,7 +499,11 @@ function installPlans(
   const choose = (plan: CarPlanKind) => {
     const state = getCarQuoteState();
     // Source: the first TPL pick of a session offers comprehensive cover first.
-    if (plan === "tpl" && !state.tplNotCoveredShown) {
+    if (
+      plan === "tpl" &&
+      !state.tplNotCoveredShown &&
+      currentCarPlanQuote().comprehensive.available
+    ) {
       patchCarQuoteState({ tplNotCoveredShown: true });
       openModal(main, "tpl-not-covered");
       return;
@@ -654,6 +659,56 @@ function checkIcon(included: boolean): string {
     : '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#c9cdd6"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
 }
 
+/**
+ * The source offers Comprehensive online only for cars up to a year old. For older cars
+ * it shows two plans (TPL and TPL Plus), no comprehensive card or column, and fewer rows.
+ */
+const TPL_ONLY_HIDDEN_ROWS = [8, 10, 11];
+function applyComprehensiveAvailability(
+  main: HTMLElement,
+  available: boolean
+): void {
+  const hide = (element: Element | null | undefined, hidden: boolean) => {
+    if (!element) return;
+    (element as HTMLElement).hidden = hidden;
+    (element as HTMLElement).style.display = hidden ? "none" : "";
+  };
+  hide(main.querySelector(".core-plans__item--featured"), !available);
+  hide(
+    main.querySelector(".core-plans__item--basic .core-plans__link--centered"),
+    !available
+  );
+  // Source: the staggered offsets only exist in the three-card layout.
+  main
+    .querySelectorAll<HTMLElement>(
+      ".core-plans__item--basic, .core-plans__item--floating"
+    )
+    .forEach(item => {
+      if (item.dataset.localStagger === undefined)
+        item.dataset.localStagger = item.style.marginTop;
+      item.style.marginTop = available
+        ? (item.dataset.localStagger ?? "")
+        : "0px";
+    });
+  const cards = main.querySelector(".core-plans__cards");
+  cards?.classList.toggle("core-plans__cards--3", available);
+  cards?.classList.toggle("core-plans__cards--2", !available);
+  main
+    .querySelectorAll(
+      ".compare-plans__plan--featured, .compare-plans__cell--featured"
+    )
+    .forEach(element => hide(element, !available));
+  const rows = Array.from(
+    main.querySelectorAll(".compare-plans__scroll .compare-plans__row")
+  );
+  if (rows.length === 14)
+    TPL_ONLY_HIDDEN_ROWS.forEach(index => hide(rows[index], !available));
+  main.querySelectorAll<HTMLElement>("[style*='--plans-count']").forEach(el => {
+    el.style.setProperty("--plans-count", available ? "3" : "2");
+  });
+  main.dataset.localComprehensive = available ? "available" : "unavailable";
+}
+
 function installDeductible(
   main: HTMLElement,
   context: CarPlansControlsContext
@@ -665,7 +720,7 @@ function installDeductible(
   const state = getCarQuoteState();
   let activeId =
     tariffs.find(item => item.deductible === state.deductible)?.id ??
-    tariffs[tariffs.length - 1]?.id;
+    tariffs[0]?.id;
 
   const tabs = main.querySelector<HTMLElement>('[data-test="deductible-tabs"]');
   const detail = main.querySelector<HTMLElement>(".insurance-plan__deductible");
