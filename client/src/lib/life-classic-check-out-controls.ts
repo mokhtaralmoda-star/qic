@@ -506,13 +506,17 @@ export function installLifeClassicCheckOutControls(
           control.disabled = originalDisabled;
         });
       }
-      control.disabled = state.creditReady;
-      setAttribute(terms, "disabled", state.creditReady ? "" : null);
+      // Without the card SDK the terms stay editable for both methods, so the
+      // agreement never looks unchecked behind a disabled, ghost-colour box.
+      control.disabled = false;
+      setAttribute(terms, "disabled", null);
       terms
         .closest<HTMLElement>(".ds-base-checkbox")
-        ?.classList.toggle("ds-base-checkbox--disabled", state.creditReady);
+        ?.classList.remove("ds-base-checkbox--disabled");
     }
-    debitReady.forEach(element => setHidden(element, !state.debitReady));
+    // The card SDK buttons are never mounted locally; both ready methods use
+    // the source "Confirm and pay" action, which only shows a local notice.
+    debitReady.forEach(element => setHidden(element, !state.canPay));
     creditReady.forEach(element => setHidden(element, !state.creditReady));
     // This is deliberately an empty SDK mount point. No card fields are created here.
     if (paymentSdkContainer) {

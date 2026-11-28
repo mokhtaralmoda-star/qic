@@ -472,7 +472,8 @@ describe("Life Classic checkout DOM privacy and local UI", () => {
     f.terms.checked = true;
     dispatch(f.root, "change", f.terms);
     expect(f.creditReady.hidden).toBe(false);
-    expect(f.terms.disabled).toBe(true);
+    expect(f.debitReady.hidden).toBe(false);
+    expect(f.terms.disabled).toBe(false);
     cleanup();
     expect(f.dc.disabled).toBe(true);
     expect(f.cc.disabled).toBe(true);
@@ -540,7 +541,7 @@ describe("Life Classic checkout DOM privacy and local UI", () => {
     cleanup();
   });
 
-  it("keeps payment local, locks terms for accepted credit, and opens only parent static terms dialog", () => {
+  it("keeps payment local, keeps terms editable with a visible pay action for accepted credit, and opens only parent static terms dialog", () => {
     const f = fixture(false);
     const cleanup = installLifeClassicCheckOutControls(
       f.root as unknown as HTMLElement,
@@ -572,8 +573,13 @@ describe("Life Classic checkout DOM privacy and local UI", () => {
     f.cc.checked = true;
     dispatch(f.root, "change", f.cc);
     expect(f.creditReady.hidden).toBe(false);
+    expect(f.debitReady.hidden).toBe(false);
+    expect(f.terms.disabled).toBe(false);
+    f.terms.checked = false;
+    dispatch(f.root, "change", f.terms);
     expect(f.debitReady.hidden).toBe(true);
-    expect(f.terms.disabled).toBe(true);
+    f.terms.checked = true;
+    dispatch(f.root, "change", f.terms);
     f.dc.checked = true;
     dispatch(f.root, "change", f.dc);
     expect(f.terms.disabled).toBe(false);
