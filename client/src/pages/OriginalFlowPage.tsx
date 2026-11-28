@@ -20,7 +20,12 @@ import { installCarVehicleControls } from "@/lib/car-vehicle-controls";
 import { installCarMoreDetailsControls } from "@/lib/car-more-details-controls";
 import { installCarDownstreamControls } from "@/lib/car-downstream-controls";
 import { installCarPlansControls } from "@/lib/car-plans-controls";
-import { clearCarQuoteState, getCarQuoteState } from "@/lib/car-quote-state";
+import {
+  clearCarQuoteState,
+  getCarQuoteState,
+  patchCarQuoteState,
+} from "@/lib/car-quote-state";
+import { installCarQuoteControls } from "@/lib/car-quote-controls";
 import { installCarCalendarControls } from "@/lib/car-calendar-controls";
 import { installCarCompletionControls } from "@/lib/car-completion-controls";
 import { installObservedCarInsuredCompanyControls } from "@/lib/car-insured-observed-controls";
@@ -164,12 +169,21 @@ export default function OriginalFlowPage({
       return null;
     // Source behaviour: an 8-digit company number on more-details opens the
     // company form on insured-info; otherwise (11-digit QID) the individual form.
+    const carPlan = getCarQuoteState().plan;
     const sourceBranch =
       pathCapture.productId === "car" &&
       pathCapture.route === "car-insurance/flow/insured-info" &&
       getCarQuoteState().qid?.length === 8
         ? "company"
-        : null;
+        : pathCapture.productId === "car" &&
+            pathCapture.route === "car-insurance/flow/quote" &&
+            carPlan
+          ? carPlan === "tpl"
+            ? "tpl"
+            : carPlan === "tpl-plus"
+              ? "tplplus"
+              : null
+          : null;
     return capturedDisplayVariant(
       pathCapture,
       displayVariant?.route === pathCapture.route
@@ -340,7 +354,7 @@ export default function OriginalFlowPage({
     // Dedicated native owners enable/clean their fields and shared help phone.
     // A generic snapshot would otherwise outlive nodes replaced by its disposer.
     const cleanupControls = main.matches(
-      '[data-product-id="boat-flow-speed"], [data-product-id="boat-flow-details"]'
+      '[data-product-id="boat-flow-speed"], [data-product-id="boat-flow-details"], [data-product-id="car-flow-quote"]'
     )
       ? () => {}
       : enableLocalPreviewControls(main);
@@ -371,23 +385,18 @@ export default function OriginalFlowPage({
       locale,
       onNotice: setStatusNote,
     });
+    const cleanupCarQuote = installCarQuoteControls(main, {
+      locale,
+      onNotice: setStatusNote,
+      navigate,
+    });
     const cleanupCarCalendar = installCarCalendarControls(main, {
       locale,
       onNotice: text => {
         calendarLocalNotice.current = text;
         setStatusNote(text);
       },
-      navigate: next => {
-        if (
-          calendarLocalNotice.current &&
-          next === `/${locale}/car-insurance/flow/quote`
-        )
-          pendingLocalNotice.current = {
-            path: next,
-            text: calendarLocalNotice.current,
-          };
-        navigate(next);
-      },
+      navigate,
     });
     const cleanupCarCompletion = installCarCompletionControls(main, {
       locale,
@@ -398,17 +407,7 @@ export default function OriginalFlowPage({
     const cleanupCarInsured = installObservedCarInsuredCompanyControls(main, {
       locale,
       route: capture.route,
-      navigate: next => {
-        if (
-          insuredLocalNotice.current &&
-          next === `/${locale}/car-insurance/flow/policy-date`
-        )
-          pendingLocalNotice.current = {
-            path: next,
-            text: insuredLocalNotice.current,
-          };
-        navigate(next);
-      },
+      navigate,
       onNotice: text => {
         insuredLocalNotice.current = text;
         setStatusNote(text);
@@ -496,6 +495,7 @@ export default function OriginalFlowPage({
       const handleInput = () => {
         const nextDigits = qatarPhoneDigits(phone.value);
         localPhones.current.set(key, nextDigits);
+        if (product.id === "car") patchCarQuoteState({ phone: nextDigits });
         phone.value = formatProductPhone(product.id, nextDigits);
         phone.setCustomValidity("");
         phone.removeAttribute("aria-invalid");
@@ -706,6 +706,7 @@ export default function OriginalFlowPage({
       cleanupCarDownstream();
       cleanupCarPlans();
       cleanupQuoteError();
+      cleanupCarQuote();
       cleanupCarCalendar();
       cleanupCarCompletion();
       cleanupCarInsured();
@@ -981,7 +982,8 @@ export default function OriginalFlowPage({
             pathCapture.variants?.length &&
             !(
               pathCapture.productId === "car" &&
-              pathCapture.route === "car-insurance/flow/insured-info"
+              (pathCapture.route === "car-insurance/flow/insured-info" ||
+                pathCapture.route === "car-insurance/flow/quote")
             ) ? (
               <div
                 className="qic-original-flow-variants"

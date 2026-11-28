@@ -1,4 +1,4 @@
-import { getCarQuoteState } from "./car-quote-state";
+import { getCarQuoteState, patchCarQuoteState } from "./car-quote-state";
 import {
   formatLifeClassicBirth,
   formatLifeClassicBirthEdit,
@@ -726,6 +726,16 @@ export function installObservedCarInsuredCompanyControls(
     event.preventDefault();
     event.stopImmediatePropagation();
     if (!validateAll(main, context.locale)) return;
+    patchCarQuoteState({
+      vin: field(main, "vin")?.value ?? null,
+      email: field(main, "email")?.value ?? null,
+      fullName:
+        (branch === "personal"
+          ? field(main, "fullName")
+          : field(main, "companyName")
+        )?.value ?? null,
+      gender: branch === "personal" ? (field(main, "gender")?.value ?? null) : null,
+    });
     const next = `/${context.locale}/${NEXT_ROUTE}`;
     if (context.isRouteRegistered && !context.isRouteRegistered(next)) {
       context.onNotice(COPY[context.locale].routeMissing);

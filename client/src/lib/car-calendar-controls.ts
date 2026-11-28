@@ -1,4 +1,5 @@
 import { captureForPath } from "./original-flow-pages";
+import { patchCarQuoteState } from "./car-quote-state";
 
 export type CarCalendarLocale = "ar" | "en";
 export type CarCalendarOverlay = "month" | "year" | null;
@@ -642,6 +643,7 @@ export function installCarCalendarControls(
     if (target.closest('[data-local-action="runtime-submit"]')) {
       event.preventDefault();
       event.stopImmediatePropagation();
+      patchCarQuoteState({ startDate: isoDate(selected) });
       context.onNotice?.(COPY[context.locale]);
       const path = `/${context.locale}/car-insurance/flow/quote`;
       const capture = captureForPath(path);

@@ -148,7 +148,7 @@ describe("local product routing", () => {
       expect(capture.sourceUrl).toMatch(/^https:\/\//);
     }
     expect(captureForPath("/ar/car-insurance/flow/quote")?.provenance).toBe(
-      "public-template"
+      "observed"
     );
     expect(productForPath("/ar/car-insurance/flow/quote")?.id).toBe("car");
     expect(captureForPath("/ar/car-insurance/flow/payment-result")).toBeNull();

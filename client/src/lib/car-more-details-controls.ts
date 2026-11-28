@@ -561,6 +561,12 @@ export function installCarMoreDetailsControls(
   }
   // Registered after the QID digit filter so it always sees cleaned digits.
   const dob = installCarMoreDetailsDob(scope, qid, { locale: context.locale });
+  const dobValue = () =>
+    qid?.value.length === 11
+      ? (scope.querySelector<HTMLInputElement>(
+          '[data-test="date-of-birth-input"] [data-test="InputQC"]'
+        )?.value ?? null)
+      : null;
   listeners.push(dob.cleanup);
   installField("vehicleType");
   installField("registrationYear");
@@ -677,7 +683,10 @@ export function installCarMoreDetailsControls(
       event.preventDefault();
       event.stopImmediatePropagation();
       if (!dob.validate()) return;
-      patchCarQuoteState({ qid: qid?.value ?? null });
+      patchCarQuoteState({
+        qid: qid?.value ?? null,
+        dob: dobValue(),
+      });
       const next = recoveredCarPlansPath(context.locale);
       if (next) context.navigate(next);
       else context.onNotice(copy[context.locale].boundary);
@@ -730,7 +739,10 @@ export function installCarMoreDetailsControls(
     event.preventDefault();
     event.stopImmediatePropagation();
     if (!dob.validate()) return;
-    patchCarQuoteState({ qid: qid?.value ?? null });
+    patchCarQuoteState({
+      qid: qid?.value ?? null,
+      dob: dobValue(),
+    });
     const next = recoveredCarPlansPath(context.locale);
     if (next) context.navigate(next);
     else context.onNotice(copy[context.locale].boundary);

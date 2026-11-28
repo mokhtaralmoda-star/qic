@@ -1,3 +1,4 @@
+import { patchCarQuoteState } from "./car-quote-state";
 export type CarCompletionLocale = "ar" | "en";
 
 export type CarCompletionControlsContext = {
@@ -210,6 +211,7 @@ export function installCarCompletionControls(
         );
       return;
     }
+    patchCarQuoteState({ plate: input.value });
     context.navigate(`/${context.locale}/${NEXT_ROUTE}`);
   };
   const onClick = (event: MouseEvent) => {

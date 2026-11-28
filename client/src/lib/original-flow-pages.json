@@ -396,31 +396,56 @@
       "route": "car-insurance/flow/quote",
       "entryRoute": "car-insurance/flow",
       "title": "عرض سعرك",
-      "htmlKey": "car/recovered-ar-quote.html",
-      "styleHref": "/qic-pages/recovered-car-ar-quote.css",
+      "htmlKey": "car/observed-ar-quote-comp.html",
+      "styleHref": "/qic-pages/car-observed-quote-ar.css",
       "sourceUrl": "https://qic.online/ar/car-insurance/flow/quote",
       "sourceUrls": [
         "https://qic.online/ar/car-insurance/flow/quote",
-        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/QuotePage-SUhVHAWe.js",
-        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/QuotePage-DRMTX6FH.css",
-        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-X2LgJmRT.js",
-        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-CZMg_Ye4.css"
+        "https://qic.online/ar/car-insurance/flow/select-insurance-plan"
       ],
-      "blocker": "قالب واجهة عام مستعاد؛ لا خدمة تأمين أو تسعير أو إرسال بيانات.",
+      "blocker": "صفحة العرض المرصودة من الأصل؛ القيم من مدخلاتك في الذاكرة فقط ولا يتم دفع أو إرسال.",
       "entry": false,
-      "provenance": "public-template",
+      "provenance": "observed",
       "missingRuntime": [
-        "Quote/offer retrieval, tariff, vehicle/car, policyholder, quote number, insurance period, included-cover, add-on, payment-method, price, and terms-document state are unavailable locally; dynamic customer/car values remain blank and all monetary values are em dashes.",
-        "Source header progress state is runtime-dependent and remains hidden with data-missing-runtime=source-flow-progress-state.",
-        "The source creates the Insurance Terms & Conditions href through a runtime documents service; no arbitrary URL is substituted and the visible label is inert.",
-        "No purchase/payment/identity submit, policy creation, redirect, success/result page, network, storage, auth, session, token, PII, form action, or executable script is included.",
-        "Quote offer/tariff retrieval and all customer/car/date/quote/pricing values remain unavailable; dynamic values stay blank and monetary values are em dashes.",
-        "Apple Pay, Google Pay, monthly installments, unified credit/debit presentation, add-ons/upsell, and accepted-cards/terms ModalQC interactions are branch/runtime-dependent and are not enabled."
+        "Quote retrieval, payment processing, policy issue and terms-document services are not performed; values come from the choices typed earlier in this visit (kept in memory only) and the local price formula.",
+        "Apple Pay / Google Pay / Buy now only show a local notice; nothing is paid, stored or sent."
       ],
       "previousRoute": "car-insurance/flow/policy-date",
       "variantKey": "summary",
-      "variantLabel": "الملخص — قالب عام",
+      "variantLabel": "الملخص — شامل",
       "variants": [
+        {
+          "key": "tpl",
+          "label": "الملخص — ضد الغير",
+          "htmlKey": "car/observed-ar-quote-tpl.html",
+          "styleHref": "/qic-pages/car-observed-quote-ar.css",
+          "provenance": "observed",
+          "blocker": "صفحة العرض المرصودة من الأصل؛ القيم من مدخلاتك في الذاكرة فقط ولا يتم دفع أو إرسال.",
+          "sourceUrls": [
+            "https://qic.online/ar/car-insurance/flow/quote",
+            "https://qic.online/ar/car-insurance/flow/select-insurance-plan"
+          ],
+          "missingRuntime": [
+            "Quote retrieval, payment processing, policy issue and terms-document services are not performed; values come from the choices typed earlier in this visit (kept in memory only) and the local price formula.",
+            "Apple Pay / Google Pay / Buy now only show a local notice; nothing is paid, stored or sent."
+          ]
+        },
+        {
+          "key": "tplplus",
+          "label": "الملخص — ضد الغير بلس",
+          "htmlKey": "car/observed-ar-quote-tplplus.html",
+          "styleHref": "/qic-pages/car-observed-quote-ar.css",
+          "provenance": "observed",
+          "blocker": "صفحة العرض المرصودة من الأصل؛ القيم من مدخلاتك في الذاكرة فقط ولا يتم دفع أو إرسال.",
+          "sourceUrls": [
+            "https://qic.online/ar/car-insurance/flow/quote",
+            "https://qic.online/ar/car-insurance/flow/select-insurance-plan"
+          ],
+          "missingRuntime": [
+            "Quote retrieval, payment processing, policy issue and terms-document services are not performed; values come from the choices typed earlier in this visit (kept in memory only) and the local price formula.",
+            "Apple Pay / Google Pay / Buy now only show a local notice; nothing is paid, stored or sent."
+          ]
+        },
         {
           "key": "load-error",
           "label": "خطأ تحميل — مرصود",
@@ -637,31 +662,56 @@
       "route": "car-insurance/flow/quote",
       "entryRoute": "car-insurance/flow",
       "title": "Your quote",
-      "htmlKey": "car/recovered-en-quote.html",
-      "styleHref": "/qic-pages/recovered-car-en-quote.css",
+      "htmlKey": "car/observed-en-quote-comp.html",
+      "styleHref": "/qic-pages/car-observed-quote-en.css",
       "sourceUrl": "https://qic.online/en/car-insurance/flow/quote",
       "sourceUrls": [
         "https://qic.online/en/car-insurance/flow/quote",
-        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/QuotePage-SUhVHAWe.js",
-        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/QuotePage-DRMTX6FH.css",
-        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-X2LgJmRT.js",
-        "https://static.qic.online/apps/motor-qatar-car/b8c06208/assets/index-CZMg_Ye4.css"
+        "https://qic.online/en/car-insurance/flow/select-insurance-plan"
       ],
-      "blocker": "Recovered public UI template; no insurance, pricing or data submission service.",
+      "blocker": "صفحة العرض المرصودة من الأصل؛ القيم من مدخلاتك في الذاكرة فقط ولا يتم دفع أو إرسال.",
       "entry": false,
-      "provenance": "public-template",
+      "provenance": "observed",
       "missingRuntime": [
-        "Quote/offer retrieval, tariff, vehicle/car, policyholder, quote number, insurance period, included-cover, add-on, payment-method, price, and terms-document state are unavailable locally; dynamic customer/car values remain blank and all monetary values are em dashes.",
-        "Source header progress state is runtime-dependent and remains hidden with data-missing-runtime=source-flow-progress-state.",
-        "The source creates the Insurance Terms & Conditions href through a runtime documents service; no arbitrary URL is substituted and the visible label is inert.",
-        "No purchase/payment/identity submit, policy creation, redirect, success/result page, network, storage, auth, session, token, PII, form action, or executable script is included.",
-        "Quote offer/tariff retrieval and all customer/car/date/quote/pricing values remain unavailable; dynamic values stay blank and monetary values are em dashes.",
-        "Apple Pay, Google Pay, monthly installments, unified credit/debit presentation, add-ons/upsell, and accepted-cards/terms ModalQC interactions are branch/runtime-dependent and are not enabled."
+        "Quote retrieval, payment processing, policy issue and terms-document services are not performed; values come from the choices typed earlier in this visit (kept in memory only) and the local price formula.",
+        "Apple Pay / Google Pay / Buy now only show a local notice; nothing is paid, stored or sent."
       ],
       "previousRoute": "car-insurance/flow/policy-date",
       "variantKey": "summary",
-      "variantLabel": "Summary — public template",
+      "variantLabel": "الملخص — شامل",
       "variants": [
+        {
+          "key": "tpl",
+          "label": "الملخص — ضد الغير",
+          "htmlKey": "car/observed-en-quote-tpl.html",
+          "styleHref": "/qic-pages/car-observed-quote-en.css",
+          "provenance": "observed",
+          "blocker": "صفحة العرض المرصودة من الأصل؛ القيم من مدخلاتك في الذاكرة فقط ولا يتم دفع أو إرسال.",
+          "sourceUrls": [
+            "https://qic.online/en/car-insurance/flow/quote",
+            "https://qic.online/en/car-insurance/flow/select-insurance-plan"
+          ],
+          "missingRuntime": [
+            "Quote retrieval, payment processing, policy issue and terms-document services are not performed; values come from the choices typed earlier in this visit (kept in memory only) and the local price formula.",
+            "Apple Pay / Google Pay / Buy now only show a local notice; nothing is paid, stored or sent."
+          ]
+        },
+        {
+          "key": "tplplus",
+          "label": "الملخص — ضد الغير بلس",
+          "htmlKey": "car/observed-en-quote-tplplus.html",
+          "styleHref": "/qic-pages/car-observed-quote-en.css",
+          "provenance": "observed",
+          "blocker": "صفحة العرض المرصودة من الأصل؛ القيم من مدخلاتك في الذاكرة فقط ولا يتم دفع أو إرسال.",
+          "sourceUrls": [
+            "https://qic.online/en/car-insurance/flow/quote",
+            "https://qic.online/en/car-insurance/flow/select-insurance-plan"
+          ],
+          "missingRuntime": [
+            "Quote retrieval, payment processing, policy issue and terms-document services are not performed; values come from the choices typed earlier in this visit (kept in memory only) and the local price formula.",
+            "Apple Pay / Google Pay / Buy now only show a local notice; nothing is paid, stored or sent."
+          ]
+        },
         {
           "key": "load-error",
           "label": "Load error — source i18n-derived",

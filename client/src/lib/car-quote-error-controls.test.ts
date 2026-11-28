@@ -6,7 +6,7 @@ for (const locale of ["ar", "en"] as const) {
   describe(`${locale} source load-error display`, () => {
     it("retains the public summary and explicit error variant on the same source route", () => {
       const capture = captureForPath(`/${locale}/car-insurance/flow/quote`)!;
-      expect(capture.htmlKey).toBe(`car/recovered-${locale}-quote.html`);
+      expect(capture.htmlKey).toBe(`car/observed-${locale}-quote-comp.html`);
       const variant = capturedDisplayVariant(capture, "load-error");
       expect(variant.route).toBe(capture.route);
       expect(variant.provenance).toBe(
