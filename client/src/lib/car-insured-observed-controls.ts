@@ -606,6 +606,17 @@ function installExpiry(
     if (date) input.value = formatObservedExpiry(date, locale);
     updateVisualState(input);
   };
+  // Gender + Full name appear as soon as the expiry date is a valid date.
+  const revealOnValid = () => {
+    if (
+      !isRevealed(main) &&
+      observedInsuredExpiryError(input.value, locale) === null
+    )
+      revealExtra(main);
+  };
+  input.addEventListener("input", revealOnValid);
+  input.addEventListener("change", revealOnValid);
+  input.addEventListener("blur", revealOnValid);
   input.addEventListener("focus", onFocus);
   input.addEventListener("blur", onBlur);
   input.addEventListener("pointerdown", toEditable);
@@ -631,6 +642,9 @@ function installExpiry(
     calendarLabel: COPY[locale].expiryLabel,
   });
   listeners.push(() => {
+    input.removeEventListener("input", revealOnValid);
+    input.removeEventListener("change", revealOnValid);
+    input.removeEventListener("blur", revealOnValid);
     input.removeEventListener("focus", onFocus);
     input.removeEventListener("blur", onBlur);
     input.removeEventListener("pointerdown", toEditable);
