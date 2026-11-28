@@ -878,3 +878,6 @@
 
 ## v100 - home City services cards stay on page
 - [x] Clicking (or middle-clicking) the three City services cards (market, events, blog) on /ar and /en no longer navigates or opens a tab, per user request.
+
+## v101 - no external navigation anywhere
+- [x] Global guard (client/src/lib/external-link-guard.ts, installed in App Router): external http(s) links, middle-clicks, window.open and external form actions do nothing; external QIC addresses with a local page open locally. tel:/mailto: unchanged. Verified 277 external links on 7 pages: 0 leaks.
