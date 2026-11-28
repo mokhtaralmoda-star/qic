@@ -2,6 +2,7 @@ import type { CarLocale } from "./car-vehicle-controls";
 import { getCarPublicVehicleSelection } from "./car-vehicle-state";
 import { patchCarQuoteState } from "./car-quote-state";
 import { captureForPath } from "./original-flow-pages";
+import { installCarMoreDetailsDob } from "./car-more-details-dob";
 
 type GlobValue = string | { default?: unknown } | undefined;
 
@@ -558,6 +559,9 @@ export function installCarMoreDetailsControls(
       qid.removeEventListener("blur", onQidBlur);
     });
   }
+  // Registered after the QID digit filter so it always sees cleaned digits.
+  const dob = installCarMoreDetailsDob(scope, qid, { locale: context.locale });
+  listeners.push(dob.cleanup);
   installField("vehicleType");
   installField("registrationYear");
   updateSummary(scope, context.locale);
@@ -672,6 +676,7 @@ export function installCarMoreDetailsControls(
     ) {
       event.preventDefault();
       event.stopImmediatePropagation();
+      if (!dob.validate()) return;
       const next = recoveredCarPlansPath(context.locale);
       if (next) context.navigate(next);
       else context.onNotice(copy[context.locale].boundary);
@@ -723,6 +728,7 @@ export function installCarMoreDetailsControls(
     if (!(form instanceof HTMLFormElement) || !scope.contains(form)) return;
     event.preventDefault();
     event.stopImmediatePropagation();
+    if (!dob.validate()) return;
     const next = recoveredCarPlansPath(context.locale);
     if (next) context.navigate(next);
     else context.onNotice(copy[context.locale].boundary);

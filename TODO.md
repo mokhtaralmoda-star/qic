@@ -853,3 +853,9 @@
 - The source quotes Comprehensive only for model year current/previous; per user request it is now shown for all models.
 - Older cars: measured model rate x age loading (1.1 to 1.7), QAR 1,100 floor, excess tiers limited to 15% of the value; equal prices keep the lowest excess.
 - Tests 972 passed; build OK; browser-checked Camry 2024 (3 tiers) and Tiida 2011 (single tariff, skips excess page).
+
+## v92 - car more-details date-of-birth field
+- After an 11-digit QID the date-of-birth field appears (calendar icon, label "Date of birth" / "تاريخ ميلادك"), DD/MM/YYYY mask, calendar picker (18-100 years, opens on Jan 1983).
+- Fewer digits after it appeared: visible but disabled with the "for QID number only" label. Observed on the original with Playwright (fake data).
+- Continue validates like the source: empty QID "Fill in the field", not 8/11 digits "It has to consist of 8 or 11 digits", empty/invalid DOB "Fill in the field", age outside 18-100 "Coverage is available only for adults aged 18 to 100" (ar texts from reference/recovery-v2). Valid goes to plans. Nothing is sent or stored.
+- Files: client/src/lib/car-more-details-dob.ts (+test), car-more-details-controls.ts. Tests 975 passed, build OK, tsc clean. Not published.
