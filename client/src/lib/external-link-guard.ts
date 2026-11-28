@@ -2,10 +2,13 @@ import { localHref, localeOf } from "./local-pages";
 
 /**
  * User request: no link or control anywhere on the site may take the visitor
- * to an external website. Same-origin pages, tel:, mailto:, blob: and data:
- * stay as they are. An external QIC address that has a local page is opened
- * locally; every other external address simply does nothing.
+ * outside it - no external website, phone dialer (tel:), WhatsApp, e-mail
+ * (mailto:) or app-store hand-off. Only same-origin pages stay active. An
+ * external QIC address that has a local page is opened locally; every other
+ * external address simply does nothing.
  */
+const INERT_PROTOCOLS = new Set(["blob:", "data:", "javascript:", "about:"]);
+
 export function externalUrl(
   href: string | URL | null | undefined,
   base = window.location.href
@@ -17,7 +20,8 @@ export function externalUrl(
   } catch {
     return null;
   }
-  if (!["http:", "https:"].includes(url.protocol)) return null;
+  if (INERT_PROTOCOLS.has(url.protocol)) return null;
+  if (!["http:", "https:"].includes(url.protocol)) return url;
   return url.origin === window.location.origin ? null : url;
 }
 
@@ -35,7 +39,9 @@ export function installExternalLinkGuard(
   navigate: (to: string) => void
 ): () => void {
   const localTarget = (url: URL): string | null =>
-    localHref(url.href, localeOf(window.location.pathname));
+    ["http:", "https:"].includes(url.protocol)
+      ? localHref(url.href, localeOf(window.location.pathname))
+      : null;
 
   // Registered on window in the bubble phase so page routers that already
   // translated a link (and called preventDefault) keep working unchanged.

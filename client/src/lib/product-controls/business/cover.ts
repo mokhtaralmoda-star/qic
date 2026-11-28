@@ -1035,7 +1035,7 @@ export function installBusinessCover(
         }
         if (target.closest(".insurance-result__footer-right button")) {
           stop();
-          window.location.href = "tel:8000742";
+          // User request: no external hand-off (tel:) from this site.
         }
         return;
       }

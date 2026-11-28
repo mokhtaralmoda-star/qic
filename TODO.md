@@ -881,3 +881,6 @@
 
 ## v101 - no external navigation anywhere
 - [x] Global guard (client/src/lib/external-link-guard.ts, installed in App Router): external http(s) links, middle-clicks, window.open and external form actions do nothing; external QIC addresses with a local page open locally. tel:/mailto: unchanged. Verified 277 external links on 7 pages: 0 leaks.
+
+## v102 - block tel/mailto/WhatsApp hand-offs too
+- [x] External guard now blocks every non-same-origin target (tel:, mailto:, WhatsApp, app links, external sites); business help/result call buttons no longer set location to tel:. Verified 370 non-local links on 7 pages: all prevented.

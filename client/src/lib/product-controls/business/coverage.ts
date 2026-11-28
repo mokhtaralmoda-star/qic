@@ -278,7 +278,7 @@ export function installHelp(main: HTMLElement, disposers: Cleanup[]): void {
     if (target.closest("button.ds-base-button--outline")) {
       event.preventDefault();
       event.stopPropagation();
-      window.location.href = "tel:8000742";
+      // User request: no external hand-off (tel:) from this site.
     }
   });
   listen(document, "keydown", (event: KeyboardEvent) => {
