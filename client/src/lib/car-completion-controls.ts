@@ -12,21 +12,16 @@ const installedRoots = new WeakMap<HTMLElement, () => void>();
 
 const copy = {
   ar: {
-    plateRequired: "أدخل رقم اللوحة.",
-    plateFormat: "يقبل المصدر أحرفاً لاتينية وأرقاماً بطول لا يتجاوز 8 خانات.",
+    plateRequired: "املأ الحقل",
+    plateFormat: "حقل غير صحيح",
     plateTypeUnavailable:
       "خيارات نوع اللوحة مرتبطة ببيانات نوع السيارة واستعمالها وقت التشغيل؛ لم تُعرض خيارات غير موثقة.",
-    lookupDisabled:
-      "تم إيقاف البحث والإرسال المحليين. لم تُرسل بيانات اللوحة إلى الخدمة الأصلية.",
   },
   en: {
-    plateRequired: "Enter a plate number.",
-    plateFormat:
-      "The source accepts Latin letters and digits with a maximum length of 8 characters.",
+    plateRequired: "Fill in the field",
+    plateFormat: "Invalid format",
     plateTypeUnavailable:
       "Plate-type options depend on the vehicle type and usage at runtime; no unverified options are shown.",
-    lookupDisabled:
-      "Local lookup and submission are disabled. No plate data was sent to the original service.",
   },
 } as const;
 
@@ -96,6 +91,41 @@ function setPlateValidity(
   return true;
 }
 
+const NEXT_ROUTE = "car-insurance/flow/insured-info";
+/** Source ErrorsList markup under the plate field (red, start-aligned). */
+function showPlateError(input: HTMLInputElement, message: string): void {
+  const base = input.closest<HTMLElement>(".ds-base-input");
+  if (!base) return;
+  clearPlateError(input);
+  if (!message) return;
+  base
+    .querySelector(".ds-base-input__wrapper")
+    ?.classList.add("ds-base-input__wrapper--error");
+  base
+    .querySelector(".ds-base-input__label")
+    ?.classList.add("ds-base-input__label--error");
+  const list = base.ownerDocument.createElement("ul");
+  list.className = "ds-errors-list text-small-regular";
+  list.dataset.localCarError = "true";
+  list.setAttribute("data-v-71767c25", "");
+  const item = base.ownerDocument.createElement("li");
+  item.className = "ds-errors-list__item";
+  item.setAttribute("data-v-71767c25", "");
+  item.textContent = message;
+  list.append(item);
+  base.append(list);
+}
+function clearPlateError(input: HTMLInputElement): void {
+  const base = input.closest<HTMLElement>(".ds-base-input");
+  if (!base) return;
+  base
+    .querySelector(".ds-base-input__wrapper")
+    ?.classList.remove("ds-base-input__wrapper--error");
+  base
+    .querySelector(".ds-base-input__label")
+    ?.classList.remove("ds-base-input__label--error");
+  base.querySelector("ul.ds-errors-list[data-local-car-error]")?.remove();
+}
 function setNotice(main: HTMLElement, text: string): void {
   const notice = main.querySelector<HTMLElement>(
     "[data-local-car-completion-notice]"
@@ -149,6 +179,7 @@ export function installCarCompletionControls(
       const normalized = normalizeCarPlate(input.value);
       if (input.value !== normalized) input.value = normalized;
       setPlateValidity(input, context.locale);
+      clearPlateError(input);
     });
     add("blur", (event: Event) => {
       if (event.target === input) {
@@ -161,10 +192,26 @@ export function installCarCompletionControls(
         setFocus(true);
         input.setCustomValidity("");
         input.removeAttribute("aria-invalid");
+        clearPlateError(input);
       }
     });
   }
 
+  /** Continue: validate the plate, then go to the source's next page (insured-info). */
+  const proceed = () => {
+    const valid = input ? setPlateValidity(input, context.locale) : false;
+    if (!input || !valid) {
+      if (input)
+        showPlateError(
+          input,
+          input.value
+            ? copy[context.locale].plateFormat
+            : copy[context.locale].plateRequired
+        );
+      return;
+    }
+    context.navigate(`/${context.locale}/${NEXT_ROUTE}`);
+  };
   const onClick = (event: MouseEvent) => {
     const target = event.target;
     if (!(target instanceof Element) || !main.contains(target)) return;
@@ -208,14 +255,7 @@ export function installCarCompletionControls(
     if (lookup && main.contains(lookup)) {
       event.preventDefault();
       event.stopImmediatePropagation();
-      const valid = input ? setPlateValidity(input, context.locale) : false;
-      notify(
-        valid
-          ? copy[context.locale].lookupDisabled
-          : input?.value
-            ? copy[context.locale].plateFormat
-            : copy[context.locale].plateRequired
-      );
+      proceed();
     }
   };
   add("click", onClick as EventListener);
@@ -225,14 +265,7 @@ export function installCarCompletionControls(
     if (!(form instanceof HTMLFormElement) || !main.contains(form)) return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    const valid = input ? setPlateValidity(input, context.locale) : false;
-    notify(
-      valid
-        ? copy[context.locale].lookupDisabled
-        : input?.value
-          ? copy[context.locale].plateFormat
-          : copy[context.locale].plateRequired
-    );
+    proceed();
   };
   add("submit", onSubmit as EventListener);
 
@@ -241,6 +274,7 @@ export function installCarCompletionControls(
     if (input) {
       input.setCustomValidity("");
       input.removeAttribute("aria-invalid");
+      clearPlateError(input);
       setFocus(false);
     }
     installedRoots.delete(root);

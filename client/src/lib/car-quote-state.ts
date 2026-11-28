@@ -9,6 +9,12 @@ export type CarQuoteState = {
   deductible: number | null;
   installments: boolean;
   tplNotCoveredShown: boolean;
+  /**
+   * QID (11 digits) or company number (8 digits) typed on more-details. RAM only,
+   * never stored or sent; used to prefill the disabled id field on insured-info
+   * and to choose the individual or company branch, like the source.
+   */
+  qid: string | null;
 };
 
 function empty(): CarQuoteState {
@@ -19,6 +25,7 @@ function empty(): CarQuoteState {
     deductible: null,
     installments: false,
     tplNotCoveredShown: false,
+    qid: null,
   };
 }
 

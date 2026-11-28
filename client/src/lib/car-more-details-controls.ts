@@ -677,6 +677,7 @@ export function installCarMoreDetailsControls(
       event.preventDefault();
       event.stopImmediatePropagation();
       if (!dob.validate()) return;
+      patchCarQuoteState({ qid: qid?.value ?? null });
       const next = recoveredCarPlansPath(context.locale);
       if (next) context.navigate(next);
       else context.onNotice(copy[context.locale].boundary);
@@ -729,6 +730,7 @@ export function installCarMoreDetailsControls(
     event.preventDefault();
     event.stopImmediatePropagation();
     if (!dob.validate()) return;
+    patchCarQuoteState({ qid: qid?.value ?? null });
     const next = recoveredCarPlansPath(context.locale);
     if (next) context.navigate(next);
     else context.onNotice(copy[context.locale].boundary);

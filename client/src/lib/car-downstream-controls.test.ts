@@ -43,16 +43,16 @@ describe("source-backed car downstream templates", () => {
         }
         if (stage === "insured-info") {
           expect(capture?.provenance).toBe("observed");
-          expect(capture?.variantKey).toBe("company");
+          expect(capture?.variantKey).toBe("personal");
           expect(capture?.htmlKey).toBe(
+            `car/observed-${locale}-insured-personal.html`
+          );
+          const company = capture?.variants?.find(
+            variant => variant.key === "company"
+          );
+          expect(company?.provenance).toBe("observed");
+          expect(company?.htmlKey).toBe(
             `car/observed-${locale}-insured-company.html`
-          );
-          const personal = capture?.variants?.find(
-            variant => variant.key === "personal"
-          );
-          expect(personal?.provenance).toBe("public-template");
-          expect(personal?.htmlKey).toBe(
-            `car/recovered-${locale}-insured-info.html`
           );
           continue;
         }

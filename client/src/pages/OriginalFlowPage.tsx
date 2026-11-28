@@ -20,7 +20,7 @@ import { installCarVehicleControls } from "@/lib/car-vehicle-controls";
 import { installCarMoreDetailsControls } from "@/lib/car-more-details-controls";
 import { installCarDownstreamControls } from "@/lib/car-downstream-controls";
 import { installCarPlansControls } from "@/lib/car-plans-controls";
-import { clearCarQuoteState } from "@/lib/car-quote-state";
+import { clearCarQuoteState, getCarQuoteState } from "@/lib/car-quote-state";
 import { installCarCalendarControls } from "@/lib/car-calendar-controls";
 import { installCarCompletionControls } from "@/lib/car-completion-controls";
 import { installObservedCarInsuredCompanyControls } from "@/lib/car-insured-observed-controls";
@@ -162,9 +162,19 @@ export default function OriginalFlowPage({
       pathCapture.locale !== locale
     )
       return null;
+    // Source behaviour: an 8-digit company number on more-details opens the
+    // company form on insured-info; otherwise (11-digit QID) the individual form.
+    const sourceBranch =
+      pathCapture.productId === "car" &&
+      pathCapture.route === "car-insurance/flow/insured-info" &&
+      getCarQuoteState().qid?.length === 8
+        ? "company"
+        : null;
     return capturedDisplayVariant(
       pathCapture,
-      displayVariant?.route === pathCapture.route ? displayVariant.key : null
+      displayVariant?.route === pathCapture.route
+        ? displayVariant.key
+        : sourceBranch
     );
   }, [pathCapture, product.id, locale, displayVariant]);
   const captureKey = capture
@@ -967,7 +977,12 @@ export default function OriginalFlowPage({
                 </a>
               </nav>
             ) : null}
-            {pathCapture?.variantKey && pathCapture.variants?.length ? (
+            {pathCapture?.variantKey &&
+            pathCapture.variants?.length &&
+            !(
+              pathCapture.productId === "car" &&
+              pathCapture.route === "car-insurance/flow/insured-info"
+            ) ? (
               <div
                 className="qic-original-flow-variants"
                 role="group"

@@ -1,3 +1,11 @@
+import { getCarQuoteState } from "./car-quote-state";
+import {
+  formatLifeClassicBirth,
+  formatLifeClassicBirthEdit,
+  parseLifeClassicBirth,
+} from "./life-classic-date-rules";
+import { installLifeClassicDatepicker } from "./life-classic-datepicker";
+
 export type ObservedInsuredCompanyLocale = "ar" | "en";
 
 export type ObservedInsuredCompanyControlsContext = {
@@ -9,7 +17,8 @@ export type ObservedInsuredCompanyControlsContext = {
   isRouteRegistered?: (path: string) => boolean;
 };
 
-type ObservedFieldName = "companyName" | "email" | "vin";
+type ObservedFieldName = "companyName" | "expiry" | "email" | "vin";
+type ObservedBranch = "company" | "personal";
 type ObservedField = HTMLInputElement;
 
 const CURRENT_ROUTE = "car-insurance/flow/insured-info";
@@ -17,12 +26,45 @@ const NEXT_ROUTE = "car-insurance/flow/policy-date";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@][^\s.@]*\.[^\s@]{2,}$/;
 const VIN_ALLOWED = /^[A-Z0-9]+$/i;
 const VIN_LENGTH = 17;
+const EXPIRY_MAX_YEARS = 25;
+const MONTHS = {
+  en: [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
+  ],
+  ar: [
+    "يناير",
+    "فبراير",
+    "مارس",
+    "أبريل",
+    "مايو",
+    "يونيو",
+    "يوليو",
+    "أغسطس",
+    "سبتمبر",
+    "أكتوبر",
+    "نوفمبر",
+    "ديسمبر",
+  ],
+} as const;
 const VIN_INAPPROPRIATE_LETTERS = /[IOQ]/i;
 
 const COPY = {
   ar: {
     required: "املأ الحقل",
     invalidFormat: "حقل غير صحيح",
+    docExpired: "الوثيقة منتهية الصلاحية",
+    expiryLabel: "تاريخ صلاحية البطاقة القطرية",
     vinLength: "يجب أن يتكون من 17 رمز",
     vinFormat: "إستخدم رقما وحرفا لاتينيا على الأقل\nلا تستخدم الرموز",
     vinLetters: "لا يمكن أن يحتوي رقم القاعدة على الأحرف I أو O أو Q",
@@ -33,6 +75,8 @@ const COPY = {
   en: {
     required: "Fill in the field",
     invalidFormat: "Invalid format",
+    docExpired: "Document expired",
+    expiryLabel: "QID expiry date",
     vinLength: "It has to consist of 17 symbols",
     vinFormat:
       "Use at least one Latin letter and one digit without special characters",
@@ -59,10 +103,18 @@ function isObservedRoute(route: string): boolean {
 
 function mainFor(root: HTMLElement): HTMLElement | null {
   const selector =
-    'main[data-original-flow-product="car"][data-product-id="car-flow-insured-info"][data-source-provenance="observed"][data-source-branch="company"]';
+    'main[data-original-flow-product="car"][data-product-id="car-flow-insured-info"][data-source-provenance="observed"]:is([data-source-branch="company"],[data-source-branch="personal"])';
   return root.matches(selector)
     ? root
     : root.querySelector<HTMLElement>(selector);
+}
+function branchOf(main: HTMLElement): ObservedBranch {
+  return main.dataset.sourceBranch === "personal" ? "personal" : "company";
+}
+function fieldsOf(branch: ObservedBranch): ObservedFieldName[] {
+  return branch === "personal"
+    ? ["expiry", "email", "vin"]
+    : ["companyName", "email", "vin"];
 }
 
 function field(
@@ -121,20 +173,20 @@ function setError(input: ObservedField, message: string): void {
   wrapper?.classList.toggle("ds-base-input__wrapper--error", Boolean(message));
   label?.classList.toggle("ds-base-input__label--error", Boolean(message));
   if (!root) return;
-  let text = fieldError(input);
-  if (!message) {
-    text?.remove();
-    return;
-  }
-  if (!text) {
-    text = document.createElement("div");
-    text.className = "ds-base-input__text-error";
-    text.dataset.localErrorFor = input.dataset.localField ?? "";
-    root.append(text);
-  }
-  text.textContent = message;
+  fieldError(input)?.remove();
+  if (!message) return;
+  // Source ErrorsList markup (red, start-aligned), same as the other car pages.
+  const list = document.createElement("ul");
+  list.className = "ds-errors-list text-small-regular";
+  list.dataset.localErrorFor = input.dataset.localField ?? "";
+  list.setAttribute("data-v-71767c25", "");
+  const item = document.createElement("li");
+  item.className = "ds-errors-list__item";
+  item.setAttribute("data-v-71767c25", "");
+  item.textContent = message;
+  list.append(item);
+  root.append(list);
 }
-
 function clearError(input: ObservedField): void {
   setError(input, "");
 }
@@ -193,6 +245,72 @@ function validateCompany(
   return !error;
 }
 
+/** Source display after picking/blur: "28 Nov 2026" / "‏28 نوفمبر 2026". */
+export function formatObservedExpiry(
+  date: Date,
+  locale: ObservedInsuredCompanyLocale
+): string {
+  const text = `${date.getDate()} ${MONTHS[locale][date.getMonth()]} ${date.getFullYear()}`;
+  return locale === "ar" ? `\u200f${text}` : text;
+}
+/** Accepts the editable DD/MM/YYYY form and the formatted display form. */
+export function parseObservedExpiry(value: string): Date | null {
+  const plain = parseLifeClassicBirth(value);
+  if (plain) return plain;
+  const match = value
+    .replace(/\u200f/g, "")
+    .trim()
+    .match(/^(\d{1,2}) (\S+) (\d{4})$/);
+  if (!match) return null;
+  const month = [...MONTHS.en, ...MONTHS.ar].findIndex(
+    name => name === match[2]
+  );
+  if (month < 0) return null;
+  const date = new Date(Number(match[3]), month % 12, Number(match[1]));
+  return date.getMonth() === month % 12 && date.getDate() === Number(match[1])
+    ? date
+    : null;
+}
+function startOfToday(): Date {
+  const now = new Date();
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+}
+/** Expiry must be a real date that is not in the past (source qic.error.doc_expired). */
+export function observedInsuredExpiryError(
+  value: string,
+  locale: ObservedInsuredCompanyLocale,
+  today: Date = startOfToday()
+): string | null {
+  if (!value.trim()) return COPY[locale].required;
+  const date = parseObservedExpiry(value);
+  if (!date) return COPY[locale].required;
+  if (date.getTime() < today.getTime()) return COPY[locale].docExpired;
+  if (date.getTime() > expiryBounds(today).max.getTime())
+    return COPY[locale].invalidFormat;
+  return null;
+}
+/** Calendar bounds: from today up to EXPIRY_MAX_YEARS ahead. */
+export function expiryBounds(today: Date = startOfToday()): {
+  min: Date;
+  max: Date;
+} {
+  return {
+    min: today,
+    max: new Date(
+      today.getFullYear() + EXPIRY_MAX_YEARS,
+      today.getMonth(),
+      today.getDate()
+    ),
+  };
+}
+function validateExpiry(
+  input: ObservedField,
+  locale: ObservedInsuredCompanyLocale
+): boolean {
+  const error = observedInsuredExpiryError(input.value, locale);
+  setError(input, error ?? "");
+  return !error;
+}
 function validateEmail(
   input: ObservedField,
   locale: ObservedInsuredCompanyLocale
@@ -221,7 +339,8 @@ function enforceCivilIdDisabled(main: HTMLElement): void {
     '[data-test="insured-info-userid"]'
   );
   if (!civil) return;
-  civil.value = "";
+  // Prefilled from the RAM-only value typed on more-details (never stored/sent).
+  civil.value = getCarQuoteState().qid ?? "";
   civil.disabled = true;
   civil.setAttribute("aria-disabled", "true");
   civil
@@ -268,6 +387,16 @@ function installFieldListeners(
       const normalized = normalizeObservedInsuredEmail(input.value);
       if (normalized !== input.value) input.value = normalized;
     }
+    if (input.dataset.localField === "expiry" && /^[\d/]*$/.test(input.value)) {
+      const edit = formatLifeClassicBirthEdit(
+        input.value,
+        input.selectionStart ?? input.value.length,
+        input.selectionEnd ?? input.value.length
+      );
+      if (input.value !== edit.value) input.value = edit.value;
+      if (input.ownerDocument.activeElement === input)
+        input.setSelectionRange(edit.start, edit.end);
+    }
     if (input.dataset.localField === "vin") {
       const normalized = normalizeObservedInsuredVin(input.value);
       if (normalized !== input.value) input.value = normalized;
@@ -287,16 +416,89 @@ function validateAll(
   locale: ObservedInsuredCompanyLocale
 ): boolean {
   enforceCivilIdDisabled(main);
-  const company = field(main, "companyName");
+  const first = field(
+    main,
+    branchOf(main) === "personal" ? "expiry" : "companyName"
+  );
   const email = field(main, "email");
   const vin = field(main, "vin");
-  if (!company || !email || !vin) return false;
-  const companyValid = validateCompany(company, locale);
+  if (!first || !email || !vin) return false;
+  const firstValid =
+    branchOf(main) === "personal"
+      ? validateExpiry(first, locale)
+      : validateCompany(first, locale);
   const emailValid = validateEmail(email, locale);
   const vinValid = validateVin(vin, locale);
-  return companyValid && emailValid && vinValid;
+  return firstValid && emailValid && vinValid;
 }
-
+/** Calendar-icon picker and mask for the individual QID expiry date. */
+function installExpiry(
+  main: HTMLElement,
+  input: ObservedField,
+  locale: ObservedInsuredCompanyLocale,
+  listeners: Array<() => void>
+): void {
+  const calendar = input.closest<HTMLElement>(".ds-base-calendar");
+  // vue-datepicker forces `.dp__main * { direction: var(--dp-direction, ltr) }`.
+  calendar?.style.setProperty(
+    "--dp-direction",
+    locale === "ar" ? "rtl" : "ltr"
+  );
+  // The generic preview layer disables date-like names; this field is the
+  // source's editable QID expiry input.
+  input.disabled = false;
+  input.removeAttribute("aria-disabled");
+  input.autocomplete = "off";
+  input.inputMode = "numeric";
+  input.maxLength = 10;
+  // Source: the field shows "28 Nov 2026" when idle and DD/MM/YYYY while editing.
+  const toEditable = () => {
+    const date = parseObservedExpiry(input.value);
+    if (date && !/^\d{2}\/\d{2}\/\d{4}$/.test(input.value))
+      input.value = formatLifeClassicBirth(date);
+  };
+  const onFocus = () => {
+    input.placeholder = "DD/MM/YYYY";
+  };
+  const onBlur = () => {
+    if (!input.value) input.placeholder = " ";
+    const date = parseObservedExpiry(input.value);
+    if (date) input.value = formatObservedExpiry(date, locale);
+    updateVisualState(input);
+  };
+  input.addEventListener("focus", onFocus);
+  input.addEventListener("blur", onBlur);
+  input.addEventListener("pointerdown", toEditable);
+  input.addEventListener("keydown", toEditable);
+  const wrapper = fieldWrapper(input);
+  // The calendar icon sits outside the input; the source opens the picker on it.
+  const onWrapperClick = (event: Event) => {
+    const target = event.target;
+    if (!(target instanceof Element) || target === input) return;
+    if (target.closest(".insured-info__date-hint")) return;
+    input.focus({ preventScroll: true });
+    input.click();
+  };
+  wrapper?.addEventListener("click", onWrapperClick);
+  const today = startOfToday();
+  const removePicker = installLifeClassicDatepicker(main, input, {
+    locale,
+    scopeSelector: 'main[data-product-id="car-flow-insured-info"]',
+    bounds: expiryBounds(today),
+    defaultDate: today,
+    parse: parseObservedExpiry,
+    format: date => formatObservedExpiry(date, locale),
+    calendarLabel: COPY[locale].expiryLabel,
+  });
+  listeners.push(() => {
+    input.removeEventListener("focus", onFocus);
+    input.removeEventListener("blur", onBlur);
+    input.removeEventListener("pointerdown", toEditable);
+    input.removeEventListener("keydown", toEditable);
+    wrapper?.removeEventListener("click", onWrapperClick);
+    removePicker();
+  });
+}
 /**
  * Install only local behavior for the observed company branch. It never imports
  * the source app, performs lookup/fetch/storage, or submits a form.
@@ -312,10 +514,13 @@ export function installObservedCarInsuredCompanyControls(
 
   enforceCivilIdDisabled(main);
   const listeners: Array<() => void> = [];
-  (["companyName", "email", "vin"] as ObservedFieldName[]).forEach(name => {
+  const branch = branchOf(main);
+  fieldsOf(branch).forEach(name => {
     const input = field(main, name);
     if (input) installFieldListeners(main, input, listeners);
   });
+  const expiry = branch === "personal" ? field(main, "expiry") : null;
+  if (expiry) installExpiry(main, expiry, context.locale, listeners);
 
   const add = (type: string, handler: EventListener) => {
     main.addEventListener(type, handler, true);
@@ -392,8 +597,8 @@ export function installObservedCarInsuredCompanyControls(
 
   const cleanup = () => {
     listeners.reverse().forEach(remove => remove());
-    ["companyName", "email", "vin"].forEach(name => {
-      const input = field(main, name as ObservedFieldName);
+    fieldsOf(branch).forEach(name => {
+      const input = field(main, name);
       if (!input) return;
       input.value = "";
       clearError(input);

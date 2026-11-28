@@ -4,6 +4,9 @@ import {
   isObservedInsuredEmail,
   normalizeObservedInsuredEmail,
   normalizeObservedInsuredVin,
+  formatObservedExpiry,
+  observedInsuredExpiryError,
+  parseObservedExpiry,
   observedInsuredVinError,
 } from "./car-insured-observed-controls";
 
@@ -68,6 +71,55 @@ describe("observed car insured-info company captures", () => {
   }
 });
 
+describe("observed car insured-info individual captures", () => {
+  for (const locale of ["ar", "en"] as const) {
+    it(`keeps the sanitized ${locale} individual branch`, () => {
+      const html = readFileSync(
+        new URL(
+          `./original-flows/car/observed-${locale}-insured-personal.html`,
+          import.meta.url
+        ),
+        "utf8"
+      );
+      expect(html).toContain('data-source-branch="personal"');
+      expect(html).toContain('name="civilIdExpiryDate"');
+      expect(html).toContain('data-local-field="expiry"');
+      expect(html).toContain('data-local-modal="insured-expiry-help"');
+      expect(html).not.toContain('name="companyName"');
+      expect(html).not.toContain("data-v-4df7f4c6");
+      // no copied identity values
+      expect(html).not.toMatch(/name="civilId"[^>]*value="\d/);
+    });
+  }
+  it("shows the picked expiry like the source and parses it back", () => {
+    const date = new Date(2030, 10, 15);
+    expect(formatObservedExpiry(date, "en")).toBe("15 Nov 2030");
+    expect(formatObservedExpiry(date, "ar")).toBe("\u200f15 نوفمبر 2030");
+    expect(parseObservedExpiry("15 Nov 2030")?.getTime()).toBe(date.getTime());
+    expect(parseObservedExpiry("\u200f15 نوفمبر 2030")?.getTime()).toBe(
+      date.getTime()
+    );
+    expect(parseObservedExpiry("15/11/2030")?.getTime()).toBe(date.getTime());
+    expect(parseObservedExpiry("31 Feb 2030")).toBeNull();
+  });
+  it("validates the QID expiry like the source", () => {
+    const today = new Date(2026, 10, 28);
+    expect(observedInsuredExpiryError("", "en", today)).toBe(
+      "Fill in the field"
+    );
+    expect(observedInsuredExpiryError("31/02/2030", "en", today)).toBe(
+      "Fill in the field"
+    );
+    expect(observedInsuredExpiryError("01/01/2020", "en", today)).toBe(
+      "Document expired"
+    );
+    expect(observedInsuredExpiryError("01/01/2020", "ar", today)).toBe(
+      "الوثيقة منتهية الصلاحية"
+    );
+    expect(observedInsuredExpiryError("28/11/2026", "en", today)).toBeNull();
+    expect(observedInsuredExpiryError("01/01/2029", "en", today)).toBeNull();
+  });
+});
 describe("observed public validation rules", () => {
   it("uses the public email regex and source mask normalization without domain invention", () => {
     expect(isObservedInsuredEmail("unit@example.com")).toBe(true);
