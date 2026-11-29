@@ -783,3 +783,6 @@ CSS e6cdd2e8658a223521B وكامل421/6d/0c2/0064 immutable، hashجديدوحف
 
 ## v104 – Remove header Claims button
 - index.css hides `.navbar-claims` / `[data-test="claims-header"]` on every page (user request with screenshot). Verified hidden on 8 ar/en pages.
+
+## v105 – Header renew button opens car insurance
+- Home `renew` action and new global fallback `header-renew.ts` (App Router) send «تجديد التأمين»/Renew to `/{locale}/car-insurance` on every page incl. Life Classic. Verified 10 ar/en pages.

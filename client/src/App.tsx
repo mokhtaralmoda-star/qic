@@ -6,6 +6,7 @@ import { useEffect, useLayoutEffect } from "react";
 import { retainVisitorQuoteForPath } from "./lib/visitor-quote-context";
 import { retainVisitorFlowHandoffForPath } from "./lib/visitor-flow-context";
 import { installExternalLinkGuard } from "./lib/external-link-guard";
+import { installHeaderRenewRedirect } from "./lib/header-renew";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
@@ -14,6 +15,7 @@ import InnerPage from "./pages/InnerPage";
 function Router() {
   const [path, navigate] = useLocation();
   useEffect(() => installExternalLinkGuard(navigate), [navigate]);
+  useEffect(() => installHeaderRenewRedirect(navigate), [navigate]);
   useLayoutEffect(() => {
     retainVisitorQuoteForPath(path);
     retainVisitorFlowHandoffForPath(path);

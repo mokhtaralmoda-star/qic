@@ -721,7 +721,7 @@ export default function Home({
       if (action === "language") {
         navigate(changeLocalePath(location, locale === "ar" ? "en" : "ar"));
       } else if (action === "renew") {
-        navigate(`/${locale}/insurance-renewal`);
+        navigate(`/${locale}/car-insurance`);
       } else if (action === "login") {
         navigate(`/${locale}/account/login`);
       } else if (action === "reads") {
