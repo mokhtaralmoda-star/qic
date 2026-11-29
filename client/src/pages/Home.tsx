@@ -723,7 +723,8 @@ export default function Home({
       } else if (action === "renew") {
         navigate(`/${locale}/car-insurance`);
       } else if (action === "login") {
-        navigate(`/${locale}/account/login`);
+        // Login button intentionally does nothing (no redirect).
+        return;
       } else if (action === "reads") {
         window.open(official("/blog"), "_blank", "noopener,noreferrer");
       } else if (
