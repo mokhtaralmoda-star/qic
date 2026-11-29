@@ -15,6 +15,8 @@ export type HotelsSearchContext = {
   locale: Locale;
   navigate: (path: string) => void;
   onNotice: (text: string) => void;
+  /** Prefill (results page): stay keys parsed from the current URL. */
+  initial?: URLSearchParams;
 };
 
 export type HotelDestination = {
@@ -312,6 +314,38 @@ export function installHotelsSearch(
     .catch(() => {});
 
   guestsInput.value = guestsLabel(locale, adults + children);
+
+  // Source datepicker sets --dp-direction on its root; without it the
+  // arrival/departure inputs render swapped in RTL.
+  const previousDirection = dpMain.style.getPropertyValue("--dp-direction");
+  if (rtl) dpMain.style.setProperty("--dp-direction", "rtl");
+  listeners.push(() => {
+    if (previousDirection) dpMain.style.setProperty("--dp-direction", previousDirection);
+    else dpMain.style.removeProperty("--dp-direction");
+  });
+
+  if (context.initial) {
+    const parse = (value: string | null): Date | null => {
+      const m = value?.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null;
+    };
+    const s = parse(context.initial.get("checkin_date"));
+    const e = parse(context.initial.get("checkout_date"));
+    if (s && e && e > s) {
+      start = s;
+      end = e;
+    }
+    const a = Number(context.initial.get("qty_adults"));
+    const c = Number(context.initial.get("qty_children"));
+    if (Number.isInteger(a) && a >= ADULTS_MIN && a <= ADULTS_MAX) adults = a;
+    if (Number.isInteger(c) && c >= 0 && c <= CHILDREN_MAX) children = c;
+    destination = DEFAULTS[locale][0];
+    destInput.value = destinationValue(destination);
+    destWrapper?.classList.add("ds-base-input__wrapper--filled");
+    destInput.classList.add("ds-base-input__field--filled");
+    guestsInput.value = guestsLabel(locale, adults + children);
+    updateDateInputs();
+  }
 
   // ----- destination -----
   function setDestFocus(focused: boolean) {

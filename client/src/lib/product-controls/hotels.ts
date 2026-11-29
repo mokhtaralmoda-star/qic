@@ -1,4 +1,5 @@
 import { captureForPath } from "../original-flow-pages";
+import { installHotelsResults } from "./hotels-results";
 import { installHotelsSearch } from "./hotels-search";
 
 export type HotelsControlsContext = {
@@ -309,9 +310,10 @@ function revealAvailability(
 
 /**
  * Install only the residual, source-backed hotel interactions. The landing
- * search form is replicated locally (see hotels-search.ts); filters, guest/phone
- * fields, room selection, checkout, payment, and auth stay inert; this adapter
- * never sends or persists values.
+ * search form and the Doha results filters are replicated locally (see
+ * hotels-search.ts and hotels-results.ts); guest/phone fields, room selection,
+ * checkout, payment, and auth stay inert; this adapter never sends or persists
+ * values.
  */
 export function installHotelsControls(
   root: HTMLElement,
@@ -336,6 +338,12 @@ export function installHotelsControls(
       root.querySelector<HTMLElement>('main[data-product-id="hotels"]') ??
       scope;
     restores.push(installHotelsSearch(searchScope, context));
+  }
+  if (hotelRouteFromContext(context.route) === "travel/hotels/qatar/doha") {
+    restores.push(
+      installHotelsSearch(scope, { ...context, initial: currentQuery })
+    );
+    restores.push(installHotelsResults(scope, context));
   }
   const boundary = eventBoundary(root);
 
