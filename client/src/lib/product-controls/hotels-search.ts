@@ -17,6 +17,17 @@ export type HotelsSearchContext = {
   onNotice: (text: string) => void;
   /** Prefill (results page): stay keys parsed from the current URL. */
   initial?: URLSearchParams;
+  /**
+   * Hotel details stay form: no destination field; the dates/guests widgets
+   * live in `root`, `submit` triggers `onSubmit` with the stay query.
+   */
+  stay?: {
+    root: HTMLElement;
+    submit: HTMLElement | null;
+    onSubmit: (params: URLSearchParams) => void;
+    /** Calendar menu offset relative to the datepicker root. */
+    menuOffset?: () => { top: number; left: number };
+  };
 };
 
 export type HotelDestination = {
@@ -248,10 +259,14 @@ export function installHotelsSearch(
   scope: HTMLElement,
   context: HotelsSearchContext
 ): Cleanup {
-  const form = scope.querySelector<HTMLFormElement>("form.hotels-search-form");
-  const destInput = form?.querySelector<HTMLInputElement>(
-    '[data-test="hotels-search-form-destination-input"]'
-  );
+  const stayForm = context.stay;
+  const form: HTMLElement | null =
+    stayForm?.root ?? scope.querySelector<HTMLFormElement>("form.hotels-search-form");
+  const destInput = stayForm
+    ? null
+    : form?.querySelector<HTMLInputElement>(
+        '[data-test="hotels-search-form-destination-input"]'
+      );
   const dpMain = form?.querySelector<HTMLElement>(
     '[data-test="hotels-search-form-dates-datepicker"]'
   );
@@ -259,15 +274,17 @@ export function installHotelsSearch(
   const guestsInput = form?.querySelector<HTMLInputElement>(
     '[data-test="hotels-search-form-guests"]'
   );
-  if (!form || !destInput || !dpMain || !guestsRoot || !guestsInput)
+  if (!form || (!destInput && !stayForm) || !dpMain || !guestsRoot || !guestsInput)
     return () => {};
 
   const { locale } = context;
   const t = TEXT[locale];
   const rtl = locale === "ar";
-  const destRoot = destInput.closest<HTMLElement>(".ds-base-select") ?? destInput;
-  const destWrapper = destInput.closest<HTMLElement>(".ds-base-input__wrapper");
-  const chevron = destRoot.querySelector<SVGElement>(".ds-base-select__arrow, svg");
+  const destRoot: HTMLElement | null = destInput
+    ? destInput.closest<HTMLElement>(".ds-base-select") ?? destInput
+    : null;
+  const destWrapper = destInput?.closest<HTMLElement>(".ds-base-input__wrapper") ?? null;
+  const chevron = destRoot?.querySelector<SVGElement>(".ds-base-select__arrow, svg") ?? null;
   const chevronPath = chevron?.querySelector("path");
   const chevronFill = chevronPath?.getAttribute("fill") ?? "";
   const trigger = dpMain.querySelector<HTMLElement>(".ds-input-date__trigger-range");
@@ -340,9 +357,11 @@ export function installHotelsSearch(
     if (Number.isInteger(a) && a >= ADULTS_MIN && a <= ADULTS_MAX) adults = a;
     if (Number.isInteger(c) && c >= 0 && c <= CHILDREN_MAX) children = c;
     destination = DEFAULTS[locale][0];
-    destInput.value = destinationValue(destination);
-    destWrapper?.classList.add("ds-base-input__wrapper--filled");
-    destInput.classList.add("ds-base-input__field--filled");
+    if (destInput) {
+      destInput.value = destinationValue(destination);
+      destWrapper?.classList.add("ds-base-input__wrapper--filled");
+      destInput.classList.add("ds-base-input__field--filled");
+    }
     guestsInput.value = guestsLabel(locale, adults + children);
     updateDateInputs();
   }
@@ -441,15 +460,16 @@ export function installHotelsSearch(
     openDates();
   }
 
-  on(destInput, "focus", () => openDest());
-  on(destInput, "click", () => openDest());
-  on(destInput, "input", () => {
+  if (destInput) {
+  on(destInput!, "focus", () => openDest());
+  on(destInput!, "click", () => openDest());
+  on(destInput!, "input", () => {
     if (!dropdown) openDest();
     query = destInput!.value;
     destInput!.classList.toggle("ds-base-input__field--placeholder", !query);
     refreshResults();
   });
-  on(destInput, "keydown", event => {
+  on(destInput!, "keydown", event => {
     if (event.key === "Enter") {
       event.preventDefault();
       if (dropdown && results.length) selectDestination(results[0]);
@@ -459,7 +479,7 @@ export function installHotelsSearch(
       closeDest();
     }
   });
-  const chevronButton = destRoot.querySelector<HTMLElement>(
+  const chevronButton = destRoot!.querySelector<HTMLElement>(
     '[data-test="hotels-search-form-destination-chevron"]'
   );
   if (chevronButton)
@@ -469,6 +489,7 @@ export function installHotelsSearch(
       if (dropdown) closeDest();
       else destInput!.focus();
     });
+  }
   const optionPick = (event: Event) => {
     const option = (event.target as Element | null)?.closest<HTMLElement>(
       "[data-local-hotel-option]"
@@ -590,8 +611,9 @@ export function installHotelsSearch(
     const width = trigger!.getBoundingClientRect().width;
     const height = trigger!.getBoundingClientRect().height;
     const second = new Date(view.getFullYear(), view.getMonth() + 1, 1);
-    const left = Math.round((width - 740) / 2);
-    menuHost!.innerHTML = `<div class="dp__outer_menu_wrap dp--menu-wrapper" style="top: ${Math.round(height + 4)}px; left: ${left}px; --calendar-width: 740px;${rtl ? " --dp-direction: rtl;" : ""}"><div tabindex="0" role="dialog" class="dp__menu dp__menu_index ds-base-calendar-menu  ds-base-calendar-menu-disable-month-year-select${rtl ? " ds-base-calendar--rtl" : ""} dp__theme_light" style="--dp-arrow-left: 50%;">${E}${E}<div class="dp__arrow_top"></div><div class="" style="--dp-menu-width: 690px;">${E}${E}<div class="dp__instance_calendar" role="document"><div class="dp__menu_inner dp__flex_display">${monthHtml(view.getFullYear(), view.getMonth(), 0, today)}${monthHtml(second.getFullYear(), second.getMonth(), 1, today)}</div>${E}</div>${E}<div class="dp__action_extra"><div data-v-${CAL_HASH}="" class="ds-base-calendar__action-extra"><p data-v-${STAY_HASH}="" class="stay-dates-input__nights" data-test="hotels-search-form-nights">${footerText(today)}</p></div></div></div>${E}</div></div>`;
+    const offset = stayForm?.menuOffset?.();
+    const left = offset ? offset.left : Math.round((width - 740) / 2);
+    menuHost!.innerHTML = `<div class="dp__outer_menu_wrap dp--menu-wrapper" style="top: ${offset ? offset.top : Math.round(height + 4)}px; left: ${left}px; --calendar-width: 740px;${rtl ? " --dp-direction: rtl;" : ""}"><div tabindex="0" role="dialog" class="dp__menu dp__menu_index ds-base-calendar-menu  ds-base-calendar-menu-disable-month-year-select${rtl ? " ds-base-calendar--rtl" : ""} dp__theme_light" style="--dp-arrow-left: 50%;">${E}${E}<div class="dp__arrow_top"></div><div class="" style="--dp-menu-width: 690px;">${E}${E}<div class="dp__instance_calendar" role="document"><div class="dp__menu_inner dp__flex_display">${monthHtml(view.getFullYear(), view.getMonth(), 0, today)}${monthHtml(second.getFullYear(), second.getMonth(), 1, today)}</div>${E}</div>${E}<div class="dp__action_extra"><div data-v-${CAL_HASH}="" class="ds-base-calendar__action-extra"><p data-v-${STAY_HASH}="" class="stay-dates-input__nights" data-test="hotels-search-form-nights">${footerText(today)}</p></div></div></div>${E}</div></div>`;
   }
   function updateDateInputs() {
     const s = picking ?? start;
@@ -767,7 +789,7 @@ export function installHotelsSearch(
     "mousedown",
     event => {
       const target = event.target as Node;
-      if (dropdown && !dropdown.contains(target) && !destRoot.contains(target)) closeDest();
+      if (dropdown && !dropdown.contains(target) && !destRoot?.contains(target)) closeDest();
       if (datesOpen && !dpMain!.contains(target)) closeDates();
       if (popover && !guestsRoot!.contains(target)) closeGuests();
     },
@@ -784,6 +806,21 @@ export function installHotelsSearch(
   const submit = (event: Event) => {
     event.preventDefault();
     event.stopImmediatePropagation();
+    if (stayForm) {
+      closeDates();
+      closeGuests();
+      const today = startOfDay(new Date());
+      const [s, e] = start && end ? [start, end] : defaultStay(today);
+      stayForm.onSubmit(
+        new URLSearchParams({
+          checkin_date: isoDate(s),
+          checkout_date: isoDate(e),
+          qty_adults: String(adults),
+          qty_children: String(children),
+        })
+      );
+      return;
+    }
     if (!destination) {
       closeDates();
       closeGuests();
@@ -810,10 +847,10 @@ export function installHotelsSearch(
     if (isDoha && captureForPath(path)?.productId === "hotels") context.navigate(path);
     else context.onNotice(t.unavailable);
   };
-  on(form, "submit", submit, true);
-  const submitButton = form.querySelector<HTMLElement>(
-    '[data-test="hotels-search-form-submit"]'
-  );
+  if (!stayForm) on(form, "submit", submit, true);
+  const submitButton = stayForm
+    ? stayForm.submit
+    : form.querySelector<HTMLElement>('[data-test="hotels-search-form-submit"]');
   if (submitButton)
     on(submitButton, "click", event => {
       event.stopImmediatePropagation();

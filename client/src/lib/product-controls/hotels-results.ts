@@ -124,6 +124,53 @@ export function starBucket(stars: number): number {
   return Math.ceil(stars);
 }
 
+/** One row of a per-occupancy snapshot: [id, total (2 nights), before, discount %, hot deal]. */
+export type OccupancyRow = [string, number, number | null, number | null, boolean | null];
+const BASE_OCCUPANCY = "2_0";
+export function occupancyKey(stay: URLSearchParams): string {
+  const a = Number(stay.get("qty_adults"));
+  const c = Number(stay.get("qty_children"));
+  const adults = Number.isInteger(a) && a >= 1 && a <= 30 ? a : 2;
+  const children = Number.isInteger(c) && c >= 0 && c <= 8 ? c : 0;
+  return `${adults}_${children}`;
+}
+/**
+ * The source re-queries availability for the chosen guests: fewer hotels can
+ * host larger parties and prices change. Rows come from the same public
+ * listing captured per occupancy; their order is the source "best" order.
+ */
+export function applyOccupancy(
+  hotels: ResultsHotel[],
+  rows: OccupancyRow[],
+  snapshotNights = 2
+): ResultsHotel[] {
+  const byId = new Map(hotels.map(hotel => [hotel.id, hotel]));
+  const out: ResultsHotel[] = [];
+  rows.forEach(([id, total, before, discount]) => {
+    const hotel = byId.get(id);
+    if (!hotel || typeof total !== "number") return;
+    const disc = discount && discount > 0 ? discount : 0;
+    out.push({
+      ...hotel,
+      nightly: total / snapshotNights,
+      beforeNightly: disc && before ? before / snapshotNights : null,
+      discount: disc,
+    });
+  });
+  return out;
+}
+const occupancyCache = new Map<string, Promise<OccupancyRow[]>>();
+export function loadOccupancy(key: string): Promise<OccupancyRow[]> {
+  let promise = occupancyCache.get(key);
+  if (!promise) {
+    promise = fetch(`/qic-product-assets/hotels-doha/occ/${key}.json`)
+      .then(response => (response.ok ? response.json() : []))
+      .then(value => (Array.isArray(value) ? (value as OccupancyRow[]) : []))
+      .catch(() => [] as OccupancyRow[]);
+    occupancyCache.set(key, promise);
+  }
+  return promise;
+}
 export function totalPrice(hotel: ResultsHotel, nights: number): number {
   return Math.round(hotel.nightly * nights);
 }
@@ -780,7 +827,13 @@ export function installHotelsResults(
     gallery.querySelector(".more-photos-overlay")?.classList.remove("more-photos-overlay--active");
   });
 
+  const occupancy = occupancyKey(stay);
   loadData()
+    .then(async value => {
+      if (occupancy === BASE_OCCUPANCY) return value;
+      const rows = await loadOccupancy(occupancy);
+      return { ...value, hotels: applyOccupancy(value.hotels, rows, value.nights) };
+    })
     .then(value => {
       if (disposed) return;
       data = value;

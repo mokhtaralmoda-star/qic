@@ -1,4 +1,5 @@
 import captureRegistry from "./original-flow-pages.json";
+import dohaHotelIds from "./hotels-doha-ids.json";
 
 export interface OriginalFlowVariant {
   key: string;
@@ -53,16 +54,52 @@ function routeParts(path: string) {
   return { locale, route };
 }
 
+const dohaHotels = dohaHotelIds as unknown as Record<string, [string, number]>;
+const DOHA_HOTEL_ROUTE =
+  /^travel\/hotels\/qatar\/doha\/(?:[a-z0-9-]+-)?(XN[A-Za-z0-9]{10})$/;
+
+/** Doha hotel id from a details route (slugged or bare), if it is in the local snapshot. */
+export function dohaHotelIdFromRoute(route: string): string | null {
+  const id = route.match(DOHA_HOTEL_ROUTE)?.[1];
+  return id && Object.prototype.hasOwnProperty.call(dohaHotels, id) ? id : null;
+}
+
+function starsTitle(stars: number): string {
+  if (stars === 1) return "فندق نجمة واحدة";
+  if (stars === 2) return "فندق نجمتين";
+  return `فندق ${stars} نجوم`;
+}
+
+const fallbackCaptures = new Map<string, OriginalFlowCapture>();
+
 export function captureForPath(path: string): OriginalFlowCapture | null {
   const { locale, route } = routeParts(path);
-  return (
+  const exact =
     captures.find(
       capture =>
         (!locale || capture.locale === locale) &&
         (capture.route === route ||
           (capture.entry && capture.entryRoute === route))
-    ) ?? null
+    ) ?? null;
+  if (exact || (locale && locale !== "ar")) return exact;
+  const id = dohaHotelIdFromRoute(route);
+  if (!id) return null;
+  const cached = fallbackCaptures.get(route);
+  if (cached) return cached;
+  const template = captures.find(
+    capture =>
+      capture.locale === "ar" &&
+      capture.htmlKey === "hotels/ar-saraya-details.html"
   );
+  if (!template) return null;
+  const [name, stars] = dohaHotels[id];
+  const fallback: OriginalFlowCapture = {
+    ...template,
+    route,
+    title: `${name} — ${starsTitle(stars)} في الدوحة | قطر للتأمين`,
+  };
+  fallbackCaptures.set(route, fallback);
+  return fallback;
 }
 
 /** Explicit local display variant only; source path/product/locale remain unchanged. */

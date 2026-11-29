@@ -1,4 +1,5 @@
-import { captureForPath } from "../original-flow-pages";
+import { captureForPath, dohaHotelIdFromRoute } from "../original-flow-pages";
+import { installHotelsDetails } from "./hotels-details";
 import { installHotelsResults } from "./hotels-results";
 import { installHotelsSearch } from "./hotels-search";
 
@@ -345,13 +346,19 @@ export function installHotelsControls(
     );
     restores.push(installHotelsResults(scope, context));
   }
+  if (
+    context.locale === "ar" &&
+    dohaHotelIdFromRoute(hotelRouteFromContext(context.route))
+  )
+    restores.push(installHotelsDetails(scope, context));
   const boundary = eventBoundary(root);
 
   const handleClick = (event: MouseEvent) => {
     const target = event.target;
     if (!(target instanceof Element) || !scope.contains(target)) return;
+    const localDetails = target.closest("[data-local-hotel-details]");
 
-    const availability = availabilityButton(target);
+    const availability = localDetails ? null : availabilityButton(target);
     if (availability) {
       event.preventDefault();
       event.stopImmediatePropagation();
@@ -359,7 +366,7 @@ export function installHotelsControls(
       return;
     }
 
-    const room = roomSelectionButton(target);
+    const room = localDetails ? null : roomSelectionButton(target);
     if (room) {
       event.preventDefault();
       event.stopImmediatePropagation();
