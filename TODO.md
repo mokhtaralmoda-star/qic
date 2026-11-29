@@ -887,3 +887,6 @@
 
 ## v103 – Netlify readiness
 - Added netlify.toml: build `pnpm run build:static`, publish `dist/public`, proxy `/api/vehicle-catalog/*` to the public catalog, SPA fallback. Clean-clone build verified.
+
+## v104 – Remove header Claims button
+- index.css hides `.navbar-claims` / `[data-test="claims-header"]` on every page (user request with screenshot). Verified hidden on 8 ar/en pages.

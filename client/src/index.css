@@ -229,3 +229,9 @@
     margin-inline-end: auto;
   }
 }
+
+/* User request: remove the header Claims dropdown button on every page. */
+.navbar-claims,
+[data-test="claims-header"] {
+  display: none !important;
+}
